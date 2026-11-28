@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" G ", "GSG", " G "],
+  "key": { "G": "minecraft:gold_block", "S": "unstablefreeplay:smoke_bomb" },
+  "result": { "id": "unstablefreeplay:don_sigil", "count": 1 }
+}

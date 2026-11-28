@@ -1,0 +1,53 @@
+# Builds the Unstable SMP: Free Play mod (Fabric, Minecraft 1.21.11) every time its code changes,
+# and puts the newest jar on the Releases page.
+name: Build Unstable SMP Free Play mod
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'unstable-freeplay/**'
+      - '.github/workflows/unstable-freeplay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unstable-freeplay
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Keep the jar with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: unstable-freeplay
+          path: unstable-freeplay/build/libs/unstable-freeplay-*.jar
+
+      - name: Put the newest jar on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: unstable-freeplay-latest
+          name: Unstable SMP Free Play mod (newest)
+          body: |
+            The newest Unstable SMP: Free Play mod, built automatically from the code in unstable-freeplay/.
+            Needs Fabric Loader and Fabric API for Minecraft 1.21.11, and Java 21.
+            Put the jar in your mods folder. Fan-made; not affiliated with the Unstable SMP.
+          files: unstable-freeplay/build/libs/unstable-freeplay-*.jar
+          make_latest: false

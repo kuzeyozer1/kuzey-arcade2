@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CTC", "DBE", "CCC"],
+  "key": {
+    "C": "unstablefreeplay:cinder_shard",
+    "T": "unstablefreeplay:tyrant_sigil",
+    "D": "unstablefreeplay:don_sigil",
+    "E": "unstablefreeplay:enforcer_sigil",
+    "B": "minecraft:diamond_block"
+  },
+  "result": { "id": "unstablefreeplay:unstable_sigil", "count": 1 }
+}

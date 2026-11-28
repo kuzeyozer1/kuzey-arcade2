@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" I ", "IEI", " I "],
+  "key": { "I": "minecraft:iron_block", "E": "minecraft:emerald" },
+  "result": { "id": "unstablefreeplay:enforcer_sigil", "count": 1 }
+}

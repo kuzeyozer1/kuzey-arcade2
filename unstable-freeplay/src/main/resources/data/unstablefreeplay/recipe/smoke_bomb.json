@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:gunpowder", "minecraft:coal", "minecraft:string", "minecraft:gunpowder"],
+  "result": { "id": "unstablefreeplay:smoke_bomb", "count": 2 }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" B ", "BMB", " B "],
+  "key": { "B": "minecraft:blaze_rod", "M": "minecraft:magma_cream" },
+  "result": { "id": "unstablefreeplay:tyrant_sigil", "count": 1 }
+}
