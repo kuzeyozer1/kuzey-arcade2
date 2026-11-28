@@ -34,13 +34,24 @@ new items. (Bedrock players joining through Geyser can't use it.)
 | **Powers** | Ember Blade (fire wave), Law Baton (stun pulse), Handcuffs (arrest), Shadow Dagger (blink behind), Smoke Bomb (vanish), Rally Horn (buff your faction), Ember Flask (heal), Unstable Core (surge). |
 | **Bosses** | The Ember Tyrant, The Enforcer, The Don and the giant world boss **The Unstable**, each with their own powers and phases. Summon them with sigils in the Colosseum. Everyone who helps gets a reward. |
 | **Quests** | 3 daily quests (one for your faction) and a 5-chapter story. |
+| **Kits** | 666 kits from the *Unstable Story VexBot Kits* pack. `/kits` to browse by category, preview and buy with coins (faction members pay 25% less for their faction's kits). Add your own in `config/unstablefreeplay/kits` or the server's `vexbot_kits` folder. |
+| **Bot fights** | `/duel [kit]`: a paid duel in the Colosseum against a fighter wearing a kit. LAW bounty hunters chase players with 4+ stars. The Don calls hitmen. Admins can put guards at the bases (`/freeplay bots guards`). |
+| **Orbitals** | The Orbital Strike Cannon calls TNT down from the sky: Stab, Nuke or Chain (shift + right-click to switch). Uses TNT from your inventory and can't hit towns, bases or another faction's land unless you're at war. |
 | **HUD** | Faction, rank, coins and stars on the action bar and in the tab list. |
+
+## VexBot (optional, recommended)
+[VexBot](https://modrinth.com/mod/vexbot) is a separate PvP bot mod by other people. It is **not** included:
+download it yourself (Fabric, 1.21.11) and put it in the same `mods` folder.
+When it's there, Free Play uses VexBot's API so duelists, LAW hunters, hitmen and guards are real VexBot bots
+(they block, crit, pearl, mace and even use orbitals), wearing the kits. Free Play also copies its kits into
+`vexbot_kits` so they show up in VexBot's own kit menu (existing files are never overwritten).
+Without VexBot, Free Play uses its own "kit champions": mobs dressed in the kit's gear.
 
 ## Commands
 Players: `/freeplay` (menu), `/faction`, `/fc`, `/coins`, `/pay`, `/bank`, `/bounty`, `/bribe`, `/bail`,
-`/wanted`, `/quests`, `/guide`, `/claim`, `/unclaim`, `/land`, `/war`, `/peace`, `/freeplay warp <place>`.
+`/wanted`, `/quests`, `/guide`, `/kits`, `/kit <name>`, `/duel [kit]`, `/claim`, `/unclaim`, `/land`, `/war`, `/peace`, `/freeplay warp <place>`.
 
-Admins (op): `/freeplay build|setspot|delspot|npc|boss|worldboss|coins|points|wanted|jail|release|setfaction|autobuild|crimes|save`.
+Admins (op): `/freeplay build|setspot|delspot|npc|boss|worldboss|kit|bots|orbital|coins|points|wanted|jail|release|setfaction|autobuild|crimes|save`.
 
 ## Build it yourself
 ```

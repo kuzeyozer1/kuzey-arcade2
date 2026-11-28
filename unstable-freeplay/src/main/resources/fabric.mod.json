@@ -3,10 +3,24 @@
   "id": "unstablefreeplay",
   "version": "${version}",
   "name": "Unstable SMP: Free Play",
-  "description": "A free-play survival mod inspired by the Unstable SMP: join The LAW, The Mafia or Cindercrest (or stay free), claim land, start wars, earn wanted stars, do quests and fight bosses. Fan project, not affiliated with the Unstable SMP creators.",
-  "authors": ["Kuzey"],
+  "description": "A free-play survival mod inspired by the Unstable SMP: join The LAW, The Mafia or Cindercrest (or stay free), claim land, start wars, earn wanted stars, do quests and fight bosses. Fan project, not affiliated with the Unstable SMP creators. Works with VexBot (install it separately) for kit-wearing PvP bots.",
+  "authors": [
+    "Kuzey"
+  ],
   "license": "MIT",
   "environment": "*",
-  "entrypoints": { "main": ["dev.kuzey.freeplay.FreePlay"] },
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "main": [
+      "dev.kuzey.freeplay.FreePlay"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "vexbot": "*"
+  }
 }

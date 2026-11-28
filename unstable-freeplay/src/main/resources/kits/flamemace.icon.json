@@ -1,0 +1,13 @@
+{
+  "id": "minecraft:mace",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:mending": 1,
+      "minecraft:density": 5,
+      "minecraft:unbreaking": 3,
+      "minecraft:wind_burst": 1
+    },
+    "minecraft:custom_name": "Incinerator"
+  }
+}

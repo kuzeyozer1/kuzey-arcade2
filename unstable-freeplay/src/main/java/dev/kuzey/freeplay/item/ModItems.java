@@ -38,6 +38,8 @@ public final class ModItems {
 	public static final Item EMBER_FLASK = reg("ember_flask", EmberFlaskItem::new, new Item.Properties().stacksTo(16));
 	public static final Item UNSTABLE_CORE = reg("unstable_core", UnstableCoreItem::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 
+	public static final Item ORBITAL_CANNON = reg("orbital_cannon", OrbitalCannonItem::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+
 	public static final Item TYRANT_SIGIL = reg("tyrant_sigil", p -> new SigilItem(p, BossType.EMBER_TYRANT), sigil());
 	public static final Item ENFORCER_SIGIL = reg("enforcer_sigil", p -> new SigilItem(p, BossType.ENFORCER), sigil());
 	public static final Item DON_SIGIL = reg("don_sigil", p -> new SigilItem(p, BossType.DON), sigil());

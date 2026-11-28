@@ -58,8 +58,11 @@ public final class Menus {
 			b.set(23, Icon.of(Items.PAPER).name("&c&lBounty Board").lore("Who is wanted, and how much", "is on their head.").build(), (pl, x, s) -> bounties(pl));
 			b.set(24, Icon.of(Items.WITHER_SKELETON_SKULL).name("&5&lBosses").lore("The four bosses and how to", "summon them.").build(), (pl, x, s) -> FreePlay.bosses().openMenu(pl));
 			b.set(25, Icon.of(Items.WRITTEN_BOOK).name("&e&lGuide").lore("Get a new copy of the guide book.").build(), (pl, x, s) -> { dev.kuzey.freeplay.hud.Guide.give(pl); pl.closeContainer(); });
+			b.set(29, Icon.of(Items.DIAMOND_CHESTPLATE).name("&b&lKits").lore(FreePlay.kits().all().size() + " kits from the Unstable Story", "to buy, preview and practice with.").build(), (pl, x, s) -> FreePlay.kits().openCategories(pl));
+			b.set(33, Icon.of(Items.NETHERITE_SWORD).name("&5&lBot Duel").lore("Fight a fighter wearing a random", "kit in the Colosseum.", "&6" + dev.kuzey.freeplay.compat.BotDirector.DUEL_COST + " coins &7· win &6" + dev.kuzey.freeplay.compat.BotDirector.DUEL_REWARD,
+				dev.kuzey.freeplay.compat.VexBridge.present() ? "&aVexBot bots are on!" : "&8Install VexBot for smarter bots").build(), (pl, x, s) -> { pl.closeContainer(); FreePlay.bots().startDuel(pl, FreePlay.kits().random(null, new java.util.Random())); });
 			b.set(31, Icon.of(Items.GRASS_BLOCK).name("&2&lLand").lore(landLore(p)).build(), (pl, x, s) -> { FreePlay.claims().claim(pl); main(pl); });
-			b.set(40, Icon.of(Items.OAK_SIGN).name("&7Commands").lore("/faction · /fc · /coins · /pay", "/bounty · /bribe · /bail · /quests", "/claim · /unclaim · /war · /peace", "/freeplay").build());
+			b.set(40, Icon.of(Items.OAK_SIGN).name("&7Commands").lore("/faction · /fc · /coins · /pay", "/kits · /duel [kit] · /bounty", "/bribe · /bail · /quests", "/claim · /unclaim · /war · /peace", "/freeplay").build());
 			b.close(44);
 			b.border();
 		});

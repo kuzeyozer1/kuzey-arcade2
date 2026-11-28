@@ -1,0 +1,2233 @@
+{
+  "0": {
+    "id": "minecraft:netherite_sword",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 14,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:sharpness": 5,
+        "minecraft:fire_aspect": 2,
+        "minecraft:mending": 1,
+        "minecraft:sweeping_edge": 3
+      },
+      "minecraft:repair_cost": 31,
+      "minecraft:custom_name": "Sword Of Spoke"
+    },
+    "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpuZXRoZXJpdGVfc3dvcmQDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAVbWluZWNyYWZ0OmN1c3RvbV9uYW1lAA5Td29yZCBPZiBTcG9rZQMAFW1pbmVjcmFmdDpyZXBhaXJfY29zdAAAAB8KABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAVbWluZWNyYWZ0OmZpcmVfYXNwZWN0AAAAAgMAE21pbmVjcmFmdDpzaGFycG5lc3MAAAAFAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAwAXbWluZWNyYWZ0OnN3ZWVwaW5nX2VkZ2UAAAADAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAAOAAA\u003d"
+  },
+  "1": {
+    "id": "minecraft:netherite_pickaxe",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 1451,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:silk_touch": 1,
+        "minecraft:efficiency": 5,
+        "minecraft:mending": 1
+      },
+      "minecraft:repair_cost": 15,
+      "minecraft:custom_name": "Pigaxe of Spoke"
+    },
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpuZXRoZXJpdGVfcGlja2F4ZQMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUAD1BpZ2F4ZSBvZiBTcG9rZQMAFW1pbmVjcmFmdDpyZXBhaXJfY29zdAAAAA8KABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAUbWluZWNyYWZ0OmVmZmljaWVuY3kAAAAFAwAUbWluZWNyYWZ0OnNpbGtfdG91Y2gAAAABAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAWrAAA\u003d"
+  },
+  "2": {
+    "id": "minecraft:wind_charge",
+    "count": 61,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDp3aW5kX2NoYXJnZQMABWNvdW50AAAAPQA\u003d"
+  },
+  "3": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "4": {
+    "id": "minecraft:golden_apple",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDpnb2xkZW5fYXBwbGUDAAVjb3VudAAAAEAA"
+  },
+  "5": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "6": {
+    "id": "minecraft:shield",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 132,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3
+      },
+      "minecraft:banner_patterns": [
+        {
+          "pattern": "minecraft:small_stripes",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:bricks",
+          "color": "light_gray"
+        },
+        {
+          "pattern": "minecraft:stripe_downright",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:gradient_up",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:gradient",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:rhombus",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:circle",
+          "color": "white"
+        },
+        {
+          "pattern": "minecraft:curly_border",
+          "color": "black"
+        }
+      ]
+    },
+    "vexbot:nbt": "CgAACAACaWQAEG1pbmVjcmFmdDpzaGllbGQDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCQAZbWluZWNyYWZ0OmJhbm5lcl9wYXR0ZXJucwoAAAAICAAFY29sb3IABWJsYWNrCAAHcGF0dGVybgAXbWluZWNyYWZ0OnNtYWxsX3N0cmlwZXMACAAFY29sb3IACmxpZ2h0X2dyYXkIAAdwYXR0ZXJuABBtaW5lY3JhZnQ6YnJpY2tzAAgABWNvbG9yAAVibGFjawgAB3BhdHRlcm4AGm1pbmVjcmFmdDpzdHJpcGVfZG93bnJpZ2h0AAgABWNvbG9yAAVibGFjawgAB3BhdHRlcm4AFW1pbmVjcmFmdDpncmFkaWVudF91cAAIAAVjb2xvcgAFYmxhY2sIAAdwYXR0ZXJuABJtaW5lY3JhZnQ6Z3JhZGllbnQACAAFY29sb3IABWJsYWNrCAAHcGF0dGVybgARbWluZWNyYWZ0OnJob21idXMACAAFY29sb3IABXdoaXRlCAAHcGF0dGVybgAQbWluZWNyYWZ0OmNpcmNsZQAIAAVjb2xvcgAFYmxhY2sIAAdwYXR0ZXJuABZtaW5lY3JhZnQ6Y3VybHlfYm9yZGVyAAoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6dW5icmVha2luZwAAAAMAAwAQbWluZWNyYWZ0OmRhbWFnZQAAAIQAAA\u003d\u003d"
+  },
+  "7": {
+    "id": "minecraft:mace",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:breach": 4,
+        "minecraft:wind_burst": 1,
+        "minecraft:unbreaking": 3,
+        "minecraft:mending": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQADm1pbmVjcmFmdDptYWNlAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABBtaW5lY3JhZnQ6YnJlYWNoAAAABAMAFG1pbmVjcmFmdDp3aW5kX2J1cnN0AAAAAQMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwAAAA\u003d\u003d"
+  },
+  "8": {
+    "id": "minecraft:golden_carrot",
+    "count": 57,
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpnb2xkZW5fY2Fycm90AwAFY291bnQAAAA5AA\u003d\u003d"
+  },
+  "9": {
+    "id": "minecraft:black_shulker_box",
+    "count": 1,
+    "components": {
+      "minecraft:container": [
+        {
+          "slot": 0,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 1,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 2,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 3,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 4,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 5,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 6,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 7,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 8,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 9,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 10,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 11,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 12,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 13,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 14,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 15,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 16,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 17,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 18,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 19,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 20,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 21,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 22,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 23,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 24,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 25,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 26,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        }
+      ]
+    },
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAABsDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAAQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAAgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAGAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAGQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAGgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAAAAA\u003d\u003d"
+  },
+  "10": {
+    "id": "minecraft:experience_bottle",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpleHBlcmllbmNlX2JvdHRsZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "11": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "12": {
+    "id": "minecraft:salmon_bucket",
+    "count": 1,
+    "components": {
+      "minecraft:bucket_entity_data": {
+        "Invulnerable": 1,
+        "Health": 3
+      },
+      "minecraft:salmon/size": "medium"
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpzYWxtb25fYnVja2V0AwAFY291bnQAAAABCgAKY29tcG9uZW50cwgAFW1pbmVjcmFmdDpzYWxtb24vc2l6ZQAGbWVkaXVtCgAcbWluZWNyYWZ0OmJ1Y2tldF9lbnRpdHlfZGF0YQEADEludnVsbmVyYWJsZQEBAAZIZWFsdGgDAAAA"
+  },
+  "13": {
+    "id": "minecraft:experience_bottle",
+    "count": 18,
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpleHBlcmllbmNlX2JvdHRsZQMABWNvdW50AAAAEgA\u003d"
+  },
+  "14": {
+    "id": "minecraft:ender_chest",
+    "count": 5,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9jaGVzdAMABWNvdW50AAAABQA\u003d"
+  },
+  "15": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "18": {
+    "id": "minecraft:black_shulker_box",
+    "count": 1,
+    "components": {
+      "minecraft:container": [
+        {
+          "slot": 0,
+          "item": {
+            "id": "minecraft:golden_apple",
+            "count": 64
+          }
+        },
+        {
+          "slot": 1,
+          "item": {
+            "id": "minecraft:golden_carrot",
+            "count": 64
+          }
+        },
+        {
+          "slot": 2,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 3,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 4,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 5,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 6,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 7,
+          "item": {
+            "id": "minecraft:totem_of_undying",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAAAgDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAWbWluZWNyYWZ0OmdvbGRlbl9hcHBsZQMABWNvdW50AAAAQAAAAwAEc2xvdAAAAAEKAARpdGVtCAACaWQAF21pbmVjcmFmdDpnb2xkZW5fY2Fycm90AwAFY291bnQAAABAAAADAARzbG90AAAAAgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABwoABGl0ZW0IAAJpZAAabWluZWNyYWZ0OnRvdGVtX29mX3VuZHlpbmcDAAVjb3VudAAAAAEAAAAA"
+  },
+  "19": {
+    "id": "minecraft:breeze_rod",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFG1pbmVjcmFmdDpicmVlemVfcm9kAwAFY291bnQAAABAAA\u003d\u003d"
+  },
+  "20": {
+    "id": "minecraft:black_shulker_box",
+    "count": 1,
+    "components": {
+      "minecraft:container": [
+        {
+          "slot": 0,
+          "item": {
+            "id": "minecraft:totem_of_undying",
+            "count": 1
+          }
+        },
+        {
+          "slot": 1,
+          "item": {
+            "id": "minecraft:totem_of_undying",
+            "count": 1
+          }
+        },
+        {
+          "slot": 2,
+          "item": {
+            "id": "minecraft:totem_of_undying",
+            "count": 1
+          }
+        },
+        {
+          "slot": 3,
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 16
+          }
+        },
+        {
+          "slot": 4,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 5,
+          "item": {
+            "id": "minecraft:wind_charge",
+            "count": 64
+          }
+        },
+        {
+          "slot": 6,
+          "item": {
+            "id": "minecraft:breeze_rod",
+            "count": 64
+          }
+        },
+        {
+          "slot": 7,
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 64
+          }
+        }
+      ]
+    },
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAAAgDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAabWluZWNyYWZ0OnRvdGVtX29mX3VuZHlpbmcDAAVjb3VudAAAAAEAAAMABHNsb3QAAAABCgAEaXRlbQgAAmlkABptaW5lY3JhZnQ6dG90ZW1fb2ZfdW5keWluZwMABWNvdW50AAAAAQAAAwAEc2xvdAAAAAIKAARpdGVtCAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAUbWluZWNyYWZ0OmJyZWV6ZV9yb2QDAAVjb3VudAAAAEAAAAMABHNsb3QAAAAHCgAEaXRlbQgAAmlkABttaW5lY3JhZnQ6ZXhwZXJpZW5jZV9ib3R0bGUDAAVjb3VudAAAAEAAAAAA"
+  },
+  "21": {
+    "id": "minecraft:ender_pearl",
+    "count": 3,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAAwA\u003d"
+  },
+  "22": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "23": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "24": {
+    "id": "minecraft:wheat",
+    "count": 29,
+    "vexbot:nbt": "CgAACAACaWQAD21pbmVjcmFmdDp3aGVhdAMABWNvdW50AAAAHQA\u003d"
+  },
+  "28": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "29": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "30": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "31": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "32": {
+    "id": "minecraft:experience_bottle",
+    "count": 36,
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpleHBlcmllbmNlX2JvdHRsZQMABWNvdW50AAAAJAA\u003d"
+  },
+  "33": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "35": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "36": {
+    "id": "minecraft:netherite_boots",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 201,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:depth_strider": 3,
+        "minecraft:feather_falling": 4,
+        "minecraft:mending": 1
+      },
+      "minecraft:repair_cost": 31,
+      "minecraft:trim": {
+        "material": "minecraft:netherite",
+        "pattern": "minecraft:flow"
+      },
+      "minecraft:custom_name": "Boots Of Spoke"
+    },
+    "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpuZXRoZXJpdGVfYm9vdHMDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAVbWluZWNyYWZ0OmN1c3RvbV9uYW1lAA5Cb290cyBPZiBTcG9rZQoADm1pbmVjcmFmdDp0cmltCAAIbWF0ZXJpYWwAE21pbmVjcmFmdDpuZXRoZXJpdGUIAAdwYXR0ZXJuAA5taW5lY3JhZnQ6ZmxvdwADABVtaW5lY3JhZnQ6cmVwYWlyX2Nvc3QAAAAfCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAEW1pbmVjcmFmdDptZW5kaW5nAAAAAQMAGW1pbmVjcmFmdDpmZWF0aGVyX2ZhbGxpbmcAAAAEAwAUbWluZWNyYWZ0OnByb3RlY3Rpb24AAAAEAwAXbWluZWNyYWZ0OmRlcHRoX3N0cmlkZXIAAAADAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAADJAAA\u003d"
+  },
+  "37": {
+    "id": "minecraft:netherite_leggings",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 188,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:thorns": 3,
+        "minecraft:swift_sneak": 3,
+        "minecraft:mending": 1
+      },
+      "minecraft:trim": {
+        "material": "minecraft:netherite",
+        "pattern": "minecraft:flow"
+      },
+      "minecraft:custom_name": "Leggings Of Spoke"
+    },
+    "vexbot:nbt": "CgAACAACaWQAHG1pbmVjcmFmdDpuZXRoZXJpdGVfbGVnZ2luZ3MDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAVbWluZWNyYWZ0OmN1c3RvbV9uYW1lABFMZWdnaW5ncyBPZiBTcG9rZQoADm1pbmVjcmFmdDp0cmltCAAIbWF0ZXJpYWwAE21pbmVjcmFmdDpuZXRoZXJpdGUIAAdwYXR0ZXJuAA5taW5lY3JhZnQ6ZmxvdwAKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwAQbWluZWNyYWZ0OnRob3JucwAAAAMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAQDABRtaW5lY3JhZnQ6dW5icmVha2luZwAAAAMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABVtaW5lY3JhZnQ6c3dpZnRfc25lYWsAAAADAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAC8AAA\u003d"
+  },
+  "38": {
+    "id": "minecraft:netherite_chestplate",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 522,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4
+      },
+      "minecraft:trim": {
+        "material": "minecraft:netherite",
+        "pattern": "minecraft:flow"
+      },
+      "minecraft:custom_name": "Chestplate Of Spoke"
+    },
+    "vexbot:nbt": "CgAACAACaWQAHm1pbmVjcmFmdDpuZXRoZXJpdGVfY2hlc3RwbGF0ZQMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUAE0NoZXN0cGxhdGUgT2YgU3Bva2UKAA5taW5lY3JhZnQ6dHJpbQgACG1hdGVyaWFsABNtaW5lY3JhZnQ6bmV0aGVyaXRlCAAHcGF0dGVybgAObWluZWNyYWZ0OmZsb3cACgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwMAFG1pbmVjcmFmdDpwcm90ZWN0aW9uAAAABAADABBtaW5lY3JhZnQ6ZGFtYWdlAAACCgAA"
+  },
+  "39": {
+    "id": "minecraft:netherite_helmet",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 2,
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:mending": 1
+      },
+      "minecraft:trim": {
+        "material": "minecraft:netherite",
+        "pattern": "minecraft:flow"
+      },
+      "minecraft:custom_name": "Helmet Of Spoke"
+    },
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDpuZXRoZXJpdGVfaGVsbWV0AwAFY291bnQAAAABCgAKY29tcG9uZW50cwgAFW1pbmVjcmFmdDpjdXN0b21fbmFtZQAPSGVsbWV0IE9mIFNwb2tlCgAObWluZWNyYWZ0OnRyaW0IAAhtYXRlcmlhbAATbWluZWNyYWZ0Om5ldGhlcml0ZQgAB3BhdHRlcm4ADm1pbmVjcmFmdDpmbG93AAoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABRtaW5lY3JhZnQ6dW5icmVha2luZwAAAAMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAQAAwAQbWluZWNyYWZ0OmRhbWFnZQAAAAIAAA\u003d\u003d"
+  },
+  "40": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "vexnull:totem_of_null": 1
+      },
+      "minecraft:enchantments": {
+        "minecraft:vanishing_curse": 1
+      },
+      "minecraft:custom_name": {
+        "text": "The Totem Of Null",
+        "italic": false
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFW1pbmVjcmFmdDpjdXN0b21fbmFtZQEABml0YWxpYwAIAAR0ZXh0ABFUaGUgVG90ZW0gT2YgTnVsbAAKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwAZbWluZWNyYWZ0OnZhbmlzaGluZ19jdXJzZQAAAAEACgAVbWluZWNyYWZ0OmN1c3RvbV9kYXRhAQAVdmV4bnVsbDp0b3RlbV9vZl9udWxsAQAAAA\u003d\u003d"
+  },
+  "ender": {
+    "3": {
+      "id": "minecraft:firework_rocket",
+      "count": 64,
+      "components": {
+        "minecraft:fireworks": {
+          "flight_duration": 1,
+          "explosions": [
+            {
+              "shape": "small_ball",
+              "fade_colors": [
+                1973019
+              ]
+            }
+          ]
+        }
+      },
+      "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpmaXJld29ya19yb2NrZXQDAAVjb3VudAAAAEAKAApjb21wb25lbnRzCgATbWluZWNyYWZ0OmZpcmV3b3JrcwkACmV4cGxvc2lvbnMKAAAAAQgABXNoYXBlAApzbWFsbF9iYWxsCQALZmFkZV9jb2xvcnMDAAAAAQAeGxsAAQAPZmxpZ2h0X2R1cmF0aW9uAQAAAA\u003d\u003d"
+    },
+    "4": {
+      "id": "minecraft:crossbow",
+      "count": 1,
+      "components": {
+        "minecraft:enchantments": {
+          "minecraft:unbreaking": 3,
+          "minecraft:quick_charge": 3,
+          "minecraft:multishot": 1,
+          "minecraft:mending": 1
+        },
+        "minecraft:charged_projectiles": [
+          {
+            "id": "minecraft:firework_rocket",
+            "count": 1,
+            "components": {
+              "minecraft:fireworks": {
+                "flight_duration": 1,
+                "explosions": [
+                  {
+                    "shape": "small_ball",
+                    "fade_colors": [
+                      1973019
+                    ]
+                  }
+                ]
+              },
+              "minecraft:intangible_projectile": {}
+            }
+          },
+          {
+            "id": "minecraft:firework_rocket",
+            "count": 1,
+            "components": {
+              "minecraft:fireworks": {
+                "flight_duration": 1,
+                "explosions": [
+                  {
+                    "shape": "small_ball",
+                    "fade_colors": [
+                      1973019
+                    ]
+                  }
+                ]
+              },
+              "minecraft:intangible_projectile": {}
+            }
+          },
+          {
+            "id": "minecraft:firework_rocket",
+            "count": 1,
+            "components": {
+              "minecraft:fireworks": {
+                "flight_duration": 1,
+                "explosions": [
+                  {
+                    "shape": "small_ball",
+                    "fade_colors": [
+                      1973019
+                    ]
+                  }
+                ]
+              },
+              "minecraft:intangible_projectile": {}
+            }
+          }
+        ],
+        "minecraft:custom_name": "Crossbow of Spoke"
+      },
+      "vexbot:nbt": "CgAACAACaWQAEm1pbmVjcmFmdDpjcm9zc2JvdwMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUAEUNyb3NzYm93IG9mIFNwb2tlCQAdbWluZWNyYWZ0OmNoYXJnZWRfcHJvamVjdGlsZXMKAAAAAwgAAmlkABltaW5lY3JhZnQ6ZmlyZXdvcmtfcm9ja2V0AwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAE21pbmVjcmFmdDpmaXJld29ya3MJAApleHBsb3Npb25zCgAAAAEIAAVzaGFwZQAKc21hbGxfYmFsbAkAC2ZhZGVfY29sb3JzAwAAAAEAHhsbAAEAD2ZsaWdodF9kdXJhdGlvbgEACgAfbWluZWNyYWZ0OmludGFuZ2libGVfcHJvamVjdGlsZQAAAAgAAmlkABltaW5lY3JhZnQ6ZmlyZXdvcmtfcm9ja2V0AwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAE21pbmVjcmFmdDpmaXJld29ya3MJAApleHBsb3Npb25zCgAAAAEIAAVzaGFwZQAKc21hbGxfYmFsbAkAC2ZhZGVfY29sb3JzAwAAAAEAHhsbAAEAD2ZsaWdodF9kdXJhdGlvbgEACgAfbWluZWNyYWZ0OmludGFuZ2libGVfcHJvamVjdGlsZQAAAAgAAmlkABltaW5lY3JhZnQ6ZmlyZXdvcmtfcm9ja2V0AwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAE21pbmVjcmFmdDpmaXJld29ya3MJAApleHBsb3Npb25zCgAAAAEIAAVzaGFwZQAKc21hbGxfYmFsbAkAC2ZhZGVfY29sb3JzAwAAAAEAHhsbAAEAD2ZsaWdodF9kdXJhdGlvbgEACgAfbWluZWNyYWZ0OmludGFuZ2libGVfcHJvamVjdGlsZQAAAAoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABZtaW5lY3JhZnQ6cXVpY2tfY2hhcmdlAAAAAwMAE21pbmVjcmFmdDptdWx0aXNob3QAAAABAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAAA"
+    },
+    "5": {
+      "id": "minecraft:firework_rocket",
+      "count": 64,
+      "components": {
+        "minecraft:fireworks": {
+          "flight_duration": 1,
+          "explosions": [
+            {
+              "shape": "small_ball",
+              "fade_colors": [
+                1973019
+              ]
+            }
+          ]
+        }
+      },
+      "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpmaXJld29ya19yb2NrZXQDAAVjb3VudAAAAEAKAApjb21wb25lbnRzCgATbWluZWNyYWZ0OmZpcmV3b3JrcwkACmV4cGxvc2lvbnMKAAAAAQgABXNoYXBlAApzbWFsbF9iYWxsCQALZmFkZV9jb2xvcnMDAAAAAQAeGxsAAQAPZmxpZ2h0X2R1cmF0aW9uAQAAAA\u003d\u003d"
+    },
+    "10": {
+      "id": "minecraft:black_shulker_box",
+      "count": 1,
+      "components": {
+        "minecraft:container": [
+          {
+            "slot": 0,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 1,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 2,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 3,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 4,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 5,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 6,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 7,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 8,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 9,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 10,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 11,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 12,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 13,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 14,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 15,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 16,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 17,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 18,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 19,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 20,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 21,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 22,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 23,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 24,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 25,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 26,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          }
+        ]
+      },
+      "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAABsDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAAQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAAgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAACwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAADwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAEwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAFwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAGAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAGQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAAGgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAAAAA\u003d\u003d"
+    },
+    "12": {
+      "id": "minecraft:black_shulker_box",
+      "count": 1,
+      "components": {
+        "minecraft:container": [
+          {
+            "slot": 0,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          },
+          {
+            "slot": 1,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          },
+          {
+            "slot": 2,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          },
+          {
+            "slot": 3,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 4,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 5,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 6,
+            "item": {
+              "id": "minecraft:breeze_rod",
+              "count": 64
+            }
+          },
+          {
+            "slot": 7,
+            "item": {
+              "id": "minecraft:experience_bottle",
+              "count": 64
+            }
+          }
+        ]
+      },
+      "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAAAgDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAabWluZWNyYWZ0OnRvdGVtX29mX3VuZHlpbmcDAAVjb3VudAAAAAEAAAMABHNsb3QAAAABCgAEaXRlbQgAAmlkABptaW5lY3JhZnQ6dG90ZW1fb2ZfdW5keWluZwMABWNvdW50AAAAAQAAAwAEc2xvdAAAAAIKAARpdGVtCAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAUbWluZWNyYWZ0OmJyZWV6ZV9yb2QDAAVjb3VudAAAAEAAAAMABHNsb3QAAAAHCgAEaXRlbQgAAmlkABttaW5lY3JhZnQ6ZXhwZXJpZW5jZV9ib3R0bGUDAAVjb3VudAAAAEAAAAAA"
+    },
+    "13": {
+      "id": "minecraft:shulker_box",
+      "count": 1,
+      "components": {
+        "minecraft:container": [
+          {
+            "slot": 0,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Underworld"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I\u0027ve been to the Underworld.\n\nNot through stories. Not through rumours passed between players. I\u0027ve seen it myself, and I know what exists beneath the world everyone else calls home."
+                    },
+                    {
+                      "raw": "Most players believe Minecraft ends where the bedrock does. They believe the void is nothing more than an empty space beneath the map. They\u0027re wrong.\n\nThere is something beneath it."
+                    },
+                    {
+                      "raw": "The first thing you notice about the Underworld is how different it feels from the rest of the server. The silence is unnatural. The structures are ancient, and the environment feels as though it has existed long before anyone discovered it."
+                    },
+                    {
+                      "raw": "There are places down there that shouldn\u0027t exist. Structures without clear origins. Portals connecting distant locations. Areas that seem abandoned, yet give you the uncomfortable feeling that you\u0027re being watched."
+                    },
+                    {
+                      "raw": "And then there\u0027s the castle.\n\nI won\u0027t pretend to understand everything about it. Even after visiting the Underworld, there are things I cannot explain. But I know enough to understand that wandering around blindly is a mistake."
+                    },
+                    {
+                      "raw": "The Underworld has its own rules.\n\nThe people who inhabit it are not ordinary visitors. The Soul Keepers possess abilities that separate them from those who enter from the surface. They can interact with their surroundings in ways that others cannot."
+                    },
+                    {
+                      "raw": "Then there\u0027s the gold block.\n\nApproach it, and the world begins to behave strangely. The lag becomes unbearable, and the environment itself seems to resist your presence. I\u0027ve seen enough to know that some things are better left untouched."
+                    },
+                    {
+                      "raw": "When Wemmbu and Boosfer discovered the Underworld, they treated it as another mystery to investigate. I understood their curiosity, but curiosity is precisely what makes places like this dangerous. "
+                    },
+                    {
+                      "raw": "Not everything hidden beneath the server is waiting to be discovered. Some things have remained hidden for a reason."
+                    },
+                    {
+                      "raw": "I warned Wemmbu against investigating further. Not because I wanted to keep the Underworld a secret for my own benefit, but because I understood the risks involved. There is a difference between discovering something and understanding it."
+                    },
+                    {
+                      "raw": "Most players never learn that difference until it\u0027s too late. I have no intention of pretending I know everything about the Underworld. I don\u0027t.\n\nBut I have been there. "
+                    },
+                    {
+                      "raw": "And I know that whatever lies beneath the bedrock cannot be understood by treating it like another abandoned structure."
+                    },
+                    {
+                      "raw": "The surface has its wars, its alliances, and its politics. The Underworld has something else entirely. Something I have yet to fully understand.\n\nAnd until I do, there are places down there that I would rather leave undisturbed."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 1,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Amplified"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I\u0027ve travelled across more of this server than most players will ever understand.\n\nI\u0027ve seen the Far Lands, explored places that shouldn\u0027t exist, and walked through the Underworld. But the Amplified is different."
+                    },
+                    {
+                      "raw": "It\u0027s one of those places where the terrain itself makes survival difficult. Mountains stretch into the sky, cliffs descend into enormous valleys, and the landscape creates natural barriers that can make travelling dangerous."
+                    },
+                    {
+                      "raw": "But the terrain isn\u0027t what makes the Amplified important.\n\nIt\u0027s what people have built there. The region became home to several important locations, including the Bounty Assassin Team\u0027s second headquarters, their secret vault, and ApexPoint\u0027s territory."
+                    },
+                    {
+                      "raw": "Spoke also lived in a castle within the Amplified before the events that followed. "
+                    },
+                    {
+                      "raw": "The region has witnessed its share of conflict. ApexPoint, who proclaimed himself the ruler of the Amplified, became a target of the Bounty Assassin Team. His arrogance and criminal activities eventually brought him into conflict with Spoke, who ultimately killed him using a trap."
+                    },
+                    {
+                      "raw": "Other settlements suffered as well. Quakenstein123\u0027s family once lived in the region before BAT destroyed their home, forcing them to return to the snowy biome. The Amplified was never simply a landscape."
+                    },
+                    {
+                      "raw": "It became a place where power was established, challenged, and destroyed. I\u0027ve learned that territory means very little without the ability to defend it. A castle can be burned. A headquarters can be destroyed. An entire settlement can disappear overnight."
+                    },
+                    {
+                      "raw": "The Amplified proves that.\n\nIts mountains may remain long after the people who claimed them are gone, but the history of those people doesn\u0027t disappear with them. Every abandoned structure tells a story."
+                    },
+                    {
+                      "raw": "Every ruined base is evidence of someone who believed their position was secure.\n\nAnd every empire that rises within those mountains eventually faces the same question. How long can you hold something before someone stronger decides to take it?"
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Beginning"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "Chapter I — The World We Spawned Into\n\nI don\u0027t think anyone truly knows how old this server is.\n\nPeople talk about the beginning of the server as if it started when the first story began. It didn\u0027t. "
+                    },
+                    {
+                      "raw": "The world was already here.\n\nThere were already ruins. Already strange terrain. Already places that shouldn\u0027t have existed. "
+                    },
+                    {
+                      "raw": "There were players who came before us, the First Generation and some of them may have shaped parts of the world long before anyone started recording what happened. That\u0027s the first thing you have to understand about this server: We didn\u0027t create this world. We inherited it."
+                    },
+                    {
+                      "raw": "And whatever happened before us is still buried somewhere inside it. The server is supposedly a normal Minecraft server, but calling it that feels incomplete. The world doesn\u0027t behave like an ordinary server. "
+                    },
+                    {
+                      "raw": "Entire regions exist that shouldn\u0027t naturally exist together. Exploits work here that don\u0027t seem possible anywhere else. Glitches aren\u0027t merely accidents, sometimes they become ways of life. There are places where the terrain itself feels like evidence of something."
+                    },
+                    {
+                      "raw": "The Far Lands.\n\nThe Great Sea.\n\nThe Amplified.\n\nThe Mist.\n\nThe Underworld.\n\nThe Void?\n\nNone of them feel like normal Minecraft."
+                    },
+                    {
+                      "raw": "Some say they were deliberately built. Others think they\u0027re remnants of an older version of the world. Some believe both explanations are true.\n\nI don\u0027t know.\n\nBut I\u0027ve learned not to dismiss anything just because it sounds impossible."
+                    },
+                    {
+                      "raw": "The server isn\u0027t small.\nNot even close.\n\nHundreds of thousands of people play on this server.\n\nNew players arrive constantly, sometimes dozens within an hour. That sounds like an advantage until you actually understand what it means."
+                    },
+                    {
+                      "raw": "There aren\u0027t enough resources.\n\nThere aren\u0027t enough safe places.\n\nAnd there certainly isn\u0027t enough trust.\n\nSpawn became dangerous for a reason."
+                    },
+                    {
+                      "raw": "When thousands of people are trying to enter the same world, simply allowing everyone to survive creates another problem. The population grows faster than the server can sustain it.\n\nSo spawn became a filter."
+                    },
+                    {
+                      "raw": "Survive it, and you might have a chance.\n\nFail, and you become another name nobody remembers. There was one major exception.\n\nParrot\u0027s Kingdom. Instead of killing newcomers, the kingdom protected them."
+                    },
+                    {
+                      "raw": "Thousands of players could arrive and find somewhere safe to live.\n\nIt sounded like the solution.\n\nIt wasn\u0027t."
+                    },
+                    {
+                      "raw": "The kingdom eventually faced the consequences of trying to protect everyone.\n\nSaparata overthrew it. That is one of the clearest lessons this server has ever given me: "
+                    },
+                    {
+                      "raw": "\"Kindness can become a weakness when the world around you is built on scarcity.\"\n\nResources are scarce here.\n\nNot normal-server scarce.\n\nUnstable scarce."
+                    },
+                    {
+                      "raw": "Valuable materials have been controlled by civilizations and factions.\n\nNetherite and potions became especially valuable after the Nether Civilization established its control over them. I\u0027m not too sure, but I believe the Nether Civ is lead by ClownPierce."
+                    },
+                    {
+                      "raw": "Once resources become scarce enough, they stop being resources.\n\nThey become power. A potion isn\u0027t just a potion anymore. Netherite isn\u0027t just armor.  A rare item can decide who wins a fight, who controls a city, or who gets to survive another day."
+                    },
+                    {
+                      "raw": "This is why civilizations form. It\u0027s why alliances form. It\u0027s why people steal. It\u0027s why people hide what they own.\n\nOn this server, knowing where something is can be just as valuable as possessing it."
+                    },
+                    {
+                      "raw": "Death works differently here.\n\nAfter Parrot became king, death messages stopped being something everyone could see. They became local. Someone can disappear.\n\nSomeone can be killed. "
+                    },
+                    {
+                      "raw": "And the rest of the world might never immediately know.\n\nStarting with the mafia, death became even more recognizable.\n\nA wither sound accompanies it.\n\nIt doesn\u0027t tell you who died."
+                    },
+                    {
+                      "raw": "It simply tells everyone nearby that something has changed.\n\nAnd sometimes that\u0027s enough.\n\nBecause on this server, uncertainty is often more frightening than information."
+                    },
+                    {
+                      "raw": "Communication has its own limits.\n\nProximity voice chat reaches roughly 52 blocks at most, at least under ordinary circumstances. That means your voice has a physical boundary.\n\nWalk far enough away and you\u0027re gone."
+                    },
+                    {
+                      "raw": "Move toward someone and suddenly they can hear you. It changes how people interact. Meetings become dangerous. Conversations can be overheard. Secrets have to be spoken carefully."
+                    },
+                    {
+                      "raw": "And sometimes, someone speaking to an enormous crowd raises questions about how they managed to be heard at all. There may be ways around the normal limitations.\n\nI don\u0027t know every one of them. That\u0027s another problem with this server."
+                    },
+                    {
+                      "raw": "There are always things happening that nobody has completely explained.\n\nThe First Generation is one of the biggest mysteries. They were here before us. Before the stories we know. Before many of the civilizations we recognize."
+                    },
+                    {
+                      "raw": "Some theories say they were responsible for parts of the terrain surrounding the Far Lands. If that\u0027s true, then some of the strangest places in the server aren\u0027t new. They\u0027re ancient. "
+                    },
+                    {
+                      "raw": "Imagine walking thousands of blocks through an abandoned world and discovering something that was built by someone who hasn\u0027t been seen for years. That\u0027s what the First Generation represents to me. Evidence that the server\u0027s history didn\u0027t begin with us. We\u0027re only the latest layer."
+                    },
+                    {
+                      "raw": "There are locations on this server that feel less like biomes and more like entire worlds. The Great Sea, The Amplified, The Mist, The Farlands, The Underworld, The Void. \n\nThey\u0027re impossible to describe as ordinary terrain."
+                    },
+                    {
+                      "raw": "Once players live there, fight there, build there and die there, it becomes real to them. That\u0027s how this server works.\n\nA structure doesn\u0027t need to generate naturally to become ancient. A civilization doesn\u0027t need to exist for centuries to become important."
+                    },
+                    {
+                      "raw": "And a place doesn\u0027t need to make sense to become home. \nThe server has exploits.\n\nNot just ordinary Minecraft tricks.\n\nSome exploits are unique to this world.\n\nThat makes them dangerous."
+                    },
+                    {
+                      "raw": "Every time somebody discovers something unusual, there are two possibilities.\n\nIt could be a bug. Or it could be something the server was always capable of doing.\n\nThat\u0027s why discoveries spread so quickly."
+                    },
+                    {
+                      "raw": "A strange mechanic can become a secret. A secret can become an advantage. An advantage can become political power. And political power can change an entire civilization. I\u0027ve learned that the most important discoveries aren\u0027t always the spectacular ones."
+                    },
+                    {
+                      "raw": "Sometimes it\u0027s the tiny things, a strange interaction. a glitch, a place where the world behaves incorrectly. A mechanic nobody else knows about. On this server, information is a resource."
+                    },
+                    {
+                      "raw": ""
+                    },
+                    {
+                      "raw": "If there\u0027s one thing I\u0027ve learned here, it\u0027s this: Never assume you\u0027ve reached the end of the map. There is always another civilization, another player, another secret, exploit, city, place, history, and another civilization. The server was here before us."
+                    },
+                    {
+                      "raw": "It will probably be here after us. And whatever the truth is, I don\u0027t think we\u0027ve found it yet."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Great Sea"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I\u0027ve seen empires rise and fall across this server, but few places demonstrate the consequences of ambition quite like the Great Sea. "
+                    },
+                    {
+                      "raw": "Millions of blocks of ocean stretch across the world, separating islands, civilizations, and settlements that would otherwise never encounter one another. "
+                    },
+                    {
+                      "raw": "Beneath its waters lie forgotten treasures, abandoned structures, and the remnants of civilizations that existed long before most players arrived. But the Great Sea isn\u0027t simply an ocean.\n\nIt\u0027s a world of its own."
+                    },
+                    {
+                      "raw": "When I first learned about the region, I understood that its greatest value wasn\u0027t the land itself. It was the opportunities it offered to anyone capable of controlling it. "
+                    },
+                    {
+                      "raw": "Trade routes could connect distant settlements. Islands could become strategic strongholds. Whoever controlled the sea could influence everything moving through it. Eventually, the pirates emerged as a major power."
+                    },
+                    {
+                      "raw": "Under Jaden_MAN, the region developed into a civilization with its own territory, leadership, and ambitions. Pirate City became its centre of power, while traders and smaller settlements established themselves across the surrounding islands."
+                    },
+                    {
+                      "raw": "For a time, the Great Sea offered something different from the conflicts elsewhere on the server.\n\nThat wouldn\u0027t last."
+                    },
+                    {
+                      "raw": "LettuceK and the Law eventually turned their attention towards the region. Their ambitions extended beyond simply defeating the pirates. They wanted control, and they were willing to destroy anything that stood in their way."
+                    },
+                    {
+                      "raw": "The conflict escalated as the Law pursued Wemmbu and attempted to eliminate the pirates\u0027 resistance.\n\nThe Floating Market was destroyed. Settlements were attacked, and countless players were caught in a war they had little power to influence."
+                    },
+                    {
+                      "raw": "Then came the orbital strike cannon.\n\nThe Law had constructed a weapon capable of devastating Pirate City, threatening to erase the pirates\u0027 entire civilization in a single attack."
+                    },
+                    {
+                      "raw": "Wemmbu attempted to destroy the cannon before it could be used, while the pirates fought desperately to buy him time. But the Law\u0027s forces were overwhelming."
+                    },
+                    {
+                      "raw": "The pirates suffered devastating losses, and Pirate City was eventually abandoned. The civilization that had once controlled the Great Sea was reduced to a handful of survivors. Jaden\u0027s ambitions had brought the pirates together, but even a king couldn\u0027t guarantee their survival."
+                    },
+                    {
+                      "raw": "I watched these events as another reminder of something I\u0027ve understood for a long time. Power isn\u0027t measured by how much territory you control. It\u0027s measured by what remains when someone finally decides to take it from you."
+                    },
+                    {
+                      "raw": "The Great Sea had everything a civilization could need: resources, territory, trade, and strategic importance. Yet none of those things could protect it from an enemy willing to sacrifice everything to win."
+                    },
+                    {
+                      "raw": "Today, the Great Sea remains a reminder of what happens when ambition collides with overwhelming force. Its waters still stretch across millions of blocks. Its islands still stand. But the civilization that once called them home has been scattered.\n"
+                    },
+                    {
+                      "raw": "The sea survived. The empire did not."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "North Far Lands"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "The northern Far Lands are a reminder that distance alone doesn\u0027t make a place insignificant. Located around Z: 12,561,345, this region sits deep within the Far Lands, where the terrain becomes increasingly distorted and establishing a civilisation requires considerable effort."
+                    },
+                    {
+                      "raw": "I\u0027ve studied the settlements scattered throughout this region, including Ashswagg\u0027s Far Lands base and the City of Gods. Both demonstrate something important about the people who venture this far from the centre of the world."
+                    },
+                    {
+                      "raw": "They aren\u0027t simply looking for somewhere to live.\n\nThey\u0027re looking for somewhere to leave their mark.\n"
+                    },
+                    {
+                      "raw": "Ashswagg established a base at approximately X: -30,999, Y: 257, Z: 12,558,532. Its location places it deep within the northern frontier, far from the ordinary centres of activity."
+                    },
+                    {
+                      "raw": "The City of Gods lies nearby, at approximately X: 29,559, Y: 104, Z: 12,561,345.\n\nThen there\u0027s Horace\u0027s civilisation, another location associated with this region."
+                    },
+                    {
+                      "raw": "I\u0027ve always found these settlements interesting. The Far Lands aren\u0027t an easy place to establish permanent structures, and the resources required to maintain a presence here shouldn\u0027t be underestimated.\n\nYet people continue to build."
+                    },
+                    {
+                      "raw": "They establish homes, construct bases, and create communities in a landscape that seems fundamentally hostile to ordinary survival. Perhaps that\u0027s what makes the northern Far Lands so significant. They\u0027re evidence that even at the edge of the world, people refuse to stop building."
+                    },
+                    {
+                      "raw": "But I\u0027ve also learned that distance comes at a cost. Settlements this remote cannot always rely on outside assistance. Communication, transportation, and reinforcement become increasingly difficult when everything is separated by enormous distances. "
+                    },
+                    {
+                      "raw": "A civilisation can appear powerful while remaining dangerously isolated. I\u0027ve seen what happens when people confuse remoteness with security. The northern Far Lands may offer room to expand, but they also demand independence. "
+                    },
+                    {
+                      "raw": "Anyone who chooses to establish a home here must be prepared to defend it without assuming help will arrive. I respect those who make that choice. "
+                    },
+                    {
+                      "raw": "Building something in an inhospitable region requires commitment, patience, and a willingness to accept risks that most players would rather avoid. Still, I wouldn\u0027t call the northern Far Lands empty.\n\nTheir settlements prove otherwise."
+                    },
+                    {
+                      "raw": "The edge of the world isn\u0027t where civilisation ends. It\u0027s where the people willing to build something must prove how far their ambition can take them."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "South Far Lands"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "The southern Far Lands are a reminder that the world is far larger than most people realise."
+                    },
+                    {
+                      "raw": "Beyond the familiar territories lies a region where distance becomes a serious obstacle and every journey demands preparation. Reaching these coordinates isn\u0027t something you do casually. It takes time, resources, and a reason to travel that far. "
+                    },
+                    {
+                      "raw": "I\u0027ve seen what people are willing to build at the edges of this world. Some establish bases. Others create entire civilisations, hoping their names will survive long after they\u0027ve moved on. The southern frontier offers opportunities, but it also brings isolation. "
+                    },
+                    {
+                      "raw": "Help can be far away, resources aren\u0027t always convenient to obtain, and a settlement\u0027s survival depends heavily on the people maintaining it. I\u0027ve learned not to underestimate remote territory. A place doesn\u0027t need a massive army or an impressive fortress to matter."
+                    },
+                    {
+                      "raw": "Sometimes, its importance comes from its location alone. A single outpost can become a waypoint, a hidden refuge, or the foundation for something much greater. "
+                    },
+                    {
+                      "raw": "But expansion has its risks.\n\nThe farther a faction spreads, the more ground it must protect. Every new settlement creates another responsibility, another place that could be discovered, and another potential weakness."
+                    },
+                    {
+                      "raw": "That\u0027s why I believe the southern Far Lands should be approached carefully. Build with purpose. Know your surroundings. Never assume that distance alone will keep you safe."
+                    },
+                    {
+                      "raw": "I\u0027ve made my own home far from the centre of the world, so I understand why people choose to venture into these regions. There\u0027s a certain freedom in building somewhere that few others are willing to reach."
+                    },
+                    {
+                      "raw": "The frontier belongs to those willing to travel beyond what is familiar. But keeping it belongs to those prepared for what comes next."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 6,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "West Far Lands"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I\u0027ve made my home at the western edge of the Far Lands. Coordinates -12,560,395, 154, -4,479 mark the region\u0027s western side."
+                    },
+                    {
+                      "raw": "It\u0027s a place where the terrain becomes increasingly distorted, where travelling requires preparation, and where distance separates you from almost everything familiar. My lighthouse stands nearby, at -12,559,286, 157, -4,570."
+                    },
+                    {
+                      "raw": "I didn\u0027t build it simply to mark my territory. I built it because I wanted something permanent in a place where the world itself seems determined to resist permanence. "
+                    },
+                    {
+                      "raw": "The lighthouse stands as a landmark for anyone who manages to reach this region. Beyond it lies the immense expanse of the Far Lands, stretching across terrain that few players would willingly explore without a reason. "
+                    },
+                    {
+                      "raw": "I\u0027ve spent enough time here to understand the advantages of isolation. Out here, information travels slowly. Reinforcements aren\u0027t guaranteed to arrive in time, and anyone attempting to establish a presence must account for the distance separating them from civilisation."
+                    },
+                    {
+                      "raw": "That distance is a defence in itself.\n\nBut isolation also comes with risks. A remote base can become a prison if you lose access to the resources or connections you depend on. I\u0027ve never mistaken remoteness for invulnerability."
+                    },
+                    {
+                      "raw": "The western Far Lands have given me a place to observe the server from a distance, away from the constant noise of its conflicts. From here, I can study the movements of factions and consider their actions without immediately becoming involved."
+                    },
+                    {
+                      "raw": "I\u0027ve learned that the players who survive the longest aren\u0027t necessarily those who possess the greatest weapons. They\u0027re the ones who understand their surroundings."
+                    },
+                    {
+                      "raw": "Every region has advantages. The Great Sea offers strategic waterways. The Amplified provides difficult terrain. The Underworld holds mysteries that remain poorly understood.\n\nThe western Far Lands offer something different."
+                    },
+                    {
+                      "raw": "Distance. Privacy. And the freedom to prepare before anyone realises you\u0027re there.\n\nMy lighthouse remains where I built it, standing at the edge of a world that few people truly understand. I don\u0027t need to control the entire Far Lands."
+                    },
+                    {
+                      "raw": "For now, I have everything I need.\n\nAnd anyone who comes looking for me will have to travel a very long way to get here."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 7,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Sky Civ"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "Skyblock Civilization was one of the strangest settlements ever established on the Unstable SMP."
+                    },
+                    {
+                      "raw": "Founded by Yeah_Jaron, the civilization existed high above the Overworld, beyond the normal building limit. It had its own castle, farms, storage, and citizens. Jaron had maintained it for around a year before Wemmbu discovered it."
+                    },
+                    {
+                      "raw": "I watched the story unfold, and one thing became clear: Sky Civ was never as secure as its people believed. Wemmbu discovered the civilization after spotting invisible players flying into the sky. He followed them and encountered Pangi, who brought him before Jaron."
+                    },
+                    {
+                      "raw": "Jaron gave him a choice: become a citizen or die.\n\nWemmbu attempted to escape, but Straight, one of the civilization\u0027s strongest fighters, caught him. He was forced to complete tasks and remain under surveillance."
+                    },
+                    {
+                      "raw": "However, Wemmbu wasn\u0027t interested in being controlled.\n\nWorking alongside Wato1876, he began investigating the civilization. "
+                    },
+                    {
+                      "raw": "They discovered evidence that Jaron possessed items that shouldn\u0027t have been obtainable in an ordinary Skyblock world, including ender chests and shulker boxes. \n\nThat discovery raised a serious question."
+                    },
+                    {
+                      "raw": "If Sky Civ was built around the limitations of Skyblock, how had its leader acquired items that bypassed those limitations?"
+                    },
+                    {
+                      "raw": "Meanwhile, the Invisible Mafia was expanding its influence across the server. Wemmbu and Sky Civ\u0027s members ventured down into the Overworld, investigating the destroyed End Civilization and travelling to Capital City. Both expeditions brought them into conflict with the Mafia."
+                    },
+                    {
+                      "raw": "The danger was growing, and Jaron knew it. Before the final meeting, he gave Wemmbu a mace, trusting him to help defend the civilization. He also warned Wemmbu that someone among them couldn\u0027t be trusted. \nBut Wemmbu had his own suspicions about Jaron."
+                    },
+                    {
+                      "raw": "At the meeting, he exposed the contraband that allowed Sky Civ to operate beyond normal Skyblock restrictions. He believed Jaron was using his secrets to maintain control over the citizens."
+                    },
+                    {
+                      "raw": "Then the real betrayal became clear.\n\nStraight had been working with the Invisible Mafia.\n"
+                    },
+                    {
+                      "raw": "He helped the Mafia gain access to Sky Civ, allowing them to launch their takeover. The civilization that had spent a year building itself above the world was left vulnerable to the very people it had failed to detect.\nSky Civ eventually fell under the Mafia\u0027s control."
+                    },
+                    {
+                      "raw": "Jaron lost his civilization, and Wemmbu left with something far more important than a settlement: the mace that would become Gambit, one of the defining weapons of his journey. "
+                    },
+                    {
+                      "raw": "I\u0027ve studied many civilizations on this server, but Sky Civ stands out for one reason. Its height gave it the appearance of superiority, but height couldn\u0027t protect it from betrayal."
+                    },
+                    {
+                      "raw": "Jaron built a civilization above everyone else. Yet he failed to recognise the threat standing beside him.\n\nA kingdom can rise beyond the reach of ordinary people, but it can still fall because of one person it trusted."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 8,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "LAW"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I\u0027ve watched The Law rise from an organisation claiming to protect the server into a force capable of threatening everyone living on it. "
+                    },
+                    {
+                      "raw": "Founded by LettuceK, The Law was built around a simple promise: serve justice, punish evil, and protect the innocent. Its soldiers believed they were fighting for something greater than themselves. At first, that promise meant something."
+                    },
+                    {
+                      "raw": "But power has a way of changing people.\nAfter devastating conflicts with Wemmbu and FlameFrags, The Law began losing sight of its original purpose. LettuceK became increasingly determined to impose his own version of justice upon the server, regardless of who stood in his way."
+                    },
+                    {
+                      "raw": "The organisation that claimed to protect everyone was becoming an organisation everyone had to fear. I understood the danger early. "
+                    },
+                    {
+                      "raw": "The Law possessed soldiers, commanders, resources, and the influence to intervene in conflicts across the server. Its elite forces made it dangerous in direct combat, but its greatest strength was the loyalty of its members."
+                    },
+                    {
+                      "raw": "Most of them genuinely believed they were doing the right thing. That was what made the situation so dangerous. When people believe their actions are justified, they can convince themselves that almost anything is acceptable."
+                    },
+                    {
+                      "raw": "LettuceK\u0027s conflict with Wemmbu demonstrated this perfectly. Both believed they were fighting for their own reasons, but neither could ignore the destruction their conflict left behind.\n\nEventually, The Law\u0027s grip began to weaken."
+                    },
+                    {
+                      "raw": "Wemmbu and FlameFrags attacked its headquarters while attempting to free their allies. The conflict escalated into a much larger struggle involving Parrot and the forces determined to bring LettuceK down. "
+                    },
+                    {
+                      "raw": "The final confrontation devastated The Law\u0027s forces. LettuceK attempted to escape, but eventually returned and surrendered. "
+                    },
+                    {
+                      "raw": "Parrot chose to spare him, leaving LettuceK imprisoned rather than executing him. Yet the fall of one leader didn\u0027t end The Law. "
+                    },
+                    {
+                      "raw": "The organisation went through further changes in leadership, including a period under CircusMaximus_. Later, SargeLAW and other former members attempted to reclaim control, leading to further conflicts and the destruction of subsequent versions of the organisation."
+                    },
+                    {
+                      "raw": "The Law\u0027s history proves something I\u0027ve seen repeatedly across this server.\n\nAn organisation can be founded on justice and still become corrupted by the people entrusted to uphold it."
+                    },
+                    {
+                      "raw": "I\u0027ve never believed that wearing a uniform makes someone righteous, nor that declaring an enemy evil automatically makes their own actions justified. Justice means nothing if it only applies to the people you dislike."
+                    },
+                    {
+                      "raw": "And order means nothing if maintaining it requires everyone to live in fear."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 9,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "NULL [MINE]"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I didn\u0027t inherit NULL.\n\nI took control of it. "
+                    },
+                    {
+                      "raw": "Before I became its leader, NULL already existed as an organisation of machine-like players operating in the shadows of the Unstable SMP."
+                    },
+                    {
+                      "raw": "Its soldiers followed orders, its hunters operated in secrecy, and its influence stretched far beyond what most players understood. When I took command, I turned it into something far more dangerous. NULL became my hands."
+                    },
+                    {
+                      "raw": "I used its hunters to track targets, eliminate threats, and send unwanted players down the Road of NULL. Ordinary squads patrolled the Far Lands, while elite units operated around Spawn. "
+                    },
+                    {
+                      "raw": "Their identities were concealed, their movements coordinated, and their loyalty enforced through a system few outsiders understood. I didn\u0027t need to be everywhere.\n\nI only needed NULL to be."
+                    },
+                    {
+                      "raw": "Its soldiers allowed me to influence events without exposing myself directly. While other factions relied on armies marching openly across the server, NULL could act quietly, appearing when necessary and disappearing before anyone understood what had happened."
+                    },
+                    {
+                      "raw": "But an organisation like NULL requires more than soldiers. It requires control. \n\n\nThe enchanted totem became central to that control."
+                    },
+                    {
+                      "raw": "Through it, NULL\u0027s members could be connected to stasis chambers, allowing them to escape dangerous situations through a teleportation mechanism when their totems activated."
+                    },
+                    {
+                      "raw": "It was an advantage that made conventional methods of capturing or killing my hunters far less reliable. "
+                    },
+                    {
+                      "raw": "Then Spoke entered the picture.\n\nHe was once my closest friend. I taught him things that most players would never understand, and I trusted him with knowledge that could change the server."
+                    },
+                    {
+                      "raw": "Eventually, he turned against me.\n\nSpoke found a way to take control of NULL, using the enchanted totem to seize the organisation for himself. The very system that had helped me maintain my power became the instrument of my downfall."
+                    },
+                    {
+                      "raw": "My own hands were no longer mine. Under Spoke, NULL continued operating as the NULL Hunters, but its purpose changed. The organisation that had once served my plans was now being used to advance his ambitions. And I was left behind."
+                    },
+                    {
+                      "raw": "Imprisoned by the organisation I had once commanded, I had to watch someone else direct the forces I had spent so long controlling."
+                    },
+                    {
+                      "raw": ""
+                    },
+                    {
+                      "raw": "I know what NULL is capable of because I helped shape it.\n\nI know its methods, its weaknesses, and the people who carry out its orders. Spoke may command it now.\n\nBut he should never forget who taught him how."
+                    },
+                    {
+                      "raw": "NULL was my weapon. My influence. My hands.\n\nAnd even if I no longer control them, I understand them better than anyone."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 10,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "BAT"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "B.A.T. (Bounty Assassin Team) was an organisation on the Unstable SMP led by Leow0ok. Its mission was to investigate dangerous players, hunt targets, and gather intelligence through an extensive spy network."
+                    },
+                    {
+                      "raw": "History\n- Formation: Leo established BAT to investigate criminals and eliminate dangerous targets.\nParrot\u0027s involvement: Parrot joined after being targeted by ItzRealMe. BAT helped protect him while investigating the mysterious Director."
+                    },
+                    {
+                      "raw": "The Director: BAT became deeply involved in uncovering the Director\u0027s identity, suffering betrayals, attacks, and the destruction of its headquarters.\nTruOriginal: A hacker destroyed BAT\u0027s base, forcing the team to relocate and eventually defeat him."
+                    },
+                    {
+                      "raw": "Spoke and Mapicc: Later, they joined BAT and became involved in its internal conflicts and operations against The Law. "
+                    },
+                    {
+                      "raw": "Collapse: Conflicts between Leo, JumperWho, and Spoke fractured the organisation. Leo eventually joined The Law, while Jumper and her spies separated from BAT. The remaining spy network was eventually hunted by NULL Hunters."
+                    },
+                    {
+                      "raw": "Structure\n- Leader: Leow0ok\nIntelligence: JumperWho\u0027s spy network\nCombat and operations: BAT members handled direct confrontations and target elimination."
+                    },
+                    {
+                      "raw": "Headquarters: BAT operated from a specialised base equipped with alarms, private rooms, communications systems, and emergency mechanisms. Its original headquarters was destroyed by TruOriginal."
+                    },
+                    {
+                      "raw": "BAT wasn\u0027t destroyed by a single enemy. Its downfall came from internal distrust, conflicting loyalties, leadership struggles, and outside manipulation. Its conflict with Spoke and The Law ultimately fractured the organisation beyond repair."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 11,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Director"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "\n\n\n\n\n  \n  The Story of Wifies\n\n"
+                    },
+                    {
+                      "raw": "Wifies was once considered one of Parrot\u0027s closest friends. However, after faking his own death during the Invisible Mafia conflict, he secretly began operating under a new identity: The Director.\n"
+                    },
+                    {
+                      "raw": "Rather than confronting Parrot directly, Wifies manipulated events from the shadows, hiring powerful players to hunt him down. First, he employed ItzRealMe, the best Minecraft PvPer, to eliminate Parrot."
+                    },
+                    {
+                      "raw": "When that failed, he involved MrCube6, a redstone genius capable of challenging Parrot intellectually. Each encounter was another attempt to control Parrot\u0027s circumstances without revealing his own identity."
+                    },
+                    {
+                      "raw": "As the threats escalated, Parrot became involved with the Bounty Assassin Team (BAT), led by Leow0ok. However, the Director\u0027s manipulation extended into the organisation itself, creating distrust between Parrot and its members."
+                    },
+                    {
+                      "raw": "JumperWho initially helped Parrot but eventually betrayed him to regain BAT\u0027s trust. Meanwhile, the Director continued orchestrating events, exploiting the team\u0027s weaknesses and ensuring that Parrot could never truly escape his influence."
+                    },
+                    {
+                      "raw": "The situation worsened when TruOriginal, a hacker, attacked BAT\u0027s headquarters. After several dangerous encounters, the team managed to defeat Tru, but the Director continued eliminating anyone who threatened his plans."
+                    },
+                    {
+                      "raw": "Eventually, the Director gave Parrot two weeks to discover his identity. As the deadline approached, tensions within BAT reached their breaking point. Leo turned against Parrot, while the Director captured Jumper and Derapchu to force Parrot into revealing what he knew."
+                    },
+                    {
+                      "raw": "Parrot eventually uncovered the truth.\n\n\n\n\n\n\n\nThe Director was Wifies, his supposedly dead friend."
+                    },
+                    {
+                      "raw": "Wifies had faked his death using a dog named after himself. Everything that followed was part of his attempt to keep Parrot close and protect him from the dangers of the server."
+                    },
+                    {
+                      "raw": "However, his definition of protection had become twisted. He manipulated Parrot\u0027s friends, arranged assassinations, and engineered situations in which Parrot had almost no control over his own life. After revealing himself, Wifies took Parrot to Paragon"
+                    },
+                    {
+                      "raw": "an inescapable prison where he intended for them to live together permanently. Parrot repeatedly attempted to escape, but Wifies anticipated his strategies and countered them with carefully designed traps. "
+                    },
+                    {
+                      "raw": "Their final confrontation involved two pressure plates, each connected to a deadly mechanism. Neither could safely leave their position. Parrot eventually used his spyglass to force Wifies into stepping off his plate. Wifies triggered the trap and died, allowing Parrot to escape."
+                    },
+                    {
+                      "raw": "Wifies had spent the entire story trying to protect his closest friend, only to become the very person Parrot needed protection from."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 12,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "NULL [PRELUDE]"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I wasn\u0027t there when NULL was born.\n\nI didn\u0027t witness its first victories, its first betrayals, or the rise of the people who built it. By the time I discovered its existence, the organisation was already a shadow of what it had once been."
+                    },
+                    {
+                      "raw": "But I learned its history.\n\nI studied its mistakes. I examined the remnants of its operations and listened to the stories told by those who had survived its downfall. And eventually, I understood something."
+                    },
+                    {
+                      "raw": "NULL was never supposed to become what it became.\n\nBefore the name carried any weight, the server was a place ruled by chaos. Powerful players took whatever they wanted. Alliances meant nothing, and loyalty lasted only as long as it remained profitable."
+                    },
+                    {
+                      "raw": "Somewhere within that chaos, a group formed. They believed the server needed order. "
+                    },
+                    {
+                      "raw": "They weren\u0027t interested in becoming heroes. They didn\u0027t seek recognition or public admiration. They watched from the shadows, gathering information and studying the people who believed themselves untouchable. "
+                    },
+                    {
+                      "raw": "They understood that knowledge was more valuable than equipment, and influence was more powerful than strength. Their first leader built the organisation around those principles. "
+                    },
+                    {
+                      "raw": "Its members abandoned their identities. Their names became symbols, their movements became coordinated, and their individual ambitions were replaced by a common purpose. For a time, it worked.\n\nThen power corrupted the very thing they had created."
+                    },
+                    {
+                      "raw": "The leader became obsessed with control. Suspicion spread throughout the ranks, and loyalty slowly transformed into fear. Eventually, the organisation collapsed from within. Its members scattered. Its enemies celebrated. "
+                    },
+                    {
+                      "raw": "Everything its founders had worked towards disappeared beneath the weight of their own mistakes. When I first encountered the remnants of NULL, I saw what remained of that failure.\n\nAn organisation without direction."
+                    },
+                    {
+                      "raw": "An army without a purpose.\n\nA name without meaning.\n\nMost people would have left it buried.\n\nI didn\u0027t. "
+                    },
+                    {
+                      "raw": "I saw the potential in its structure, its history, and its methods. I understood why it had failed, and more importantly, I understood what needed to change. "
+                    },
+                    {
+                      "raw": "NULL didn\u0027t need another leader who demanded loyalty through fear.\n\nIt needed someone who could make loyalty worth giving.\n"
+                    },
+                    {
+                      "raw": "I would not repeat the mistakes of the people who came before me. I would learn from their failures, preserve what they had done correctly, and rebuild what they had allowed to fall apart. \nI wasn\u0027t interested in restoring the old NULL. I intended to create something better."
+                    },
+                    {
+                      "raw": "But history has a habit of repeating itself, especially when people believe they are capable of controlling it.\n\nI knew what NULL had become before my arrival. I knew what it could become under my leadership."
+                    },
+                    {
+                      "raw": "What I didn\u0027t know was whether I could build an organisation powerful enough to survive its own ambitions. That question would eventually define everything that followed."
+                    },
+                    {
+                      "raw": "But before the wars, before the alliances, before anyone knew what NULL would become, there was a beginning that nobody remembered. A beginning I had never witnessed, but one I would spend my time trying to understand."
+                    },
+                    {
+                      "raw": "And so, before I tell you the story of what I built, I must first tell you the story of what I found.\n\nThis is NULL: Prelude.\n\nAnd this is where my story begins."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 13,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Mafia"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": "I used to think the Mafia was just another faction. I was wrong. The Invisible Mafia isn\u0027t simply a group of players who happen to work together. It is an organization built around secrecy, loyalty, hierarchy, and one thing above everything else:"
+                    },
+                    {
+                      "raw": "Nobody is supposed to know who is inside.\n\nThat is what makes the Mafia different from every other faction on the server. I can see armies. I can see bases. I can see civilizations. But I can\u0027t always see the Mafia. And that\u0027s exactly how they want it."
+                    },
+                    {
+                      "raw": "The Mafia operates from the shadows.\n\nIts members aren\u0027t supposed to openly identify themselves as Mafia members. Instead, the organization exists around hidden members, hidden operations, and hidden connections."
+                    },
+                    {
+                      "raw": "The result is paranoia.\n\nWhenever something happens, there\u0027s always the same question:\n\nWas the Mafia involved?\n\nSometimes the answer is obvious. Sometimes it isn\u0027t."
+                    },
+                    {
+                      "raw": "And sometimes I probably wouldn\u0027t know even if I was standing right next to a member. That is the purpose of the Invisible Mafia.\n\nIt isn\u0027t simply an organization that hides. Hiding is the organization."
+                    },
+                    {
+                      "raw": "The Mafia has a hierarchy.\n\nAt the top is Ashswagg. Below him is FerreMC, who serves as the second-in-command. There was also ClownPierce, who formerly held a position within the leadership as the Mafia\u0027s executioner."
+                    },
+                    {
+                      "raw": "That makes the Mafia different from an ordinary alliance.\n\nThere are positions. There are responsibilities. There is a chain of command. And there is a reason for every member to remain loyal. "
+                    },
+                    {
+                      "raw": "Ashswagg is the leader of the Invisible Mafia.\n\nI don\u0027t think the Mafia could be understood without understanding him.\n\nThe organization isn\u0027t some loose collection of people who decided to cooperate. There is someone at the top."
+                    },
+                    {
+                      "raw": "Someone who makes decisions. Someone whose influence extends beyond what can actually be seen. That person is Ashswagg. As far as I know, the Mafia\u0027s structure continues to exist under his leadership.\nAnd that means the organization itself is still active."
+                    },
+                    {
+                      "raw": "FerreMC is the second-in-command.\n\nThat position makes him one of the most important people inside the organization. But there\u0027s something else that makes Ferre interesting that I don\u0027t know what is."
+                    },
+                    {
+                      "raw": "The Mafia isn\u0027t completely isolated from the rest of the server. It has allies.\n\nIt has political relationships, and Ferre exists directly at the intersection of those worlds."
+                    },
+                    {
+                      "raw": "The Mafia can operate secretly while still having relationships with people outside of it. That makes its influence much harder to measure.\n\nClownPierce was once part of the Mafia\u0027s leadership. His position was the executioner. "
+                    },
+                    {
+                      "raw": "But ClownPierce is no longer a member. That makes his history especially significant.\n\nHe wasn\u0027t simply someone who briefly joined and left. He was part of the leadership. He held a position that represented the Mafia\u0027s authority."
+                    },
+                    {
+                      "raw": "Now he stands outside the organization. Whatever happens between ClownPierce and the Mafia from this point forward is something I\u0027ll be watching closely. Because former members are different from ordinary enemies.\n\nThey know things."
+                    },
+                    {
+                      "raw": "The Invisible Mafia has allies.\n\nThe known allies are:\n\nReddoons\n\nFerreMC\n\nClownPierce-formerly\n"
+                    },
+                    {
+                      "raw": "FerreMC is obviously part of the organization itself, while ClownPierce\u0027s relationship is historical. Reddoons, however, represents something important. The Mafia doesn\u0027t need to control everyone directly."
+                    },
+                    {
+                      "raw": "It can have people outside the organization who cooperate with it.\n\nThat makes the boundary between Mafia members and Mafia allies extremely important. Someone doesn\u0027t necessarily have to wear the title Mafia to be connected to the Mafia."
+                    },
+                    {
+                      "raw": "The Mafia has enemies too.\n\nThe most significant ones are:\n\nSpokeIsHere\nMapicc\nParrotX2\nThe Far Lands Civilization\nBut the Far Lands Civilization is different from the others."
+                    },
+                    {
+                      "raw": "It was destroyed.\n\nThe Mafia remains.\n\nThat fact alone says more about the organization than any rumor could. A civilization stood against the Invisible Mafia. Now that civilization is gone. The conflict continues elsewhere."
+                    },
+                    {
+                      "raw": "Fighting a normal faction is straightforward.\n\nYou find them. You locate their territory. You identify their members. You know who your enemy is.\n\nThe Invisible Mafia removes that certainty."
+                    },
+                    {
+                      "raw": "If I see someone, I don\u0027t necessarily know whether they\u0027re involved.\n\nIf something happens, I don\u0027t necessarily know who caused it.\n\nIf someone disappears, I don\u0027t necessarily know why. And if somebody claims they aren\u0027t Mafia..."
+                    },
+                    {
+                      "raw": "That\u0027s the Mafia\u0027s greatest weapon.\n\nNot strength.\n\nUncertainty."
+                    },
+                    {
+                      "raw": ""
+                    },
+                    {
+                      "raw": "I don\u0027t intend for this to be a record of rumors.\n\nIf I don\u0027t know something, I\u0027ll say that I don\u0027t know. "
+                    },
+                    {
+                      "raw": "If something is confirmed, I\u0027ll record it.\n\nIf an alliance changes, I\u0027ll update it.\n\nIf someone joins the Mafia, I\u0027ll record them.\nIf someone leaves, I\u0027ll record that too. Because the Invisible Mafia is still writing its history. And so am I. "
+                    },
+                    {
+                      "raw": "There is no final chapter yet.\n\nThere isn\u0027t supposed to be.\n\nFor now, all I can do is watch. Document.\n\nAnd wonder how many of the people around me are actually invisible."
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          },
+          {
+            "slot": 14,
+            "item": {
+              "id": "minecraft:written_book",
+              "count": 1,
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "The Tomb"
+                  },
+                  "author": "JamatoP",
+                  "pages": [
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "",
+                        "extra": [
+                          {
+                            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "color": "black",
+                            "obfuscated": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "raw": "But why?"
+                    }
+                  ],
+                  "resolved": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpzaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAAA8DAARzbG90AAAAAAoABGl0ZW0IAAJpZAAWbWluZWNyYWZ0OndyaXR0ZW5fYm9vawMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKAB5taW5lY3JhZnQ6d3JpdHRlbl9ib29rX2NvbnRlbnQJAAVwYWdlcwoAAAANCAADcmF3ALZJJ3ZlIGJlZW4gdG8gdGhlIFVuZGVyd29ybGQuCgpOb3QgdGhyb3VnaCBzdG9yaWVzLiBOb3QgdGhyb3VnaCBydW1vdXJzIHBhc3NlZCBiZXR3ZWVuIHBsYXllcnMuIEkndmUgc2VlbiBpdCBteXNlbGYsIGFuZCBJIGtub3cgd2hhdCBleGlzdHMgYmVuZWF0aCB0aGUgd29ybGQgZXZlcnlvbmUgZWxzZSBjYWxscyBob21lLgAIAANyYXcAtU1vc3QgcGxheWVycyBiZWxpZXZlIE1pbmVjcmFmdCBlbmRzIHdoZXJlIHRoZSBiZWRyb2NrIGRvZXMuIFRoZXkgYmVsaWV2ZSB0aGUgdm9pZCBpcyBub3RoaW5nIG1vcmUgdGhhbiBhbiBlbXB0eSBzcGFjZSBiZW5lYXRoIHRoZSBtYXAuIFRoZXkncmUgd3JvbmcuCgpUaGVyZSBpcyBzb21ldGhpbmcgYmVuZWF0aCBpdC4ACAADcmF3APFUaGUgZmlyc3QgdGhpbmcgeW91IG5vdGljZSBhYm91dCB0aGUgVW5kZXJ3b3JsZCBpcyBob3cgZGlmZmVyZW50IGl0IGZlZWxzIGZyb20gdGhlIHJlc3Qgb2YgdGhlIHNlcnZlci4gVGhlIHNpbGVuY2UgaXMgdW5uYXR1cmFsLiBUaGUgc3RydWN0dXJlcyBhcmUgYW5jaWVudCwgYW5kIHRoZSBlbnZpcm9ubWVudCBmZWVscyBhcyB0aG91Z2ggaXQgaGFzIGV4aXN0ZWQgbG9uZyBiZWZvcmUgYW55b25lIGRpc2NvdmVyZWQgaXQuAAgAA3JhdwDWVGhlcmUgYXJlIHBsYWNlcyBkb3duIHRoZXJlIHRoYXQgc2hvdWxkbid0IGV4aXN0LiBTdHJ1Y3R1cmVzIHdpdGhvdXQgY2xlYXIgb3JpZ2lucy4gUG9ydGFscyBjb25uZWN0aW5nIGRpc3RhbnQgbG9jYXRpb25zLiBBcmVhcyB0aGF0IHNlZW0gYWJhbmRvbmVkLCB5ZXQgZ2l2ZSB5b3UgdGhlIHVuY29tZm9ydGFibGUgZmVlbGluZyB0aGF0IHlvdSdyZSBiZWluZyB3YXRjaGVkLgAIAANyYXcA40FuZCB0aGVuIHRoZXJlJ3MgdGhlIGNhc3RsZS4KCkkgd29uJ3QgcHJldGVuZCB0byB1bmRlcnN0YW5kIGV2ZXJ5dGhpbmcgYWJvdXQgaXQuIEV2ZW4gYWZ0ZXIgdmlzaXRpbmcgdGhlIFVuZGVyd29ybGQsIHRoZXJlIGFyZSB0aGluZ3MgSSBjYW5ub3QgZXhwbGFpbi4gQnV0IEkga25vdyBlbm91Z2ggdG8gdW5kZXJzdGFuZCB0aGF0IHdhbmRlcmluZyBhcm91bmQgYmxpbmRseSBpcyBhIG1pc3Rha2UuAAgAA3JhdwD6VGhlIFVuZGVyd29ybGQgaGFzIGl0cyBvd24gcnVsZXMuCgpUaGUgcGVvcGxlIHdobyBpbmhhYml0IGl0IGFyZSBub3Qgb3JkaW5hcnkgdmlzaXRvcnMuIFRoZSBTb3VsIEtlZXBlcnMgcG9zc2VzcyBhYmlsaXRpZXMgdGhhdCBzZXBhcmF0ZSB0aGVtIGZyb20gdGhvc2Ugd2hvIGVudGVyIGZyb20gdGhlIHN1cmZhY2UuIFRoZXkgY2FuIGludGVyYWN0IHdpdGggdGhlaXIgc3Vycm91bmRpbmdzIGluIHdheXMgdGhhdCBvdGhlcnMgY2Fubm90LgAIAANyYXcA71RoZW4gdGhlcmUncyB0aGUgZ29sZCBibG9jay4KCkFwcHJvYWNoIGl0LCBhbmQgdGhlIHdvcmxkIGJlZ2lucyB0byBiZWhhdmUgc3RyYW5nZWx5LiBUaGUgbGFnIGJlY29tZXMgdW5iZWFyYWJsZSwgYW5kIHRoZSBlbnZpcm9ubWVudCBpdHNlbGYgc2VlbXMgdG8gcmVzaXN0IHlvdXIgcHJlc2VuY2UuIEkndmUgc2VlbiBlbm91Z2ggdG8ga25vdyB0aGF0IHNvbWUgdGhpbmdzIGFyZSBiZXR0ZXIgbGVmdCB1bnRvdWNoZWQuAAgAA3JhdwDGV2hlbiBXZW1tYnUgYW5kIEJvb3NmZXIgZGlzY292ZXJlZCB0aGUgVW5kZXJ3b3JsZCwgdGhleSB0cmVhdGVkIGl0IGFzIGFub3RoZXIgbXlzdGVyeSB0byBpbnZlc3RpZ2F0ZS4gSSB1bmRlcnN0b29kIHRoZWlyIGN1cmlvc2l0eSwgYnV0IGN1cmlvc2l0eSBpcyBwcmVjaXNlbHkgd2hhdCBtYWtlcyBwbGFjZXMgbGlrZSB0aGlzIGRhbmdlcm91cy4gAAgAA3JhdwB0Tm90IGV2ZXJ5dGhpbmcgaGlkZGVuIGJlbmVhdGggdGhlIHNlcnZlciBpcyB3YWl0aW5nIHRvIGJlIGRpc2NvdmVyZWQuIFNvbWUgdGhpbmdzIGhhdmUgcmVtYWluZWQgaGlkZGVuIGZvciBhIHJlYXNvbi4ACAADcmF3AO5JIHdhcm5lZCBXZW1tYnUgYWdhaW5zdCBpbnZlc3RpZ2F0aW5nIGZ1cnRoZXIuIE5vdCBiZWNhdXNlIEkgd2FudGVkIHRvIGtlZXAgdGhlIFVuZGVyd29ybGQgYSBzZWNyZXQgZm9yIG15IG93biBiZW5lZml0LCBidXQgYmVjYXVzZSBJIHVuZGVyc3Rvb2QgdGhlIHJpc2tzIGludm9sdmVkLiBUaGVyZSBpcyBhIGRpZmZlcmVuY2UgYmV0d2VlbiBkaXNjb3ZlcmluZyBzb21ldGhpbmcgYW5kIHVuZGVyc3RhbmRpbmcgaXQuAAgAA3JhdwCpTW9zdCBwbGF5ZXJzIG5ldmVyIGxlYXJuIHRoYXQgZGlmZmVyZW5jZSB1bnRpbCBpdCdzIHRvbyBsYXRlLiBJIGhhdmUgbm8gaW50ZW50aW9uIG9mIHByZXRlbmRpbmcgSSBrbm93IGV2ZXJ5dGhpbmcgYWJvdXQgdGhlIFVuZGVyd29ybGQuIEkgZG9uJ3QuCgpCdXQgSSBoYXZlIGJlZW4gdGhlcmUuIAAIAANyYXcAd0FuZCBJIGtub3cgdGhhdCB3aGF0ZXZlciBsaWVzIGJlbmVhdGggdGhlIGJlZHJvY2sgY2Fubm90IGJlIHVuZGVyc3Rvb2QgYnkgdHJlYXRpbmcgaXQgbGlrZSBhbm90aGVyIGFiYW5kb25lZCBzdHJ1Y3R1cmUuAAgAA3JhdwDkVGhlIHN1cmZhY2UgaGFzIGl0cyB3YXJzLCBpdHMgYWxsaWFuY2VzLCBhbmQgaXRzIHBvbGl0aWNzLiBUaGUgVW5kZXJ3b3JsZCBoYXMgc29tZXRoaW5nIGVsc2UgZW50aXJlbHkuIFNvbWV0aGluZyBJIGhhdmUgeWV0IHRvIGZ1bGx5IHVuZGVyc3RhbmQuCgpBbmQgdW50aWwgSSBkbywgdGhlcmUgYXJlIHBsYWNlcyBkb3duIHRoZXJlIHRoYXQgSSB3b3VsZCByYXRoZXIgbGVhdmUgdW5kaXN0dXJiZWQuAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AA5UaGUgVW5kZXJ3b3JsZAAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAAEKAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAACQgAA3JhdwDUSSd2ZSB0cmF2ZWxsZWQgYWNyb3NzIG1vcmUgb2YgdGhpcyBzZXJ2ZXIgdGhhbiBtb3N0IHBsYXllcnMgd2lsbCBldmVyIHVuZGVyc3RhbmQuCgpJJ3ZlIHNlZW4gdGhlIEZhciBMYW5kcywgZXhwbG9yZWQgcGxhY2VzIHRoYXQgc2hvdWxkbid0IGV4aXN0LCBhbmQgd2Fsa2VkIHRocm91Z2ggdGhlIFVuZGVyd29ybGQuIEJ1dCB0aGUgQW1wbGlmaWVkIGlzIGRpZmZlcmVudC4ACAADcmF3AOBJdCdzIG9uZSBvZiB0aG9zZSBwbGFjZXMgd2hlcmUgdGhlIHRlcnJhaW4gaXRzZWxmIG1ha2VzIHN1cnZpdmFsIGRpZmZpY3VsdC4gTW91bnRhaW5zIHN0cmV0Y2ggaW50byB0aGUgc2t5LCBjbGlmZnMgZGVzY2VuZCBpbnRvIGVub3Jtb3VzIHZhbGxleXMsIGFuZCB0aGUgbGFuZHNjYXBlIGNyZWF0ZXMgbmF0dXJhbCBiYXJyaWVycyB0aGF0IGNhbiBtYWtlIHRyYXZlbGxpbmcgZGFuZ2Vyb3VzLgAIAANyYXcA/UJ1dCB0aGUgdGVycmFpbiBpc24ndCB3aGF0IG1ha2VzIHRoZSBBbXBsaWZpZWQgaW1wb3J0YW50LgoKSXQncyB3aGF0IHBlb3BsZSBoYXZlIGJ1aWx0IHRoZXJlLiBUaGUgcmVnaW9uIGJlY2FtZSBob21lIHRvIHNldmVyYWwgaW1wb3J0YW50IGxvY2F0aW9ucywgaW5jbHVkaW5nIHRoZSBCb3VudHkgQXNzYXNzaW4gVGVhbSdzIHNlY29uZCBoZWFkcXVhcnRlcnMsIHRoZWlyIHNlY3JldCB2YXVsdCwgYW5kIEFwZXhQb2ludCdzIHRlcnJpdG9yeS4ACAADcmF3AFNTcG9rZSBhbHNvIGxpdmVkIGluIGEgY2FzdGxlIHdpdGhpbiB0aGUgQW1wbGlmaWVkIGJlZm9yZSB0aGUgZXZlbnRzIHRoYXQgZm9sbG93ZWQuIAAIAANyYXcBGVRoZSByZWdpb24gaGFzIHdpdG5lc3NlZCBpdHMgc2hhcmUgb2YgY29uZmxpY3QuIEFwZXhQb2ludCwgd2hvIHByb2NsYWltZWQgaGltc2VsZiB0aGUgcnVsZXIgb2YgdGhlIEFtcGxpZmllZCwgYmVjYW1lIGEgdGFyZ2V0IG9mIHRoZSBCb3VudHkgQXNzYXNzaW4gVGVhbS4gSGlzIGFycm9nYW5jZSBhbmQgY3JpbWluYWwgYWN0aXZpdGllcyBldmVudHVhbGx5IGJyb3VnaHQgaGltIGludG8gY29uZmxpY3Qgd2l0aCBTcG9rZSwgd2hvIHVsdGltYXRlbHkga2lsbGVkIGhpbSB1c2luZyBhIHRyYXAuAAgAA3JhdwDMT3RoZXIgc2V0dGxlbWVudHMgc3VmZmVyZWQgYXMgd2VsbC4gUXVha2Vuc3RlaW4xMjMncyBmYW1pbHkgb25jZSBsaXZlZCBpbiB0aGUgcmVnaW9uIGJlZm9yZSBCQVQgZGVzdHJveWVkIHRoZWlyIGhvbWUsIGZvcmNpbmcgdGhlbSB0byByZXR1cm4gdG8gdGhlIHNub3d5IGJpb21lLiBUaGUgQW1wbGlmaWVkIHdhcyBuZXZlciBzaW1wbHkgYSBsYW5kc2NhcGUuAAgAA3JhdwEASXQgYmVjYW1lIGEgcGxhY2Ugd2hlcmUgcG93ZXIgd2FzIGVzdGFibGlzaGVkLCBjaGFsbGVuZ2VkLCBhbmQgZGVzdHJveWVkLiBJJ3ZlIGxlYXJuZWQgdGhhdCB0ZXJyaXRvcnkgbWVhbnMgdmVyeSBsaXR0bGUgd2l0aG91dCB0aGUgYWJpbGl0eSB0byBkZWZlbmQgaXQuIEEgY2FzdGxlIGNhbiBiZSBidXJuZWQuIEEgaGVhZHF1YXJ0ZXJzIGNhbiBiZSBkZXN0cm95ZWQuIEFuIGVudGlyZSBzZXR0bGVtZW50IGNhbiBkaXNhcHBlYXIgb3Zlcm5pZ2h0LgAIAANyYXcAy1RoZSBBbXBsaWZpZWQgcHJvdmVzIHRoYXQuCgpJdHMgbW91bnRhaW5zIG1heSByZW1haW4gbG9uZyBhZnRlciB0aGUgcGVvcGxlIHdobyBjbGFpbWVkIHRoZW0gYXJlIGdvbmUsIGJ1dCB0aGUgaGlzdG9yeSBvZiB0aG9zZSBwZW9wbGUgZG9lc24ndCBkaXNhcHBlYXIgd2l0aCB0aGVtLiBFdmVyeSBhYmFuZG9uZWQgc3RydWN0dXJlIHRlbGxzIGEgc3RvcnkuAAgAA3JhdwD0RXZlcnkgcnVpbmVkIGJhc2UgaXMgZXZpZGVuY2Ugb2Ygc29tZW9uZSB3aG8gYmVsaWV2ZWQgdGhlaXIgcG9zaXRpb24gd2FzIHNlY3VyZS4KCkFuZCBldmVyeSBlbXBpcmUgdGhhdCByaXNlcyB3aXRoaW4gdGhvc2UgbW91bnRhaW5zIGV2ZW50dWFsbHkgZmFjZXMgdGhlIHNhbWUgcXVlc3Rpb24uIEhvdyBsb25nIGNhbiB5b3UgaG9sZCBzb21ldGhpbmcgYmVmb3JlIHNvbWVvbmUgc3Ryb25nZXIgZGVjaWRlcyB0byB0YWtlIGl0PwABAAhyZXNvbHZlZAEKAAV0aXRsZQgAA3JhdwANVGhlIEFtcGxpZmllZAAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAAIKAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAAIwgAA3JhdwDJQ2hhcHRlciBJIOKAlCBUaGUgV29ybGQgV2UgU3Bhd25lZCBJbnRvCgpJIGRvbid0IHRoaW5rIGFueW9uZSB0cnVseSBrbm93cyBob3cgb2xkIHRoaXMgc2VydmVyIGlzLgoKUGVvcGxlIHRhbGsgYWJvdXQgdGhlIGJlZ2lubmluZyBvZiB0aGUgc2VydmVyIGFzIGlmIGl0IHN0YXJ0ZWQgd2hlbiB0aGUgZmlyc3Qgc3RvcnkgYmVnYW4uIEl0IGRpZG4ndC4gAAgAA3JhdwB8VGhlIHdvcmxkIHdhcyBhbHJlYWR5IGhlcmUuCgpUaGVyZSB3ZXJlIGFscmVhZHkgcnVpbnMuIEFscmVhZHkgc3RyYW5nZSB0ZXJyYWluLiBBbHJlYWR5IHBsYWNlcyB0aGF0IHNob3VsZG4ndCBoYXZlIGV4aXN0ZWQuIAAIAANyYXcBElRoZXJlIHdlcmUgcGxheWVycyB3aG8gY2FtZSBiZWZvcmUgdXMsIHRoZSBGaXJzdCBHZW5lcmF0aW9uIGFuZCBzb21lIG9mIHRoZW0gbWF5IGhhdmUgc2hhcGVkIHBhcnRzIG9mIHRoZSB3b3JsZCBsb25nIGJlZm9yZSBhbnlvbmUgc3RhcnRlZCByZWNvcmRpbmcgd2hhdCBoYXBwZW5lZC4gVGhhdCdzIHRoZSBmaXJzdCB0aGluZyB5b3UgaGF2ZSB0byB1bmRlcnN0YW5kIGFib3V0IHRoaXMgc2VydmVyOiBXZSBkaWRuJ3QgY3JlYXRlIHRoaXMgd29ybGQuIFdlIGluaGVyaXRlZCBpdC4ACAADcmF3ANFBbmQgd2hhdGV2ZXIgaGFwcGVuZWQgYmVmb3JlIHVzIGlzIHN0aWxsIGJ1cmllZCBzb21ld2hlcmUgaW5zaWRlIGl0LiBUaGUgc2VydmVyIGlzIHN1cHBvc2VkbHkgYSBub3JtYWwgTWluZWNyYWZ0IHNlcnZlciwgYnV0IGNhbGxpbmcgaXQgdGhhdCBmZWVscyBpbmNvbXBsZXRlLiBUaGUgd29ybGQgZG9lc24ndCBiZWhhdmUgbGlrZSBhbiBvcmRpbmFyeSBzZXJ2ZXIuIAAIAANyYXcBCkVudGlyZSByZWdpb25zIGV4aXN0IHRoYXQgc2hvdWxkbid0IG5hdHVyYWxseSBleGlzdCB0b2dldGhlci4gRXhwbG9pdHMgd29yayBoZXJlIHRoYXQgZG9uJ3Qgc2VlbSBwb3NzaWJsZSBhbnl3aGVyZSBlbHNlLiBHbGl0Y2hlcyBhcmVuJ3QgbWVyZWx5IGFjY2lkZW50cywgc29tZXRpbWVzIHRoZXkgYmVjb21lIHdheXMgb2YgbGlmZS4gVGhlcmUgYXJlIHBsYWNlcyB3aGVyZSB0aGUgdGVycmFpbiBpdHNlbGYgZmVlbHMgbGlrZSBldmlkZW5jZSBvZiBzb21ldGhpbmcuAAgAA3JhdwB/VGhlIEZhciBMYW5kcy4KClRoZSBHcmVhdCBTZWEuCgpUaGUgQW1wbGlmaWVkLgoKVGhlIE1pc3QuCgpUaGUgVW5kZXJ3b3JsZC4KClRoZSBWb2lkPwoKTm9uZSBvZiB0aGVtIGZlZWwgbGlrZSBub3JtYWwgTWluZWNyYWZ0LgAIAANyYXcA61NvbWUgc2F5IHRoZXkgd2VyZSBkZWxpYmVyYXRlbHkgYnVpbHQuIE90aGVycyB0aGluayB0aGV5J3JlIHJlbW5hbnRzIG9mIGFuIG9sZGVyIHZlcnNpb24gb2YgdGhlIHdvcmxkLiBTb21lIGJlbGlldmUgYm90aCBleHBsYW5hdGlvbnMgYXJlIHRydWUuCgpJIGRvbid0IGtub3cuCgpCdXQgSSd2ZSBsZWFybmVkIG5vdCB0byBkaXNtaXNzIGFueXRoaW5nIGp1c3QgYmVjYXVzZSBpdCBzb3VuZHMgaW1wb3NzaWJsZS4ACAADcmF3AOlUaGUgc2VydmVyIGlzbid0IHNtYWxsLgpOb3QgZXZlbiBjbG9zZS4KCkh1bmRyZWRzIG9mIHRob3VzYW5kcyBvZiBwZW9wbGUgcGxheSBvbiB0aGlzIHNlcnZlci4KCk5ldyBwbGF5ZXJzIGFycml2ZSBjb25zdGFudGx5LCBzb21ldGltZXMgZG96ZW5zIHdpdGhpbiBhbiBob3VyLiBUaGF0IHNvdW5kcyBsaWtlIGFuIGFkdmFudGFnZSB1bnRpbCB5b3UgYWN0dWFsbHkgdW5kZXJzdGFuZCB3aGF0IGl0IG1lYW5zLgAIAANyYXcAj1RoZXJlIGFyZW4ndCBlbm91Z2ggcmVzb3VyY2VzLgoKVGhlcmUgYXJlbid0IGVub3VnaCBzYWZlIHBsYWNlcy4KCkFuZCB0aGVyZSBjZXJ0YWlubHkgaXNuJ3QgZW5vdWdoIHRydXN0LgoKU3Bhd24gYmVjYW1lIGRhbmdlcm91cyBmb3IgYSByZWFzb24uAAgAA3JhdwDQV2hlbiB0aG91c2FuZHMgb2YgcGVvcGxlIGFyZSB0cnlpbmcgdG8gZW50ZXIgdGhlIHNhbWUgd29ybGQsIHNpbXBseSBhbGxvd2luZyBldmVyeW9uZSB0byBzdXJ2aXZlIGNyZWF0ZXMgYW5vdGhlciBwcm9ibGVtLiBUaGUgcG9wdWxhdGlvbiBncm93cyBmYXN0ZXIgdGhhbiB0aGUgc2VydmVyIGNhbiBzdXN0YWluIGl0LgoKU28gc3Bhd24gYmVjYW1lIGEgZmlsdGVyLgAIAANyYXcAyVN1cnZpdmUgaXQsIGFuZCB5b3UgbWlnaHQgaGF2ZSBhIGNoYW5jZS4KCkZhaWwsIGFuZCB5b3UgYmVjb21lIGFub3RoZXIgbmFtZSBub2JvZHkgcmVtZW1iZXJzLiBUaGVyZSB3YXMgb25lIG1ham9yIGV4Y2VwdGlvbi4KClBhcnJvdCdzIEtpbmdkb20uIEluc3RlYWQgb2Yga2lsbGluZyBuZXdjb21lcnMsIHRoZSBraW5nZG9tIHByb3RlY3RlZCB0aGVtLgAIAANyYXcAbVRob3VzYW5kcyBvZiBwbGF5ZXJzIGNvdWxkIGFycml2ZSBhbmQgZmluZCBzb21ld2hlcmUgc2FmZSB0byBsaXZlLgoKSXQgc291bmRlZCBsaWtlIHRoZSBzb2x1dGlvbi4KCkl0IHdhc24ndC4ACAADcmF3AKhUaGUga2luZ2RvbSBldmVudHVhbGx5IGZhY2VkIHRoZSBjb25zZXF1ZW5jZXMgb2YgdHJ5aW5nIHRvIHByb3RlY3QgZXZlcnlvbmUuCgpTYXBhcmF0YSBvdmVydGhyZXcgaXQuIFRoYXQgaXMgb25lIG9mIHRoZSBjbGVhcmVzdCBsZXNzb25zIHRoaXMgc2VydmVyIGhhcyBldmVyIGdpdmVuIG1lOiAACAADcmF3AJkiS2luZG5lc3MgY2FuIGJlY29tZSBhIHdlYWtuZXNzIHdoZW4gdGhlIHdvcmxkIGFyb3VuZCB5b3UgaXMgYnVpbHQgb24gc2NhcmNpdHkuIgoKUmVzb3VyY2VzIGFyZSBzY2FyY2UgaGVyZS4KCk5vdCBub3JtYWwtc2VydmVyIHNjYXJjZS4KClVuc3RhYmxlIHNjYXJjZS4ACAADcmF3AQBWYWx1YWJsZSBtYXRlcmlhbHMgaGF2ZSBiZWVuIGNvbnRyb2xsZWQgYnkgY2l2aWxpemF0aW9ucyBhbmQgZmFjdGlvbnMuCgpOZXRoZXJpdGUgYW5kIHBvdGlvbnMgYmVjYW1lIGVzcGVjaWFsbHkgdmFsdWFibGUgYWZ0ZXIgdGhlIE5ldGhlciBDaXZpbGl6YXRpb24gZXN0YWJsaXNoZWQgaXRzIGNvbnRyb2wgb3ZlciB0aGVtLiBJJ20gbm90IHRvbyBzdXJlLCBidXQgSSBiZWxpZXZlIHRoZSBOZXRoZXIgQ2l2IGlzIGxlYWQgYnkgQ2xvd25QaWVyY2UuAAgAA3JhdwD4T25jZSByZXNvdXJjZXMgYmVjb21lIHNjYXJjZSBlbm91Z2gsIHRoZXkgc3RvcCBiZWluZyByZXNvdXJjZXMuCgpUaGV5IGJlY29tZSBwb3dlci4gQSBwb3Rpb24gaXNuJ3QganVzdCBhIHBvdGlvbiBhbnltb3JlLiBOZXRoZXJpdGUgaXNuJ3QganVzdCBhcm1vci4gIEEgcmFyZSBpdGVtIGNhbiBkZWNpZGUgd2hvIHdpbnMgYSBmaWdodCwgd2hvIGNvbnRyb2xzIGEgY2l0eSwgb3Igd2hvIGdldHMgdG8gc3Vydml2ZSBhbm90aGVyIGRheS4ACAADcmF3AMlUaGlzIGlzIHdoeSBjaXZpbGl6YXRpb25zIGZvcm0uIEl0J3Mgd2h5IGFsbGlhbmNlcyBmb3JtLiBJdCdzIHdoeSBwZW9wbGUgc3RlYWwuIEl0J3Mgd2h5IHBlb3BsZSBoaWRlIHdoYXQgdGhleSBvd24uCgpPbiB0aGlzIHNlcnZlciwga25vd2luZyB3aGVyZSBzb21ldGhpbmcgaXMgY2FuIGJlIGp1c3QgYXMgdmFsdWFibGUgYXMgcG9zc2Vzc2luZyBpdC4ACAADcmF3ALZEZWF0aCB3b3JrcyBkaWZmZXJlbnRseSBoZXJlLgoKQWZ0ZXIgUGFycm90IGJlY2FtZSBraW5nLCBkZWF0aCBtZXNzYWdlcyBzdG9wcGVkIGJlaW5nIHNvbWV0aGluZyBldmVyeW9uZSBjb3VsZCBzZWUuIFRoZXkgYmVjYW1lIGxvY2FsLiBTb21lb25lIGNhbiBkaXNhcHBlYXIuCgpTb21lb25lIGNhbiBiZSBraWxsZWQuIAAIAANyYXcAtUFuZCB0aGUgcmVzdCBvZiB0aGUgd29ybGQgbWlnaHQgbmV2ZXIgaW1tZWRpYXRlbHkga25vdy4KClN0YXJ0aW5nIHdpdGggdGhlIG1hZmlhLCBkZWF0aCBiZWNhbWUgZXZlbiBtb3JlIHJlY29nbml6YWJsZS4KCkEgd2l0aGVyIHNvdW5kIGFjY29tcGFuaWVzIGl0LgoKSXQgZG9lc24ndCB0ZWxsIHlvdSB3aG8gZGllZC4ACAADcmF3AKpJdCBzaW1wbHkgdGVsbHMgZXZlcnlvbmUgbmVhcmJ5IHRoYXQgc29tZXRoaW5nIGhhcyBjaGFuZ2VkLgoKQW5kIHNvbWV0aW1lcyB0aGF0J3MgZW5vdWdoLgoKQmVjYXVzZSBvbiB0aGlzIHNlcnZlciwgdW5jZXJ0YWludHkgaXMgb2Z0ZW4gbW9yZSBmcmlnaHRlbmluZyB0aGFuIGluZm9ybWF0aW9uLgAIAANyYXcA10NvbW11bmljYXRpb24gaGFzIGl0cyBvd24gbGltaXRzLgoKUHJveGltaXR5IHZvaWNlIGNoYXQgcmVhY2hlcyByb3VnaGx5IDUyIGJsb2NrcyBhdCBtb3N0LCBhdCBsZWFzdCB1bmRlciBvcmRpbmFyeSBjaXJjdW1zdGFuY2VzLiBUaGF0IG1lYW5zIHlvdXIgdm9pY2UgaGFzIGEgcGh5c2ljYWwgYm91bmRhcnkuCgpXYWxrIGZhciBlbm91Z2ggYXdheSBhbmQgeW91J3JlIGdvbmUuAAgAA3JhdwCzTW92ZSB0b3dhcmQgc29tZW9uZSBhbmQgc3VkZGVubHkgdGhleSBjYW4gaGVhciB5b3UuIEl0IGNoYW5nZXMgaG93IHBlb3BsZSBpbnRlcmFjdC4gTWVldGluZ3MgYmVjb21lIGRhbmdlcm91cy4gQ29udmVyc2F0aW9ucyBjYW4gYmUgb3ZlcmhlYXJkLiBTZWNyZXRzIGhhdmUgdG8gYmUgc3Bva2VuIGNhcmVmdWxseS4ACAADcmF3AOtBbmQgc29tZXRpbWVzLCBzb21lb25lIHNwZWFraW5nIHRvIGFuIGVub3Jtb3VzIGNyb3dkIHJhaXNlcyBxdWVzdGlvbnMgYWJvdXQgaG93IHRoZXkgbWFuYWdlZCB0byBiZSBoZWFyZCBhdCBhbGwuIFRoZXJlIG1heSBiZSB3YXlzIGFyb3VuZCB0aGUgbm9ybWFsIGxpbWl0YXRpb25zLgoKSSBkb24ndCBrbm93IGV2ZXJ5IG9uZSBvZiB0aGVtLiBUaGF0J3MgYW5vdGhlciBwcm9ibGVtIHdpdGggdGhpcyBzZXJ2ZXIuAAgAA3JhdwDjVGhlcmUgYXJlIGFsd2F5cyB0aGluZ3MgaGFwcGVuaW5nIHRoYXQgbm9ib2R5IGhhcyBjb21wbGV0ZWx5IGV4cGxhaW5lZC4KClRoZSBGaXJzdCBHZW5lcmF0aW9uIGlzIG9uZSBvZiB0aGUgYmlnZ2VzdCBteXN0ZXJpZXMuIFRoZXkgd2VyZSBoZXJlIGJlZm9yZSB1cy4gQmVmb3JlIHRoZSBzdG9yaWVzIHdlIGtub3cuIEJlZm9yZSBtYW55IG9mIHRoZSBjaXZpbGl6YXRpb25zIHdlIHJlY29nbml6ZS4ACAADcmF3ALlTb21lIHRoZW9yaWVzIHNheSB0aGV5IHdlcmUgcmVzcG9uc2libGUgZm9yIHBhcnRzIG9mIHRoZSB0ZXJyYWluIHN1cnJvdW5kaW5nIHRoZSBGYXIgTGFuZHMuIElmIHRoYXQncyB0cnVlLCB0aGVuIHNvbWUgb2YgdGhlIHN0cmFuZ2VzdCBwbGFjZXMgaW4gdGhlIHNlcnZlciBhcmVuJ3QgbmV3LiBUaGV5J3JlIGFuY2llbnQuIAAIAANyYXcBG0ltYWdpbmUgd2Fsa2luZyB0aG91c2FuZHMgb2YgYmxvY2tzIHRocm91Z2ggYW4gYWJhbmRvbmVkIHdvcmxkIGFuZCBkaXNjb3ZlcmluZyBzb21ldGhpbmcgdGhhdCB3YXMgYnVpbHQgYnkgc29tZW9uZSB3aG8gaGFzbid0IGJlZW4gc2VlbiBmb3IgeWVhcnMuIFRoYXQncyB3aGF0IHRoZSBGaXJzdCBHZW5lcmF0aW9uIHJlcHJlc2VudHMgdG8gbWUuIEV2aWRlbmNlIHRoYXQgdGhlIHNlcnZlcidzIGhpc3RvcnkgZGlkbid0IGJlZ2luIHdpdGggdXMuIFdlJ3JlIG9ubHkgdGhlIGxhdGVzdCBsYXllci4ACAADcmF3AOBUaGVyZSBhcmUgbG9jYXRpb25zIG9uIHRoaXMgc2VydmVyIHRoYXQgZmVlbCBsZXNzIGxpa2UgYmlvbWVzIGFuZCBtb3JlIGxpa2UgZW50aXJlIHdvcmxkcy4gVGhlIEdyZWF0IFNlYSwgVGhlIEFtcGxpZmllZCwgVGhlIE1pc3QsIFRoZSBGYXJsYW5kcywgVGhlIFVuZGVyd29ybGQsIFRoZSBWb2lkLiAKClRoZXkncmUgaW1wb3NzaWJsZSB0byBkZXNjcmliZSBhcyBvcmRpbmFyeSB0ZXJyYWluLgAIAANyYXcBAk9uY2UgcGxheWVycyBsaXZlIHRoZXJlLCBmaWdodCB0aGVyZSwgYnVpbGQgdGhlcmUgYW5kIGRpZSB0aGVyZSwgaXQgYmVjb21lcyByZWFsIHRvIHRoZW0uIFRoYXQncyBob3cgdGhpcyBzZXJ2ZXIgd29ya3MuCgpBIHN0cnVjdHVyZSBkb2Vzbid0IG5lZWQgdG8gZ2VuZXJhdGUgbmF0dXJhbGx5IHRvIGJlY29tZSBhbmNpZW50LiBBIGNpdmlsaXphdGlvbiBkb2Vzbid0IG5lZWQgdG8gZXhpc3QgZm9yIGNlbnR1cmllcyB0byBiZWNvbWUgaW1wb3J0YW50LgAIAANyYXcAukFuZCBhIHBsYWNlIGRvZXNuJ3QgbmVlZCB0byBtYWtlIHNlbnNlIHRvIGJlY29tZSBob21lLiAKVGhlIHNlcnZlciBoYXMgZXhwbG9pdHMuCgpOb3QganVzdCBvcmRpbmFyeSBNaW5lY3JhZnQgdHJpY2tzLgoKU29tZSBleHBsb2l0cyBhcmUgdW5pcXVlIHRvIHRoaXMgd29ybGQuCgpUaGF0IG1ha2VzIHRoZW0gZGFuZ2Vyb3VzLgAIAANyYXcAzUV2ZXJ5IHRpbWUgc29tZWJvZHkgZGlzY292ZXJzIHNvbWV0aGluZyB1bnVzdWFsLCB0aGVyZSBhcmUgdHdvIHBvc3NpYmlsaXRpZXMuCgpJdCBjb3VsZCBiZSBhIGJ1Zy4gT3IgaXQgY291bGQgYmUgc29tZXRoaW5nIHRoZSBzZXJ2ZXIgd2FzIGFsd2F5cyBjYXBhYmxlIG9mIGRvaW5nLgoKVGhhdCdzIHdoeSBkaXNjb3ZlcmllcyBzcHJlYWQgc28gcXVpY2tseS4ACAADcmF3AP5BIHN0cmFuZ2UgbWVjaGFuaWMgY2FuIGJlY29tZSBhIHNlY3JldC4gQSBzZWNyZXQgY2FuIGJlY29tZSBhbiBhZHZhbnRhZ2UuIEFuIGFkdmFudGFnZSBjYW4gYmVjb21lIHBvbGl0aWNhbCBwb3dlci4gQW5kIHBvbGl0aWNhbCBwb3dlciBjYW4gY2hhbmdlIGFuIGVudGlyZSBjaXZpbGl6YXRpb24uIEkndmUgbGVhcm5lZCB0aGF0IHRoZSBtb3N0IGltcG9ydGFudCBkaXNjb3ZlcmllcyBhcmVuJ3QgYWx3YXlzIHRoZSBzcGVjdGFjdWxhciBvbmVzLgAIAANyYXcAvFNvbWV0aW1lcyBpdCdzIHRoZSB0aW55IHRoaW5ncywgYSBzdHJhbmdlIGludGVyYWN0aW9uLiBhIGdsaXRjaCwgYSBwbGFjZSB3aGVyZSB0aGUgd29ybGQgYmVoYXZlcyBpbmNvcnJlY3RseS4gQSBtZWNoYW5pYyBub2JvZHkgZWxzZSBrbm93cyBhYm91dC4gT24gdGhpcyBzZXJ2ZXIsIGluZm9ybWF0aW9uIGlzIGEgcmVzb3VyY2UuAAgAA3JhdwAAAAgAA3JhdwEASWYgdGhlcmUncyBvbmUgdGhpbmcgSSd2ZSBsZWFybmVkIGhlcmUsIGl0J3MgdGhpczogTmV2ZXIgYXNzdW1lIHlvdSd2ZSByZWFjaGVkIHRoZSBlbmQgb2YgdGhlIG1hcC4gVGhlcmUgaXMgYWx3YXlzIGFub3RoZXIgY2l2aWxpemF0aW9uLCBhbm90aGVyIHBsYXllciwgYW5vdGhlciBzZWNyZXQsIGV4cGxvaXQsIGNpdHksIHBsYWNlLCBoaXN0b3J5LCBhbmQgYW5vdGhlciBjaXZpbGl6YXRpb24uIFRoZSBzZXJ2ZXIgd2FzIGhlcmUgYmVmb3JlIHVzLgAIAANyYXcAX0l0IHdpbGwgcHJvYmFibHkgYmUgaGVyZSBhZnRlciB1cy4gQW5kIHdoYXRldmVyIHRoZSB0cnV0aCBpcywgSSBkb24ndCB0aGluayB3ZSd2ZSBmb3VuZCBpdCB5ZXQuAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AA1UaGUgQmVnaW5uaW5nAAgABmF1dGhvcgAHSmFtYXRvUAAAAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAWbWluZWNyYWZ0OndyaXR0ZW5fYm9vawMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKAB5taW5lY3JhZnQ6d3JpdHRlbl9ib29rX2NvbnRlbnQJAAVwYWdlcwoAAAAQCAADcmF3AIZJJ3ZlIHNlZW4gZW1waXJlcyByaXNlIGFuZCBmYWxsIGFjcm9zcyB0aGlzIHNlcnZlciwgYnV0IGZldyBwbGFjZXMgZGVtb25zdHJhdGUgdGhlIGNvbnNlcXVlbmNlcyBvZiBhbWJpdGlvbiBxdWl0ZSBsaWtlIHRoZSBHcmVhdCBTZWEuIAAIAANyYXcAm01pbGxpb25zIG9mIGJsb2NrcyBvZiBvY2VhbiBzdHJldGNoIGFjcm9zcyB0aGUgd29ybGQsIHNlcGFyYXRpbmcgaXNsYW5kcywgY2l2aWxpemF0aW9ucywgYW5kIHNldHRsZW1lbnRzIHRoYXQgd291bGQgb3RoZXJ3aXNlIG5ldmVyIGVuY291bnRlciBvbmUgYW5vdGhlci4gAAgAA3JhdwDVQmVuZWF0aCBpdHMgd2F0ZXJzIGxpZSBmb3Jnb3R0ZW4gdHJlYXN1cmVzLCBhYmFuZG9uZWQgc3RydWN0dXJlcywgYW5kIHRoZSByZW1uYW50cyBvZiBjaXZpbGl6YXRpb25zIHRoYXQgZXhpc3RlZCBsb25nIGJlZm9yZSBtb3N0IHBsYXllcnMgYXJyaXZlZC4gQnV0IHRoZSBHcmVhdCBTZWEgaXNuJ3Qgc2ltcGx5IGFuIG9jZWFuLgoKSXQncyBhIHdvcmxkIG9mIGl0cyBvd24uAAgAA3JhdwCtV2hlbiBJIGZpcnN0IGxlYXJuZWQgYWJvdXQgdGhlIHJlZ2lvbiwgSSB1bmRlcnN0b29kIHRoYXQgaXRzIGdyZWF0ZXN0IHZhbHVlIHdhc24ndCB0aGUgbGFuZCBpdHNlbGYuIEl0IHdhcyB0aGUgb3Bwb3J0dW5pdGllcyBpdCBvZmZlcmVkIHRvIGFueW9uZSBjYXBhYmxlIG9mIGNvbnRyb2xsaW5nIGl0LiAACAADcmF3ANZUcmFkZSByb3V0ZXMgY291bGQgY29ubmVjdCBkaXN0YW50IHNldHRsZW1lbnRzLiBJc2xhbmRzIGNvdWxkIGJlY29tZSBzdHJhdGVnaWMgc3Ryb25naG9sZHMuIFdob2V2ZXIgY29udHJvbGxlZCB0aGUgc2VhIGNvdWxkIGluZmx1ZW5jZSBldmVyeXRoaW5nIG1vdmluZyB0aHJvdWdoIGl0LiBFdmVudHVhbGx5LCB0aGUgcGlyYXRlcyBlbWVyZ2VkIGFzIGEgbWFqb3IgcG93ZXIuAAgAA3JhdwDxVW5kZXIgSmFkZW5fTUFOLCB0aGUgcmVnaW9uIGRldmVsb3BlZCBpbnRvIGEgY2l2aWxpemF0aW9uIHdpdGggaXRzIG93biB0ZXJyaXRvcnksIGxlYWRlcnNoaXAsIGFuZCBhbWJpdGlvbnMuIFBpcmF0ZSBDaXR5IGJlY2FtZSBpdHMgY2VudHJlIG9mIHBvd2VyLCB3aGlsZSB0cmFkZXJzIGFuZCBzbWFsbGVyIHNldHRsZW1lbnRzIGVzdGFibGlzaGVkIHRoZW1zZWx2ZXMgYWNyb3NzIHRoZSBzdXJyb3VuZGluZyBpc2xhbmRzLgAIAANyYXcAdkZvciBhIHRpbWUsIHRoZSBHcmVhdCBTZWEgb2ZmZXJlZCBzb21ldGhpbmcgZGlmZmVyZW50IGZyb20gdGhlIGNvbmZsaWN0cyBlbHNld2hlcmUgb24gdGhlIHNlcnZlci4KClRoYXQgd291bGRuJ3QgbGFzdC4ACAADcmF3AOBMZXR0dWNlSyBhbmQgdGhlIExhdyBldmVudHVhbGx5IHR1cm5lZCB0aGVpciBhdHRlbnRpb24gdG93YXJkcyB0aGUgcmVnaW9uLiBUaGVpciBhbWJpdGlvbnMgZXh0ZW5kZWQgYmV5b25kIHNpbXBseSBkZWZlYXRpbmcgdGhlIHBpcmF0ZXMuIFRoZXkgd2FudGVkIGNvbnRyb2wsIGFuZCB0aGV5IHdlcmUgd2lsbGluZyB0byBkZXN0cm95IGFueXRoaW5nIHRoYXQgc3Rvb2QgaW4gdGhlaXIgd2F5LgAIAANyYXcA8lRoZSBjb25mbGljdCBlc2NhbGF0ZWQgYXMgdGhlIExhdyBwdXJzdWVkIFdlbW1idSBhbmQgYXR0ZW1wdGVkIHRvIGVsaW1pbmF0ZSB0aGUgcGlyYXRlcycgcmVzaXN0YW5jZS4KClRoZSBGbG9hdGluZyBNYXJrZXQgd2FzIGRlc3Ryb3llZC4gU2V0dGxlbWVudHMgd2VyZSBhdHRhY2tlZCwgYW5kIGNvdW50bGVzcyBwbGF5ZXJzIHdlcmUgY2F1Z2h0IGluIGEgd2FyIHRoZXkgaGFkIGxpdHRsZSBwb3dlciB0byBpbmZsdWVuY2UuAAgAA3JhdwC0VGhlbiBjYW1lIHRoZSBvcmJpdGFsIHN0cmlrZSBjYW5ub24uCgpUaGUgTGF3IGhhZCBjb25zdHJ1Y3RlZCBhIHdlYXBvbiBjYXBhYmxlIG9mIGRldmFzdGF0aW5nIFBpcmF0ZSBDaXR5LCB0aHJlYXRlbmluZyB0byBlcmFzZSB0aGUgcGlyYXRlcycgZW50aXJlIGNpdmlsaXphdGlvbiBpbiBhIHNpbmdsZSBhdHRhY2suAAgAA3JhdwCdV2VtbWJ1IGF0dGVtcHRlZCB0byBkZXN0cm95IHRoZSBjYW5ub24gYmVmb3JlIGl0IGNvdWxkIGJlIHVzZWQsIHdoaWxlIHRoZSBwaXJhdGVzIGZvdWdodCBkZXNwZXJhdGVseSB0byBidXkgaGltIHRpbWUuIEJ1dCB0aGUgTGF3J3MgZm9yY2VzIHdlcmUgb3ZlcndoZWxtaW5nLgAIAANyYXcBGFRoZSBwaXJhdGVzIHN1ZmZlcmVkIGRldmFzdGF0aW5nIGxvc3NlcywgYW5kIFBpcmF0ZSBDaXR5IHdhcyBldmVudHVhbGx5IGFiYW5kb25lZC4gVGhlIGNpdmlsaXphdGlvbiB0aGF0IGhhZCBvbmNlIGNvbnRyb2xsZWQgdGhlIEdyZWF0IFNlYSB3YXMgcmVkdWNlZCB0byBhIGhhbmRmdWwgb2Ygc3Vydml2b3JzLiBKYWRlbidzIGFtYml0aW9ucyBoYWQgYnJvdWdodCB0aGUgcGlyYXRlcyB0b2dldGhlciwgYnV0IGV2ZW4gYSBraW5nIGNvdWxkbid0IGd1YXJhbnRlZSB0aGVpciBzdXJ2aXZhbC4ACAADcmF3AOBJIHdhdGNoZWQgdGhlc2UgZXZlbnRzIGFzIGFub3RoZXIgcmVtaW5kZXIgb2Ygc29tZXRoaW5nIEkndmUgdW5kZXJzdG9vZCBmb3IgYSBsb25nIHRpbWUuIFBvd2VyIGlzbid0IG1lYXN1cmVkIGJ5IGhvdyBtdWNoIHRlcnJpdG9yeSB5b3UgY29udHJvbC4gSXQncyBtZWFzdXJlZCBieSB3aGF0IHJlbWFpbnMgd2hlbiBzb21lb25lIGZpbmFsbHkgZGVjaWRlcyB0byB0YWtlIGl0IGZyb20geW91LgAIAANyYXcAzlRoZSBHcmVhdCBTZWEgaGFkIGV2ZXJ5dGhpbmcgYSBjaXZpbGl6YXRpb24gY291bGQgbmVlZDogcmVzb3VyY2VzLCB0ZXJyaXRvcnksIHRyYWRlLCBhbmQgc3RyYXRlZ2ljIGltcG9ydGFuY2UuIFlldCBub25lIG9mIHRob3NlIHRoaW5ncyBjb3VsZCBwcm90ZWN0IGl0IGZyb20gYW4gZW5lbXkgd2lsbGluZyB0byBzYWNyaWZpY2UgZXZlcnl0aGluZyB0byB3aW4uAAgAA3JhdwD5VG9kYXksIHRoZSBHcmVhdCBTZWEgcmVtYWlucyBhIHJlbWluZGVyIG9mIHdoYXQgaGFwcGVucyB3aGVuIGFtYml0aW9uIGNvbGxpZGVzIHdpdGggb3ZlcndoZWxtaW5nIGZvcmNlLiBJdHMgd2F0ZXJzIHN0aWxsIHN0cmV0Y2ggYWNyb3NzIG1pbGxpb25zIG9mIGJsb2Nrcy4gSXRzIGlzbGFuZHMgc3RpbGwgc3RhbmQuIEJ1dCB0aGUgY2l2aWxpemF0aW9uIHRoYXQgb25jZSBjYWxsZWQgdGhlbSBob21lIGhhcyBiZWVuIHNjYXR0ZXJlZC4KAAgAA3JhdwAlVGhlIHNlYSBzdXJ2aXZlZC4gVGhlIGVtcGlyZSBkaWQgbm90LgABAAhyZXNvbHZlZAEKAAV0aXRsZQgAA3JhdwANVGhlIEdyZWF0IFNlYQAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAAQKAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAADAgAA3JhdwEWVGhlIG5vcnRoZXJuIEZhciBMYW5kcyBhcmUgYSByZW1pbmRlciB0aGF0IGRpc3RhbmNlIGFsb25lIGRvZXNuJ3QgbWFrZSBhIHBsYWNlIGluc2lnbmlmaWNhbnQuIExvY2F0ZWQgYXJvdW5kIFo6IDEyLDU2MSwzNDUsIHRoaXMgcmVnaW9uIHNpdHMgZGVlcCB3aXRoaW4gdGhlIEZhciBMYW5kcywgd2hlcmUgdGhlIHRlcnJhaW4gYmVjb21lcyBpbmNyZWFzaW5nbHkgZGlzdG9ydGVkIGFuZCBlc3RhYmxpc2hpbmcgYSBjaXZpbGlzYXRpb24gcmVxdWlyZXMgY29uc2lkZXJhYmxlIGVmZm9ydC4ACAADcmF3AOFJJ3ZlIHN0dWRpZWQgdGhlIHNldHRsZW1lbnRzIHNjYXR0ZXJlZCB0aHJvdWdob3V0IHRoaXMgcmVnaW9uLCBpbmNsdWRpbmcgQXNoc3dhZ2cncyBGYXIgTGFuZHMgYmFzZSBhbmQgdGhlIENpdHkgb2YgR29kcy4gQm90aCBkZW1vbnN0cmF0ZSBzb21ldGhpbmcgaW1wb3J0YW50IGFib3V0IHRoZSBwZW9wbGUgd2hvIHZlbnR1cmUgdGhpcyBmYXIgZnJvbSB0aGUgY2VudHJlIG9mIHRoZSB3b3JsZC4ACAADcmF3AGZUaGV5IGFyZW4ndCBzaW1wbHkgbG9va2luZyBmb3Igc29tZXdoZXJlIHRvIGxpdmUuCgpUaGV5J3JlIGxvb2tpbmcgZm9yIHNvbWV3aGVyZSB0byBsZWF2ZSB0aGVpciBtYXJrLgoACAADcmF3ALRBc2hzd2FnZyBlc3RhYmxpc2hlZCBhIGJhc2UgYXQgYXBwcm94aW1hdGVseSBYOiAtMzAsOTk5LCBZOiAyNTcsIFo6IDEyLDU1OCw1MzIuIEl0cyBsb2NhdGlvbiBwbGFjZXMgaXQgZGVlcCB3aXRoaW4gdGhlIG5vcnRoZXJuIGZyb250aWVyLCBmYXIgZnJvbSB0aGUgb3JkaW5hcnkgY2VudHJlcyBvZiBhY3Rpdml0eS4ACAADcmF3AKNUaGUgQ2l0eSBvZiBHb2RzIGxpZXMgbmVhcmJ5LCBhdCBhcHByb3hpbWF0ZWx5IFg6IDI5LDU1OSwgWTogMTA0LCBaOiAxMiw1NjEsMzQ1LgoKVGhlbiB0aGVyZSdzIEhvcmFjZSdzIGNpdmlsaXNhdGlvbiwgYW5vdGhlciBsb2NhdGlvbiBhc3NvY2lhdGVkIHdpdGggdGhpcyByZWdpb24uAAgAA3JhdwDpSSd2ZSBhbHdheXMgZm91bmQgdGhlc2Ugc2V0dGxlbWVudHMgaW50ZXJlc3RpbmcuIFRoZSBGYXIgTGFuZHMgYXJlbid0IGFuIGVhc3kgcGxhY2UgdG8gZXN0YWJsaXNoIHBlcm1hbmVudCBzdHJ1Y3R1cmVzLCBhbmQgdGhlIHJlc291cmNlcyByZXF1aXJlZCB0byBtYWludGFpbiBhIHByZXNlbmNlIGhlcmUgc2hvdWxkbid0IGJlIHVuZGVyZXN0aW1hdGVkLgoKWWV0IHBlb3BsZSBjb250aW51ZSB0byBidWlsZC4ACAADcmF3ARlUaGV5IGVzdGFibGlzaCBob21lcywgY29uc3RydWN0IGJhc2VzLCBhbmQgY3JlYXRlIGNvbW11bml0aWVzIGluIGEgbGFuZHNjYXBlIHRoYXQgc2VlbXMgZnVuZGFtZW50YWxseSBob3N0aWxlIHRvIG9yZGluYXJ5IHN1cnZpdmFsLiBQZXJoYXBzIHRoYXQncyB3aGF0IG1ha2VzIHRoZSBub3J0aGVybiBGYXIgTGFuZHMgc28gc2lnbmlmaWNhbnQuIFRoZXkncmUgZXZpZGVuY2UgdGhhdCBldmVuIGF0IHRoZSBlZGdlIG9mIHRoZSB3b3JsZCwgcGVvcGxlIHJlZnVzZSB0byBzdG9wIGJ1aWxkaW5nLgAIAANyYXcA+kJ1dCBJJ3ZlIGFsc28gbGVhcm5lZCB0aGF0IGRpc3RhbmNlIGNvbWVzIGF0IGEgY29zdC4gU2V0dGxlbWVudHMgdGhpcyByZW1vdGUgY2Fubm90IGFsd2F5cyByZWx5IG9uIG91dHNpZGUgYXNzaXN0YW5jZS4gQ29tbXVuaWNhdGlvbiwgdHJhbnNwb3J0YXRpb24sIGFuZCByZWluZm9yY2VtZW50IGJlY29tZSBpbmNyZWFzaW5nbHkgZGlmZmljdWx0IHdoZW4gZXZlcnl0aGluZyBpcyBzZXBhcmF0ZWQgYnkgZW5vcm1vdXMgZGlzdGFuY2VzLiAACAADcmF3AOJBIGNpdmlsaXNhdGlvbiBjYW4gYXBwZWFyIHBvd2VyZnVsIHdoaWxlIHJlbWFpbmluZyBkYW5nZXJvdXNseSBpc29sYXRlZC4gSSd2ZSBzZWVuIHdoYXQgaGFwcGVucyB3aGVuIHBlb3BsZSBjb25mdXNlIHJlbW90ZW5lc3Mgd2l0aCBzZWN1cml0eS4gVGhlIG5vcnRoZXJuIEZhciBMYW5kcyBtYXkgb2ZmZXIgcm9vbSB0byBleHBhbmQsIGJ1dCB0aGV5IGFsc28gZGVtYW5kIGluZGVwZW5kZW5jZS4gAAgAA3JhdwCTQW55b25lIHdobyBjaG9vc2VzIHRvIGVzdGFibGlzaCBhIGhvbWUgaGVyZSBtdXN0IGJlIHByZXBhcmVkIHRvIGRlZmVuZCBpdCB3aXRob3V0IGFzc3VtaW5nIGhlbHAgd2lsbCBhcnJpdmUuIEkgcmVzcGVjdCB0aG9zZSB3aG8gbWFrZSB0aGF0IGNob2ljZS4gAAgAA3JhdwDsQnVpbGRpbmcgc29tZXRoaW5nIGluIGFuIGluaG9zcGl0YWJsZSByZWdpb24gcmVxdWlyZXMgY29tbWl0bWVudCwgcGF0aWVuY2UsIGFuZCBhIHdpbGxpbmduZXNzIHRvIGFjY2VwdCByaXNrcyB0aGF0IG1vc3QgcGxheWVycyB3b3VsZCByYXRoZXIgYXZvaWQuIFN0aWxsLCBJIHdvdWxkbid0IGNhbGwgdGhlIG5vcnRoZXJuIEZhciBMYW5kcyBlbXB0eS4KClRoZWlyIHNldHRsZW1lbnRzIHByb3ZlIG90aGVyd2lzZS4ACAADcmF3AJZUaGUgZWRnZSBvZiB0aGUgd29ybGQgaXNuJ3Qgd2hlcmUgY2l2aWxpc2F0aW9uIGVuZHMuIEl0J3Mgd2hlcmUgdGhlIHBlb3BsZSB3aWxsaW5nIHRvIGJ1aWxkIHNvbWV0aGluZyBtdXN0IHByb3ZlIGhvdyBmYXIgdGhlaXIgYW1iaXRpb24gY2FuIHRha2UgdGhlbS4AAQAIcmVzb2x2ZWQBCgAFdGl0bGUIAANyYXcAD05vcnRoIEZhciBMYW5kcwAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAAUKAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAACQgAA3JhdwBcVGhlIHNvdXRoZXJuIEZhciBMYW5kcyBhcmUgYSByZW1pbmRlciB0aGF0IHRoZSB3b3JsZCBpcyBmYXIgbGFyZ2VyIHRoYW4gbW9zdCBwZW9wbGUgcmVhbGlzZS4ACAADcmF3APZCZXlvbmQgdGhlIGZhbWlsaWFyIHRlcnJpdG9yaWVzIGxpZXMgYSByZWdpb24gd2hlcmUgZGlzdGFuY2UgYmVjb21lcyBhIHNlcmlvdXMgb2JzdGFjbGUgYW5kIGV2ZXJ5IGpvdXJuZXkgZGVtYW5kcyBwcmVwYXJhdGlvbi4gUmVhY2hpbmcgdGhlc2UgY29vcmRpbmF0ZXMgaXNuJ3Qgc29tZXRoaW5nIHlvdSBkbyBjYXN1YWxseS4gSXQgdGFrZXMgdGltZSwgcmVzb3VyY2VzLCBhbmQgYSByZWFzb24gdG8gdHJhdmVsIHRoYXQgZmFyLiAACAADcmF3AQhJJ3ZlIHNlZW4gd2hhdCBwZW9wbGUgYXJlIHdpbGxpbmcgdG8gYnVpbGQgYXQgdGhlIGVkZ2VzIG9mIHRoaXMgd29ybGQuIFNvbWUgZXN0YWJsaXNoIGJhc2VzLiBPdGhlcnMgY3JlYXRlIGVudGlyZSBjaXZpbGlzYXRpb25zLCBob3BpbmcgdGhlaXIgbmFtZXMgd2lsbCBzdXJ2aXZlIGxvbmcgYWZ0ZXIgdGhleSd2ZSBtb3ZlZCBvbi4gVGhlIHNvdXRoZXJuIGZyb250aWVyIG9mZmVycyBvcHBvcnR1bml0aWVzLCBidXQgaXQgYWxzbyBicmluZ3MgaXNvbGF0aW9uLiAACAADcmF3AQpIZWxwIGNhbiBiZSBmYXIgYXdheSwgcmVzb3VyY2VzIGFyZW4ndCBhbHdheXMgY29udmVuaWVudCB0byBvYnRhaW4sIGFuZCBhIHNldHRsZW1lbnQncyBzdXJ2aXZhbCBkZXBlbmRzIGhlYXZpbHkgb24gdGhlIHBlb3BsZSBtYWludGFpbmluZyBpdC4gSSd2ZSBsZWFybmVkIG5vdCB0byB1bmRlcmVzdGltYXRlIHJlbW90ZSB0ZXJyaXRvcnkuIEEgcGxhY2UgZG9lc24ndCBuZWVkIGEgbWFzc2l2ZSBhcm15IG9yIGFuIGltcHJlc3NpdmUgZm9ydHJlc3MgdG8gbWF0dGVyLgAIAANyYXcAoFNvbWV0aW1lcywgaXRzIGltcG9ydGFuY2UgY29tZXMgZnJvbSBpdHMgbG9jYXRpb24gYWxvbmUuIEEgc2luZ2xlIG91dHBvc3QgY2FuIGJlY29tZSBhIHdheXBvaW50LCBhIGhpZGRlbiByZWZ1Z2UsIG9yIHRoZSBmb3VuZGF0aW9uIGZvciBzb21ldGhpbmcgbXVjaCBncmVhdGVyLiAACAADcmF3ANpCdXQgZXhwYW5zaW9uIGhhcyBpdHMgcmlza3MuCgpUaGUgZmFydGhlciBhIGZhY3Rpb24gc3ByZWFkcywgdGhlIG1vcmUgZ3JvdW5kIGl0IG11c3QgcHJvdGVjdC4gRXZlcnkgbmV3IHNldHRsZW1lbnQgY3JlYXRlcyBhbm90aGVyIHJlc3BvbnNpYmlsaXR5LCBhbm90aGVyIHBsYWNlIHRoYXQgY291bGQgYmUgZGlzY292ZXJlZCwgYW5kIGFub3RoZXIgcG90ZW50aWFsIHdlYWtuZXNzLgAIAANyYXcArFRoYXQncyB3aHkgSSBiZWxpZXZlIHRoZSBzb3V0aGVybiBGYXIgTGFuZHMgc2hvdWxkIGJlIGFwcHJvYWNoZWQgY2FyZWZ1bGx5LiBCdWlsZCB3aXRoIHB1cnBvc2UuIEtub3cgeW91ciBzdXJyb3VuZGluZ3MuIE5ldmVyIGFzc3VtZSB0aGF0IGRpc3RhbmNlIGFsb25lIHdpbGwga2VlcCB5b3Ugc2FmZS4ACAADcmF3AM5JJ3ZlIG1hZGUgbXkgb3duIGhvbWUgZmFyIGZyb20gdGhlIGNlbnRyZSBvZiB0aGUgd29ybGQsIHNvIEkgdW5kZXJzdGFuZCB3aHkgcGVvcGxlIGNob29zZSB0byB2ZW50dXJlIGludG8gdGhlc2UgcmVnaW9ucy4gVGhlcmUncyBhIGNlcnRhaW4gZnJlZWRvbSBpbiBidWlsZGluZyBzb21ld2hlcmUgdGhhdCBmZXcgb3RoZXJzIGFyZSB3aWxsaW5nIHRvIHJlYWNoLgAIAANyYXcAhlRoZSBmcm9udGllciBiZWxvbmdzIHRvIHRob3NlIHdpbGxpbmcgdG8gdHJhdmVsIGJleW9uZCB3aGF0IGlzIGZhbWlsaWFyLiBCdXQga2VlcGluZyBpdCBiZWxvbmdzIHRvIHRob3NlIHByZXBhcmVkIGZvciB3aGF0IGNvbWVzIG5leHQuAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AA9Tb3V0aCBGYXIgTGFuZHMACAAGYXV0aG9yAAdKYW1hdG9QAAAAAAMABHNsb3QAAAAGCgAEaXRlbQgAAmlkABZtaW5lY3JhZnQ6d3JpdHRlbl9ib29rAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAHm1pbmVjcmFmdDp3cml0dGVuX2Jvb2tfY29udGVudAkABXBhZ2VzCgAAAAsIAANyYXcAfEkndmUgbWFkZSBteSBob21lIGF0IHRoZSB3ZXN0ZXJuIGVkZ2Ugb2YgdGhlIEZhciBMYW5kcy4gQ29vcmRpbmF0ZXMgLTEyLDU2MCwzOTUsIDE1NCwgLTQsNDc5IG1hcmsgdGhlIHJlZ2lvbidzIHdlc3Rlcm4gc2lkZS4ACAADcmF3AOFJdCdzIGEgcGxhY2Ugd2hlcmUgdGhlIHRlcnJhaW4gYmVjb21lcyBpbmNyZWFzaW5nbHkgZGlzdG9ydGVkLCB3aGVyZSB0cmF2ZWxsaW5nIHJlcXVpcmVzIHByZXBhcmF0aW9uLCBhbmQgd2hlcmUgZGlzdGFuY2Ugc2VwYXJhdGVzIHlvdSBmcm9tIGFsbW9zdCBldmVyeXRoaW5nIGZhbWlsaWFyLiBNeSBsaWdodGhvdXNlIHN0YW5kcyBuZWFyYnksIGF0IC0xMiw1NTksMjg2LCAxNTcsIC00LDU3MC4ACAADcmF3AKhJIGRpZG4ndCBidWlsZCBpdCBzaW1wbHkgdG8gbWFyayBteSB0ZXJyaXRvcnkuIEkgYnVpbHQgaXQgYmVjYXVzZSBJIHdhbnRlZCBzb21ldGhpbmcgcGVybWFuZW50IGluIGEgcGxhY2Ugd2hlcmUgdGhlIHdvcmxkIGl0c2VsZiBzZWVtcyBkZXRlcm1pbmVkIHRvIHJlc2lzdCBwZXJtYW5lbmNlLiAACAADcmF3ANtUaGUgbGlnaHRob3VzZSBzdGFuZHMgYXMgYSBsYW5kbWFyayBmb3IgYW55b25lIHdobyBtYW5hZ2VzIHRvIHJlYWNoIHRoaXMgcmVnaW9uLiBCZXlvbmQgaXQgbGllcyB0aGUgaW1tZW5zZSBleHBhbnNlIG9mIHRoZSBGYXIgTGFuZHMsIHN0cmV0Y2hpbmcgYWNyb3NzIHRlcnJhaW4gdGhhdCBmZXcgcGxheWVycyB3b3VsZCB3aWxsaW5nbHkgZXhwbG9yZSB3aXRob3V0IGEgcmVhc29uLiAACAADcmF3AQ9JJ3ZlIHNwZW50IGVub3VnaCB0aW1lIGhlcmUgdG8gdW5kZXJzdGFuZCB0aGUgYWR2YW50YWdlcyBvZiBpc29sYXRpb24uIE91dCBoZXJlLCBpbmZvcm1hdGlvbiB0cmF2ZWxzIHNsb3dseS4gUmVpbmZvcmNlbWVudHMgYXJlbid0IGd1YXJhbnRlZWQgdG8gYXJyaXZlIGluIHRpbWUsIGFuZCBhbnlvbmUgYXR0ZW1wdGluZyB0byBlc3RhYmxpc2ggYSBwcmVzZW5jZSBtdXN0IGFjY291bnQgZm9yIHRoZSBkaXN0YW5jZSBzZXBhcmF0aW5nIHRoZW0gZnJvbSBjaXZpbGlzYXRpb24uAAgAA3JhdwDjVGhhdCBkaXN0YW5jZSBpcyBhIGRlZmVuY2UgaW4gaXRzZWxmLgoKQnV0IGlzb2xhdGlvbiBhbHNvIGNvbWVzIHdpdGggcmlza3MuIEEgcmVtb3RlIGJhc2UgY2FuIGJlY29tZSBhIHByaXNvbiBpZiB5b3UgbG9zZSBhY2Nlc3MgdG8gdGhlIHJlc291cmNlcyBvciBjb25uZWN0aW9ucyB5b3UgZGVwZW5kIG9uLiBJJ3ZlIG5ldmVyIG1pc3Rha2VuIHJlbW90ZW5lc3MgZm9yIGludnVsbmVyYWJpbGl0eS4ACAADcmF3APRUaGUgd2VzdGVybiBGYXIgTGFuZHMgaGF2ZSBnaXZlbiBtZSBhIHBsYWNlIHRvIG9ic2VydmUgdGhlIHNlcnZlciBmcm9tIGEgZGlzdGFuY2UsIGF3YXkgZnJvbSB0aGUgY29uc3RhbnQgbm9pc2Ugb2YgaXRzIGNvbmZsaWN0cy4gRnJvbSBoZXJlLCBJIGNhbiBzdHVkeSB0aGUgbW92ZW1lbnRzIG9mIGZhY3Rpb25zIGFuZCBjb25zaWRlciB0aGVpciBhY3Rpb25zIHdpdGhvdXQgaW1tZWRpYXRlbHkgYmVjb21pbmcgaW52b2x2ZWQuAAgAA3JhdwCkSSd2ZSBsZWFybmVkIHRoYXQgdGhlIHBsYXllcnMgd2hvIHN1cnZpdmUgdGhlIGxvbmdlc3QgYXJlbid0IG5lY2Vzc2FyaWx5IHRob3NlIHdobyBwb3NzZXNzIHRoZSBncmVhdGVzdCB3ZWFwb25zLiBUaGV5J3JlIHRoZSBvbmVzIHdobyB1bmRlcnN0YW5kIHRoZWlyIHN1cnJvdW5kaW5ncy4ACAADcmF3AOBFdmVyeSByZWdpb24gaGFzIGFkdmFudGFnZXMuIFRoZSBHcmVhdCBTZWEgb2ZmZXJzIHN0cmF0ZWdpYyB3YXRlcndheXMuIFRoZSBBbXBsaWZpZWQgcHJvdmlkZXMgZGlmZmljdWx0IHRlcnJhaW4uIFRoZSBVbmRlcndvcmxkIGhvbGRzIG15c3RlcmllcyB0aGF0IHJlbWFpbiBwb29ybHkgdW5kZXJzdG9vZC4KClRoZSB3ZXN0ZXJuIEZhciBMYW5kcyBvZmZlciBzb21ldGhpbmcgZGlmZmVyZW50LgAIAANyYXcA60Rpc3RhbmNlLiBQcml2YWN5LiBBbmQgdGhlIGZyZWVkb20gdG8gcHJlcGFyZSBiZWZvcmUgYW55b25lIHJlYWxpc2VzIHlvdSdyZSB0aGVyZS4KCk15IGxpZ2h0aG91c2UgcmVtYWlucyB3aGVyZSBJIGJ1aWx0IGl0LCBzdGFuZGluZyBhdCB0aGUgZWRnZSBvZiBhIHdvcmxkIHRoYXQgZmV3IHBlb3BsZSB0cnVseSB1bmRlcnN0YW5kLiBJIGRvbid0IG5lZWQgdG8gY29udHJvbCB0aGUgZW50aXJlIEZhciBMYW5kcy4ACAADcmF3AHhGb3Igbm93LCBJIGhhdmUgZXZlcnl0aGluZyBJIG5lZWQuCgpBbmQgYW55b25lIHdobyBjb21lcyBsb29raW5nIGZvciBtZSB3aWxsIGhhdmUgdG8gdHJhdmVsIGEgdmVyeSBsb25nIHdheSB0byBnZXQgaGVyZS4AAQAIcmVzb2x2ZWQBCgAFdGl0bGUIAANyYXcADldlc3QgRmFyIExhbmRzAAgABmF1dGhvcgAHSmFtYXRvUAAAAAADAARzbG90AAAABwoABGl0ZW0IAAJpZAAWbWluZWNyYWZ0OndyaXR0ZW5fYm9vawMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKAB5taW5lY3JhZnQ6d3JpdHRlbl9ib29rX2NvbnRlbnQJAAVwYWdlcwoAAAAPCAADcmF3AGBTa3libG9jayBDaXZpbGl6YXRpb24gd2FzIG9uZSBvZiB0aGUgc3RyYW5nZXN0IHNldHRsZW1lbnRzIGV2ZXIgZXN0YWJsaXNoZWQgb24gdGhlIFVuc3RhYmxlIFNNUC4ACAADcmF3AOdGb3VuZGVkIGJ5IFllYWhfSmFyb24sIHRoZSBjaXZpbGl6YXRpb24gZXhpc3RlZCBoaWdoIGFib3ZlIHRoZSBPdmVyd29ybGQsIGJleW9uZCB0aGUgbm9ybWFsIGJ1aWxkaW5nIGxpbWl0LiBJdCBoYWQgaXRzIG93biBjYXN0bGUsIGZhcm1zLCBzdG9yYWdlLCBhbmQgY2l0aXplbnMuIEphcm9uIGhhZCBtYWludGFpbmVkIGl0IGZvciBhcm91bmQgYSB5ZWFyIGJlZm9yZSBXZW1tYnUgZGlzY292ZXJlZCBpdC4ACAADcmF3AQpJIHdhdGNoZWQgdGhlIHN0b3J5IHVuZm9sZCwgYW5kIG9uZSB0aGluZyBiZWNhbWUgY2xlYXI6IFNreSBDaXYgd2FzIG5ldmVyIGFzIHNlY3VyZSBhcyBpdHMgcGVvcGxlIGJlbGlldmVkLiBXZW1tYnUgZGlzY292ZXJlZCB0aGUgY2l2aWxpemF0aW9uIGFmdGVyIHNwb3R0aW5nIGludmlzaWJsZSBwbGF5ZXJzIGZseWluZyBpbnRvIHRoZSBza3kuIEhlIGZvbGxvd2VkIHRoZW0gYW5kIGVuY291bnRlcmVkIFBhbmdpLCB3aG8gYnJvdWdodCBoaW0gYmVmb3JlIEphcm9uLgAIAANyYXcA1Uphcm9uIGdhdmUgaGltIGEgY2hvaWNlOiBiZWNvbWUgYSBjaXRpemVuIG9yIGRpZS4KCldlbW1idSBhdHRlbXB0ZWQgdG8gZXNjYXBlLCBidXQgU3RyYWlnaHQsIG9uZSBvZiB0aGUgY2l2aWxpemF0aW9uJ3Mgc3Ryb25nZXN0IGZpZ2h0ZXJzLCBjYXVnaHQgaGltLiBIZSB3YXMgZm9yY2VkIHRvIGNvbXBsZXRlIHRhc2tzIGFuZCByZW1haW4gdW5kZXIgc3VydmVpbGxhbmNlLgAIAANyYXcAfUhvd2V2ZXIsIFdlbW1idSB3YXNuJ3QgaW50ZXJlc3RlZCBpbiBiZWluZyBjb250cm9sbGVkLgoKV29ya2luZyBhbG9uZ3NpZGUgV2F0bzE4NzYsIGhlIGJlZ2FuIGludmVzdGlnYXRpbmcgdGhlIGNpdmlsaXphdGlvbi4gAAgAA3JhdwDMVGhleSBkaXNjb3ZlcmVkIGV2aWRlbmNlIHRoYXQgSmFyb24gcG9zc2Vzc2VkIGl0ZW1zIHRoYXQgc2hvdWxkbid0IGhhdmUgYmVlbiBvYnRhaW5hYmxlIGluIGFuIG9yZGluYXJ5IFNreWJsb2NrIHdvcmxkLCBpbmNsdWRpbmcgZW5kZXIgY2hlc3RzIGFuZCBzaHVsa2VyIGJveGVzLiAKClRoYXQgZGlzY292ZXJ5IHJhaXNlZCBhIHNlcmlvdXMgcXVlc3Rpb24uAAgAA3JhdwB7SWYgU2t5IENpdiB3YXMgYnVpbHQgYXJvdW5kIHRoZSBsaW1pdGF0aW9ucyBvZiBTa3libG9jaywgaG93IGhhZCBpdHMgbGVhZGVyIGFjcXVpcmVkIGl0ZW1zIHRoYXQgYnlwYXNzZWQgdGhvc2UgbGltaXRhdGlvbnM/AAgAA3JhdwEVTWVhbndoaWxlLCB0aGUgSW52aXNpYmxlIE1hZmlhIHdhcyBleHBhbmRpbmcgaXRzIGluZmx1ZW5jZSBhY3Jvc3MgdGhlIHNlcnZlci4gV2VtbWJ1IGFuZCBTa3kgQ2l2J3MgbWVtYmVycyB2ZW50dXJlZCBkb3duIGludG8gdGhlIE92ZXJ3b3JsZCwgaW52ZXN0aWdhdGluZyB0aGUgZGVzdHJveWVkIEVuZCBDaXZpbGl6YXRpb24gYW5kIHRyYXZlbGxpbmcgdG8gQ2FwaXRhbCBDaXR5LiBCb3RoIGV4cGVkaXRpb25zIGJyb3VnaHQgdGhlbSBpbnRvIGNvbmZsaWN0IHdpdGggdGhlIE1hZmlhLgAIAANyYXcA/FRoZSBkYW5nZXIgd2FzIGdyb3dpbmcsIGFuZCBKYXJvbiBrbmV3IGl0LiBCZWZvcmUgdGhlIGZpbmFsIG1lZXRpbmcsIGhlIGdhdmUgV2VtbWJ1IGEgbWFjZSwgdHJ1c3RpbmcgaGltIHRvIGhlbHAgZGVmZW5kIHRoZSBjaXZpbGl6YXRpb24uIEhlIGFsc28gd2FybmVkIFdlbW1idSB0aGF0IHNvbWVvbmUgYW1vbmcgdGhlbSBjb3VsZG4ndCBiZSB0cnVzdGVkLiAKQnV0IFdlbW1idSBoYWQgaGlzIG93biBzdXNwaWNpb25zIGFib3V0IEphcm9uLgAIAANyYXcAvUF0IHRoZSBtZWV0aW5nLCBoZSBleHBvc2VkIHRoZSBjb250cmFiYW5kIHRoYXQgYWxsb3dlZCBTa3kgQ2l2IHRvIG9wZXJhdGUgYmV5b25kIG5vcm1hbCBTa3libG9jayByZXN0cmljdGlvbnMuIEhlIGJlbGlldmVkIEphcm9uIHdhcyB1c2luZyBoaXMgc2VjcmV0cyB0byBtYWludGFpbiBjb250cm9sIG92ZXIgdGhlIGNpdGl6ZW5zLgAIAANyYXcAWlRoZW4gdGhlIHJlYWwgYmV0cmF5YWwgYmVjYW1lIGNsZWFyLgoKU3RyYWlnaHQgaGFkIGJlZW4gd29ya2luZyB3aXRoIHRoZSBJbnZpc2libGUgTWFmaWEuCgAIAANyYXcBDUhlIGhlbHBlZCB0aGUgTWFmaWEgZ2FpbiBhY2Nlc3MgdG8gU2t5IENpdiwgYWxsb3dpbmcgdGhlbSB0byBsYXVuY2ggdGhlaXIgdGFrZW92ZXIuIFRoZSBjaXZpbGl6YXRpb24gdGhhdCBoYWQgc3BlbnQgYSB5ZWFyIGJ1aWxkaW5nIGl0c2VsZiBhYm92ZSB0aGUgd29ybGQgd2FzIGxlZnQgdnVsbmVyYWJsZSB0byB0aGUgdmVyeSBwZW9wbGUgaXQgaGFkIGZhaWxlZCB0byBkZXRlY3QuClNreSBDaXYgZXZlbnR1YWxseSBmZWxsIHVuZGVyIHRoZSBNYWZpYSdzIGNvbnRyb2wuAAgAA3JhdwCxSmFyb24gbG9zdCBoaXMgY2l2aWxpemF0aW9uLCBhbmQgV2VtbWJ1IGxlZnQgd2l0aCBzb21ldGhpbmcgZmFyIG1vcmUgaW1wb3J0YW50IHRoYW4gYSBzZXR0bGVtZW50OiB0aGUgbWFjZSB0aGF0IHdvdWxkIGJlY29tZSBHYW1iaXQsIG9uZSBvZiB0aGUgZGVmaW5pbmcgd2VhcG9ucyBvZiBoaXMgam91cm5leS4gAAgAA3JhdwC2SSd2ZSBzdHVkaWVkIG1hbnkgY2l2aWxpemF0aW9ucyBvbiB0aGlzIHNlcnZlciwgYnV0IFNreSBDaXYgc3RhbmRzIG91dCBmb3Igb25lIHJlYXNvbi4gSXRzIGhlaWdodCBnYXZlIGl0IHRoZSBhcHBlYXJhbmNlIG9mIHN1cGVyaW9yaXR5LCBidXQgaGVpZ2h0IGNvdWxkbid0IHByb3RlY3QgaXQgZnJvbSBiZXRyYXlhbC4ACAADcmF3ANtKYXJvbiBidWlsdCBhIGNpdmlsaXphdGlvbiBhYm92ZSBldmVyeW9uZSBlbHNlLiBZZXQgaGUgZmFpbGVkIHRvIHJlY29nbmlzZSB0aGUgdGhyZWF0IHN0YW5kaW5nIGJlc2lkZSBoaW0uCgpBIGtpbmdkb20gY2FuIHJpc2UgYmV5b25kIHRoZSByZWFjaCBvZiBvcmRpbmFyeSBwZW9wbGUsIGJ1dCBpdCBjYW4gc3RpbGwgZmFsbCBiZWNhdXNlIG9mIG9uZSBwZXJzb24gaXQgdHJ1c3RlZC4AAQAIcmVzb2x2ZWQBCgAFdGl0bGUIAANyYXcAB1NreSBDaXYACAAGYXV0aG9yAAdKYW1hdG9QAAAAAAMABHNsb3QAAAAICgAEaXRlbQgAAmlkABZtaW5lY3JhZnQ6d3JpdHRlbl9ib29rAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAHm1pbmVjcmFmdDp3cml0dGVuX2Jvb2tfY29udGVudAkABXBhZ2VzCgAAAA4IAANyYXcAiUkndmUgd2F0Y2hlZCBUaGUgTGF3IHJpc2UgZnJvbSBhbiBvcmdhbmlzYXRpb24gY2xhaW1pbmcgdG8gcHJvdGVjdCB0aGUgc2VydmVyIGludG8gYSBmb3JjZSBjYXBhYmxlIG9mIHRocmVhdGVuaW5nIGV2ZXJ5b25lIGxpdmluZyBvbiBpdC4gAAgAA3JhdwDtRm91bmRlZCBieSBMZXR0dWNlSywgVGhlIExhdyB3YXMgYnVpbHQgYXJvdW5kIGEgc2ltcGxlIHByb21pc2U6IHNlcnZlIGp1c3RpY2UsIHB1bmlzaCBldmlsLCBhbmQgcHJvdGVjdCB0aGUgaW5ub2NlbnQuIEl0cyBzb2xkaWVycyBiZWxpZXZlZCB0aGV5IHdlcmUgZmlnaHRpbmcgZm9yIHNvbWV0aGluZyBncmVhdGVyIHRoYW4gdGhlbXNlbHZlcy4gQXQgZmlyc3QsIHRoYXQgcHJvbWlzZSBtZWFudCBzb21ldGhpbmcuAAgAA3JhdwEVQnV0IHBvd2VyIGhhcyBhIHdheSBvZiBjaGFuZ2luZyBwZW9wbGUuCkFmdGVyIGRldmFzdGF0aW5nIGNvbmZsaWN0cyB3aXRoIFdlbW1idSBhbmQgRmxhbWVGcmFncywgVGhlIExhdyBiZWdhbiBsb3Npbmcgc2lnaHQgb2YgaXRzIG9yaWdpbmFsIHB1cnBvc2UuIExldHR1Y2VLIGJlY2FtZSBpbmNyZWFzaW5nbHkgZGV0ZXJtaW5lZCB0byBpbXBvc2UgaGlzIG93biB2ZXJzaW9uIG9mIGp1c3RpY2UgdXBvbiB0aGUgc2VydmVyLCByZWdhcmRsZXNzIG9mIHdobyBzdG9vZCBpbiBoaXMgd2F5LgAIAANyYXcAhFRoZSBvcmdhbmlzYXRpb24gdGhhdCBjbGFpbWVkIHRvIHByb3RlY3QgZXZlcnlvbmUgd2FzIGJlY29taW5nIGFuIG9yZ2FuaXNhdGlvbiBldmVyeW9uZSBoYWQgdG8gZmVhci4gSSB1bmRlcnN0b29kIHRoZSBkYW5nZXIgZWFybHkuIAAIAANyYXcA4FRoZSBMYXcgcG9zc2Vzc2VkIHNvbGRpZXJzLCBjb21tYW5kZXJzLCByZXNvdXJjZXMsIGFuZCB0aGUgaW5mbHVlbmNlIHRvIGludGVydmVuZSBpbiBjb25mbGljdHMgYWNyb3NzIHRoZSBzZXJ2ZXIuIEl0cyBlbGl0ZSBmb3JjZXMgbWFkZSBpdCBkYW5nZXJvdXMgaW4gZGlyZWN0IGNvbWJhdCwgYnV0IGl0cyBncmVhdGVzdCBzdHJlbmd0aCB3YXMgdGhlIGxveWFsdHkgb2YgaXRzIG1lbWJlcnMuAAgAA3JhdwDhTW9zdCBvZiB0aGVtIGdlbnVpbmVseSBiZWxpZXZlZCB0aGV5IHdlcmUgZG9pbmcgdGhlIHJpZ2h0IHRoaW5nLiBUaGF0IHdhcyB3aGF0IG1hZGUgdGhlIHNpdHVhdGlvbiBzbyBkYW5nZXJvdXMuIFdoZW4gcGVvcGxlIGJlbGlldmUgdGhlaXIgYWN0aW9ucyBhcmUganVzdGlmaWVkLCB0aGV5IGNhbiBjb252aW5jZSB0aGVtc2VsdmVzIHRoYXQgYWxtb3N0IGFueXRoaW5nIGlzIGFjY2VwdGFibGUuAAgAA3JhdwDmTGV0dHVjZUsncyBjb25mbGljdCB3aXRoIFdlbW1idSBkZW1vbnN0cmF0ZWQgdGhpcyBwZXJmZWN0bHkuIEJvdGggYmVsaWV2ZWQgdGhleSB3ZXJlIGZpZ2h0aW5nIGZvciB0aGVpciBvd24gcmVhc29ucywgYnV0IG5laXRoZXIgY291bGQgaWdub3JlIHRoZSBkZXN0cnVjdGlvbiB0aGVpciBjb25mbGljdCBsZWZ0IGJlaGluZC4KCkV2ZW50dWFsbHksIFRoZSBMYXcncyBncmlwIGJlZ2FuIHRvIHdlYWtlbi4ACAADcmF3AM1XZW1tYnUgYW5kIEZsYW1lRnJhZ3MgYXR0YWNrZWQgaXRzIGhlYWRxdWFydGVycyB3aGlsZSBhdHRlbXB0aW5nIHRvIGZyZWUgdGhlaXIgYWxsaWVzLiBUaGUgY29uZmxpY3QgZXNjYWxhdGVkIGludG8gYSBtdWNoIGxhcmdlciBzdHJ1Z2dsZSBpbnZvbHZpbmcgUGFycm90IGFuZCB0aGUgZm9yY2VzIGRldGVybWluZWQgdG8gYnJpbmcgTGV0dHVjZUsgZG93bi4gAAgAA3JhdwB8VGhlIGZpbmFsIGNvbmZyb250YXRpb24gZGV2YXN0YXRlZCBUaGUgTGF3J3MgZm9yY2VzLiBMZXR0dWNlSyBhdHRlbXB0ZWQgdG8gZXNjYXBlLCBidXQgZXZlbnR1YWxseSByZXR1cm5lZCBhbmQgc3VycmVuZGVyZWQuIAAIAANyYXcAgVBhcnJvdCBjaG9zZSB0byBzcGFyZSBoaW0sIGxlYXZpbmcgTGV0dHVjZUsgaW1wcmlzb25lZCByYXRoZXIgdGhhbiBleGVjdXRpbmcgaGltLiBZZXQgdGhlIGZhbGwgb2Ygb25lIGxlYWRlciBkaWRuJ3QgZW5kIFRoZSBMYXcuIAAIAANyYXcBCVRoZSBvcmdhbmlzYXRpb24gd2VudCB0aHJvdWdoIGZ1cnRoZXIgY2hhbmdlcyBpbiBsZWFkZXJzaGlwLCBpbmNsdWRpbmcgYSBwZXJpb2QgdW5kZXIgQ2lyY3VzTWF4aW11c18uIExhdGVyLCBTYXJnZUxBVyBhbmQgb3RoZXIgZm9ybWVyIG1lbWJlcnMgYXR0ZW1wdGVkIHRvIHJlY2xhaW0gY29udHJvbCwgbGVhZGluZyB0byBmdXJ0aGVyIGNvbmZsaWN0cyBhbmQgdGhlIGRlc3RydWN0aW9uIG9mIHN1YnNlcXVlbnQgdmVyc2lvbnMgb2YgdGhlIG9yZ2FuaXNhdGlvbi4ACAADcmF3ALdUaGUgTGF3J3MgaGlzdG9yeSBwcm92ZXMgc29tZXRoaW5nIEkndmUgc2VlbiByZXBlYXRlZGx5IGFjcm9zcyB0aGlzIHNlcnZlci4KCkFuIG9yZ2FuaXNhdGlvbiBjYW4gYmUgZm91bmRlZCBvbiBqdXN0aWNlIGFuZCBzdGlsbCBiZWNvbWUgY29ycnVwdGVkIGJ5IHRoZSBwZW9wbGUgZW50cnVzdGVkIHRvIHVwaG9sZCBpdC4ACAADcmF3ANlJJ3ZlIG5ldmVyIGJlbGlldmVkIHRoYXQgd2VhcmluZyBhIHVuaWZvcm0gbWFrZXMgc29tZW9uZSByaWdodGVvdXMsIG5vciB0aGF0IGRlY2xhcmluZyBhbiBlbmVteSBldmlsIGF1dG9tYXRpY2FsbHkgbWFrZXMgdGhlaXIgb3duIGFjdGlvbnMganVzdGlmaWVkLiBKdXN0aWNlIG1lYW5zIG5vdGhpbmcgaWYgaXQgb25seSBhcHBsaWVzIHRvIHRoZSBwZW9wbGUgeW91IGRpc2xpa2UuAAgAA3JhdwBMQW5kIG9yZGVyIG1lYW5zIG5vdGhpbmcgaWYgbWFpbnRhaW5pbmcgaXQgcmVxdWlyZXMgZXZlcnlvbmUgdG8gbGl2ZSBpbiBmZWFyLgABAAhyZXNvbHZlZAEKAAV0aXRsZQgAA3JhdwADTEFXAAgABmF1dGhvcgAHSmFtYXRvUAAAAAADAARzbG90AAAACQoABGl0ZW0IAAJpZAAWbWluZWNyYWZ0OndyaXR0ZW5fYm9vawMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKAB5taW5lY3JhZnQ6d3JpdHRlbl9ib29rX2NvbnRlbnQJAAVwYWdlcwoAAAAQCAADcmF3AC5JIGRpZG4ndCBpbmhlcml0IE5VTEwuCgpJIHRvb2sgY29udHJvbCBvZiBpdC4gAAgAA3JhdwCJQmVmb3JlIEkgYmVjYW1lIGl0cyBsZWFkZXIsIE5VTEwgYWxyZWFkeSBleGlzdGVkIGFzIGFuIG9yZ2FuaXNhdGlvbiBvZiBtYWNoaW5lLWxpa2UgcGxheWVycyBvcGVyYXRpbmcgaW4gdGhlIHNoYWRvd3Mgb2YgdGhlIFVuc3RhYmxlIFNNUC4ACAADcmF3AN1JdHMgc29sZGllcnMgZm9sbG93ZWQgb3JkZXJzLCBpdHMgaHVudGVycyBvcGVyYXRlZCBpbiBzZWNyZWN5LCBhbmQgaXRzIGluZmx1ZW5jZSBzdHJldGNoZWQgZmFyIGJleW9uZCB3aGF0IG1vc3QgcGxheWVycyB1bmRlcnN0b29kLiBXaGVuIEkgdG9vayBjb21tYW5kLCBJIHR1cm5lZCBpdCBpbnRvIHNvbWV0aGluZyBmYXIgbW9yZSBkYW5nZXJvdXMuIE5VTEwgYmVjYW1lIG15IGhhbmRzLgAIAANyYXcAu0kgdXNlZCBpdHMgaHVudGVycyB0byB0cmFjayB0YXJnZXRzLCBlbGltaW5hdGUgdGhyZWF0cywgYW5kIHNlbmQgdW53YW50ZWQgcGxheWVycyBkb3duIHRoZSBSb2FkIG9mIE5VTEwuIE9yZGluYXJ5IHNxdWFkcyBwYXRyb2xsZWQgdGhlIEZhciBMYW5kcywgd2hpbGUgZWxpdGUgdW5pdHMgb3BlcmF0ZWQgYXJvdW5kIFNwYXduLiAACAADcmF3AL5UaGVpciBpZGVudGl0aWVzIHdlcmUgY29uY2VhbGVkLCB0aGVpciBtb3ZlbWVudHMgY29vcmRpbmF0ZWQsIGFuZCB0aGVpciBsb3lhbHR5IGVuZm9yY2VkIHRocm91Z2ggYSBzeXN0ZW0gZmV3IG91dHNpZGVycyB1bmRlcnN0b29kLiBJIGRpZG4ndCBuZWVkIHRvIGJlIGV2ZXJ5d2hlcmUuCgpJIG9ubHkgbmVlZGVkIE5VTEwgdG8gYmUuAAgAA3JhdwEESXRzIHNvbGRpZXJzIGFsbG93ZWQgbWUgdG8gaW5mbHVlbmNlIGV2ZW50cyB3aXRob3V0IGV4cG9zaW5nIG15c2VsZiBkaXJlY3RseS4gV2hpbGUgb3RoZXIgZmFjdGlvbnMgcmVsaWVkIG9uIGFybWllcyBtYXJjaGluZyBvcGVubHkgYWNyb3NzIHRoZSBzZXJ2ZXIsIE5VTEwgY291bGQgYWN0IHF1aWV0bHksIGFwcGVhcmluZyB3aGVuIG5lY2Vzc2FyeSBhbmQgZGlzYXBwZWFyaW5nIGJlZm9yZSBhbnlvbmUgdW5kZXJzdG9vZCB3aGF0IGhhZCBoYXBwZW5lZC4ACAADcmF3AIZCdXQgYW4gb3JnYW5pc2F0aW9uIGxpa2UgTlVMTCByZXF1aXJlcyBtb3JlIHRoYW4gc29sZGllcnMuIEl0IHJlcXVpcmVzIGNvbnRyb2wuIAoKClRoZSBlbmNoYW50ZWQgdG90ZW0gYmVjYW1lIGNlbnRyYWwgdG8gdGhhdCBjb250cm9sLgAIAANyYXcArVRocm91Z2ggaXQsIE5VTEwncyBtZW1iZXJzIGNvdWxkIGJlIGNvbm5lY3RlZCB0byBzdGFzaXMgY2hhbWJlcnMsIGFsbG93aW5nIHRoZW0gdG8gZXNjYXBlIGRhbmdlcm91cyBzaXR1YXRpb25zIHRocm91Z2ggYSB0ZWxlcG9ydGF0aW9uIG1lY2hhbmlzbSB3aGVuIHRoZWlyIHRvdGVtcyBhY3RpdmF0ZWQuAAgAA3JhdwBpSXQgd2FzIGFuIGFkdmFudGFnZSB0aGF0IG1hZGUgY29udmVudGlvbmFsIG1ldGhvZHMgb2YgY2FwdHVyaW5nIG9yIGtpbGxpbmcgbXkgaHVudGVycyBmYXIgbGVzcyByZWxpYWJsZS4gAAgAA3JhdwC8VGhlbiBTcG9rZSBlbnRlcmVkIHRoZSBwaWN0dXJlLgoKSGUgd2FzIG9uY2UgbXkgY2xvc2VzdCBmcmllbmQuIEkgdGF1Z2h0IGhpbSB0aGluZ3MgdGhhdCBtb3N0IHBsYXllcnMgd291bGQgbmV2ZXIgdW5kZXJzdGFuZCwgYW5kIEkgdHJ1c3RlZCBoaW0gd2l0aCBrbm93bGVkZ2UgdGhhdCBjb3VsZCBjaGFuZ2UgdGhlIHNlcnZlci4ACAADcmF3AOlFdmVudHVhbGx5LCBoZSB0dXJuZWQgYWdhaW5zdCBtZS4KClNwb2tlIGZvdW5kIGEgd2F5IHRvIHRha2UgY29udHJvbCBvZiBOVUxMLCB1c2luZyB0aGUgZW5jaGFudGVkIHRvdGVtIHRvIHNlaXplIHRoZSBvcmdhbmlzYXRpb24gZm9yIGhpbXNlbGYuIFRoZSB2ZXJ5IHN5c3RlbSB0aGF0IGhhZCBoZWxwZWQgbWUgbWFpbnRhaW4gbXkgcG93ZXIgYmVjYW1lIHRoZSBpbnN0cnVtZW50IG9mIG15IGRvd25mYWxsLgAIAANyYXcA6E15IG93biBoYW5kcyB3ZXJlIG5vIGxvbmdlciBtaW5lLiBVbmRlciBTcG9rZSwgTlVMTCBjb250aW51ZWQgb3BlcmF0aW5nIGFzIHRoZSBOVUxMIEh1bnRlcnMsIGJ1dCBpdHMgcHVycG9zZSBjaGFuZ2VkLiBUaGUgb3JnYW5pc2F0aW9uIHRoYXQgaGFkIG9uY2Ugc2VydmVkIG15IHBsYW5zIHdhcyBub3cgYmVpbmcgdXNlZCB0byBhZHZhbmNlIGhpcyBhbWJpdGlvbnMuIEFuZCBJIHdhcyBsZWZ0IGJlaGluZC4ACAADcmF3AINJbXByaXNvbmVkIGJ5IHRoZSBvcmdhbmlzYXRpb24gSSBoYWQgb25jZSBjb21tYW5kZWQsIEkgaGFkIHRvIHdhdGNoIHNvbWVvbmUgZWxzZSBkaXJlY3QgdGhlIGZvcmNlcyBJIGhhZCBzcGVudCBzbyBsb25nIGNvbnRyb2xsaW5nLgAIAANyYXcAAAAIAANyYXcA0Ukga25vdyB3aGF0IE5VTEwgaXMgY2FwYWJsZSBvZiBiZWNhdXNlIEkgaGVscGVkIHNoYXBlIGl0LgoKSSBrbm93IGl0cyBtZXRob2RzLCBpdHMgd2Vha25lc3NlcywgYW5kIHRoZSBwZW9wbGUgd2hvIGNhcnJ5IG91dCBpdHMgb3JkZXJzLiBTcG9rZSBtYXkgY29tbWFuZCBpdCBub3cuCgpCdXQgaGUgc2hvdWxkIG5ldmVyIGZvcmdldCB3aG8gdGF1Z2h0IGhpbSBob3cuAAgAA3JhdwB4TlVMTCB3YXMgbXkgd2VhcG9uLiBNeSBpbmZsdWVuY2UuIE15IGhhbmRzLgoKQW5kIGV2ZW4gaWYgSSBubyBsb25nZXIgY29udHJvbCB0aGVtLCBJIHVuZGVyc3RhbmQgdGhlbSBiZXR0ZXIgdGhhbiBhbnlvbmUuAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AAtOVUxMIFtNSU5FXQAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAAoKAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAACAgAA3JhdwDPQi5BLlQuIChCb3VudHkgQXNzYXNzaW4gVGVhbSkgd2FzIGFuIG9yZ2FuaXNhdGlvbiBvbiB0aGUgVW5zdGFibGUgU01QIGxlZCBieSBMZW93MG9rLiBJdHMgbWlzc2lvbiB3YXMgdG8gaW52ZXN0aWdhdGUgZGFuZ2Vyb3VzIHBsYXllcnMsIGh1bnQgdGFyZ2V0cywgYW5kIGdhdGhlciBpbnRlbGxpZ2VuY2UgdGhyb3VnaCBhbiBleHRlbnNpdmUgc3B5IG5ldHdvcmsuAAgAA3JhdwDtSGlzdG9yeQotIEZvcm1hdGlvbjogTGVvIGVzdGFibGlzaGVkIEJBVCB0byBpbnZlc3RpZ2F0ZSBjcmltaW5hbHMgYW5kIGVsaW1pbmF0ZSBkYW5nZXJvdXMgdGFyZ2V0cy4KUGFycm90J3MgaW52b2x2ZW1lbnQ6IFBhcnJvdCBqb2luZWQgYWZ0ZXIgYmVpbmcgdGFyZ2V0ZWQgYnkgSXR6UmVhbE1lLiBCQVQgaGVscGVkIHByb3RlY3QgaGltIHdoaWxlIGludmVzdGlnYXRpbmcgdGhlIG15c3RlcmlvdXMgRGlyZWN0b3IuAAgAA3JhdwD6VGhlIERpcmVjdG9yOiBCQVQgYmVjYW1lIGRlZXBseSBpbnZvbHZlZCBpbiB1bmNvdmVyaW5nIHRoZSBEaXJlY3RvcidzIGlkZW50aXR5LCBzdWZmZXJpbmcgYmV0cmF5YWxzLCBhdHRhY2tzLCBhbmQgdGhlIGRlc3RydWN0aW9uIG9mIGl0cyBoZWFkcXVhcnRlcnMuClRydU9yaWdpbmFsOiBBIGhhY2tlciBkZXN0cm95ZWQgQkFUJ3MgYmFzZSwgZm9yY2luZyB0aGUgdGVhbSB0byByZWxvY2F0ZSBhbmQgZXZlbnR1YWxseSBkZWZlYXQgaGltLgAIAANyYXcAd1Nwb2tlIGFuZCBNYXBpY2M6IExhdGVyLCB0aGV5IGpvaW5lZCBCQVQgYW5kIGJlY2FtZSBpbnZvbHZlZCBpbiBpdHMgaW50ZXJuYWwgY29uZmxpY3RzIGFuZCBvcGVyYXRpb25zIGFnYWluc3QgVGhlIExhdy4gAAgAA3JhdwDgQ29sbGFwc2U6IENvbmZsaWN0cyBiZXR3ZWVuIExlbywgSnVtcGVyV2hvLCBhbmQgU3Bva2UgZnJhY3R1cmVkIHRoZSBvcmdhbmlzYXRpb24uIExlbyBldmVudHVhbGx5IGpvaW5lZCBUaGUgTGF3LCB3aGlsZSBKdW1wZXIgYW5kIGhlciBzcGllcyBzZXBhcmF0ZWQgZnJvbSBCQVQuIFRoZSByZW1haW5pbmcgc3B5IG5ldHdvcmsgd2FzIGV2ZW50dWFsbHkgaHVudGVkIGJ5IE5VTEwgSHVudGVycy4ACAADcmF3AJpTdHJ1Y3R1cmUKLSBMZWFkZXI6IExlb3cwb2sKSW50ZWxsaWdlbmNlOiBKdW1wZXJXaG8ncyBzcHkgbmV0d29yawpDb21iYXQgYW5kIG9wZXJhdGlvbnM6IEJBVCBtZW1iZXJzIGhhbmRsZWQgZGlyZWN0IGNvbmZyb250YXRpb25zIGFuZCB0YXJnZXQgZWxpbWluYXRpb24uAAgAA3JhdwDBSGVhZHF1YXJ0ZXJzOiBCQVQgb3BlcmF0ZWQgZnJvbSBhIHNwZWNpYWxpc2VkIGJhc2UgZXF1aXBwZWQgd2l0aCBhbGFybXMsIHByaXZhdGUgcm9vbXMsIGNvbW11bmljYXRpb25zIHN5c3RlbXMsIGFuZCBlbWVyZ2VuY3kgbWVjaGFuaXNtcy4gSXRzIG9yaWdpbmFsIGhlYWRxdWFydGVycyB3YXMgZGVzdHJveWVkIGJ5IFRydU9yaWdpbmFsLgAIAANyYXcA8UJBVCB3YXNuJ3QgZGVzdHJveWVkIGJ5IGEgc2luZ2xlIGVuZW15LiBJdHMgZG93bmZhbGwgY2FtZSBmcm9tIGludGVybmFsIGRpc3RydXN0LCBjb25mbGljdGluZyBsb3lhbHRpZXMsIGxlYWRlcnNoaXAgc3RydWdnbGVzLCBhbmQgb3V0c2lkZSBtYW5pcHVsYXRpb24uIEl0cyBjb25mbGljdCB3aXRoIFNwb2tlIGFuZCBUaGUgTGF3IHVsdGltYXRlbHkgZnJhY3R1cmVkIHRoZSBvcmdhbmlzYXRpb24gYmV5b25kIHJlcGFpci4AAQAIcmVzb2x2ZWQBCgAFdGl0bGUIAANyYXcAA0JBVAAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAAsKAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAADggAA3JhdwAfCgoKCgogIAogIFRoZSBTdG9yeSBvZiBXaWZpZXMKCgAIAANyYXcAxVdpZmllcyB3YXMgb25jZSBjb25zaWRlcmVkIG9uZSBvZiBQYXJyb3QncyBjbG9zZXN0IGZyaWVuZHMuIEhvd2V2ZXIsIGFmdGVyIGZha2luZyBoaXMgb3duIGRlYXRoIGR1cmluZyB0aGUgSW52aXNpYmxlIE1hZmlhIGNvbmZsaWN0LCBoZSBzZWNyZXRseSBiZWdhbiBvcGVyYXRpbmcgdW5kZXIgYSBuZXcgaWRlbnRpdHk6IFRoZSBEaXJlY3Rvci4KAAgAA3JhdwDLUmF0aGVyIHRoYW4gY29uZnJvbnRpbmcgUGFycm90IGRpcmVjdGx5LCBXaWZpZXMgbWFuaXB1bGF0ZWQgZXZlbnRzIGZyb20gdGhlIHNoYWRvd3MsIGhpcmluZyBwb3dlcmZ1bCBwbGF5ZXJzIHRvIGh1bnQgaGltIGRvd24uIEZpcnN0LCBoZSBlbXBsb3llZCBJdHpSZWFsTWUsIHRoZSBiZXN0IE1pbmVjcmFmdCBQdlBlciwgdG8gZWxpbWluYXRlIFBhcnJvdC4ACAADcmF3AM9XaGVuIHRoYXQgZmFpbGVkLCBoZSBpbnZvbHZlZCBNckN1YmU2LCBhIHJlZHN0b25lIGdlbml1cyBjYXBhYmxlIG9mIGNoYWxsZW5naW5nIFBhcnJvdCBpbnRlbGxlY3R1YWxseS4gRWFjaCBlbmNvdW50ZXIgd2FzIGFub3RoZXIgYXR0ZW1wdCB0byBjb250cm9sIFBhcnJvdCdzIGNpcmN1bXN0YW5jZXMgd2l0aG91dCByZXZlYWxpbmcgaGlzIG93biBpZGVudGl0eS4ACAADcmF3AONBcyB0aGUgdGhyZWF0cyBlc2NhbGF0ZWQsIFBhcnJvdCBiZWNhbWUgaW52b2x2ZWQgd2l0aCB0aGUgQm91bnR5IEFzc2Fzc2luIFRlYW0gKEJBVCksIGxlZCBieSBMZW93MG9rLiBIb3dldmVyLCB0aGUgRGlyZWN0b3IncyBtYW5pcHVsYXRpb24gZXh0ZW5kZWQgaW50byB0aGUgb3JnYW5pc2F0aW9uIGl0c2VsZiwgY3JlYXRpbmcgZGlzdHJ1c3QgYmV0d2VlbiBQYXJyb3QgYW5kIGl0cyBtZW1iZXJzLgAIAANyYXcA7kp1bXBlcldobyBpbml0aWFsbHkgaGVscGVkIFBhcnJvdCBidXQgZXZlbnR1YWxseSBiZXRyYXllZCBoaW0gdG8gcmVnYWluIEJBVCdzIHRydXN0LiBNZWFud2hpbGUsIHRoZSBEaXJlY3RvciBjb250aW51ZWQgb3JjaGVzdHJhdGluZyBldmVudHMsIGV4cGxvaXRpbmcgdGhlIHRlYW0ncyB3ZWFrbmVzc2VzIGFuZCBlbnN1cmluZyB0aGF0IFBhcnJvdCBjb3VsZCBuZXZlciB0cnVseSBlc2NhcGUgaGlzIGluZmx1ZW5jZS4ACAADcmF3ANtUaGUgc2l0dWF0aW9uIHdvcnNlbmVkIHdoZW4gVHJ1T3JpZ2luYWwsIGEgaGFja2VyLCBhdHRhY2tlZCBCQVQncyBoZWFkcXVhcnRlcnMuIEFmdGVyIHNldmVyYWwgZGFuZ2Vyb3VzIGVuY291bnRlcnMsIHRoZSB0ZWFtIG1hbmFnZWQgdG8gZGVmZWF0IFRydSwgYnV0IHRoZSBEaXJlY3RvciBjb250aW51ZWQgZWxpbWluYXRpbmcgYW55b25lIHdobyB0aHJlYXRlbmVkIGhpcyBwbGFucy4ACAADcmF3AQ5FdmVudHVhbGx5LCB0aGUgRGlyZWN0b3IgZ2F2ZSBQYXJyb3QgdHdvIHdlZWtzIHRvIGRpc2NvdmVyIGhpcyBpZGVudGl0eS4gQXMgdGhlIGRlYWRsaW5lIGFwcHJvYWNoZWQsIHRlbnNpb25zIHdpdGhpbiBCQVQgcmVhY2hlZCB0aGVpciBicmVha2luZyBwb2ludC4gTGVvIHR1cm5lZCBhZ2FpbnN0IFBhcnJvdCwgd2hpbGUgdGhlIERpcmVjdG9yIGNhcHR1cmVkIEp1bXBlciBhbmQgRGVyYXBjaHUgdG8gZm9yY2UgUGFycm90IGludG8gcmV2ZWFsaW5nIHdoYXQgaGUga25ldy4ACAADcmF3AGJQYXJyb3QgZXZlbnR1YWxseSB1bmNvdmVyZWQgdGhlIHRydXRoLgoKCgoKCgoKVGhlIERpcmVjdG9yIHdhcyBXaWZpZXMsIGhpcyBzdXBwb3NlZGx5IGRlYWQgZnJpZW5kLgAIAANyYXcAsVdpZmllcyBoYWQgZmFrZWQgaGlzIGRlYXRoIHVzaW5nIGEgZG9nIG5hbWVkIGFmdGVyIGhpbXNlbGYuIEV2ZXJ5dGhpbmcgdGhhdCBmb2xsb3dlZCB3YXMgcGFydCBvZiBoaXMgYXR0ZW1wdCB0byBrZWVwIFBhcnJvdCBjbG9zZSBhbmQgcHJvdGVjdCBoaW0gZnJvbSB0aGUgZGFuZ2VycyBvZiB0aGUgc2VydmVyLgAIAANyYXcA/Uhvd2V2ZXIsIGhpcyBkZWZpbml0aW9uIG9mIHByb3RlY3Rpb24gaGFkIGJlY29tZSB0d2lzdGVkLiBIZSBtYW5pcHVsYXRlZCBQYXJyb3QncyBmcmllbmRzLCBhcnJhbmdlZCBhc3Nhc3NpbmF0aW9ucywgYW5kIGVuZ2luZWVyZWQgc2l0dWF0aW9ucyBpbiB3aGljaCBQYXJyb3QgaGFkIGFsbW9zdCBubyBjb250cm9sIG92ZXIgaGlzIG93biBsaWZlLiBBZnRlciByZXZlYWxpbmcgaGltc2VsZiwgV2lmaWVzIHRvb2sgUGFycm90IHRvIFBhcmFnb24ACAADcmF3AM5hbiBpbmVzY2FwYWJsZSBwcmlzb24gd2hlcmUgaGUgaW50ZW5kZWQgZm9yIHRoZW0gdG8gbGl2ZSB0b2dldGhlciBwZXJtYW5lbnRseS4gUGFycm90IHJlcGVhdGVkbHkgYXR0ZW1wdGVkIHRvIGVzY2FwZSwgYnV0IFdpZmllcyBhbnRpY2lwYXRlZCBoaXMgc3RyYXRlZ2llcyBhbmQgY291bnRlcmVkIHRoZW0gd2l0aCBjYXJlZnVsbHkgZGVzaWduZWQgdHJhcHMuIAAIAANyYXcBGFRoZWlyIGZpbmFsIGNvbmZyb250YXRpb24gaW52b2x2ZWQgdHdvIHByZXNzdXJlIHBsYXRlcywgZWFjaCBjb25uZWN0ZWQgdG8gYSBkZWFkbHkgbWVjaGFuaXNtLiBOZWl0aGVyIGNvdWxkIHNhZmVseSBsZWF2ZSB0aGVpciBwb3NpdGlvbi4gUGFycm90IGV2ZW50dWFsbHkgdXNlZCBoaXMgc3B5Z2xhc3MgdG8gZm9yY2UgV2lmaWVzIGludG8gc3RlcHBpbmcgb2ZmIGhpcyBwbGF0ZS4gV2lmaWVzIHRyaWdnZXJlZCB0aGUgdHJhcCBhbmQgZGllZCwgYWxsb3dpbmcgUGFycm90IHRvIGVzY2FwZS4ACAADcmF3AIVXaWZpZXMgaGFkIHNwZW50IHRoZSBlbnRpcmUgc3RvcnkgdHJ5aW5nIHRvIHByb3RlY3QgaGlzIGNsb3Nlc3QgZnJpZW5kLCBvbmx5IHRvIGJlY29tZSB0aGUgdmVyeSBwZXJzb24gUGFycm90IG5lZWRlZCBwcm90ZWN0aW9uIGZyb20uAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AAxUaGUgRGlyZWN0b3IACAAGYXV0aG9yAAdKYW1hdG9QAAAAAAMABHNsb3QAAAAMCgAEaXRlbQgAAmlkABZtaW5lY3JhZnQ6d3JpdHRlbl9ib29rAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAHm1pbmVjcmFmdDp3cml0dGVuX2Jvb2tfY29udGVudAkABXBhZ2VzCgAAABEIAANyYXcA7kkgd2Fzbid0IHRoZXJlIHdoZW4gTlVMTCB3YXMgYm9ybi4KCkkgZGlkbid0IHdpdG5lc3MgaXRzIGZpcnN0IHZpY3RvcmllcywgaXRzIGZpcnN0IGJldHJheWFscywgb3IgdGhlIHJpc2Ugb2YgdGhlIHBlb3BsZSB3aG8gYnVpbHQgaXQuIEJ5IHRoZSB0aW1lIEkgZGlzY292ZXJlZCBpdHMgZXhpc3RlbmNlLCB0aGUgb3JnYW5pc2F0aW9uIHdhcyBhbHJlYWR5IGEgc2hhZG93IG9mIHdoYXQgaXQgaGFkIG9uY2UgYmVlbi4ACAADcmF3AM5CdXQgSSBsZWFybmVkIGl0cyBoaXN0b3J5LgoKSSBzdHVkaWVkIGl0cyBtaXN0YWtlcy4gSSBleGFtaW5lZCB0aGUgcmVtbmFudHMgb2YgaXRzIG9wZXJhdGlvbnMgYW5kIGxpc3RlbmVkIHRvIHRoZSBzdG9yaWVzIHRvbGQgYnkgdGhvc2Ugd2hvIGhhZCBzdXJ2aXZlZCBpdHMgZG93bmZhbGwuIEFuZCBldmVudHVhbGx5LCBJIHVuZGVyc3Rvb2Qgc29tZXRoaW5nLgAIAANyYXcA/U5VTEwgd2FzIG5ldmVyIHN1cHBvc2VkIHRvIGJlY29tZSB3aGF0IGl0IGJlY2FtZS4KCkJlZm9yZSB0aGUgbmFtZSBjYXJyaWVkIGFueSB3ZWlnaHQsIHRoZSBzZXJ2ZXIgd2FzIGEgcGxhY2UgcnVsZWQgYnkgY2hhb3MuIFBvd2VyZnVsIHBsYXllcnMgdG9vayB3aGF0ZXZlciB0aGV5IHdhbnRlZC4gQWxsaWFuY2VzIG1lYW50IG5vdGhpbmcsIGFuZCBsb3lhbHR5IGxhc3RlZCBvbmx5IGFzIGxvbmcgYXMgaXQgcmVtYWluZWQgcHJvZml0YWJsZS4ACAADcmF3AFRTb21ld2hlcmUgd2l0aGluIHRoYXQgY2hhb3MsIGEgZ3JvdXAgZm9ybWVkLiBUaGV5IGJlbGlldmVkIHRoZSBzZXJ2ZXIgbmVlZGVkIG9yZGVyLiAACAADcmF3ANFUaGV5IHdlcmVuJ3QgaW50ZXJlc3RlZCBpbiBiZWNvbWluZyBoZXJvZXMuIFRoZXkgZGlkbid0IHNlZWsgcmVjb2duaXRpb24gb3IgcHVibGljIGFkbWlyYXRpb24uIFRoZXkgd2F0Y2hlZCBmcm9tIHRoZSBzaGFkb3dzLCBnYXRoZXJpbmcgaW5mb3JtYXRpb24gYW5kIHN0dWR5aW5nIHRoZSBwZW9wbGUgd2hvIGJlbGlldmVkIHRoZW1zZWx2ZXMgdW50b3VjaGFibGUuIAAIAANyYXcAs1RoZXkgdW5kZXJzdG9vZCB0aGF0IGtub3dsZWRnZSB3YXMgbW9yZSB2YWx1YWJsZSB0aGFuIGVxdWlwbWVudCwgYW5kIGluZmx1ZW5jZSB3YXMgbW9yZSBwb3dlcmZ1bCB0aGFuIHN0cmVuZ3RoLiBUaGVpciBmaXJzdCBsZWFkZXIgYnVpbHQgdGhlIG9yZ2FuaXNhdGlvbiBhcm91bmQgdGhvc2UgcHJpbmNpcGxlcy4gAAgAA3JhdwD3SXRzIG1lbWJlcnMgYWJhbmRvbmVkIHRoZWlyIGlkZW50aXRpZXMuIFRoZWlyIG5hbWVzIGJlY2FtZSBzeW1ib2xzLCB0aGVpciBtb3ZlbWVudHMgYmVjYW1lIGNvb3JkaW5hdGVkLCBhbmQgdGhlaXIgaW5kaXZpZHVhbCBhbWJpdGlvbnMgd2VyZSByZXBsYWNlZCBieSBhIGNvbW1vbiBwdXJwb3NlLiBGb3IgYSB0aW1lLCBpdCB3b3JrZWQuCgpUaGVuIHBvd2VyIGNvcnJ1cHRlZCB0aGUgdmVyeSB0aGluZyB0aGV5IGhhZCBjcmVhdGVkLgAIAANyYXcA3VRoZSBsZWFkZXIgYmVjYW1lIG9ic2Vzc2VkIHdpdGggY29udHJvbC4gU3VzcGljaW9uIHNwcmVhZCB0aHJvdWdob3V0IHRoZSByYW5rcywgYW5kIGxveWFsdHkgc2xvd2x5IHRyYW5zZm9ybWVkIGludG8gZmVhci4gRXZlbnR1YWxseSwgdGhlIG9yZ2FuaXNhdGlvbiBjb2xsYXBzZWQgZnJvbSB3aXRoaW4uIEl0cyBtZW1iZXJzIHNjYXR0ZXJlZC4gSXRzIGVuZW1pZXMgY2VsZWJyYXRlZC4gAAgAA3JhdwDYRXZlcnl0aGluZyBpdHMgZm91bmRlcnMgaGFkIHdvcmtlZCB0b3dhcmRzIGRpc2FwcGVhcmVkIGJlbmVhdGggdGhlIHdlaWdodCBvZiB0aGVpciBvd24gbWlzdGFrZXMuIFdoZW4gSSBmaXJzdCBlbmNvdW50ZXJlZCB0aGUgcmVtbmFudHMgb2YgTlVMTCwgSSBzYXcgd2hhdCByZW1haW5lZCBvZiB0aGF0IGZhaWx1cmUuCgpBbiBvcmdhbmlzYXRpb24gd2l0aG91dCBkaXJlY3Rpb24uAAgAA3JhdwBnQW4gYXJteSB3aXRob3V0IGEgcHVycG9zZS4KCkEgbmFtZSB3aXRob3V0IG1lYW5pbmcuCgpNb3N0IHBlb3BsZSB3b3VsZCBoYXZlIGxlZnQgaXQgYnVyaWVkLgoKSSBkaWRuJ3QuIAAIAANyYXcAnkkgc2F3IHRoZSBwb3RlbnRpYWwgaW4gaXRzIHN0cnVjdHVyZSwgaXRzIGhpc3RvcnksIGFuZCBpdHMgbWV0aG9kcy4gSSB1bmRlcnN0b29kIHdoeSBpdCBoYWQgZmFpbGVkLCBhbmQgbW9yZSBpbXBvcnRhbnRseSwgSSB1bmRlcnN0b29kIHdoYXQgbmVlZGVkIHRvIGNoYW5nZS4gAAgAA3JhdwB7TlVMTCBkaWRuJ3QgbmVlZCBhbm90aGVyIGxlYWRlciB3aG8gZGVtYW5kZWQgbG95YWx0eSB0aHJvdWdoIGZlYXIuCgpJdCBuZWVkZWQgc29tZW9uZSB3aG8gY291bGQgbWFrZSBsb3lhbHR5IHdvcnRoIGdpdmluZy4KAAgAA3JhdwETSSB3b3VsZCBub3QgcmVwZWF0IHRoZSBtaXN0YWtlcyBvZiB0aGUgcGVvcGxlIHdobyBjYW1lIGJlZm9yZSBtZS4gSSB3b3VsZCBsZWFybiBmcm9tIHRoZWlyIGZhaWx1cmVzLCBwcmVzZXJ2ZSB3aGF0IHRoZXkgaGFkIGRvbmUgY29ycmVjdGx5LCBhbmQgcmVidWlsZCB3aGF0IHRoZXkgaGFkIGFsbG93ZWQgdG8gZmFsbCBhcGFydC4gCkkgd2Fzbid0IGludGVyZXN0ZWQgaW4gcmVzdG9yaW5nIHRoZSBvbGQgTlVMTC4gSSBpbnRlbmRlZCB0byBjcmVhdGUgc29tZXRoaW5nIGJldHRlci4ACAADcmF3ANBCdXQgaGlzdG9yeSBoYXMgYSBoYWJpdCBvZiByZXBlYXRpbmcgaXRzZWxmLCBlc3BlY2lhbGx5IHdoZW4gcGVvcGxlIGJlbGlldmUgdGhleSBhcmUgY2FwYWJsZSBvZiBjb250cm9sbGluZyBpdC4KCkkga25ldyB3aGF0IE5VTEwgaGFkIGJlY29tZSBiZWZvcmUgbXkgYXJyaXZhbC4gSSBrbmV3IHdoYXQgaXQgY291bGQgYmVjb21lIHVuZGVyIG15IGxlYWRlcnNoaXAuAAgAA3JhdwCqV2hhdCBJIGRpZG4ndCBrbm93IHdhcyB3aGV0aGVyIEkgY291bGQgYnVpbGQgYW4gb3JnYW5pc2F0aW9uIHBvd2VyZnVsIGVub3VnaCB0byBzdXJ2aXZlIGl0cyBvd24gYW1iaXRpb25zLiBUaGF0IHF1ZXN0aW9uIHdvdWxkIGV2ZW50dWFsbHkgZGVmaW5lIGV2ZXJ5dGhpbmcgdGhhdCBmb2xsb3dlZC4ACAADcmF3ANpCdXQgYmVmb3JlIHRoZSB3YXJzLCBiZWZvcmUgdGhlIGFsbGlhbmNlcywgYmVmb3JlIGFueW9uZSBrbmV3IHdoYXQgTlVMTCB3b3VsZCBiZWNvbWUsIHRoZXJlIHdhcyBhIGJlZ2lubmluZyB0aGF0IG5vYm9keSByZW1lbWJlcmVkLiBBIGJlZ2lubmluZyBJIGhhZCBuZXZlciB3aXRuZXNzZWQsIGJ1dCBvbmUgSSB3b3VsZCBzcGVuZCBteSB0aW1lIHRyeWluZyB0byB1bmRlcnN0YW5kLgAIAANyYXcAoUFuZCBzbywgYmVmb3JlIEkgdGVsbCB5b3UgdGhlIHN0b3J5IG9mIHdoYXQgSSBidWlsdCwgSSBtdXN0IGZpcnN0IHRlbGwgeW91IHRoZSBzdG9yeSBvZiB3aGF0IEkgZm91bmQuCgpUaGlzIGlzIE5VTEw6IFByZWx1ZGUuCgpBbmQgdGhpcyBpcyB3aGVyZSBteSBzdG9yeSBiZWdpbnMuAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AA5OVUxMIFtQUkVMVURFXQAIAAZhdXRob3IAB0phbWF0b1AAAAAAAwAEc2xvdAAAAA0KAARpdGVtCAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAAGggAA3JhdwD2SSB1c2VkIHRvIHRoaW5rIHRoZSBNYWZpYSB3YXMganVzdCBhbm90aGVyIGZhY3Rpb24uIEkgd2FzIHdyb25nLiBUaGUgSW52aXNpYmxlIE1hZmlhIGlzbid0IHNpbXBseSBhIGdyb3VwIG9mIHBsYXllcnMgd2hvIGhhcHBlbiB0byB3b3JrIHRvZ2V0aGVyLiBJdCBpcyBhbiBvcmdhbml6YXRpb24gYnVpbHQgYXJvdW5kIHNlY3JlY3ksIGxveWFsdHksIGhpZXJhcmNoeSwgYW5kIG9uZSB0aGluZyBhYm92ZSBldmVyeXRoaW5nIGVsc2U6AAgAA3JhdwD8Tm9ib2R5IGlzIHN1cHBvc2VkIHRvIGtub3cgd2hvIGlzIGluc2lkZS4KClRoYXQgaXMgd2hhdCBtYWtlcyB0aGUgTWFmaWEgZGlmZmVyZW50IGZyb20gZXZlcnkgb3RoZXIgZmFjdGlvbiBvbiB0aGUgc2VydmVyLiBJIGNhbiBzZWUgYXJtaWVzLiBJIGNhbiBzZWUgYmFzZXMuIEkgY2FuIHNlZSBjaXZpbGl6YXRpb25zLiBCdXQgSSBjYW4ndCBhbHdheXMgc2VlIHRoZSBNYWZpYS4gQW5kIHRoYXQncyBleGFjdGx5IGhvdyB0aGV5IHdhbnQgaXQuAAgAA3JhdwDUVGhlIE1hZmlhIG9wZXJhdGVzIGZyb20gdGhlIHNoYWRvd3MuCgpJdHMgbWVtYmVycyBhcmVuJ3Qgc3VwcG9zZWQgdG8gb3Blbmx5IGlkZW50aWZ5IHRoZW1zZWx2ZXMgYXMgTWFmaWEgbWVtYmVycy4gSW5zdGVhZCwgdGhlIG9yZ2FuaXphdGlvbiBleGlzdHMgYXJvdW5kIGhpZGRlbiBtZW1iZXJzLCBoaWRkZW4gb3BlcmF0aW9ucywgYW5kIGhpZGRlbiBjb25uZWN0aW9ucy4ACAADcmF3AKVUaGUgcmVzdWx0IGlzIHBhcmFub2lhLgoKV2hlbmV2ZXIgc29tZXRoaW5nIGhhcHBlbnMsIHRoZXJlJ3MgYWx3YXlzIHRoZSBzYW1lIHF1ZXN0aW9uOgoKV2FzIHRoZSBNYWZpYSBpbnZvbHZlZD8KClNvbWV0aW1lcyB0aGUgYW5zd2VyIGlzIG9idmlvdXMuIFNvbWV0aW1lcyBpdCBpc24ndC4ACAADcmF3AMpBbmQgc29tZXRpbWVzIEkgcHJvYmFibHkgd291bGRuJ3Qga25vdyBldmVuIGlmIEkgd2FzIHN0YW5kaW5nIHJpZ2h0IG5leHQgdG8gYSBtZW1iZXIuIFRoYXQgaXMgdGhlIHB1cnBvc2Ugb2YgdGhlIEludmlzaWJsZSBNYWZpYS4KCkl0IGlzbid0IHNpbXBseSBhbiBvcmdhbml6YXRpb24gdGhhdCBoaWRlcy4gSGlkaW5nIGlzIHRoZSBvcmdhbml6YXRpb24uAAgAA3JhdwDZVGhlIE1hZmlhIGhhcyBhIGhpZXJhcmNoeS4KCkF0IHRoZSB0b3AgaXMgQXNoc3dhZ2cuIEJlbG93IGhpbSBpcyBGZXJyZU1DLCB3aG8gc2VydmVzIGFzIHRoZSBzZWNvbmQtaW4tY29tbWFuZC4gVGhlcmUgd2FzIGFsc28gQ2xvd25QaWVyY2UsIHdobyBmb3JtZXJseSBoZWxkIGEgcG9zaXRpb24gd2l0aGluIHRoZSBsZWFkZXJzaGlwIGFzIHRoZSBNYWZpYSdzIGV4ZWN1dGlvbmVyLgAIAANyYXcAwVRoYXQgbWFrZXMgdGhlIE1hZmlhIGRpZmZlcmVudCBmcm9tIGFuIG9yZGluYXJ5IGFsbGlhbmNlLgoKVGhlcmUgYXJlIHBvc2l0aW9ucy4gVGhlcmUgYXJlIHJlc3BvbnNpYmlsaXRpZXMuIFRoZXJlIGlzIGEgY2hhaW4gb2YgY29tbWFuZC4gQW5kIHRoZXJlIGlzIGEgcmVhc29uIGZvciBldmVyeSBtZW1iZXIgdG8gcmVtYWluIGxveWFsLiAACAADcmF3AOVBc2hzd2FnZyBpcyB0aGUgbGVhZGVyIG9mIHRoZSBJbnZpc2libGUgTWFmaWEuCgpJIGRvbid0IHRoaW5rIHRoZSBNYWZpYSBjb3VsZCBiZSB1bmRlcnN0b29kIHdpdGhvdXQgdW5kZXJzdGFuZGluZyBoaW0uCgpUaGUgb3JnYW5pemF0aW9uIGlzbid0IHNvbWUgbG9vc2UgY29sbGVjdGlvbiBvZiBwZW9wbGUgd2hvIGRlY2lkZWQgdG8gY29vcGVyYXRlLiBUaGVyZSBpcyBzb21lb25lIGF0IHRoZSB0b3AuAAgAA3JhdwEAU29tZW9uZSB3aG8gbWFrZXMgZGVjaXNpb25zLiBTb21lb25lIHdob3NlIGluZmx1ZW5jZSBleHRlbmRzIGJleW9uZCB3aGF0IGNhbiBhY3R1YWxseSBiZSBzZWVuLiBUaGF0IHBlcnNvbiBpcyBBc2hzd2FnZy4gQXMgZmFyIGFzIEkga25vdywgdGhlIE1hZmlhJ3Mgc3RydWN0dXJlIGNvbnRpbnVlcyB0byBleGlzdCB1bmRlciBoaXMgbGVhZGVyc2hpcC4KQW5kIHRoYXQgbWVhbnMgdGhlIG9yZ2FuaXphdGlvbiBpdHNlbGYgaXMgc3RpbGwgYWN0aXZlLgAIAANyYXcAx0ZlcnJlTUMgaXMgdGhlIHNlY29uZC1pbi1jb21tYW5kLgoKVGhhdCBwb3NpdGlvbiBtYWtlcyBoaW0gb25lIG9mIHRoZSBtb3N0IGltcG9ydGFudCBwZW9wbGUgaW5zaWRlIHRoZSBvcmdhbml6YXRpb24uIEJ1dCB0aGVyZSdzIHNvbWV0aGluZyBlbHNlIHRoYXQgbWFrZXMgRmVycmUgaW50ZXJlc3RpbmcgdGhhdCBJIGRvbid0IGtub3cgd2hhdCBpcy4ACAADcmF3AK9UaGUgTWFmaWEgaXNuJ3QgY29tcGxldGVseSBpc29sYXRlZCBmcm9tIHRoZSByZXN0IG9mIHRoZSBzZXJ2ZXIuIEl0IGhhcyBhbGxpZXMuCgpJdCBoYXMgcG9saXRpY2FsIHJlbGF0aW9uc2hpcHMsIGFuZCBGZXJyZSBleGlzdHMgZGlyZWN0bHkgYXQgdGhlIGludGVyc2VjdGlvbiBvZiB0aG9zZSB3b3JsZHMuAAgAA3JhdwDkVGhlIE1hZmlhIGNhbiBvcGVyYXRlIHNlY3JldGx5IHdoaWxlIHN0aWxsIGhhdmluZyByZWxhdGlvbnNoaXBzIHdpdGggcGVvcGxlIG91dHNpZGUgb2YgaXQuIFRoYXQgbWFrZXMgaXRzIGluZmx1ZW5jZSBtdWNoIGhhcmRlciB0byBtZWFzdXJlLgoKQ2xvd25QaWVyY2Ugd2FzIG9uY2UgcGFydCBvZiB0aGUgTWFmaWEncyBsZWFkZXJzaGlwLiBIaXMgcG9zaXRpb24gd2FzIHRoZSBleGVjdXRpb25lci4gAAgAA3JhdwDmQnV0IENsb3duUGllcmNlIGlzIG5vIGxvbmdlciBhIG1lbWJlci4gVGhhdCBtYWtlcyBoaXMgaGlzdG9yeSBlc3BlY2lhbGx5IHNpZ25pZmljYW50LgoKSGUgd2Fzbid0IHNpbXBseSBzb21lb25lIHdobyBicmllZmx5IGpvaW5lZCBhbmQgbGVmdC4gSGUgd2FzIHBhcnQgb2YgdGhlIGxlYWRlcnNoaXAuIEhlIGhlbGQgYSBwb3NpdGlvbiB0aGF0IHJlcHJlc2VudGVkIHRoZSBNYWZpYSdzIGF1dGhvcml0eS4ACAADcmF3AOhOb3cgaGUgc3RhbmRzIG91dHNpZGUgdGhlIG9yZ2FuaXphdGlvbi4gV2hhdGV2ZXIgaGFwcGVucyBiZXR3ZWVuIENsb3duUGllcmNlIGFuZCB0aGUgTWFmaWEgZnJvbSB0aGlzIHBvaW50IGZvcndhcmQgaXMgc29tZXRoaW5nIEknbGwgYmUgd2F0Y2hpbmcgY2xvc2VseS4gQmVjYXVzZSBmb3JtZXIgbWVtYmVycyBhcmUgZGlmZmVyZW50IGZyb20gb3JkaW5hcnkgZW5lbWllcy4KClRoZXkga25vdyB0aGluZ3MuAAgAA3JhdwBgVGhlIEludmlzaWJsZSBNYWZpYSBoYXMgYWxsaWVzLgoKVGhlIGtub3duIGFsbGllcyBhcmU6CgpSZWRkb29ucwoKRmVycmVNQwoKQ2xvd25QaWVyY2UtZm9ybWVybHkKAAgAA3JhdwDNRmVycmVNQyBpcyBvYnZpb3VzbHkgcGFydCBvZiB0aGUgb3JnYW5pemF0aW9uIGl0c2VsZiwgd2hpbGUgQ2xvd25QaWVyY2UncyByZWxhdGlvbnNoaXAgaXMgaGlzdG9yaWNhbC4gUmVkZG9vbnMsIGhvd2V2ZXIsIHJlcHJlc2VudHMgc29tZXRoaW5nIGltcG9ydGFudC4gVGhlIE1hZmlhIGRvZXNuJ3QgbmVlZCB0byBjb250cm9sIGV2ZXJ5b25lIGRpcmVjdGx5LgAIAANyYXcA7kl0IGNhbiBoYXZlIHBlb3BsZSBvdXRzaWRlIHRoZSBvcmdhbml6YXRpb24gd2hvIGNvb3BlcmF0ZSB3aXRoIGl0LgoKVGhhdCBtYWtlcyB0aGUgYm91bmRhcnkgYmV0d2VlbiBNYWZpYSBtZW1iZXJzIGFuZCBNYWZpYSBhbGxpZXMgZXh0cmVtZWx5IGltcG9ydGFudC4gU29tZW9uZSBkb2Vzbid0IG5lY2Vzc2FyaWx5IGhhdmUgdG8gd2VhciB0aGUgdGl0bGUgTWFmaWEgdG8gYmUgY29ubmVjdGVkIHRvIHRoZSBNYWZpYS4ACAADcmF3AK9UaGUgTWFmaWEgaGFzIGVuZW1pZXMgdG9vLgoKVGhlIG1vc3Qgc2lnbmlmaWNhbnQgb25lcyBhcmU6CgpTcG9rZUlzSGVyZQpNYXBpY2MKUGFycm90WDIKVGhlIEZhciBMYW5kcyBDaXZpbGl6YXRpb24KQnV0IHRoZSBGYXIgTGFuZHMgQ2l2aWxpemF0aW9uIGlzIGRpZmZlcmVudCBmcm9tIHRoZSBvdGhlcnMuAAgAA3JhdwDgSXQgd2FzIGRlc3Ryb3llZC4KClRoZSBNYWZpYSByZW1haW5zLgoKVGhhdCBmYWN0IGFsb25lIHNheXMgbW9yZSBhYm91dCB0aGUgb3JnYW5pemF0aW9uIHRoYW4gYW55IHJ1bW9yIGNvdWxkLiBBIGNpdmlsaXphdGlvbiBzdG9vZCBhZ2FpbnN0IHRoZSBJbnZpc2libGUgTWFmaWEuIE5vdyB0aGF0IGNpdmlsaXphdGlvbiBpcyBnb25lLiBUaGUgY29uZmxpY3QgY29udGludWVzIGVsc2V3aGVyZS4ACAADcmF3AL5GaWdodGluZyBhIG5vcm1hbCBmYWN0aW9uIGlzIHN0cmFpZ2h0Zm9yd2FyZC4KCllvdSBmaW5kIHRoZW0uIFlvdSBsb2NhdGUgdGhlaXIgdGVycml0b3J5LiBZb3UgaWRlbnRpZnkgdGhlaXIgbWVtYmVycy4gWW91IGtub3cgd2hvIHlvdXIgZW5lbXkgaXMuCgpUaGUgSW52aXNpYmxlIE1hZmlhIHJlbW92ZXMgdGhhdCBjZXJ0YWludHkuAAgAA3JhdwDlSWYgSSBzZWUgc29tZW9uZSwgSSBkb24ndCBuZWNlc3NhcmlseSBrbm93IHdoZXRoZXIgdGhleSdyZSBpbnZvbHZlZC4KCklmIHNvbWV0aGluZyBoYXBwZW5zLCBJIGRvbid0IG5lY2Vzc2FyaWx5IGtub3cgd2hvIGNhdXNlZCBpdC4KCklmIHNvbWVvbmUgZGlzYXBwZWFycywgSSBkb24ndCBuZWNlc3NhcmlseSBrbm93IHdoeS4gQW5kIGlmIHNvbWVib2R5IGNsYWltcyB0aGV5IGFyZW4ndCBNYWZpYS4uLgAIAANyYXcAQFRoYXQncyB0aGUgTWFmaWEncyBncmVhdGVzdCB3ZWFwb24uCgpOb3Qgc3RyZW5ndGguCgpVbmNlcnRhaW50eS4ACAADcmF3AAAACAADcmF3AGpJIGRvbid0IGludGVuZCBmb3IgdGhpcyB0byBiZSBhIHJlY29yZCBvZiBydW1vcnMuCgpJZiBJIGRvbid0IGtub3cgc29tZXRoaW5nLCBJJ2xsIHNheSB0aGF0IEkgZG9uJ3Qga25vdy4gAAgAA3JhdwDzSWYgc29tZXRoaW5nIGlzIGNvbmZpcm1lZCwgSSdsbCByZWNvcmQgaXQuCgpJZiBhbiBhbGxpYW5jZSBjaGFuZ2VzLCBJJ2xsIHVwZGF0ZSBpdC4KCklmIHNvbWVvbmUgam9pbnMgdGhlIE1hZmlhLCBJJ2xsIHJlY29yZCB0aGVtLgpJZiBzb21lb25lIGxlYXZlcywgSSdsbCByZWNvcmQgdGhhdCB0b28uIEJlY2F1c2UgdGhlIEludmlzaWJsZSBNYWZpYSBpcyBzdGlsbCB3cml0aW5nIGl0cyBoaXN0b3J5LiBBbmQgc28gYW0gSS4gAAgAA3JhdwCrVGhlcmUgaXMgbm8gZmluYWwgY2hhcHRlciB5ZXQuCgpUaGVyZSBpc24ndCBzdXBwb3NlZCB0byBiZS4KCkZvciBub3csIGFsbCBJIGNhbiBkbyBpcyB3YXRjaC4gRG9jdW1lbnQuCgpBbmQgd29uZGVyIGhvdyBtYW55IG9mIHRoZSBwZW9wbGUgYXJvdW5kIG1lIGFyZSBhY3R1YWxseSBpbnZpc2libGUuAAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AAlUaGUgTWFmaWEACAAGYXV0aG9yAAdKYW1hdG9QAAAAAAMABHNsb3QAAAAOCgAEaXRlbQgAAmlkABZtaW5lY3JhZnQ6d3JpdHRlbl9ib29rAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAHm1pbmVjcmFmdDp3cml0dGVuX2Jvb2tfY29udGVudAkABXBhZ2VzCgAAAAoKAANyYXcJAAVleHRyYQoAAAABCAAFY29sb3IABWJsYWNrAQAKb2JmdXNjYXRlZAEIAAR0ZXh0AQphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQAIAAR0ZXh0AAAAAAoAA3JhdwkABWV4dHJhCgAAAAEIAAVjb2xvcgAFYmxhY2sBAApvYmZ1c2NhdGVkAQgABHRleHQAMWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEACAAEdGV4dAAAAAAKAANyYXcJAAVleHRyYQoAAAABCAAFY29sb3IABWJsYWNrAQAKb2JmdXNjYXRlZAEIAAR0ZXh0AExhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAAgABHRleHQAAAAACgADcmF3CQAFZXh0cmEKAAAAAQgABWNvbG9yAAVibGFjawEACm9iZnVzY2F0ZWQBCAAEdGV4dABSYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQAIAAR0ZXh0AAAAAAoAA3JhdwkABWV4dHJhCgAAAAEIAAVjb2xvcgAFYmxhY2sBAApvYmZ1c2NhdGVkAQgABHRleHQBCmFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAAgABHRleHQAAAAACgADcmF3CQAFZXh0cmEKAAAAAQgABWNvbG9yAAVibGFjawEACm9iZnVzY2F0ZWQBCAAEdGV4dAEKYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEACAAEdGV4dAAAAAAKAANyYXcJAAVleHRyYQoAAAABCAAFY29sb3IABWJsYWNrAQAKb2JmdXNjYXRlZAEIAAR0ZXh0AQphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQAIAAR0ZXh0AAAAAAoAA3JhdwkABWV4dHJhCgAAAAEIAAVjb2xvcgAFYmxhY2sBAApvYmZ1c2NhdGVkAQgABHRleHQBCmFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAAgABHRleHQAAAAACgADcmF3CQAFZXh0cmEKAAAAAQgABWNvbG9yAAVibGFjawEACm9iZnVzY2F0ZWQBCAAEdGV4dAEKYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEACAAEdGV4dAAAAAAIAANyYXcACEJ1dCB3aHk/AAEACHJlc29sdmVkAQoABXRpdGxlCAADcmF3AAhUaGUgVG9tYgAIAAZhdXRob3IAB0phbWF0b1AAAAAAAAA\u003d"
+    },
+    "14": {
+      "id": "minecraft:black_shulker_box",
+      "count": 1,
+      "components": {
+        "minecraft:container": [
+          {
+            "slot": 0,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          },
+          {
+            "slot": 1,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          },
+          {
+            "slot": 2,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          },
+          {
+            "slot": 3,
+            "item": {
+              "id": "minecraft:ender_pearl",
+              "count": 16
+            }
+          },
+          {
+            "slot": 4,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 5,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 6,
+            "item": {
+              "id": "minecraft:breeze_rod",
+              "count": 64
+            }
+          },
+          {
+            "slot": 7,
+            "item": {
+              "id": "minecraft:experience_bottle",
+              "count": 64
+            }
+          }
+        ]
+      },
+      "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAAAgDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAabWluZWNyYWZ0OnRvdGVtX29mX3VuZHlpbmcDAAVjb3VudAAAAAEAAAMABHNsb3QAAAABCgAEaXRlbQgAAmlkABptaW5lY3JhZnQ6dG90ZW1fb2ZfdW5keWluZwMABWNvdW50AAAAAQAAAwAEc2xvdAAAAAIKAARpdGVtCAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OmVuZGVyX3BlYXJsAwAFY291bnQAAAAQAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAUbWluZWNyYWZ0OmJyZWV6ZV9yb2QDAAVjb3VudAAAAEAAAAMABHNsb3QAAAAHCgAEaXRlbQgAAmlkABttaW5lY3JhZnQ6ZXhwZXJpZW5jZV9ib3R0bGUDAAVjb3VudAAAAEAAAAAA"
+    },
+    "16": {
+      "id": "minecraft:black_shulker_box",
+      "count": 1,
+      "components": {
+        "minecraft:container": [
+          {
+            "slot": 0,
+            "item": {
+              "id": "minecraft:golden_apple",
+              "count": 64
+            }
+          },
+          {
+            "slot": 1,
+            "item": {
+              "id": "minecraft:golden_carrot",
+              "count": 64
+            }
+          },
+          {
+            "slot": 2,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 3,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 4,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 5,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 6,
+            "item": {
+              "id": "minecraft:wind_charge",
+              "count": 64
+            }
+          },
+          {
+            "slot": 7,
+            "item": {
+              "id": "minecraft:totem_of_undying",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpibGFja19zaHVsa2VyX2JveAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMJABNtaW5lY3JhZnQ6Y29udGFpbmVyCgAAAAgDAARzbG90AAAAAAoABGl0ZW0IAAJpZAAWbWluZWNyYWZ0OmdvbGRlbl9hcHBsZQMABWNvdW50AAAAQAAAAwAEc2xvdAAAAAEKAARpdGVtCAACaWQAF21pbmVjcmFmdDpnb2xkZW5fY2Fycm90AwAFY291bnQAAABAAAADAARzbG90AAAAAgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAAAwoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABAoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABQoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABgoABGl0ZW0IAAJpZAAVbWluZWNyYWZ0OndpbmRfY2hhcmdlAwAFY291bnQAAABAAAADAARzbG90AAAABwoABGl0ZW0IAAJpZAAabWluZWNyYWZ0OnRvdGVtX29mX3VuZHlpbmcDAAVjb3VudAAAAAEAAAAA"
+    },
+    "22": {
+      "id": "minecraft:written_book",
+      "count": 1,
+      "components": {
+        "minecraft:written_book_content": {
+          "title": {
+            "raw": "Weapons Vol. 5"
+          },
+          "author": "Athenaeum724",
+          "pages": [
+            {
+              "raw": "ANTI-AIR ARTILLERY GUN\n\nType: Rapid-Fire Anti-Aircraft Weapon\n\n\nA rapid-firing arrow weapon that continuously fires toward the operator\u0027s aim while activated. "
+            },
+            {
+              "raw": "ORBITAL STRIKE CANNON\n\nType: Long-Range Artillery\n\nA large-scale orbital-style cannon designed to bombard ground targets from extreme elevation."
+            },
+            {
+              "raw": "ORBITAL ARROW RAILGUN\n\nType: High-Speed Projectile Weapon\n\nA specialised launcher designed to fire arrows at extreme speeds using carefully timed launch mechanisms."
+            },
+            {
+              "raw": "TNT MINECART LAUNCHER\n\nType: Explosive Launcher\n\nA rail-based weapon that delivers explosive minecarts toward enemy positions."
+            },
+            {
+              "raw": "PISTON BOLT\n\nType: Mechanical Projectile Weapon\n\nA compact launcher that uses carefully timed mechanical components to accelerate projectiles."
+            },
+            {
+              "raw": "WITHER SKULL CANNON\n\nType: Anti-Fortification Weapon\n\nA specialised cannon that launches blue wither skulls, which can destroy obsidian. Designed to breach reinforced bases."
+            },
+            {
+              "raw": "TNT CARPET BOMBER\n\nType: Aerial Bombardment\n\nA flying-machine contraption that deploys TNT across a target area. Designed to devastate broad stretches of terrain rather than focus on a single block."
+            },
+            {
+              "raw": "SHULKER PLAYER TRACKER\n\nType: Tracking System\n\nA specialised tracking device intended to help locate a targeted player through shulker-related mechanics and supporting infrastructure. "
+            },
+            {
+              "raw": "HONEY-BLOCK BOMBER\n\nType: Flying Deployment System\n\nA flying machine that transports a payload over obstacles and releases it above a target."
+            },
+            {
+              "raw": "ORBITAL MOB CANNON\n\nType: Mob Deployment\n\nA high-altitude deployment system that releases waves of hostile mobs over a designated area. "
+            },
+            {
+              "raw": "DRAGON FIREBALL BATTERY\n\nType: Heavy Projectile Weapon\n\nA battery of launchers designed to bombard enemy positions with dragon fireballs."
+            },
+            {
+              "raw": "ORBITAL CRYSTAL CANNON\n\nType: High-Damage Siege Weapon\n\nA specialised platform designed to place and detonate End Crystals near enemy positions."
+            },
+            {
+              "raw": "ORBITAL LAVA CANNON\n\nType: Destruction\n\nA piston-controlled system that releases lava into a selected area. Designed to obstruct enemy advances and force attackers to find another route."
+            },
+            {
+              "raw": "POTION ARTILLERY\n\nType: Chemical Warfare\n\nA launcher system that fires splash potions to allies remotely."
+            },
+            {
+              "raw": "WORLD EATER\n\nType: Industrial Destruction Machine\n\nA large flying-machine contraption designed to clear enormous sections of terrain through repeated TNT explosions."
+            }
+          ],
+          "resolved": true
+        }
+      },
+      "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDp3cml0dGVuX2Jvb2sDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAebWluZWNyYWZ0OndyaXR0ZW5fYm9va19jb250ZW50CQAFcGFnZXMKAAAADwgAA3JhdwCfQU5USS1BSVIgQVJUSUxMRVJZIEdVTgoKVHlwZTogUmFwaWQtRmlyZSBBbnRpLUFpcmNyYWZ0IFdlYXBvbgoKCkEgcmFwaWQtZmlyaW5nIGFycm93IHdlYXBvbiB0aGF0IGNvbnRpbnVvdXNseSBmaXJlcyB0b3dhcmQgdGhlIG9wZXJhdG9yJ3MgYWltIHdoaWxlIGFjdGl2YXRlZC4gAAgAA3JhdwCQT1JCSVRBTCBTVFJJS0UgQ0FOTk9OCgpUeXBlOiBMb25nLVJhbmdlIEFydGlsbGVyeQoKQSBsYXJnZS1zY2FsZSBvcmJpdGFsLXN0eWxlIGNhbm5vbiBkZXNpZ25lZCB0byBib21iYXJkIGdyb3VuZCB0YXJnZXRzIGZyb20gZXh0cmVtZSBlbGV2YXRpb24uAAgAA3JhdwCkT1JCSVRBTCBBUlJPVyBSQUlMR1VOCgpUeXBlOiBIaWdoLVNwZWVkIFByb2plY3RpbGUgV2VhcG9uCgpBIHNwZWNpYWxpc2VkIGxhdW5jaGVyIGRlc2lnbmVkIHRvIGZpcmUgYXJyb3dzIGF0IGV4dHJlbWUgc3BlZWRzIHVzaW5nIGNhcmVmdWxseSB0aW1lZCBsYXVuY2ggbWVjaGFuaXNtcy4ACAADcmF3AH5UTlQgTUlORUNBUlQgTEFVTkNIRVIKClR5cGU6IEV4cGxvc2l2ZSBMYXVuY2hlcgoKQSByYWlsLWJhc2VkIHdlYXBvbiB0aGF0IGRlbGl2ZXJzIGV4cGxvc2l2ZSBtaW5lY2FydHMgdG93YXJkIGVuZW15IHBvc2l0aW9ucy4ACAADcmF3AI5QSVNUT04gQk9MVAoKVHlwZTogTWVjaGFuaWNhbCBQcm9qZWN0aWxlIFdlYXBvbgoKQSBjb21wYWN0IGxhdW5jaGVyIHRoYXQgdXNlcyBjYXJlZnVsbHkgdGltZWQgbWVjaGFuaWNhbCBjb21wb25lbnRzIHRvIGFjY2VsZXJhdGUgcHJvamVjdGlsZXMuAAgAA3JhdwCtV0lUSEVSIFNLVUxMIENBTk5PTgoKVHlwZTogQW50aS1Gb3J0aWZpY2F0aW9uIFdlYXBvbgoKQSBzcGVjaWFsaXNlZCBjYW5ub24gdGhhdCBsYXVuY2hlcyBibHVlIHdpdGhlciBza3VsbHMsIHdoaWNoIGNhbiBkZXN0cm95IG9ic2lkaWFuLiBEZXNpZ25lZCB0byBicmVhY2ggcmVpbmZvcmNlZCBiYXNlcy4ACAADcmF3AMZUTlQgQ0FSUEVUIEJPTUJFUgoKVHlwZTogQWVyaWFsIEJvbWJhcmRtZW50CgpBIGZseWluZy1tYWNoaW5lIGNvbnRyYXB0aW9uIHRoYXQgZGVwbG95cyBUTlQgYWNyb3NzIGEgdGFyZ2V0IGFyZWEuIERlc2lnbmVkIHRvIGRldmFzdGF0ZSBicm9hZCBzdHJldGNoZXMgb2YgdGVycmFpbiByYXRoZXIgdGhhbiBmb2N1cyBvbiBhIHNpbmdsZSBibG9jay4ACAADcmF3ALhTSFVMS0VSIFBMQVlFUiBUUkFDS0VSCgpUeXBlOiBUcmFja2luZyBTeXN0ZW0KCkEgc3BlY2lhbGlzZWQgdHJhY2tpbmcgZGV2aWNlIGludGVuZGVkIHRvIGhlbHAgbG9jYXRlIGEgdGFyZ2V0ZWQgcGxheWVyIHRocm91Z2ggc2h1bGtlci1yZWxhdGVkIG1lY2hhbmljcyBhbmQgc3VwcG9ydGluZyBpbmZyYXN0cnVjdHVyZS4gAAgAA3JhdwCNSE9ORVktQkxPQ0sgQk9NQkVSCgpUeXBlOiBGbHlpbmcgRGVwbG95bWVudCBTeXN0ZW0KCkEgZmx5aW5nIG1hY2hpbmUgdGhhdCB0cmFuc3BvcnRzIGEgcGF5bG9hZCBvdmVyIG9ic3RhY2xlcyBhbmQgcmVsZWFzZXMgaXQgYWJvdmUgYSB0YXJnZXQuAAgAA3JhdwCIT1JCSVRBTCBNT0IgQ0FOTk9OCgpUeXBlOiBNb2IgRGVwbG95bWVudAoKQSBoaWdoLWFsdGl0dWRlIGRlcGxveW1lbnQgc3lzdGVtIHRoYXQgcmVsZWFzZXMgd2F2ZXMgb2YgaG9zdGlsZSBtb2JzIG92ZXIgYSBkZXNpZ25hdGVkIGFyZWEuIAAIAANyYXcAiURSQUdPTiBGSVJFQkFMTCBCQVRURVJZCgpUeXBlOiBIZWF2eSBQcm9qZWN0aWxlIFdlYXBvbgoKQSBiYXR0ZXJ5IG9mIGxhdW5jaGVycyBkZXNpZ25lZCB0byBib21iYXJkIGVuZW15IHBvc2l0aW9ucyB3aXRoIGRyYWdvbiBmaXJlYmFsbHMuAAgAA3JhdwCQT1JCSVRBTCBDUllTVEFMIENBTk5PTgoKVHlwZTogSGlnaC1EYW1hZ2UgU2llZ2UgV2VhcG9uCgpBIHNwZWNpYWxpc2VkIHBsYXRmb3JtIGRlc2lnbmVkIHRvIHBsYWNlIGFuZCBkZXRvbmF0ZSBFbmQgQ3J5c3RhbHMgbmVhciBlbmVteSBwb3NpdGlvbnMuAAgAA3JhdwC6T1JCSVRBTCBMQVZBIENBTk5PTgoKVHlwZTogRGVzdHJ1Y3Rpb24KCkEgcGlzdG9uLWNvbnRyb2xsZWQgc3lzdGVtIHRoYXQgcmVsZWFzZXMgbGF2YSBpbnRvIGEgc2VsZWN0ZWQgYXJlYS4gRGVzaWduZWQgdG8gb2JzdHJ1Y3QgZW5lbXkgYWR2YW5jZXMgYW5kIGZvcmNlIGF0dGFja2VycyB0byBmaW5kIGFub3RoZXIgcm91dGUuAAgAA3JhdwBpUE9USU9OIEFSVElMTEVSWQoKVHlwZTogQ2hlbWljYWwgV2FyZmFyZQoKQSBsYXVuY2hlciBzeXN0ZW0gdGhhdCBmaXJlcyBzcGxhc2ggcG90aW9ucyB0byBhbGxpZXMgcmVtb3RlbHkuAAgAA3JhdwClV09STEQgRUFURVIKClR5cGU6IEluZHVzdHJpYWwgRGVzdHJ1Y3Rpb24gTWFjaGluZQoKQSBsYXJnZSBmbHlpbmctbWFjaGluZSBjb250cmFwdGlvbiBkZXNpZ25lZCB0byBjbGVhciBlbm9ybW91cyBzZWN0aW9ucyBvZiB0ZXJyYWluIHRocm91Z2ggcmVwZWF0ZWQgVE5UIGV4cGxvc2lvbnMuAAgABmF1dGhvcgAMQXRoZW5hZXVtNzI0CgAFdGl0bGUIAANyYXcADldlYXBvbnMgVm9sLiA1AAEACHJlc29sdmVkAQAAAA\u003d\u003d"
+    }
+  }
+}

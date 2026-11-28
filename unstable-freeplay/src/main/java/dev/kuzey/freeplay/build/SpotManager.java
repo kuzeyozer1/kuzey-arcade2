@@ -110,6 +110,18 @@ public class SpotManager {
 		return s != null && Kind.of(s).protect ? s : null;
 	}
 
+	/** A protected spot within this many blocks of its edge, or null. */
+	public String nearProtected(Level level, BlockPos pos, int margin) {
+		for (Map.Entry<String, FPData.Spot> e : map().entrySet()) {
+			FPData.Spot s = e.getValue();
+			if (!Kind.of(e.getKey()).protect || !s.dim.equals(level.dimension().identifier().toString())) continue;
+			long dx = pos.getX() - s.x, dz = pos.getZ() - s.z;
+			long r = s.radius + margin;
+			if (dx * dx + dz * dz <= r * r) return e.getKey();
+		}
+		return null;
+	}
+
 	public boolean safeAt(Level level, BlockPos pos) {
 		for (Map.Entry<String, FPData.Spot> e : map().entrySet())
 			if (Kind.of(e.getKey()).safe && inside(e.getValue(), level, pos)) return true;

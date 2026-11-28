@@ -149,7 +149,7 @@ public class WantedManager {
 	/** Every second: stars fade, wanted players glow, jail keeps prisoners inside. */
 	public void tick(MinecraftServer server) {
 		long now = System.currentTimeMillis();
-		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+		for (ServerPlayer p : FreePlay.bots().real(server)) {
 			FPData.PlayerRec r = rec(p);
 			if (r.wanted > 0 && now > r.wantedDecayAt) {
 				r.wanted--;

@@ -1,0 +1,11 @@
+{
+  "id": "minecraft:mace",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:wind_burst": 2,
+      "minecraft:breach": 4,
+      "minecraft:unbreaking": 3
+    }
+  }
+}

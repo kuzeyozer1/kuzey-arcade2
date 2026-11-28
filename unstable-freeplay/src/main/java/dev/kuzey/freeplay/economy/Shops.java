@@ -78,6 +78,8 @@ public final class Shops {
 				o.add(new Offer(() -> new ItemStack(ModItems.SMOKE_BOMB, 3), 45, null, Rank.RECRUIT, "Vanish in a cloud"));
 				o.add(new Offer(() -> new ItemStack(ModItems.SMOKE_BOMB, 8), 100, Faction.MAFIA, Rank.MEMBER, "Family price"));
 				o.add(Offer.any(Items.TNT, 4, 80, "No questions asked"));
+				o.add(new Offer(() -> new ItemStack(ModItems.ORBITAL_CANNON), 700, null, Rank.MEMBER, "Call TNT down from the sky"));
+				o.add(Offer.only(Faction.MAFIA, Rank.RECRUIT, Items.TNT, 32, 120, "Orbital ammo, family price"));
 				o.add(Offer.any(Items.ENDER_PEARL, 4, 50, "Cheaper here"));
 				o.add(Offer.only(Faction.MAFIA, Rank.RECRUIT, Items.LEATHER_CHESTPLATE, 1, 10, "Looks smart"));
 				o.add(Offer.only(Faction.MAFIA, Rank.CAPTAIN, Items.NETHERITE_SWORD, 1, 400, "For the Don's best"));
@@ -92,6 +94,7 @@ public final class Shops {
 				o.add(Offer.only(Faction.CINDERCREST, Rank.MEMBER, Items.DIAMOND, 2, 70, "Fresh from the forge"));
 				o.add(Offer.only(Faction.CINDERCREST, Rank.GENERAL, Items.NETHERITE_INGOT, 1, 500, "For Generals"));
 				o.add(Offer.only(Faction.CINDERCREST, Rank.RECRUIT, Items.MAGMA_BLOCK, 16, 20, "Floor is lava"));
+				o.add(new Offer(() -> new ItemStack(ModItems.ORBITAL_CANNON), 550, Faction.CINDERCREST, Rank.MEMBER, "Forged here. Handle with care."));
 			}
 			case ARENA -> {
 				o.add(new Offer(() -> new ItemStack(ModItems.TYRANT_SIGIL), 150, null, Rank.RECRUIT, "Summons the Ember Tyrant"));

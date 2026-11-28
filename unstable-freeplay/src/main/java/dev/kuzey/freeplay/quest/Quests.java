@@ -58,7 +58,10 @@ public class Quests {
 		new Template("WAR_KILL", "player", 2, 4, 40, 10, Faction.MAFIA, "Win %d fights in a war"),
 		new Template("BOSS", "any", 1, 1, 150, 30, null, "Help beat any boss"),
 		new Template("POWER", "any", 5, 10, 4, 1, null, "Use item powers %d times"),
-		new Template("CLAIM", "chunk", 1, 2, 30, 5, null, "Claim %d chunks for your faction")
+		new Template("CLAIM", "chunk", 1, 2, 30, 5, null, "Claim %d chunks for your faction"),
+		new Template("BOT", "any", 1, 3, 40, 8, null, "Beat %d kit fighters (duels, hunters, hitmen)"),
+		new Template("ORBITAL", "any", 1, 2, 35, 6, Faction.CINDERCREST, "Call down %d orbital strikes"),
+		new Template("KIT", "any", 1, 1, 20, 3, null, "Buy a kit from /kits")
 	);
 
 	// ================= the story =================
@@ -342,6 +345,9 @@ public class Quests {
 			case "BOSS" -> "&7Buy a sigil from the Arena Master.";
 			case "POWER" -> "&7Right-click power items.";
 			case "CLAIM" -> "&7Use /claim.";
+			case "BOT" -> "&7Try a bot duel: /duel";
+			case "ORBITAL" -> "&7Use an Orbital Strike Cannon.";
+			case "KIT" -> "&7Open /kits.";
 			default -> "";
 		};
 	}
@@ -357,6 +363,9 @@ public class Quests {
 			case "BOSS" -> Items.WITHER_SKELETON_SKULL;
 			case "POWER" -> Items.BLAZE_POWDER;
 			case "CLAIM" -> Items.GRASS_BLOCK;
+			case "BOT" -> Items.NETHERITE_SWORD;
+			case "ORBITAL" -> ModItems.ORBITAL_CANNON;
+			case "KIT" -> Items.CHEST;
 			default -> Items.PAPER;
 		};
 	}

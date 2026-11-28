@@ -20,7 +20,7 @@ public final class Hud {
 
 	public static void tick(MinecraftServer server) {
 		int online = server.getPlayerList().getPlayerCount();
-		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+		for (ServerPlayer p : FreePlay.bots().real(server)) {
 			FPData.PlayerRec r = FactionManager.rec(p);
 			tab(p, r, online);
 			if (!r.cooldowns.containsKey("hud_off") && Txt.barFree(p) && !FreePlay.wanted().jailed(p)) {

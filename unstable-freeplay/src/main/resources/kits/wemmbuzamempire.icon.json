@@ -1,0 +1,9 @@
+{
+  "id": "minecraft:tipped_arrow",
+  "count": 1,
+  "components": {
+    "minecraft:potion_contents": {
+      "potion": "minecraft:strong_harming"
+    }
+  }
+}

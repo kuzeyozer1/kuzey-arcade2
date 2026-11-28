@@ -58,6 +58,8 @@ public class FreePlay implements ModInitializer {
 	private static final Quests QUESTS = new Quests();
 	private static final BossManager BOSSES = new BossManager();
 	private static final Builder BUILDER = new Builder();
+	private static final dev.kuzey.freeplay.kit.KitManager KITS = new dev.kuzey.freeplay.kit.KitManager();
+	private static final dev.kuzey.freeplay.compat.BotDirector BOTS = new dev.kuzey.freeplay.compat.BotDirector();
 	private static MinecraftServer server;
 
 	public static FPData data() { return data; }
@@ -67,6 +69,11 @@ public class FreePlay implements ModInitializer {
 	public static Quests quests() { return QUESTS; }
 	public static BossManager bosses() { return BOSSES; }
 	public static Builder builder() { return BUILDER; }
+	public static dev.kuzey.freeplay.kit.KitManager kits() { return KITS; }
+	public static dev.kuzey.freeplay.compat.BotDirector bots() { return BOTS; }
+
+	/** VexBot bots are fake players: they shouldn't get guide books, quests or wanted stars. */
+	public static boolean isBot(ServerPlayer p) { return BOTS.isBot(p); }
 	public static MinecraftServer server() { return server; }
 
 	/** Ops are admins (they can build, set spots, spawn bosses and ignore protection in creative). */
@@ -93,9 +100,15 @@ public class FreePlay implements ModInitializer {
 			data = FPData.load(s);
 			LOG.info("Loaded {} players, {} claims, {} spots", data.players.size(), data.claims.size(), data.spots.size());
 			BUILDER.firstStart(s);
+			KITS.load(s);
+			if (dev.kuzey.freeplay.compat.VexBridge.present()) {
+				int n = data.installVexKits ? KITS.installForVexBot(s) : 0;
+				LOG.info("VexBot {} found. {} kits copied into vexbot_kits.", dev.kuzey.freeplay.compat.VexBridge.version(), n);
+			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
 			BOSSES.shutdown();
+			BOTS.shutdown(s);
 			BUILDER.queue().clear();
 			Later.clear();
 			data.save(true);
@@ -112,7 +125,7 @@ public class FreePlay implements ModInitializer {
 			BUILDER.queue().tick(s);
 			BOSSES.tick(s);
 			if (t % 10 == 0) CLAIMS.areaMessages(s);
-			if (t % 20 == 0) { WANTED.tick(s); CLAIMS.tick(s); }
+			if (t % 20 == 0) { WANTED.tick(s); CLAIMS.tick(s); BOTS.tick(s); }
 			if (t % 40 == 0) { FactionManager.perks(s); Hud.tick(s); }
 			if (t % 1200 == 0) data.save(false);
 		});
@@ -122,6 +135,7 @@ public class FreePlay implements ModInitializer {
 	private void players() {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, s) -> {
 			ServerPlayer p = handler.getPlayer();
+			if (BOTS.isBot(p)) return;
 			var r = FactionManager.rec(p);
 			FactionManager.updateTeam(p);
 			QUESTS.daily(p);
@@ -157,6 +171,9 @@ public class FreePlay implements ModInitializer {
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (BOSSES.isBoss(entity)) { BOSSES.onDeath(entity); return; }
 			Entity killer = source.getEntity();
+			if (BOTS.onDeath(entity, killer)) return;
+			if (entity instanceof ServerPlayer sp && BOTS.isBot(sp)) return;
+			if (killer instanceof ServerPlayer kp && BOTS.isBot(kp)) return;
 			if (entity instanceof ServerPlayer victim) {
 				if (killer instanceof ServerPlayer k && k != victim) {
 					if (data.pvpCrimes) WANTED.onKnockout(k, victim);

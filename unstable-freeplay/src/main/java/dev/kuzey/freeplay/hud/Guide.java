@@ -30,7 +30,9 @@ public final class Guide {
 		"&5&lBosses\n\n&0Buy a sigil from the Arena Master and use it in the Colosseum.\n\n&6Ember Tyrant\n&9The Enforcer\n&4The Don\n&5THE UNSTABLE\n\n&0Everyone who helps gets coins.",
 		"&2&lQuests\n\n&03 daily quests, one for your faction. Finish all 3 for a bonus.\n\nThe &dstory&0 has 5 chapters and ends with The Unstable.\n\n/quests",
 		"&2&lPlaces\n\n&0Free Town &8(safe)\n&9LAW HQ &0+ jail\n&4Mafia Hideout &0(find the secret basement!)\n&6Cindercrest Citadel\n&5Boss Colosseum\n\n/freeplay warp <place>",
-		"&8&lFor admins\n\n&0/freeplay build all\n/freeplay setspot <name>\n/freeplay npc <role>\n/freeplay boss <type>\n\nUsing a downloaded recreation map? Stand in each place and use setspot."
+		"&b&lKits & Bots\n\n&0700 kits from the Unstable Story: /kits to look, preview and buy.\n\n/duel [kit] fights a kit fighter in the Colosseum.\n\nWith &5VexBot&0 installed, fighters, LAW hunters and hitmen are real PvP bots.",
+		"&c&lOrbitals\n\n&0The Orbital Strike Cannon calls TNT from the sky.\n\nShift+right-click: Stab, Nuke or Chain.\nUses 8/32/20 TNT.\n\nCan't hit towns, bases or another faction's land unless you are at war.",
+		"&8&lFor admins\n\n&0/freeplay build all\n/freeplay setspot <name>\n/freeplay npc <role>\n/freeplay boss <type>\n/freeplay bots guards\n/freeplay kit give\n\nUsing a downloaded recreation map? Stand in each place and use setspot."
 	};
 
 	public static ItemStack book() {

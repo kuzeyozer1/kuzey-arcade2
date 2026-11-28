@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "combat",
+  "pattern": [" E ", "TRT", "DTD"],
+  "key": {
+    "E": "minecraft:end_crystal",
+    "T": "minecraft:tnt",
+    "R": "minecraft:fishing_rod",
+    "D": "minecraft:diamond_block"
+  },
+  "result": { "id": "unstablefreeplay:orbital_cannon", "count": 1 }
+}

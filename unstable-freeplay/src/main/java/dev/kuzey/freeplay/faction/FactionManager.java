@@ -127,7 +127,7 @@ public final class FactionManager {
 	// ----- perks -----
 	/** Every couple of seconds: a small bonus while standing in your own faction's land. */
 	public static void perks(MinecraftServer server) {
-		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+		for (ServerPlayer p : FreePlay.bots().real(server)) {
 			FPData.PlayerRec r = rec(p);
 			if (!r.faction.real()) continue;
 			if (FreePlay.claims().ownerAt(p.level(), p.blockPosition()) != r.faction) continue;
@@ -142,7 +142,7 @@ public final class FactionManager {
 
 	public static int online(MinecraftServer server, Faction f) {
 		int n = 0;
-		for (ServerPlayer p : server.getPlayerList().getPlayers()) if (rec(p).faction == f) n++;
+		for (ServerPlayer p : FreePlay.bots().real(server)) if (rec(p).faction == f) n++;
 		return n;
 	}
 

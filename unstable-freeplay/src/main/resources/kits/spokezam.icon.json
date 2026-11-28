@@ -1,0 +1,19 @@
+{
+  "id": "minecraft:netherite_chestplate",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:projectile_protection": 255,
+      "minecraft:unbreaking": 3,
+      "minecraft:fire_protection": 255,
+      "minecraft:mending": 1,
+      "minecraft:blast_protection": 255,
+      "minecraft:protection": 255
+    },
+    "minecraft:repair_cost": 3,
+    "minecraft:trim": {
+      "material": "minecraft:redstone",
+      "pattern": "minecraft:snout"
+    }
+  }
+}

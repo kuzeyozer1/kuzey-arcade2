@@ -85,6 +85,8 @@ public class FPData {
 	public boolean autoBuild = true;
 	public boolean worldBossEvents = true;
 	public boolean pvpCrimes = true;
+	public boolean botHunters = true;
+	public boolean installVexKits = true; // copy the built-in kits into vexbot_kits when VexBot is installed     // LAW bounty hunters (VexBot bots or kit mobs)
 	public int version = 1;
 
 	// ----- saving and loading -----

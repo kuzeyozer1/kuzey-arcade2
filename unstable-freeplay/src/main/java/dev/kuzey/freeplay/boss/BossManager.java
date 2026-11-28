@@ -285,7 +285,7 @@ public class BossManager {
 				if (a.phase == 2 && a.ready("deputies", 460)) minions(a, level, EntityType.PILLAGER, 3, "&9Deputy");
 			}
 			case DON -> {
-				if (a.ready("hitmen", a.phase == 2 ? 360 : 500)) minions(a, level, EntityType.VINDICATOR, 2, "&4Hitman");
+				if (a.ready("hitmen", a.phase == 2 ? 360 : 500) && FreePlay.bots().hitmen(level, a.mob.position(), target, 2) == 0) minions(a, level, EntityType.VINDICATOR, 2, "&4Hitman");
 				if (a.ready("gold", 180)) goldRain(a, level);
 				if (a.ready("vanish", 240)) vanish(a, level, target);
 				if (a.ticks % 12 == 0) level.sendParticles(ParticleTypes.WAX_ON, a.mob.getX(), a.mob.getY() + 2, a.mob.getZ(), 3, 0.5, 1, 0.5, 0);
@@ -495,6 +495,7 @@ public class BossManager {
 			names.add(p.getGameProfile().name());
 		}
 		drops(a.type, level, c);
+		if (a.type == BossType.DON) FreePlay.bots().endHitmen(server);
 		for (Entity m : level.getEntities((Entity) null, e.getBoundingBox().inflate(48), x -> x.getTags().contains(MINION))) m.discard();
 		Txt.all(server, "&a⚔ " + a.type.title + " &awas beaten" + (names.isEmpty() ? "" : " by &f" + String.join(", ", names)) + "&a!");
 		FreePlay.data().markDirty();

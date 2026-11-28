@@ -1,0 +1,17 @@
+{
+  "id": "minecraft:diamond_helmet",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:aqua_affinity": 1,
+      "minecraft:protection": 4,
+      "minecraft:unbreaking": 3,
+      "minecraft:respiration": 3,
+      "minecraft:mending": 1
+    },
+    "minecraft:trim": {
+      "material": "minecraft:netherite",
+      "pattern": "minecraft:bolt"
+    }
+  }
+}

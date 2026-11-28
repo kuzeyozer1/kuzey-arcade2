@@ -110,7 +110,7 @@ public class ClaimManager {
 
 	/** Tell players when they walk into someone's land. */
 	public void areaMessages(MinecraftServer server) {
-		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+		for (ServerPlayer p : FreePlay.bots().real(server)) {
 			String spot = FreePlay.spots().spotAt(p.level(), p.blockPosition());
 			Faction owner = ownerAt(p.level(), p.blockPosition());
 			String area = spot != null ? "spot:" + spot : owner != null ? "claim:" + owner : "wild";

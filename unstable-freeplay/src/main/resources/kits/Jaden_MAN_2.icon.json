@@ -1,0 +1,11 @@
+{
+  "id": "minecraft:trident",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:riptide": 3,
+      "minecraft:mending": 1,
+      "minecraft:unbreaking": 3
+    }
+  }
+}

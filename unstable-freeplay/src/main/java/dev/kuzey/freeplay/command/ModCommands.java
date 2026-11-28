@@ -49,6 +49,8 @@ public final class ModCommands {
 		for (BossType t : BossType.values()) l.add(t.id());
 		return SharedSuggestionProvider.suggest(l, b);
 	};
+	private static final SuggestionProvider<CommandSourceStack> KITS = (c, b) -> SharedSuggestionProvider.suggest(FreePlay.kits().ids(), b);
+	private static final SuggestionProvider<CommandSourceStack> MODES = (c, b) -> SharedSuggestionProvider.suggest(new String[]{"stab", "nuke", "chain"}, b);
 	private static final SuggestionProvider<CommandSourceStack> ROLES = (c, b) -> {
 		List<String> l = new ArrayList<>();
 		for (Npcs.Role r : Npcs.Role.values()) l.add(r.name().toLowerCase(Locale.ROOT));
@@ -204,6 +206,41 @@ public final class ModCommands {
 					reply(c, "&7Wanted stars for PvP: " + (FreePlay.data().pvpCrimes ? "&aon" : "&coff"));
 					return 1;
 				})))
+			.then(literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(literal("reload").executes(c -> { FreePlay.kits().load(c.getSource().getServer()); reply(c, "&aLoaded " + FreePlay.kits().all().size() + " kits."); return 1; }))
+				.then(literal("folder").executes(c -> { reply(c, "&7Put your own kit files in: &f" + dev.kuzey.freeplay.kit.KitManager.configDir() + " &7or the server's &fvexbot_kits &7folder, then /freeplay kit reload"); return 1; }))
+				.then(literal("installvexbot").executes(c -> { int n = FreePlay.kits().installForVexBot(c.getSource().getServer()); reply(c, "&aCopied " + n + " kits into vexbot_kits (existing files were kept)."); return n; }))
+				.then(literal("give").then(argument("player", EntityArgument.player()).then(argument("kit", StringArgumentType.word()).suggests(KITS)
+					.executes(c -> giveKit(c, false))
+					.then(literal("replace").executes(c -> giveKit(c, true)))))))
+			.then(literal("bots").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.executes(c -> { botStatus(c); return 1; })
+				.then(literal("guards").executes(c -> { int n = FreePlay.bots().spawnGuards(c.getSource().getServer(), 2); reply(c, "&aSpawned " + n + " guards at the faction bases."); return n; })
+					.then(argument("each", IntegerArgumentType.integer(1, 6)).executes(c -> { int n = FreePlay.bots().spawnGuards(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "each")); reply(c, "&aSpawned " + n + " guards."); return n; })))
+				.then(literal("clear").executes(c -> { int n = FreePlay.bots().removeAll(c.getSource().getServer()); reply(c, "&aRemoved " + n + " fighters."); return n; }))
+				.then(literal("hunters").then(argument("on", BoolArgumentType.bool()).executes(c -> {
+					FreePlay.data().botHunters = BoolArgumentType.getBool(c, "on");
+					FreePlay.data().markDirty();
+					reply(c, "&7LAW bounty hunters: " + (FreePlay.data().botHunters ? "&aon" : "&coff"));
+					return 1;
+				})))
+				.then(literal("fighter").then(argument("kit", StringArgumentType.word()).suggests(KITS).executes(c -> as(c, p -> {
+					var k = FreePlay.kits().get(StringArgumentType.getString(c, "kit"));
+					if (k == null) { Txt.msg(p, "&cNo kit like that."); return; }
+					var f = FreePlay.bots().spawn(p.level(), p.position().add(p.getLookAngle().multiply(5, 0, 5)), p.getYRot() + 180, dev.kuzey.freeplay.compat.BotDirector.Role.GUARD, k, null, "Fighter", null);
+					Txt.msg(p, f == null ? "&cCouldn't spawn it." : "&aSpawned &f" + f.name + " &awearing " + k.name + ".");
+				})))))
+			.then(literal("orbital").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(argument("mode", StringArgumentType.word()).suggests(MODES).executes(c -> as(c, p -> {
+					var mode = switch (StringArgumentType.getString(c, "mode").toLowerCase(Locale.ROOT)) {
+						case "nuke" -> dev.kuzey.freeplay.item.OrbitalCannonItem.Mode.NUKE;
+						case "chain" -> dev.kuzey.freeplay.item.OrbitalCannonItem.Mode.CHAIN;
+						default -> dev.kuzey.freeplay.item.OrbitalCannonItem.Mode.STAB;
+					};
+					var hit = p.pick(dev.kuzey.freeplay.item.OrbitalCannonItem.RANGE, 0f, false);
+					if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) { Txt.msg(p, "&7Look at a block."); return; }
+					dev.kuzey.freeplay.item.OrbitalCannonItem.strike(p.level(), p, net.minecraft.world.phys.Vec3.atBottomCenterOf(bh.getBlockPos().above()), mode, p.getLookAngle());
+				}))))
 			.then(literal("save").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.executes(c -> { FreePlay.data().save(true); reply(c, "&aSaved."); return 1; }))
 		);
@@ -263,6 +300,19 @@ public final class ModCommands {
 			if (FreePlay.wanted().jailed(p)) Txt.msg(p, "&cJail: " + Txt.time(FreePlay.wanted().jailLeftSeconds(p)) + " left.");
 		})));
 
+		// ================= kits and duels =================
+		d.register(literal("kits").executes(c -> as(c, p -> FreePlay.kits().openCategories(p))));
+		d.register(literal("kit")
+			.executes(c -> as(c, p -> FreePlay.kits().openCategories(p)))
+			.then(argument("kit", StringArgumentType.word()).suggests(KITS).executes(c -> as(c, p -> {
+				var k = FreePlay.kits().get(StringArgumentType.getString(c, "kit"));
+				if (k == null) { Txt.msg(p, "&cNo kit called that. Try /kits"); return; }
+				FreePlay.kits().openPreview(p, k, x -> FreePlay.kits().openCategories(x));
+			}))));
+		d.register(literal("duel")
+			.executes(c -> as(c, p -> FreePlay.bots().startDuel(p, FreePlay.kits().random(null, new Random()))))
+			.then(argument("kit", StringArgumentType.word()).suggests(KITS).executes(c -> as(c, p -> FreePlay.bots().startDuel(p, FreePlay.kits().get(StringArgumentType.getString(c, "kit")))))));
+
 		// ================= quests =================
 		d.register(literal("quests").executes(c -> as(c, p -> FreePlay.quests().openMenu(p))));
 		d.register(literal("guide").executes(c -> as(c, Guide::give)));
@@ -312,6 +362,23 @@ public final class ModCommands {
 		if (!b.build(server, what, at)) reply(c, "&cNothing called " + what + ". Try: " + String.join(", ", Builder.ALL.keySet()) + ", all");
 	}
 
+	private static int giveKit(CommandContext<CommandSourceStack> c, boolean replace) throws CommandSyntaxException {
+		ServerPlayer t = EntityArgument.getPlayer(c, "player");
+		var k = FreePlay.kits().get(StringArgumentType.getString(c, "kit"));
+		if (k == null) { reply(c, "&cNo kit like that."); return 0; }
+		FreePlay.kits().give(t, k, replace);
+		reply(c, "&aGave " + k.name + " to " + t.getGameProfile().name() + (replace ? " (inventory replaced)" : "") + ".");
+		return 1;
+	}
+
+	private static void botStatus(CommandContext<CommandSourceStack> c) {
+		reply(c, "&7VexBot: " + (dev.kuzey.freeplay.compat.VexBridge.present() ? "&aon &7(" + dev.kuzey.freeplay.compat.VexBridge.version() + ")" : "&cnot installed &7- kit mobs are used instead"));
+		reply(c, "&7Kits loaded: &f" + FreePlay.kits().all().size() + " &7· LAW hunters: " + (FreePlay.data().botHunters ? "&aon" : "&coff"));
+		var fs = FreePlay.bots().fighters();
+		reply(c, "&7Fighters out now: &f" + fs.size());
+		for (var f : fs) reply(c, " &8- &f" + f.name + " &7" + f.role.name().toLowerCase(Locale.ROOT) + " · " + f.kit.name);
+	}
+
 	private static void toggleChat(ServerPlayer p) {
 		var r = FactionManager.rec(p);
 		if (!r.faction.real()) { Txt.msg(p, "&cYou're not in a faction."); return; }
@@ -337,12 +404,12 @@ public final class ModCommands {
 			"&e/fc [message] &7- faction chat (or start a message with !)",
 			"&e/coins &7· &e/pay <player> <n> &7· &e/bank",
 			"&e/bounty <player> <n> &7· &e/bribe &7· &e/bail &7· &e/wanted",
-			"&e/quests &7· &e/guide",
+			"&e/quests &7· &e/guide &7· &e/kits &7· &e/duel [kit]",
 			"&e/claim &7· &e/unclaim &7· &e/land &7· &e/war <faction> &7· &e/peace <faction>",
 		};
 		for (String l : lines) c.getSource().sendSuccess(() -> Txt.lit(l), false);
 		if (Commands.LEVEL_GAMEMASTERS.check(c.getSource().permissions())) {
-			c.getSource().sendSuccess(() -> Txt.lit("&c&lAdmin: &e/freeplay build|setspot|delspot|npc|boss|worldboss|coins|points|wanted|jail|release|setfaction|autobuild|crimes|save"), false);
+			c.getSource().sendSuccess(() -> Txt.lit("&c&lAdmin: &e/freeplay build|setspot|delspot|npc|boss|worldboss|kit|bots|orbital|coins|points|wanted|jail|release|setfaction|autobuild|crimes|save"), false);
 		}
 	}
 

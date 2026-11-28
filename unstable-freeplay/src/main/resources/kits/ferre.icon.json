@@ -1,0 +1,33 @@
+{
+  "id": "minecraft:shield",
+  "count": 1,
+  "components": {
+    "minecraft:damage": 1,
+    "minecraft:enchantments": {
+      "minecraft:unbreaking": 3
+    },
+    "minecraft:banner_patterns": [
+      {
+        "pattern": "minecraft:half_horizontal_bottom",
+        "color": "white"
+      },
+      {
+        "pattern": "minecraft:half_horizontal",
+        "color": "white"
+      },
+      {
+        "pattern": "minecraft:rhombus",
+        "color": "black"
+      },
+      {
+        "pattern": "minecraft:stripe_center",
+        "color": "white"
+      },
+      {
+        "pattern": "minecraft:border",
+        "color": "black"
+      }
+    ],
+    "minecraft:base_color": "black"
+  }
+}

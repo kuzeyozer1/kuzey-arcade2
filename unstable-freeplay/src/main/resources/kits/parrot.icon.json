@@ -1,0 +1,11 @@
+{
+  "id": "minecraft:diamond_helmet",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:mending": 1,
+      "minecraft:protection": 4,
+      "minecraft:unbreaking": 3
+    }
+  }
+}
