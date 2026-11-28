@@ -1,5 +1,5 @@
-build/
-.gradle/
-run/
+/build/
+/.gradle/
+/run/
 *.iml
 .idea/
