@@ -104,6 +104,19 @@
 "c2": "#3ad0d8"
 },
 {
+"id": "e1",
+"title": "The Wheel of Seven",
+"author": "Kuzey Arcade",
+"cat": "Kuzey Series",
+"series": "Kuzey and the Elementborn #1",
+"year": 2026,
+"blurb": "Seven children. Seven voices of the world. Kuzey and Deniz must find the first lost page of the Book of the Wheel, from the white terraces of Pamukkale to the stone gods of Mount Nemrut, before a quiet man in a gray suit silences them all.",
+"words": 23409,
+"chapters": 32,
+"c1": "#1a2a6a",
+"c2": "#4a8aff"
+},
+{
 "id": "g22693",
 "title": "A Book of Myths",
 "author": "Jean Lang",
