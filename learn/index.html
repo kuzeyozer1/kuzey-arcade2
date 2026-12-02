@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0b26">
+<title>Learn to Code</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Learn to Code: a night-blue workbook. Lessons on the left, explanation + live editor + preview on the right.
+   Each lesson has a challenge that checks the learner's code by looking inside the preview. */
+:root{
+  --night:#0f0b26; --panel:#181238; --panel2:#211a4a; --line:#2f2763; --ink:#efeaff; --mute:#a79fd0;
+  --cyan:#3ef0ff; --pink:#ff6ac1; --gold:#ffd166; --good:#5cf2b4; --bad:#ff6b81;
+  --display:'Baloo 2', ui-rounded, system-ui, sans-serif; --body:'Nunito', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--cyan)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+code,kbd,pre,textarea{font-variant-ligatures:none}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+pre{font-family:var(--mono);font-size:14px;background:#0a0720;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;margin:10px 0}
+
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#120d2e;position:sticky;top:0;z-index:5}
+.top a.home{text-decoration:none;color:var(--mute);font-weight:700}
+.top h1{font-size:24px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .grow{flex:1}
+.prog{font-weight:800;color:var(--gold);white-space:nowrap}
+.menuBtn{display:none}
+
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:calc(100% - 55px)}
+nav.lessons{border-right:1px solid var(--line);padding:12px;background:#120d2e;overflow:auto;max-height:calc(100vh - 55px);position:sticky;top:55px}
+.unit{font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:14px 6px 6px;color:var(--u,var(--mute))}
+.lbtn{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:7px 10px;cursor:pointer;color:var(--ink)}
+.lbtn:hover{background:var(--panel)}
+.lbtn.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--u,var(--cyan))}
+.lbtn .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--panel2);color:var(--mute)}
+.lbtn.done .n{background:var(--good);color:#06261a}
+.lbtn .t{font-weight:700;font-size:15px}
+
+main{padding:18px clamp(14px,3vw,28px) 60px;min-width:0}
+.lessonHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.tag{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--u);text-transform:uppercase}
+.lessonHead h2{font-size:clamp(26px,4vw,36px);width:100%}
+.explain{max-width:820px}
+.explain p{margin:.55em 0}
+.explain ul{margin:.4em 0;padding-left:1.3em}
+
+.work{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.boxHead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mute)}
+.boxHead .grow{flex:1}
+.mini{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px;font-weight:700}
+.mini:hover{border-color:var(--cyan)}
+textarea#code{flex:1;min-height:340px;resize:vertical;border:0;outline:0;background:#0a0720;color:#e9e4ff;font-family:var(--mono);font-size:14px;line-height:1.55;padding:12px 14px;tab-size:2;white-space:pre;overflow:auto}
+iframe#preview{flex:1;min-height:340px;border:0;background:#fff;width:100%}
+.console{font-family:var(--mono);font-size:13px;background:#0a0720;border-top:1px solid var(--line);padding:6px 10px;max-height:120px;overflow:auto;color:var(--mute)}
+.console .err{color:var(--bad)}
+.console:empty::before{content:'console.log messages show up here';opacity:.6}
+
+.challenge{margin-top:16px;background:linear-gradient(135deg,#231a55,#1a1440);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 16px;max-width:1100px}
+.challenge h3{font-size:20px;color:var(--gold)}
+.challenge ol{margin:.4em 0;padding-left:1.4em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-family:var(--display);font-weight:800;font-size:16px;cursor:pointer;background:var(--cyan);color:#06222a;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.go{background:var(--good);color:#06261a}
+.result{font-weight:800}
+.result.ok{color:var(--good)}.result.no{color:var(--bad)}
+.hint{margin-top:8px;color:var(--mute);background:#120d2e;border-radius:10px;padding:8px 12px}
+
+.steps{max-width:820px;counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 54px;margin:10px 0;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--u);color:#120d2e;font-weight:900;display:grid;place-items:center}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@media (max-width:900px){
+  .work{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr}
+  nav.lessons{position:fixed;inset:55px 0 0 0;max-height:none;z-index:20;transform:translateX(-100%);transition:transform .2s;width:min(320px,88vw);box-shadow:8px 0 30px rgba(0,0,0,.5)}
+  nav.lessons.open{transform:none}
+  .menuBtn{display:inline-block}
+  .top h1{font-size:20px}
+  textarea#code,iframe#preview{min-height:260px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="mini menuBtn" id="menuBtn" aria-label="Lessons">☰ Lessons</button>
+  <a class="home" href="../">← Arcade</a>
+  <h1>Learn to Code</h1>
+  <span class="grow"></span>
+  <span class="prog" id="prog"></span>
+</header>
+
+<div class="layout">
+  <nav class="lessons" id="nav" aria-label="Lessons"></nav>
+  <main id="main"></main>
+</div>
+<canvas class="confetti" id="confetti"></canvas>
+
+<script>
+'use strict';
+/* ---------- tiny storage helpers (work even if storage is blocked) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('learn:'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('learn:'+k, JSON.stringify(v)); }catch(e){} }
+};
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- the lessons ----------
+   Each lesson: unit, title, html (explanation), start (starter code), task (list of steps),
+   check(doc, win, code) -> true or a message saying what's missing, hint. */
+const UNITS = {
+  html:{name:'HTML: what is on the page', color:'#3ef0ff'},
+  css:{name:'CSS: how it looks', color:'#ff6ac1'},
+  js:{name:'JavaScript: what it does', color:'#ffd166'},
+  game:{name:'Make a game', color:'#5cf2b4'},
+  pub:{name:'Put it online', color:'#b98bff'},
+};
+const txt = el => (el && el.textContent || '').trim();
+
+const LESSONS = [
+/* ===================== HTML ===================== */
+{unit:'html', title:'Your first web page',
+ html:`<p>Every website is made of <b>HTML</b>. HTML uses <b>tags</b>: little labels inside angle brackets, like <code>&lt;h1&gt;</code>. Most tags come in pairs: one to open, one to close (with a <code>/</code>).</p>
+<pre>&lt;h1&gt;This is a big title&lt;/h1&gt;
+&lt;p&gt;This is a paragraph of normal text.&lt;/p&gt;</pre>
+<p>Type in the editor and the preview on the right updates by itself. You can't break anything here. Try!</p>`,
+ start:`<h1>Hello!</h1>
+<p>This is my first web page.</p>
+`,
+ task:['Change the title so it says <b>your name</b>.','Add a second paragraph that says what your favourite game is.'],
+ check(d){ const h=d.querySelector('h1'); if(!h) return 'I can\'t find an <h1> title. Did you delete it?';
+   if(/^hello!?$/i.test(txt(h))) return 'Change the <h1> to say your name.';
+   if(d.querySelectorAll('p').length<2) return 'Add a second <p>...</p> paragraph.'; return true; },
+ hint:'Copy the line <code>&lt;p&gt;...&lt;/p&gt;</code>, paste it underneath, and change the words between the tags.'},
+
+{unit:'html', title:'Headings',
+ html:`<p>There are six sizes of heading, from <code>&lt;h1&gt;</code> (biggest) to <code>&lt;h6&gt;</code> (smallest). Use them like chapters in a book: one <code>h1</code> for the page title, <code>h2</code> for sections, <code>h3</code> for smaller parts.</p>
+<pre>&lt;h1&gt;Kuzey Arcade&lt;/h1&gt;
+&lt;h2&gt;Racing games&lt;/h2&gt;
+&lt;h3&gt;Turbo Trails&lt;/h3&gt;</pre>`,
+ start:`<h1>My Animals Page</h1>
+<p>All about animals.</p>
+`,
+ task:['Add an <code>&lt;h2&gt;</code> called <b>Pets</b> with a paragraph under it.','Add another <code>&lt;h2&gt;</code> called <b>Wild animals</b> with a paragraph under it.'],
+ check(d){ const h2=[...d.querySelectorAll('h2')].map(txt); if(h2.length<2) return 'You need two <h2> headings.';
+   if(!h2.some(t=>/pet/i.test(t))) return 'One <h2> should say Pets.'; if(!h2.some(t=>/wild/i.test(t))) return 'One <h2> should say Wild animals.';
+   if(d.querySelectorAll('p').length<3) return 'Put a <p> paragraph under each heading.'; return true; },
+ hint:'<code>&lt;h2&gt;Pets&lt;/h2&gt;</code> then <code>&lt;p&gt;Cats are great.&lt;/p&gt;</code>'},
+
+{unit:'html', title:'Lists',
+ html:`<p>Lists use two tags. The outside tag is the list, and every item is an <code>&lt;li&gt;</code> (list item).</p>
+<ul><li><code>&lt;ul&gt;</code> = a list with dots (unordered)</li><li><code>&lt;ol&gt;</code> = a numbered list (ordered)</li></ul>
+<pre>&lt;ol&gt;
+  &lt;li&gt;Wake up&lt;/li&gt;
+  &lt;li&gt;Eat breakfast&lt;/li&gt;
+&lt;/ol&gt;</pre>`,
+ start:`<h1>My Top Games</h1>
+<ol>
+  <li>Neon Snake Rush</li>
+</ol>
+`,
+ task:['Add at least <b>3 more</b> games to the numbered list.','Under it, add a <code>&lt;ul&gt;</code> dot list of 3 snacks.'],
+ check(d){ const ol=d.querySelector('ol'); if(!ol||ol.querySelectorAll('li').length<4) return 'Your <ol> needs at least 4 <li> items.';
+   const ul=d.querySelector('ul'); if(!ul||ul.querySelectorAll('li').length<3) return 'Add a <ul> with at least 3 <li> items.'; return true; },
+ hint:'A <code>&lt;ul&gt;</code> works exactly like <code>&lt;ol&gt;</code>: <code>&lt;ul&gt;&lt;li&gt;Crisps&lt;/li&gt;...&lt;/ul&gt;</code>'},
+
+{unit:'html', title:'Links and pictures',
+ html:`<p>A link is an <code>&lt;a&gt;</code> tag. The <code>href</code> part is an <b>attribute</b>: extra information inside the opening tag. It says where the link goes.</p>
+<pre>&lt;a href="https://kuzeyarcade.netlify.app"&gt;Play Kuzey Arcade&lt;/a&gt;</pre>
+<p>A picture is an <code>&lt;img&gt;</code>. It has no closing tag. <code>src</code> is the picture's address, and <code>alt</code> describes it for people who can't see it.</p>
+<pre>&lt;img src="https://placecats.com/300/200" alt="A cat" width="300"&gt;</pre>`,
+ start:`<h1>Cool Links</h1>
+<p>Here is a cat:</p>
+<img src="https://placecats.com/300/200" alt="A cute cat" width="300">
+`,
+ task:['Add a link (<code>&lt;a href="..."&gt;</code>) to a website you like.','Add one more picture with an <code>alt</code> description. You can use <code>https://placecats.com/250/250</code>.'],
+ check(d){ const a=[...d.querySelectorAll('a')].find(a=>/^https?:/.test(a.getAttribute('href')||'')&&txt(a)); if(!a) return 'Add an <a href="https://..."> link with some words inside it.';
+   const imgs=[...d.querySelectorAll('img')]; if(imgs.length<2) return 'Add a second <img>.';
+   if(imgs.some(i=>!(i.getAttribute('alt')||'').trim())) return 'Every <img> needs an alt="..." description.'; return true; },
+ hint:'<code>&lt;img src="https://placecats.com/250/250" alt="Another cat"&gt;</code>'},
+
+{unit:'html', title:'Buttons and boxes',
+ html:`<p>Pages can have things to click and type in. <code>&lt;button&gt;</code> makes a button. <code>&lt;input&gt;</code> makes a box to type in (no closing tag). Right now they don't <i>do</i> anything. That's JavaScript's job, later!</p>
+<pre>&lt;input placeholder="Your name"&gt;
+&lt;button&gt;Say hi&lt;/button&gt;</pre>
+<p>A <code>&lt;div&gt;</code> is an invisible box that groups things together. You'll use it a lot with CSS.</p>`,
+ start:`<h1>Join the club</h1>
+<div>
+  <p>Type your name:</p>
+  <input placeholder="Your name">
+</div>
+`,
+ task:['Add a second <code>&lt;input&gt;</code> with the placeholder <b>Favourite colour</b>.','Add a <code>&lt;button&gt;</code> that says <b>Join</b>.'],
+ check(d){ const ins=[...d.querySelectorAll('input')]; if(ins.length<2) return 'Add a second <input>.';
+   if(!ins.some(i=>/colou?r/i.test(i.placeholder))) return 'Give one input placeholder="Favourite colour".';
+   const b=[...d.querySelectorAll('button')].find(b=>/join/i.test(txt(b))); if(!b) return 'Add <button>Join</button>.'; return true; },
+ hint:'<code>&lt;input placeholder="Favourite colour"&gt;</code>'},
+
+/* ===================== CSS ===================== */
+{unit:'css', title:'Colours',
+ html:`<p><b>CSS</b> changes how things look. Put it inside a <code>&lt;style&gt;</code> tag. A CSS <b>rule</b> says <i>which thing</i>, then <i>what to change</i> in curly brackets:</p>
+<pre>h1 {
+  color: hotpink;
+}
+body {
+  background: #0b0820;
+}</pre>
+<p><code>color</code> is the text colour, <code>background</code> is the colour behind. You can use names (<code>red</code>, <code>gold</code>, <code>skyblue</code>) or codes like <code>#ff6ac1</code>. Every line ends with a <code>;</code></p>`,
+ start:`<style>
+  h1 {
+    color: hotpink;
+  }
+</style>
+
+<h1>Colour Lab</h1>
+<p>This text should be a different colour.</p>
+`,
+ task:['Give the whole page (<code>body</code>) a dark <code>background</code>.','Make the <code>p</code> text a light colour so you can read it.'],
+ check(d,w){ const bg=w.getComputedStyle(d.body).backgroundColor; const m=bg.match(/\d+/g);
+   if(!m||bg==='rgba(0, 0, 0, 0)'||(+m[0]+ +m[1]+ +m[2])>300) return 'Give body a dark background, like background: #0b0820;';
+   const p=d.querySelector('p'); if(!p) return 'Keep the <p> paragraph.'; const c=(w.getComputedStyle(p).color.match(/\d+/g)||[0,0,0]);
+   if((+c[0]+ +c[1]+ +c[2])<400) return 'Make the p text a light colour, like color: white;'; return true; },
+ hint:'Add a new rule inside <code>&lt;style&gt;</code>: <code>body { background: #0b0820; }</code> and <code>p { color: white; }</code>'},
+
+{unit:'css', title:'Text and fonts',
+ html:`<p>CSS can change the size and style of text:</p>
+<pre>h1 {
+  font-size: 48px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+p {
+  font-size: 20px;
+  font-weight: bold;
+}</pre>
+<p><code>px</code> means pixels, the tiny dots on your screen. <code>text-align</code> can be <code>left</code>, <code>center</code> or <code>right</code>.</p>`,
+ start:`<style>
+  body { background: #101030; color: white; }
+</style>
+
+<h1>Big News</h1>
+<p>Kuzey Arcade has new games!</p>
+`,
+ task:['Make the <code>h1</code> <b>centered</b> and at least <b>50px</b> big.','Make the <code>p</code> text <b>bold</b>.'],
+ check(d,w){ const h=d.querySelector('h1'),p=d.querySelector('p'); if(!h||!p) return 'Keep the h1 and the p.';
+   const s=w.getComputedStyle(h); if(s.textAlign!=='center') return 'Add text-align: center; to h1.'; if(parseFloat(s.fontSize)<50) return 'Make the h1 font-size at least 50px.';
+   if(+w.getComputedStyle(p).fontWeight<600) return 'Add font-weight: bold; to p.'; return true; },
+ hint:'<code>h1 { text-align: center; font-size: 56px; }</code>'},
+
+{unit:'css', title:'Boxes: padding, border, corners',
+ html:`<p>Everything on a page is a box. You can change the box:</p>
+<ul><li><code>padding</code>: space <i>inside</i> the box, around the words</li>
+<li><code>margin</code>: space <i>outside</i> the box</li>
+<li><code>border</code>: a line around it, like <code>3px solid gold</code></li>
+<li><code>border-radius</code>: round corners</li></ul>
+<pre>.card {
+  background: #2a2060;
+  padding: 20px;
+  border: 3px solid gold;
+  border-radius: 16px;
+}</pre>
+<p>The dot in <code>.card</code> means "anything with <code>class="card"</code>". More on classes next lesson.</p>`,
+ start:`<style>
+  body { background: #101030; color: white; font-family: sans-serif; }
+  .card {
+    background: #2a2060;
+  }
+</style>
+
+<div class="card">
+  <h2>Neon Snake Rush</h2>
+  <p>Eat the dots. Don't hit yourself!</p>
+</div>
+`,
+ task:['Give <code>.card</code> some <code>padding</code> (at least 10px).','Give it a <code>border</code> and <b>round corners</b> with <code>border-radius</code>.'],
+ check(d,w){ const c=d.querySelector('.card'); if(!c) return 'Keep the div with class="card".'; const s=w.getComputedStyle(c);
+   if(parseFloat(s.paddingTop)<10) return 'Add padding: 20px; to .card.'; if(parseFloat(s.borderTopWidth)<1||s.borderTopStyle==='none') return 'Add a border, like border: 3px solid gold;';
+   if(parseFloat(s.borderTopLeftRadius)<4) return 'Add border-radius: 16px; for round corners.'; return true; },
+ hint:'Inside <code>.card { }</code> add: <code>padding: 20px; border: 3px solid gold; border-radius: 16px;</code>'},
+
+{unit:'css', title:'Classes',
+ html:`<p>A <b>class</b> is a name you give to tags so you can style them together. Put <code>class="..."</code> on the tag, and use a dot in the CSS:</p>
+<pre>&lt;p class="warning"&gt;Watch out!&lt;/p&gt;
+
+.warning { color: red; font-weight: bold; }</pre>
+<p>Lots of tags can share one class. One tag can have two classes: <code>class="card big"</code>.</p>`,
+ start:`<style>
+  body { background: #101030; color: white; font-family: sans-serif; }
+  .good { color: lightgreen; }
+</style>
+
+<h1>Game reviews</h1>
+<p class="good">Snake: amazing!</p>
+<p>Homework simulator: terrible.</p>
+<p>Pinball Planet: so fun!</p>
+`,
+ task:['Make a new class called <code>bad</code> with a <b>red-ish</b> colour.','Put <code>class="bad"</code> on the bad review, and <code>class="good"</code> on Pinball Planet.'],
+ check(d,w){ const bad=d.querySelector('.bad'); if(!bad) return 'Put class="bad" on a paragraph.';
+   const c=(w.getComputedStyle(bad).color.match(/\d+/g)||[]).map(Number); if(!(c[0]>150&&c[1]<140)) return 'Make the .bad class a red colour in your <style>.';
+   if(d.querySelectorAll('.good').length<2) return 'Give Pinball Planet class="good" too.'; return true; },
+ hint:'In the style: <code>.bad { color: tomato; }</code> and on the tag: <code>&lt;p class="bad"&gt;</code>'},
+
+{unit:'css', title:'Layout with flexbox',
+ html:`<p>To put boxes <b>next to each other</b>, put them inside a parent box and give the parent <code>display: flex</code>.</p>
+<pre>.row {
+  display: flex;
+  gap: 12px;               /* space between */
+  justify-content: center; /* line them up in the middle */
+}</pre>
+<p>This is how the Kuzey Arcade home page puts game cards in rows.</p>`,
+ start:`<style>
+  body { background: #101030; color: white; font-family: sans-serif; }
+  .tile { background: #ff6ac1; color: #101030; padding: 20px; border-radius: 12px; font-weight: bold; }
+</style>
+
+<div class="row">
+  <div class="tile">Snake</div>
+  <div class="tile">Pinball</div>
+  <div class="tile">Golf</div>
+</div>
+`,
+ task:['Make the tiles sit <b>side by side</b> by giving <code>.row</code> <code>display: flex</code>.','Add a <code>gap</code> so they are not squashed together.'],
+ check(d,w){ const r=d.querySelector('.row'); if(!r) return 'Keep the div class="row".'; const s=w.getComputedStyle(r);
+   if(s.display!=='flex') return 'Add a .row rule with display: flex;'; if(parseFloat(s.columnGap)>0||parseFloat(s.gap)>0) return true; return 'Add gap: 12px; to .row.'; },
+ hint:'Add this rule: <code>.row { display: flex; gap: 12px; }</code>'},
+
+/* ===================== JavaScript ===================== */
+{unit:'js', title:'Your first script',
+ html:`<p><b>JavaScript</b> makes pages do things. It goes inside a <code>&lt;script&gt;</code> tag, usually at the bottom.</p>
+<pre>&lt;p id="msg"&gt;Old words&lt;/p&gt;
+&lt;script&gt;
+  document.getElementById('msg').textContent = 'New words!';
+  console.log('Hello from JavaScript');
+&lt;/script&gt;</pre>
+<ul><li><code>id="msg"</code> gives a tag a unique name.</li><li><code>document.getElementById('msg')</code> finds it.</li><li><code>.textContent = ...</code> changes its words.</li><li><code>console.log(...)</code> prints a message in the console box under the preview. Great for checking things!</li></ul>`,
+ start:`<h1 id="title">Loading...</h1>
+<p id="msg"></p>
+
+<script>
+  document.getElementById('title').textContent = 'JavaScript works!';
+<\/script>
+`,
+ task:['Use JavaScript to put some words into the empty <code>&lt;p id="msg"&gt;</code>.','Use <code>console.log</code> to print a message.'],
+ check(d,w,code,logs){ if(!txt(d.getElementById('msg'))) return 'Use JavaScript to set the textContent of the element with id "msg".';
+   if(!logs.length) return 'Add a console.log(\'...\') line.'; return true; },
+ hint:'<code>document.getElementById(\'msg\').textContent = \'Hi!\';</code> and <code>console.log(\'test\');</code>'},
+
+{unit:'js', title:'Variables and clicks',
+ html:`<p>A <b>variable</b> is a box with a name that remembers something. Use <code>let</code> to make one:</p>
+<pre>let score = 0;
+score = score + 1;   // now it's 1</pre>
+<p>To do something when a button is clicked, use <code>addEventListener</code>:</p>
+<pre>button.addEventListener('click', () =&gt; {
+  // this runs every time it's clicked
+});</pre>`,
+ start:`<style>
+  body { font-family: sans-serif; text-align: center; background: #101030; color: white; }
+  button { font-size: 24px; padding: 10px 24px; }
+</style>
+
+<h1>Clicks: <span id="count">0</span></h1>
+<button id="btn">Click me!</button>
+
+<script>
+  let clicks = 0;
+  const btn = document.getElementById('btn');
+  const count = document.getElementById('count');
+
+  btn.addEventListener('click', () => {
+    // add 1 to clicks here, then show it in count
+  });
+<\/script>
+`,
+ task:['Make the button add 1 to <code>clicks</code> every time it is clicked.','Show the new number in the <code>count</code> span. (I will click it 3 times to test!)'],
+ check(d,w){ const b=d.getElementById('btn'),c=d.getElementById('count'); if(!b||!c) return 'Keep the button id="btn" and span id="count".';
+   b.click();b.click();b.click(); if(txt(c)!=='3') return 'After 3 clicks the count shows "'+txt(c)+'", not 3.'; return true; },
+ hint:'Inside the click function: <code>clicks = clicks + 1;</code> then <code>count.textContent = clicks;</code>'},
+
+{unit:'js', title:'If and else',
+ html:`<p><code>if</code> lets your code make decisions:</p>
+<pre>if (score &gt;= 10) {
+  msg.textContent = 'You win!';
+} else {
+  msg.textContent = 'Keep going';
+}</pre>
+<p>Compare things with <code>&gt;</code> (bigger), <code>&lt;</code> (smaller), <code>===</code> (exactly the same) and <code>!==</code> (not the same). One <code>=</code> means "put into a variable", three <code>===</code> means "is it equal?"</p>`,
+ start:`<style>
+  body { font-family: sans-serif; text-align: center; background: #101030; color: white; }
+  input, button { font-size: 22px; padding: 6px 12px; }
+</style>
+
+<h1>Guess my number (1 to 10)</h1>
+<input id="guess" type="number">
+<button id="go">Guess</button>
+<p id="msg"></p>
+
+<script>
+  const secret = 7;
+  document.getElementById('go').addEventListener('click', () => {
+    const g = Number(document.getElementById('guess').value);
+    const msg = document.getElementById('msg');
+    // if g is bigger than secret: say "Too high"
+    // if g is smaller: say "Too low"
+    // otherwise: say "Correct!"
+  });
+<\/script>
+`,
+ task:['Show <b>Too high</b> if the guess is bigger than the secret.','Show <b>Too low</b> if it is smaller, and <b>Correct!</b> if it is right.'],
+ check(d){ const i=d.getElementById('guess'),b=d.getElementById('go'),m=d.getElementById('msg'); if(!i||!b||!m) return 'Keep the input, button and message.';
+   const t=v=>{i.value=v;b.click();return txt(m).toLowerCase();};
+   if(!/high/.test(t(9))) return 'Guessing 9 should say Too high.'; if(!/low/.test(t(2))) return 'Guessing 2 should say Too low.'; if(!/correct/.test(t(7))) return 'Guessing 7 should say Correct!'; return true; },
+ hint:'<code>if (g &gt; secret) { msg.textContent = \'Too high\'; } else if (g &lt; secret) { ... } else { ... }</code>'},
+
+{unit:'js', title:'Loops and lists',
+ html:`<p>An <b>array</b> is a list of things in square brackets. A <b>loop</b> does something for each one:</p>
+<pre>const games = ['Snake', 'Pinball', 'Golf'];
+for (const g of games) {
+  console.log(g);
+}</pre>
+<p>You can make new HTML tags with JavaScript and add them to the page:</p>
+<pre>const li = document.createElement('li');
+li.textContent = 'Snake';
+list.appendChild(li);</pre>`,
+ start:`<style>
+  body { font-family: sans-serif; background: #101030; color: white; }
+</style>
+
+<h1>My games</h1>
+<ul id="list"></ul>
+
+<script>
+  const games = ['Neon Snake Rush', 'Pinball Planet'];
+  const list = document.getElementById('list');
+
+  // loop over games and add an <li> for each one
+<\/script>
+`,
+ task:['Add at least <b>2 more</b> games to the <code>games</code> array.','Use a loop to put every game in the list as an <code>&lt;li&gt;</code>.'],
+ check(d,w,code){ const lis=d.querySelectorAll('#list li'); if(lis.length<4) return 'The list shows '+lis.length+' games. Add more to the array and loop over them.';
+   if(!/\bfor\b|forEach/.test(code)) return 'Use a loop (for ... of) to add them.'; return true; },
+ hint:'<code>for (const g of games) { const li = document.createElement(\'li\'); li.textContent = g; list.appendChild(li); }</code>'},
+
+{unit:'js', title:'Functions',
+ html:`<p>A <b>function</b> is a recipe with a name. Write it once, use it lots of times. It can take <b>inputs</b> and <code>return</code> an answer:</p>
+<pre>function double(n) {
+  return n * 2;
+}
+double(5);   // 10</pre>
+<p><code>Math.random()</code> gives a random number between 0 and 1. <code>Math.floor()</code> chops off the decimals. Together they make dice!</p>
+<pre>Math.floor(Math.random() * 6) + 1   // 1 to 6</pre>`,
+ start:`<style>
+  body { font-family: sans-serif; text-align: center; background: #101030; color: white; }
+  #die { font-size: 80px; }
+  button { font-size: 22px; padding: 8px 20px; }
+</style>
+
+<div id="die">?</div>
+<button id="roll">Roll</button>
+
+<script>
+  function rollDie() {
+    // return a random whole number from 1 to 6
+  }
+
+  document.getElementById('roll').addEventListener('click', () => {
+    document.getElementById('die').textContent = rollDie();
+  });
+<\/script>
+`,
+ task:['Finish <code>rollDie()</code> so it <code>return</code>s a random number from 1 to 6.','Click Roll to test it. (I will roll it 200 times to check!)'],
+ check(d,w){ if(typeof w.rollDie!=='function') return 'Keep the function called rollDie.'; const seen=new Set();
+   for(let i=0;i<200;i++){ const v=w.rollDie(); if(!Number.isInteger(v)||v<1||v>6) return 'rollDie() gave '+v+'. It should be a whole number from 1 to 6.'; seen.add(v); }
+   if(seen.size<6) return 'In 200 rolls I only saw '+[...seen].sort().join(', ')+'. Every number 1–6 should come up.'; return true; },
+ hint:'<code>return Math.floor(Math.random() * 6) + 1;</code>'},
+
+/* ===================== GAME ===================== */
+{unit:'game', title:'Drawing on a canvas',
+ html:`<p>Games draw on a <code>&lt;canvas&gt;</code>: a blank picture you paint with JavaScript. Position is measured from the <b>top-left</b> corner: <code>x</code> goes right, <code>y</code> goes <i>down</i>.</p>
+<pre>const ctx = canvas.getContext('2d');
+ctx.fillStyle = 'hotpink';
+ctx.fillRect(x, y, width, height);   // a rectangle
+
+ctx.beginPath();
+ctx.arc(x, y, radius, 0, Math.PI * 2);  // a circle
+ctx.fill();</pre>`,
+ start:`<style> body { margin: 0; background: #101030; } </style>
+<canvas id="c" width="400" height="300"></canvas>
+
+<script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // the ground
+  ctx.fillStyle = 'green';
+  ctx.fillRect(0, 250, 400, 50);
+
+  // draw a house, a sun and anything else you like!
+<\/script>
+`,
+ task:['Draw a <b>sun</b>: a yellow or orange circle using <code>arc</code>.','Draw at least <b>2 more</b> rectangles (a house and a door?).'],
+ check(d,w,code){ if(!/arc\s*\(/.test(code)) return 'Draw a circle with ctx.arc(...) for the sun.'; if((code.match(/fillRect\s*\(/g)||[]).length<3) return 'Draw at least 2 more rectangles with ctx.fillRect(...).';
+   const c=d.getElementById('c'); if(!c) return 'Keep the canvas with id="c".'; return true; },
+ hint:'Sun: <code>ctx.fillStyle=\'gold\'; ctx.beginPath(); ctx.arc(330, 60, 35, 0, Math.PI*2); ctx.fill();</code>'},
+
+{unit:'game', title:'Make it move',
+ html:`<p>Animation is just drawing again and again, moving things a tiny bit each time. <code>requestAnimationFrame</code> runs your function about 60 times a second:</p>
+<pre>function loop() {
+  ctx.clearRect(0, 0, 400, 300);  // wipe the canvas
+  x = x + 2;                      // move
+  ctx.fillRect(x, 100, 30, 30);   // draw
+  requestAnimationFrame(loop);    // do it again
+}
+loop();</pre>`,
+ start:`<style> body { margin: 0; background: #101030; } </style>
+<canvas id="c" width="400" height="300"></canvas>
+
+<script>
+  const ctx = document.getElementById('c').getContext('2d');
+  let x = 50, y = 150;
+  let speedX = 3;
+
+  function loop() {
+    ctx.clearRect(0, 0, 400, 300);
+    x = x + speedX;
+    // if the ball hits the right or left wall, make it bounce:
+    // speedX = -speedX;
+
+    ctx.fillStyle = '#3ef0ff';
+    ctx.beginPath();
+    ctx.arc(x, y, 15, 0, Math.PI * 2);
+    ctx.fill();
+    requestAnimationFrame(loop);
+  }
+  loop();
+<\/script>
+`,
+ task:['Make the ball <b>bounce</b> off the left and right walls instead of flying away.','Bonus: add <code>speedY</code> so it moves diagonally and bounces off the top and bottom too.'],
+ check(d,w,code){ if(!/speedX\s*=\s*-\s*speedX|speedX\s*\*=\s*-1/.test(code)) return 'When x is past a wall, flip the direction with speedX = -speedX;';
+   if(!/if\s*\(/.test(code)) return 'Use an if to check when x hits a wall (x > 385 or x < 15).'; return true; },
+ hint:'<code>if (x &gt; 385 || x &lt; 15) { speedX = -speedX; }</code> (<code>||</code> means "or")'},
+
+{unit:'game', title:'Your own mini game',
+ html:`<p>Put it all together! This is a real little game: move with the <b>arrow keys</b> and catch the pink square. It uses everything you learned: variables, <code>if</code>, functions, a canvas and a game loop.</p>
+<p>Click the preview first so it can hear your keys. Then make it <b>yours</b>.</p>`,
+ start:`<style> body { margin: 0; background: #101030; color: white; font-family: sans-serif; } </style>
+<canvas id="c" width="400" height="300"></canvas>
+<p>Score: <span id="score">0</span></p>
+
+<script>
+  const ctx = document.getElementById('c').getContext('2d');
+  const keys = {};
+  addEventListener('keydown', e => { keys[e.key] = true; e.preventDefault(); });
+  addEventListener('keyup', e => { keys[e.key] = false; });
+
+  let px = 200, py = 150;          // player
+  let speed = 4;
+  let tx = 80, ty = 80;            // target
+  let score = 0;
+
+  function newTarget() {
+    tx = 20 + Math.random() * 360;
+    ty = 20 + Math.random() * 260;
+  }
+
+  function loop() {
+    if (keys.ArrowLeft) px -= speed;
+    if (keys.ArrowRight) px += speed;
+    if (keys.ArrowUp) py -= speed;
+    if (keys.ArrowDown) py += speed;
+
+    // caught it?
+    if (Math.abs(px - tx) < 20 && Math.abs(py - ty) < 20) {
+      score = score + 1;
+      document.getElementById('score').textContent = score;
+      newTarget();
+    }
+
+    ctx.fillStyle = '#101030';
+    ctx.fillRect(0, 0, 400, 300);
+    ctx.fillStyle = '#ff6ac1';
+    ctx.fillRect(tx - 10, ty - 10, 20, 20);
+    ctx.fillStyle = '#3ef0ff';
+    ctx.fillRect(px - 12, py - 12, 24, 24);
+    requestAnimationFrame(loop);
+  }
+  loop();
+<\/script>
+`,
+ task:['Change the <b>colours</b> and the player <b>speed</b>.','Make the game <b>harder every time you score</b>: for example, make <code>speed</code> go up, or the target smaller.','Free choice: add a timer, walls, a second target… it\'s your game!'],
+ check(d,w,code){ if(/#3ef0ff/i.test(code)&&/#ff6ac1/i.test(code)) return 'Change at least one of the colours (#3ef0ff or #ff6ac1).';
+   if(!/speed\s*(\+=|\*=|=\s*speed)|(size|tsize|targetSize)\s*(-=|=)/i.test(code)) return 'When you score, change something to make it harder (like speed = speed + 1;).'; return true; },
+ hint:'Right after <code>score = score + 1;</code> add <code>speed = speed + 0.5;</code>'},
+
+/* ===================== PUBLISH ===================== */
+{unit:'pub', title:'Put your site online', steps:true,
+ html:`<p>You made things! Now let's put a page on the internet, for free, on <b>GitHub Pages</b>. Anyone with the link can see it.</p>
+<p>First, use the <b>Copy my page</b> button below to copy one of your projects (or start a new one in the Playground).</p>`,
+ list:[
+  'Go to <b>github.com</b> and log in. Click <b>+</b> (top right) → <b>New repository</b>.',
+  'Name it something like <code>my-first-site</code>. Make it <b>Public</b>, tick <b>Add a README</b>, and click <b>Create repository</b>.',
+  'Click <b>Add file → Create new file</b>. Name the file <code>index.html</code> (that is always the home page).',
+  'Paste your code into the big box. Click <b>Commit changes</b> (green button), then <b>Commit changes</b> again.',
+  'Go to <b>Settings → Pages</b>. Under <b>Branch</b>, choose <b>main</b> and <b>/ (root)</b>, then <b>Save</b>.',
+  'Wait about a minute and refresh. Your site is at <code>https://YOUR-NAME.github.io/my-first-site/</code>. Share it!',
+  'Tip: on any GitHub repo, press the <kbd>.</kbd> key to open a full code editor in your browser.'
+ ]},
+];
+
+/* ---------- playground (free editor) ---------- */
+const PLAYGROUND = {unit:'pub', title:'Playground', play:true,
+ html:`<p>Your own empty page. No challenge, no rules. Build anything! It saves by itself.</p>`,
+ start:`<!doctype html>
+<html>
+<head>
+  <title>My page</title>
+  <style>
+    body { background: #101030; color: white; font-family: sans-serif; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Make anything!</h1>
+
+  <script>
+
+  <\/script>
+</body>
+</html>
+`};
+const ALL = [...LESSONS, PLAYGROUND];
+
+/* ---------- state ---------- */
+let done = new Set(store.get('done', []));
+let cur = Math.min(store.get('cur', 0), ALL.length-1);
+let logs = [];
+
+/* ---------- lesson list ---------- */
+function buildNav(){
+  const nav = $('#nav'); nav.innerHTML = '';
+  let lastUnit = null;
+  ALL.forEach((L, i) => {
+    if (L.unit !== lastUnit && !L.play){ lastUnit = L.unit;
+      const u = document.createElement('div'); u.className='unit'; u.style.setProperty('--u', UNITS[L.unit].color); u.textContent = UNITS[L.unit].name; nav.appendChild(u); }
+    if (L.play){ const u=document.createElement('div'); u.className='unit'; u.textContent='Free build'; nav.appendChild(u); }
+    const b = document.createElement('button');
+    b.className = 'lbtn' + (i===cur?' on':'') + (done.has(i)?' done':'');
+    b.style.setProperty('--u', UNITS[L.unit].color);
+    b.innerHTML = `<span class="n">${done.has(i)?'✓':(L.play?'★':i+1)}</span><span class="t">${esc(L.title)}</span>`;
+    b.onclick = () => { open(i); $('#nav').classList.remove('open'); };
+    nav.appendChild(b);
+  });
+  $('#prog').textContent = `${[...done].filter(i=>i<LESSONS.length).length} / ${LESSONS.length} done`;
+}
+
+/* ---------- open a lesson ---------- */
+let runTimer = null;
+function open(i){
+  cur = i; store.set('cur', i);
+  const L = ALL[i], u = UNITS[L.unit];
+  const main = $('#main'); main.style.setProperty('--u', u.color);
+  const unitName = L.play ? 'Free build' : u.name;
+  let h = `<div class="lessonHead"><span class="tag">${L.play?'':'Lesson '+(i+1)+' · '}${esc(unitName)}</span><h2>${esc(L.title)}</h2></div>
+    <div class="explain">${L.html}</div>`;
+  if (L.steps){
+    h += `<ol class="steps">${L.list.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <div class="row"><button class="btn" id="copyAny">Copy my page</button><select id="pick" class="mini" style="padding:8px">${ALL.map((x,j)=>x.steps?'':`<option value="${j}">${esc(x.title)}</option>`).join('')}</select>
+      <button class="btn go" id="markPub">I did it!</button><span class="result" id="res"></span></div>`;
+    main.innerHTML = h;
+    $('#pick').value = String(ALL.length-1);
+    $('#copyAny').onclick = () => copyText(codeFor(+$('#pick').value), $('#res'));
+    $('#markPub').onclick = () => { pass(i); $('#res').className='result ok'; $('#res').textContent='Amazing. You\'re a real web developer now! 🎉'; };
+  } else {
+    h += `<div class="work">
+      <div class="box"><div class="boxHead">✏️ Your code<span class="grow"></span>
+        <button class="mini" id="copyBtn">Copy</button><button class="mini" id="saveBtn">Download</button><button class="mini" id="resetBtn">Start over</button></div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div>
+      <div class="box"><div class="boxHead">👀 Preview<span class="grow"></span><button class="mini" id="runBtn">Run again</button></div>
+        <iframe id="preview" title="Preview" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+        <div class="console" id="console"></div></div>
+    </div>`;
+    if (!L.play) h += `<div class="challenge"><h3>⭐ Challenge</h3><ol>${L.task.map(t=>`<li>${t}</li>`).join('')}</ol>
+      <div class="row"><button class="btn" id="checkBtn">Check my code</button><button class="btn ghost" id="hintBtn">Hint</button>
+      ${i<LESSONS.length-1?'<button class="btn ghost" id="nextBtn" hidden>Next lesson →</button>':''}<span class="result" id="res"></span></div>
+      <div class="hint" id="hint" hidden>💡 ${L.hint}</div></div>`;
+    main.innerHTML = h;
+    const ta = $('#code');
+    ta.value = codeFor(i);
+    ta.addEventListener('input', () => { store.set('code:'+i, ta.value); clearTimeout(runTimer); runTimer = setTimeout(run, 450); });
+    ta.addEventListener('keydown', tabKeys);
+    $('#runBtn').onclick = run;
+    $('#resetBtn').onclick = () => { if (confirm('Start this lesson\'s code over? Your changes will be lost.')){ ta.value = L.start; store.set('code:'+i, L.start); run(); } };
+    $('#copyBtn').onclick = () => copyText(ta.value, $('#res') || $('#copyBtn'));
+    $('#saveBtn').onclick = () => download(ta.value, (L.play?'my-page':L.title.toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'.html');
+    if (!L.play){
+      $('#checkBtn').onclick = check;
+      $('#hintBtn').onclick = () => { $('#hint').hidden = !$('#hint').hidden; };
+      if ($('#nextBtn')) { $('#nextBtn').onclick = () => open(i+1); if (done.has(i)) $('#nextBtn').hidden = false; }
+    }
+    run();
+  }
+  buildNav();
+  window.scrollTo(0,0);
+}
+function codeFor(i){ return store.get('code:'+i, ALL[i].start); }
+
+/* ---------- run the code in the preview ---------- */
+// A small script goes in first so console.log and errors show in the console box.
+const SPY = `<script>(function(){const P=window.parent;const send=(t,a)=>{try{P.__learnLog(t,a)}catch(e){}};
+const ol=console.log.bind(console);console.log=(...a)=>{send('log',a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));ol(...a)};
+window.addEventListener('error',e=>send('err',e.message+(e.lineno?' (line '+(e.lineno-1)+')':'')));})();<\/script>`;
+window.__learnLog = (type, msg) => {
+  if (type==='log') logs.push(msg);
+  const c = $('#console'); if (!c) return;
+  const d = document.createElement('div'); if (type==='err') { d.className='err'; d.textContent='⚠ Oops: '+msg; } else d.textContent='› '+msg;
+  c.appendChild(d); c.scrollTop = c.scrollHeight;
+};
+function run(){
+  return new Promise(res => {
+    const f = $('#preview'), ta = $('#code'); if (!f||!ta) return res();
+    logs = []; $('#console').innerHTML = '';
+    let finished = false; const finish = () => { if (!finished){ finished = true; setTimeout(res, 120); } };
+    f.onload = finish;
+    setTimeout(finish, 1500); // don't wait forever for slow pictures
+    f.srcdoc = SPY + '\n' + ta.value;
+  });
+}
+
+/* ---------- check the challenge ---------- */
+async function check(){
+  const L = ALL[cur], r = $('#res');
+  r.className='result'; r.textContent='Checking…';
+  await run();
+  let out;
+  try {
+    const f = $('#preview');
+    out = L.check(f.contentDocument, f.contentWindow, $('#code').value, logs.slice());
+  } catch(e){ out = 'Something in your code stopped working: ' + e.message; }
+  if (out === true){
+    r.className='result ok'; r.textContent='✓ Brilliant! Challenge complete!';
+    pass(cur);
+    if ($('#nextBtn')) $('#nextBtn').hidden = false;
+  } else {
+    r.className='result no'; r.textContent='Not yet: ' + out;
+  }
+}
+function pass(i){ const first = !done.has(i); done.add(i); store.set('done', [...done]); buildNav(); if (first) confetti(); }
+
+/* ---------- editor helpers ---------- */
+function tabKeys(e){
+  const ta = e.target;
+  if (e.key === 'Tab'){ e.preventDefault(); const s=ta.selectionStart, en=ta.selectionEnd; ta.setRangeText('  ', s, en, 'end'); ta.dispatchEvent(new Event('input')); }
+  if (e.key === 'Enter'){ // keep the same indent on the new line
+    const s = ta.selectionStart, line = ta.value.slice(0, s).split('\n').pop(), ind = line.match(/^\s*/)[0];
+    if (ind){ e.preventDefault(); ta.setRangeText('\n'+ind, s, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
+  }
+}
+function copyText(t, where){
+  const ok = () => { if (!where) return; const old = where.textContent; where.textContent = 'Copied!'; setTimeout(() => { if (where.textContent === 'Copied!') where.textContent = where.id === 'res' ? '' : old; }, 1500); };
+  const fallback = () => { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch(e){} x.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
+}
+function download(t, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t],{type:'text/html'})); a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const c = $('#confetti'), ctx = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#3ef0ff','#ff6ac1','#ffd166','#5cf2b4','#b98bff'];
+  const bits = Array.from({length:120}, () => ({x:innerWidth/2, y:innerHeight/3, vx:(Math.random()-.5)*14, vy:Math.random()*-12-2, c:cols[Math.random()*5|0], s:4+Math.random()*6, r:Math.random()*6}));
+  let t = 0;
+  (function f(){ ctx.clearRect(0,0,c.width,c.height); bits.forEach(b=>{ b.x+=b.vx; b.y+=b.vy; b.vy+=.35; b.r+=.2; ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.r); ctx.fillStyle=b.c; ctx.fillRect(-b.s/2,-b.s/2,b.s,b.s*.6); ctx.restore(); });
+    if (++t < 110) requestAnimationFrame(f); else ctx.clearRect(0,0,c.width,c.height); })();
+}
+
+$('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
+open(cur);
+</script>
+</body>
+</html>
