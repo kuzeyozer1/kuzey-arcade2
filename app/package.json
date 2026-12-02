@@ -1,0 +1,19 @@
+{
+  "name": "kuzey-arcade-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kuzey Arcade as an iPhone and Android app (Capacitor wrapper around the website).",
+  "scripts": {
+    "www": "bash build-www.sh",
+    "sync": "bash build-www.sh && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0"
+  }
+}
