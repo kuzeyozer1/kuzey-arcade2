@@ -1,0 +1,15 @@
+# Netlify settings for Kuzey Arcade.
+#
+# The site is plain HTML/JS, so there is nothing to build: Netlify just publishes this folder.
+#
+# Every production deploy costs 15 Netlify credits (300 a month on the free plan).
+# The "ignore" line below makes Netlify SKIP a deploy (free) when a push only changes
+# things that are not part of the website: the Minecraft mod and plugin source,
+# GitHub workflow files, SQL setup scripts, the README and this file.
+# Any change to a real page, game, book or file on the site still deploys as normal.
+# (git diff --quiet exits 0 = nothing relevant changed = skip; anything else = deploy.)
+
+[build]
+  publish = "."
+  command = ""
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)unstable-freeplay' ':(exclude)kuzeycraft-plugin' ':(exclude).github' ':(exclude)*.sql' ':(exclude)README.md' ':(exclude)netlify.toml'"
