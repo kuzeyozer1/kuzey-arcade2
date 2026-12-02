@@ -281,7 +281,7 @@ on conflict (id) do update set public = false, file_size_limit = excluded.file_s
 
 -- The group a file belongs to: the first folder of its path.
 create or replace function public.file_group(object_name text) returns uuid
-language sql immutable as $$
+language sql immutable set search_path = '' as $$
   select case when split_part(object_name, '/', 1) ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
               then split_part(object_name, '/', 1)::uuid end
 $$;
