@@ -466,7 +466,7 @@ const live=m=>Object.entries(obj(m)).filter(([,x])=>x&&!x.deleted);
 
 /* ---------- sharing: the teacher's Supabase project ---------- */
 const SB_URL='https://ahdidgzraaisooduipkt.supabase.co',SB_KEY='sb_publishable_PMvvVoPQYgi9Awd4kmtz-Q_is5vBUfn';
-const APP_URL='https://kuzeyozer1.github.io/kuzey-arcade2/fll/';
+const APP_URL='https://kuzeyarcade.fun/fll/';
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const KINDS={run:'runs',plan:'plans',check:'checks',hw:'hw',ann:'ann',done:'done',q:'qs'};
 const ERR={offline:'You seem to be offline. Changes are saved on this device and will sync when you\'re back online.',missing:'No group was found with that code. Check the code and try again.',
