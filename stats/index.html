@@ -74,6 +74,7 @@ whenReady(() => {
       <div class="row" style="gap:8px"><input class="in" id="renN" placeholder="New display name" maxlength="14" value="${esc(w.name)}"><button class="btn sm" id="renB">Rename</button></div>
       <div class="row" style="gap:8px;margin-top:8px"><input class="in" id="bonN" type="number" min="0" max="100000" placeholder="Bonus coins" value="${a.bonus}" style="width:120px"><button class="btn sm" id="bonB">Give coins</button></div>
       <div class="row" style="gap:8px;margin-top:12px">
+        <button class="btn sm" id="edB">✏️ Edit progress</button>
         <button class="btn sm" id="rpB">🔑 Reset password</button>
         ${a.banned ? '<button class="btn sm" id="unbanB">Un-pause</button>' : '<button class="btn sm ghost" id="banB">⏸️ Pause account</button>'}
         ${a.is_admin ? '<button class="btn sm ghost" id="unadmB">Remove owner</button>' : '<button class="btn sm ghost" id="admB">⭐ Make owner</button>'}
@@ -88,9 +89,56 @@ whenReady(() => {
     B.querySelector('#unadmB') && (B.querySelector('#unadmB').onclick = () => act('unadmin'));
     B.querySelector('#delB').onclick = () => act('delete', '', `Delete ${w.name}'s account forever? This removes their progress, friends and creations. This cannot be undone.`);
     B.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { await K.rpc('kz_admin_score_del', { p_user:u, p_game:b.dataset.rm }).catch(e => alert(e.message)); openAccount(u); });
+    B.querySelector('#edB').onclick = () => editProgress(u, w);
     B.querySelector('#rpB').onclick = async () => { try { const r = await K.rpc('kz_reset_make', { p_user:u }); B.querySelector('#rpOut').innerHTML = `<div class="card" style="text-align:center;border-color:var(--gold)">One-time code for <b>@${esc(u)}</b>:<div style="font-family:var(--display);font-size:34px;letter-spacing:6px;color:var(--gold)">${esc(r.code)}</div><span class="mute">Read it to them. They use "Forgot password" with a new password.</span></div>`; } catch(e){ alert(e.message); } };
   }
   function avatarBig(w, a){ return `<div class="av" style="box-shadow:${K.frameCss(w.frame) || 'none'};${a.banned ? 'filter:grayscale(1);opacity:.6' : ''}">${esc(w.avatar)}</div>`; }
+
+  /* ---------- edit a player's game progress ---------- */
+  async function editProgress(u, w){
+    const B = $('#mb'); B.innerHTML = 'Loading progress…';
+    let res; try { res = await K.rpc('kz_admin_data_get', { p_user:u }); if (res.error) throw new Error(res.error); } catch(e){ B.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" id="bk">Back</button>`; B.querySelector('#bk').onclick = () => openAccount(u); return; }
+    let D = res.data || {};
+    const parse = k => { try { return JSON.parse(D[k]); } catch(e){ return {}; } };
+    const games = () => [...new Set(Object.keys(D).filter(k => k.startsWith('kuzey:score:') || k.startsWith('kuzey:ach:')).map(k => k.replace(/^kuzey:(score|ach):/, '')))].sort();
+    const save = async (newD, msg) => { try { const r = await K.rpc('kz_admin_data_set', { p_user:u, p_data:newD }); if (r.error) throw new Error(r.error); D = newD; K.toast(msg || 'Saved ✓', 'It reaches ' + w.name + "'s device on their next sync."); } catch(e){ alert(e.message); } };
+    function render(){
+      const gs = games();
+      const scoreRows = Object.keys(D).filter(k => k.startsWith('kuzey:score:')).map(k => {
+        const o = parse(k), g = k.replace('kuzey:score:', '');
+        const inputs = Object.entries(o).filter(([, v]) => typeof v === 'number').map(([sub, v]) => `<label style="display:inline-flex;gap:4px;align-items:center;margin:2px 8px 2px 0"><span class="mute">${esc(sub)}</span><input class="in" style="width:110px" type="number" data-sk="${esc(k)}" data-sub="${esc(sub)}" value="${v}"></label>`).join('');
+        return inputs ? `<tr><td><b>${esc(K.GAMES[g] || g)}</b></td><td>${inputs}</td></tr>` : '';
+      }).filter(Boolean).join('');
+      B.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">✏️ ${esc(w.name)}'s progress</h2><button class="btn sm ghost" id="bk">← Back</button></div>
+        <p class="mute">Change best scores, clear trophies, reset a game, or edit the raw save. Changes sync to their device within a minute (or when they next open the game).</p>
+        <h3 style="margin:12px 0 4px">🏆 Best scores</h3>
+        ${scoreRows ? `<div class="card"><table>${scoreRows}</table></div><button class="btn sm" id="saveSc" style="margin-top:8px">Save scores</button>` : '<p class="mute">No saved scores yet.</p>'}
+        <h3 style="margin:14px 0 4px">🎖️ Per game</h3>
+        <div class="card">${gs.length ? gs.map(g => { const t = Object.keys(parse('kuzey:ach:' + g)).length; return `<div class="row" style="justify-content:space-between;margin:4px 0"><span><b>${esc(K.GAMES[g] || g)}</b> <span class="mute">${t} 🏆${D['kuzey:score:' + g] ? ' · has scores' : ''}</span></span><span class="row">${t ? `<button class="btn sm ghost" data-clrach="${esc(g)}">Clear trophies</button>` : ''}<button class="btn sm ghost" data-rg="${esc(g)}" style="color:var(--bad)">Reset game</button></span></div>`; }).join('') : '<p class="mute">No game progress.</p>'}</div>
+        <h3 style="margin:14px 0 4px">⚙️ Everything</h3>
+        <div class="row"><button class="btn sm ghost" id="wipe" style="color:var(--bad)">🗑️ Wipe ALL progress</button></div>
+        <details style="margin-top:12px"><summary class="mute">Advanced: edit the raw save</summary>
+          <p class="mute" style="font-size:13px">This is the exact save. Keep it valid JSON (keys → text values). Wrong edits can break their progress.</p>
+          <textarea id="rawD" style="min-height:220px;font-family:var(--mono,monospace);font-size:12px">${esc(JSON.stringify(D, null, 2))}</textarea>
+          <button class="btn sm" id="saveRaw" style="margin-top:6px">Save raw save</button> <span id="rawMsg"></span></details>`;
+      B.querySelector('#bk').onclick = () => openAccount(u);
+      const sc = B.querySelector('#saveSc'); if (sc) sc.onclick = async () => {
+        const nd = Object.assign({}, D);
+        const byKey = {};
+        B.querySelectorAll('[data-sk]').forEach(inp => { const o = byKey[inp.dataset.sk] || (byKey[inp.dataset.sk] = Object.assign({}, parse(inp.dataset.sk))); o[inp.dataset.sub] = Number(inp.value); });
+        for (const k in byKey) nd[k] = JSON.stringify(byKey[k]);
+        await save(nd, 'Scores saved ✓'); render();
+      };
+      B.querySelectorAll('[data-clrach]').forEach(b => b.onclick = async () => { const nd = Object.assign({}, D); nd['kuzey:ach:' + b.dataset.clrach] = '{}'; await save(nd, 'Trophies cleared'); render(); });
+      B.querySelectorAll('[data-rg]').forEach(b => b.onclick = async () => { if (!confirm('Reset ' + (K.GAMES[b.dataset.rg] || b.dataset.rg) + ' for ' + w.name + '? Their scores and trophies in this game go back to zero.')) return; const nd = Object.assign({}, D); delete nd['kuzey:score:' + b.dataset.rg]; delete nd['kuzey:ach:' + b.dataset.rg]; await save(nd, 'Game reset'); render(); });
+      B.querySelector('#wipe').onclick = async () => { if (!confirm('Wipe ALL of ' + w.name + "'s game progress? Every game goes back to the start. This cannot be undone.")) return; await save({}, 'All progress wiped'); render(); };
+      B.querySelector('#saveRaw').onclick = async () => { let nd; try { nd = JSON.parse(B.querySelector('#rawD').value); } catch(e){ B.querySelector('#rawMsg').innerHTML = '<span class="err">Not valid JSON.</span>'; return; }
+        if (!nd || typeof nd !== 'object' || Array.isArray(nd)) { B.querySelector('#rawMsg').innerHTML = '<span class="err">Must be a { } object.</span>'; return; }
+        for (const k in nd) if (typeof nd[k] !== 'string') nd[k] = JSON.stringify(nd[k]);
+        await save(nd, 'Raw save saved ✓'); render(); };
+    }
+    render();
+  }
 
   /* ---------- announcement ---------- */
   async function loadAnnounce(){

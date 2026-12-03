@@ -244,3 +244,7 @@ insert into public.kz_admins (username) values ('kuzey') on conflict do nothing;
 -- Owner-only functions: kz_announce_set/get (home-page banner), kz_admin_account, kz_admin_set (rename/ban/unban/make or
 -- remove owner/bonus/delete), kz_my_extra (player reads bonus coins), kz_admin_gallery(+_del), kz_admin_messages,
 -- kz_admin_scores(+_del for removing a cheat score). kz_admin(token) raises unless the caller is in kz_admins.
+
+-- Admin edit progress (migration kz_admin_edit_progress): kz_admin_data_get / kz_admin_data_set let the owner read and
+-- overwrite any player's whole save (all games' scores, trophies, progress). Setting it bumps updated_at so the player's
+-- device pulls the change on its next sync. Owner-only; validates the save is a JSON object under 8 MB.
