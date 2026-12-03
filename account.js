@@ -67,7 +67,8 @@ const CLOUD_URL='https://ahdidgzraaisooduipkt.supabase.co',CLOUD_KEY='sb_publish
 function cloudCfg(){const t=get(P+'cloudtest',null);return t||{url:CLOUD_URL,key:CLOUD_KEY}}
 const cloudOn=()=>!!cloudCfg().url&&!!cloudCfg().key;
 const ERR={kz_taken:'That username is already taken. Try another one.',kz_bad_name:'Usernames are 3 to 20 letters, numbers or _ (no spaces).',kz_short_pass:'The password must be at least 6 characters.',
-  kz_wrong:'Wrong username or password.',kz_slow_down:'Too many wrong tries. Wait 10 minutes and try again.',kz_logged_out:'You were logged out on this device. Log in again.',kz_conflict:'kz_conflict',kz_need_setup:'This needs the new database setup. Open supabase-setup.html, tap COPY and run it in Supabase again.',kz_too_big:'Your saves are too big to put online (over 8 MB). Delete a big Kuzey Craft world and try again.'};
+  kz_wrong:'Wrong username or password.',kz_slow_down:'Too many wrong tries. Wait 10 minutes and try again.',kz_logged_out:'You were logged out on this device. Log in again.',kz_conflict:'kz_conflict',kz_need_setup:'This needs the new database setup. Open supabase-setup.html, tap COPY and run it in Supabase again.',kz_too_big:'Your saves are too big to put online (over 8 MB). Delete a big Kuzey Craft world and try again.',
+  kz_no_reset:'No reset is waiting. Tap "Ask the owner" first, then ask Kuzey to approve it.',kz_reset_expired:'That code has expired or had too many wrong tries. Ask for a new one.',kz_reset_bad_code:'That code is not right. Check it with the owner (letters and numbers, no spaces).',kz_wrong_user:'No account has that username. Check the spelling.'};
 async function rpc(fn,args){const c=cloudCfg(),h={'Content-Type':'application/json',apikey:c.key};if(c.key.startsWith('eyJ'))h.Authorization='Bearer '+c.key;
   let r;try{r=await fetch(c.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)})}catch(e){const x=new Error('No internet right now. Your progress is safe on this device.');x.offline=true;throw x}
   const j=await r.json().catch(()=>null);if(!r.ok){let m=(j&&(j.message||j.hint))||('Server error '+r.status);if(/Could not find the function/i.test(m))m='kz_need_setup';const x=new Error(ERR[m]||m);x.code=m;throw x}
@@ -126,15 +127,33 @@ function cloudForm(mode,user=''){modal(`<h2>☁️ Online account</h2><div class
   <p id="cfP">${mode==='login'?'Log in with your online account. Your progress comes to this device.':'Make an online account. Your progress on this device is saved online, and you can log in on any device.'}</p>
   <label>Username<input id="cfU" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(user)}" placeholder="like kuzey_10"></label>
   <label>Password<input id="cfW" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" placeholder="at least 6 characters"></label>
-  ${mode==='signup'?'<label>Password again<input id="cfW2" type="password" autocomplete="new-password"></label><p style="font-size:13px">💡 Tell a parent your username and password so you don\'t forget them. Don\'t use your real full name.</p>':''}
+  ${mode==='signup'?'<label>Password again<input id="cfW2" type="password" autocomplete="new-password"></label><p style="font-size:13px">💡 Tell a parent your username and password so you don\'t forget them. Don\'t use your real full name.</p>':'<p style="font-size:13px;text-align:right;margin:2px 0"><a href="#" id="cfForgot" style="color:var(--cyan,#3ef0ff)">Forgot your password?</a></p>'}
   <div class="acerr" id="cfE"></div><div class="row"><button class="acb alt" data-x>CANCEL</button><button class="acb" id="cfOk">${mode==='login'?'LOG IN':'CREATE'}</button></div>`,(m,close)=>{
   m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{close();cloudForm(b.dataset.m,m.querySelector('#cfU').value)});
+  const fg=m.querySelector('#cfForgot');if(fg)fg.onclick=e=>{e.preventDefault();close();resetForm(m.querySelector('#cfU').value)};
   m.querySelector('#cfOk').onclick=async()=>{const u=m.querySelector('#cfU').value.trim().toLowerCase(),w=m.querySelector('#cfW').value,err=m.querySelector('#cfE'),b=m.querySelector('#cfOk');err.textContent='';
     if(!/^[a-z0-9_]{3,20}$/.test(u)){err.textContent=ERR.kz_bad_name;return}if(w.length<6){err.textContent=ERR.kz_short_pass;return}
     if(mode==='signup'&&w!==m.querySelector('#cfW2').value){err.textContent='The two passwords are different.';return}
     b.disabled=true;b.textContent='…';
     try{if(mode==='login'){await cloudLogin(u,w)}else{await cloudSignup(u,w);close();bar();toast('☁️ Online account made! Your progress is saved online.')}}
     catch(e){err.textContent=e.message;b.disabled=false;b.textContent=mode==='login'?'LOG IN':'CREATE'}}})}
+// Forgot password: the kid asks the owner, the owner reads back a one-time code, the kid sets a new password here.
+function resetForm(user=''){modal(`<h2>\ud83d\udd11 Forgot password</h2>
+  <p style="font-size:14px">1. Type your username and tap <b>Ask the owner</b>.<br>2. Ask <b>Kuzey</b> (the arcade owner) to approve it and read you the <b>6-letter code</b>.<br>3. Type the code and a new password.</p>
+  <label>Username<input id="rU" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(user)}" placeholder="your username"></label>
+  <div class="row"><button class="acb alt" id="rAsk">\ud83d\udce9 Ask the owner</button><span id="rAskMsg" style="font-size:13px"></span></div>
+  <label>Code from the owner<input id="rC" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="6" placeholder="like G95WC8" style="letter-spacing:3px;text-transform:uppercase"></label>
+  <label>New password<input id="rW" type="password" autocomplete="new-password" placeholder="at least 6 characters"></label>
+  <div class="acerr" id="rE"></div><div class="row"><button class="acb alt" data-x>CANCEL</button><button class="acb" id="rOk">SET NEW PASSWORD</button></div>`,(m,close)=>{
+  const err=m.querySelector('#rE'),uOf=()=>m.querySelector('#rU').value.trim().toLowerCase();
+  m.querySelector('#rAsk').onclick=async()=>{const u=uOf(),msg=m.querySelector('#rAskMsg');err.textContent='';if(!/^[a-z0-9_]{3,20}$/.test(u)){err.textContent=ERR.kz_bad_name;return}
+    msg.textContent='Asking\u2026';try{await rpc('kz_reset_request',{p_user:u});msg.innerHTML='\u2705 Done! Now ask <b>Kuzey</b> to approve it and tell you the code.'}
+    catch(e){msg.textContent='';err.textContent=e.code==='kz_wrong'?ERR.kz_wrong_user:(e.offline?'No internet right now.':e.message)}};
+  m.querySelector('#rOk').onclick=async()=>{const u=uOf(),c=m.querySelector('#rC').value.trim(),w=m.querySelector('#rW').value,b=m.querySelector('#rOk');err.textContent='';
+    if(!/^[a-z0-9_]{3,20}$/.test(u)){err.textContent=ERR.kz_bad_name;return}if(c.length<6){err.textContent='Type the 6-letter code the owner gave you.';return}if(w.length<6){err.textContent=ERR.kz_short_pass;return}
+    b.disabled=true;b.textContent='Setting\u2026';try{const r=await rpc('kz_reset_apply',{p_user:u,p_code:c,p_new:w});if(r&&r.error)throw new Error(ERR[r.error]||r.error);
+      close();toast('\ud83d\udd13 Password changed! Now log in with your new password.');cloudForm('login',u)}
+    catch(e){err.textContent=e.message;b.disabled=false;b.textContent='SET NEW PASSWORD'}}})}
 function passUI(a){modal(`<h2>🔑 Change password</h2><label>Old password<input id="pO" type="password" autocomplete="current-password"></label><label>New password<input id="pN" type="password" autocomplete="new-password"></label>
   <p style="font-size:13px">Your other devices will need to log in again with the new password.</p><div class="acerr" id="pE"></div><div class="row"><button class="acb alt" data-x>CANCEL</button><button class="acb" id="pOk">CHANGE</button></div>`,(m,close)=>{
   m.querySelector('#pOk').onclick=async()=>{const err=m.querySelector('#pE');try{const nw=m.querySelector('#pN').value;await rpc('kz_change_pass',{p_user:a.cloud.user,p_old:m.querySelector('#pO').value,p_new:nw});close();

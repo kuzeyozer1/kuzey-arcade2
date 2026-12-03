@@ -15,6 +15,9 @@
 <div class="wrap">
   <div class="top"><a class="back" href="../">← Arcade</a><h1>ARCADE STATS</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
   <p class="mute">Only the arcade owner can see this page. It refreshes every 30 seconds.</p>
+  <h2 style="margin-top:12px">🔑 Password resets</h2>
+  <div class="card" id="resets">Loading…</div>
+  <h2>📊 Everything else</h2>
   <div id="out" class="card">Loading…</div>
 </div>
 <script>window.KUZEY_SYNC_ONLY=true</script>
@@ -50,7 +53,27 @@ whenReady(() => {
         <h2>👤 All accounts (${s.accounts})</h2><div class="card"><table><tr><th>Player</th><th>Joined</th><th style="text-align:right">Last seen</th></tr>${(s.all_accounts || []).map(a => `<tr><td>${who(a.who)}</td><td class="mute">${new Date(a.created).toLocaleDateString()}</td><td style="text-align:right">${a.last ? ago(a.last) : '<span class="mute">never online</span>'}</td></tr>`).join('')}</table></div>`;
     } catch(e){ O.className = 'card'; O.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   }
-  $('#re').onclick = load; load(); setInterval(() => { if (!document.hidden) load(); }, 30000);
+  async function loadResets(){
+    const R = $('#resets');
+    if (!K.online()) { R.innerHTML = '<p class="mute">Log in as the owner.</p>'; return; }
+    let pend = [];
+    try { pend = await K.rpc('kz_reset_pending'); } catch(e){ R.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+    const waiting = pend.filter(p => p.requested);
+    R.innerHTML = `<p class="mute">When a child taps "Forgot password", they appear here. Tap <b>Make code</b>, then read them the 6-letter code. They type it with a new password. You never see their old password.</p>
+      ${waiting.length ? '<h3 style="margin:10px 0 4px">🙋 Waiting for you</h3>' + waiting.map(p => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${esc(p.who.avatar)} <b>${esc(p.who.name)}</b> <span class="mute">@${esc(p.who.username)} · ${esc(ago(p.at))}</span></span><button class="btn sm" data-mk="${esc(p.who.username)}">Make code</button></div>`).join('') : '<p class="mute" style="margin:8px 0">Nobody is waiting for a reset.</p>'}
+      ${pend.filter(p => p.has_code).length ? '<h3 style="margin:12px 0 4px">⏳ Codes you made (good for 24h)</h3>' + pend.filter(p => p.has_code).map(p => `<div class="row" style="margin:4px 0">${esc(p.who.avatar)} <b>${esc(p.who.name)}</b> <span class="mute">@${esc(p.who.username)} — code already made; tap "Make code" again for a fresh one</span></div>`).join('') : ''}
+      <h3 style="margin:14px 0 4px">Reset anyone</h3>
+      <div class="row"><input id="rsU" placeholder="username" style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px" autocapitalize="none"><button class="btn sm" id="rsGo">Make code</button></div>
+      <div id="rsOut" style="margin-top:10px"></div>`;
+    const showCode = (user, code) => { $('#rsOut').innerHTML = `<div class="card" style="text-align:center;border-color:var(--gold)"><p style="margin:0">Code for <b>@${esc(user)}</b>:</p><div style="font-family:var(--display);font-size:40px;letter-spacing:8px;color:var(--gold);margin:6px 0">${esc(code)}</div><p class="mute" style="margin:0">Read this to ${esc(user)}. They type it in "Forgot password" with a new password. It works once, for 24 hours.</p></div>`; };
+    const make = async u => { try { const r = await K.rpc('kz_reset_make', { p_user:u }); showCode(r.user, r.code);
+      R.querySelectorAll(`[data-mk="${CSS.escape(u)}"]`).forEach(b => { b.textContent = 'Code made ✓'; b.disabled = true; }); } catch(e){ $('#rsOut').innerHTML = `<p class="err">${esc(e.message)}</p>`; } };
+    R.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => make(b.dataset.mk));
+    $('#rsGo').onclick = () => { const u = $('#rsU').value.trim().toLowerCase(); if (!u) return; make(u); };
+  }
+  $('#re').onclick = () => { load(); loadResets(); };
+  load(); loadResets();
+  setInterval(() => { if (!document.hidden) load(); }, 30000);
 });
 </script>
 </body>

@@ -235,3 +235,7 @@ insert into public.kz_admins (username) values ('kuzey') on conflict do nothing;
 
 -- Update (stats page shows WHO): kz_stats also returns 'people' (seen in the last 7 days with last device and friend count),
 -- 'all_accounts' (joined + last seen) and 'invites' (last 20 game invites). Applied as migration kz_stats_show_who.
+
+-- Added later (Forgot password): kz_resets table + kz_reset_request (kid asks), kz_reset_make (owner approves, returns a
+-- one-time code), kz_reset_pending (owner's list) and kz_reset_apply (kid sets a new password with the code). Applied as
+-- migration kz_password_reset_flow. No password is ever shown; new ones are bcrypt-hashed and all sessions are logged out.
