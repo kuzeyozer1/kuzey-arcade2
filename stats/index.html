@@ -14,7 +14,7 @@
 <body>
 <div class="wrap">
   <div class="top"><a class="back" href="../">← Arcade</a><h1>ARCADE STATS</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
-  <p class="mute">Only the arcade owner can see this page.</p>
+  <p class="mute">Only the arcade owner can see this page. It refreshes every 30 seconds.</p>
   <div id="out" class="card">Loading…</div>
 </div>
 <script>window.KUZEY_SYNC_ONLY=true</script>
@@ -24,6 +24,17 @@
 function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
 whenReady(() => {
   const K = KZ, $ = s => document.querySelector(s), esc = K.esc;
+  // "3 min ago", "yesterday"...
+  function ago(t){ const m = Math.round((Date.now() - new Date(t)) / 60000);
+    if (m < 2) return '<b style="color:var(--good)">now</b>'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago';
+    const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago'; }
+  const who = w => `<span class="row" style="gap:8px;display:inline-flex"><span class="av sm" style="box-shadow:${K.frameCss(w.frame) || 'none'}">${esc(w.avatar)}</span><span><b style="color:${esc(w.color)}">${esc(w.name)}</b> <span class="mute">@${esc(w.username)}</span>${w.title ? `<br><small style="color:var(--pink)">${esc(w.title)}</small>` : ''}</span></span>`;
+  function groups(people){
+    people = people || []; const min = t => (Date.now() - new Date(t)) / 60000;
+    const on = people.filter(p => min(p.last) < 3), today = people.filter(p => min(p.last) >= 3 && min(p.last) < 1440), week = people.filter(p => min(p.last) >= 1440);
+    const list = (title, L, empty) => `<h2>${title} (${L.length})</h2><div class="card">${L.length ? '<table>' + L.map(p => `<tr><td>${who(p.who)}</td><td class="mute">${esc(p.device || '')} · 🤝 ${p.friends}</td><td style="text-align:right">${ago(p.last)}</td></tr>`).join('') + '</table>' : `<p class="mute">${empty}</p>`}</div>`;
+    return list('🟢 Online now', on, 'Nobody else is online right now.') + list('📅 Earlier today', today, 'Nobody else today.') + list('🗓️ Earlier this week', week, 'Nobody else this week.');
+  }
   async function load(){
     const O = $('#out');
     if (!K.online()) { O.innerHTML = '<p>Log in with ☁️ on the home page using the owner account.</p>'; return; }
@@ -33,11 +44,13 @@ whenReady(() => {
       O.className = ''; O.innerHTML = `<div class="grid">${tile('🟢', s.online, 'online now')}${tile('📅', s.active_today, 'played today')}${tile('🗓️', s.active_week, 'played this week')}
         ${tile('👤', s.accounts, 'accounts')}${tile('🆕', s.new_week, 'new this week')}${tile('🤝', s.friendships, 'friendships')}${tile('🎮', s.invites_week, 'game invites (7 days)')}
         ${tile('💬', s.messages_week, 'messages (7 days)')}${tile('🎨', s.gallery, 'gallery items')}${tile('📚', s.book_clubs, 'book clubs')}${tile('🙋', s.book_club_members, 'club members')}${tile('🤖', s.fll_groups, 'FLL groups')}</div>
+        ${groups(s.people)}
         <h2>🏆 Games on the leaderboards this week</h2><div class="card">${s.games.length ? '<table><tr><th>Game</th><th>Players</th><th style="text-align:right">Top score</th></tr>' + s.games.map(g => `<tr><td>${esc(K.GAMES[g.game] || g.game)}</td><td>${g.players}</td><td style="text-align:right">${g.top}</td></tr>`).join('') + '</table>' : '<p class="mute">No scores yet this week.</p>'}</div>
-        <h2>🆕 Newest accounts</h2><div class="card"><table>${s.newest.map(n => `<tr><td>@${esc(n.username)}</td><td style="text-align:right" class="mute">${new Date(n.at).toLocaleString()}</td></tr>`).join('')}</table></div>`;
+        <h2>🎮 Game invites (7 days)</h2><div class="card">${(s.invites || []).length ? '<table>' + s.invites.map(i => `<tr><td>@${esc(i.from)} → @${esc(i.to)}</td><td>${esc(K.GAMES[i.game] || i.game)}</td><td class="mute">${esc(i.status)}</td><td style="text-align:right" class="mute">${ago(i.at)}</td></tr>`).join('') + '</table>' : '<p class="mute">No invites this week.</p>'}</div>
+        <h2>👤 All accounts (${s.accounts})</h2><div class="card"><table><tr><th>Player</th><th>Joined</th><th style="text-align:right">Last seen</th></tr>${(s.all_accounts || []).map(a => `<tr><td>${who(a.who)}</td><td class="mute">${new Date(a.created).toLocaleDateString()}</td><td style="text-align:right">${a.last ? ago(a.last) : '<span class="mute">never online</span>'}</td></tr>`).join('')}</table></div>`;
     } catch(e){ O.className = 'card'; O.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   }
-  $('#re').onclick = load; load();
+  $('#re').onclick = load; load(); setInterval(() => { if (!document.hidden) load(); }, 30000);
 });
 </script>
 </body>

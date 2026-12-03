@@ -232,3 +232,6 @@ begin
 end $$;
 
 insert into public.kz_admins (username) values ('kuzey') on conflict do nothing;
+
+-- Update (stats page shows WHO): kz_stats also returns 'people' (seen in the last 7 days with last device and friend count),
+-- 'all_accounts' (joined + last seen) and 'invites' (last 20 game invites). Applied as migration kz_stats_show_who.
