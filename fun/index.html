@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05041a">
+<title>Pocket Universe</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Pocket Universe: a gravity sandbox. Stars on one canvas, bodies + trails on another, a toolbar of glassy buttons at the bottom. */
+:root{
+  --ink:#f1edff; --mute:#a9a3d6; --glass:rgba(24,18,60,.72); --line:rgba(160,150,255,.22);
+  --cyan:#3ef0ff; --pink:#ff6ac1; --gold:#ffd166; --good:#5cf2b4;
+  --display:'Baloo 2', ui-rounded, system-ui, sans-serif; --body:'Nunito', system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05041a;color:var(--ink);font-family:var(--body);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#sky{z-index:0}#world{z-index:1;touch-action:none;cursor:crosshair}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.home{color:var(--mute);text-decoration:none;font-weight:800;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:6px 12px;backdrop-filter:blur(8px)}
+.title{font-family:var(--display);font-weight:800;font-size:22px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.grow{flex:1}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;backdrop-filter:blur(8px)}
+#discBtn{border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;color:var(--gold);backdrop-filter:blur(8px)}
+
+.bar{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center;width:min(760px,calc(100% - 20px))}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:6px;backdrop-filter:blur(10px)}
+.tool{border:0;background:transparent;border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;font-weight:800;font-size:12px;color:var(--mute)}
+.tool .ic{font-size:22px;line-height:1.1}
+.tool:hover{background:rgba(255,255,255,.06)}
+.tool.on{background:rgba(62,240,255,.14);color:var(--ink);box-shadow:inset 0 0 0 2px var(--cyan)}
+.opt{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mute)}
+.opt.on{color:#071a20;background:var(--cyan);border-color:var(--cyan)}
+.opt:hover{border-color:var(--cyan)}
+
+.help{position:fixed;z-index:6;inset:0;display:grid;place-items:center;background:rgba(5,4,26,.55);backdrop-filter:blur(3px)}
+.card{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#140f38;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-family:var(--display);margin:0 0 6px;font-size:32px;line-height:1.1;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{margin:.4em 0;color:var(--mute)}
+.card ul{margin:.6em 0 1em;padding-left:1.2em;line-height:1.7}
+.card b{color:var(--ink)}
+.big{border:0;border-radius:14px;padding:12px 22px;font-family:var(--display);font-weight:800;font-size:18px;background:var(--cyan);color:#071a20;box-shadow:0 4px 0 rgba(0,0,0,.4);width:100%}
+.big:active{transform:translateY(2px);box-shadow:none}
+.discList{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:8px}
+.discList li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.discList .em{font-size:24px;width:30px;text-align:center}
+.discList .d{font-size:13px;color:var(--mute)}
+.discList li.locked{opacity:.55}
+.discList li.locked .em{filter:grayscale(1)}
+
+.toast{position:fixed;z-index:5;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;transition:.35s;background:linear-gradient(135deg,#2b1f6b,#1b1450);border:1px solid var(--gold);border-radius:16px;padding:10px 16px;font-weight:800;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;max-width:calc(100% - 30px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;color:var(--mute);font-weight:700}
+[hidden]{display:none!important}
+@media (max-width:560px){
+  .title{font-size:18px}
+  .tool{min-width:52px;padding:5px 6px;font-size:11px}
+  .tool .ic{font-size:20px}
+  .stat{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="world"></canvas>
+
+<header class="top">
+  <a class="home" href="../">←</a>
+  <span class="title">Pocket Universe</span>
+  <span class="grow"></span>
+  <span class="stat" id="stat">0 things</span>
+  <button id="discBtn">⭐ 0/9</button>
+</header>
+
+<div class="bar">
+  <div class="row" id="tools">
+    <button class="tool on" data-t="small"><span class="ic">🔵</span>Planet</button>
+    <button class="tool" data-t="big"><span class="ic">🪐</span>Big planet</button>
+    <button class="tool" data-t="sun"><span class="ic">☀️</span>Sun</button>
+    <button class="tool" data-t="comet"><span class="ic">☄️</span>Comet</button>
+    <button class="tool" data-t="hole"><span class="ic">⚫</span>Black hole</button>
+  </div>
+  <div class="row">
+    <button class="opt" data-p="solar">🌞 Solar system</button>
+    <button class="opt" data-p="dance">💫 Two suns</button>
+    <button class="opt" data-p="galaxy">🌀 Galaxy</button>
+    <button class="opt" data-p="chaos">💥 Chaos</button>
+    <button class="opt on" id="trailBtn">Trails</button>
+    <button class="opt" id="slowBtn">Slow-mo</button>
+    <button class="opt on" id="soundBtn">Sound</button>
+    <button class="opt" id="clearBtn">Clear</button>
+  </div>
+</div>
+
+<div class="help" id="help">
+  <div class="card">
+    <h1>Pocket Universe</h1>
+    <p>Your own little universe. Gravity does the rest.</p>
+    <ul>
+      <li><b>Tap</b> to drop a planet. It starts orbiting by itself.</li>
+      <li><b>Drag and let go</b> to fling it like a slingshot.</li>
+      <li>Planets that crash <b>merge</b> and play a note.</li>
+      <li>Try a <b>black hole</b>. It eats everything!</li>
+      <li>There are <b>9 secret discoveries</b> to find. ⭐</li>
+    </ul>
+    <button class="big" id="go">Start the universe</button>
+  </div>
+</div>
+
+<div class="help" id="discPanel" hidden>
+  <div class="card">
+    <h1>Discoveries</h1>
+    <ul class="discList" id="discList"></ul>
+    <button class="big" id="discClose">Back to space</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem('pu:'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('pu:'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------------- canvases ---------------- */
+const sky = $('#sky'), sctx = sky.getContext('2d');
+const cv = $('#world'), ctx = cv.getContext('2d');
+let W=0, H=0, DPR=1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  for (const c of [sky, cv]) { c.width = W*DPR; c.height = H*DPR; }
+  sctx.setTransform(DPR,0,0,DPR,0,0); ctx.setTransform(DPR,0,0,DPR,0,0);
+  drawSky();
+}
+function drawSky(){
+  const g = sctx.createRadialGradient(W*.5,H*.35,0,W*.5,H*.5,Math.max(W,H)*.8);
+  g.addColorStop(0,'#14104a'); g.addColorStop(1,'#05041a');
+  sctx.fillStyle = g; sctx.fillRect(0,0,W,H);
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  for (let i=0;i<Math.floor(W*H/2200);i++){
+    const x=rnd()*W, y=rnd()*H, r=rnd()*1.3+.2, a=rnd()*.7+.2;
+    sctx.fillStyle = `rgba(${200+rnd()*55|0},${200+rnd()*55|0},255,${a})`;
+    sctx.beginPath(); sctx.arc(x,y,r,0,Math.PI*2); sctx.fill();
+  }
+  // a faint nebula
+  for (let i=0;i<3;i++){
+    const x=rnd()*W, y=rnd()*H, r=200+rnd()*250, hue=[190,300,260][i];
+    const n=sctx.createRadialGradient(x,y,0,x,y,r); n.addColorStop(0,`hsla(${hue},90%,60%,.07)`); n.addColorStop(1,'hsla(0,0%,0%,0)');
+    sctx.fillStyle=n; sctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+}
+addEventListener('resize', resize);
+
+/* ---------------- sound: soft notes from a pentatonic scale ---------------- */
+let AC = null, soundOn = store.get('sound', true);
+const SCALE = [0,2,4,7,9];
+function audio(){ if (!AC) { try { AC = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state==='suspended') AC.resume(); }
+function note(size, vol=.18, type='sine'){
+  if (!soundOn || !AC) return;
+  // bigger things play lower notes
+  const step = Math.max(0, Math.min(14, Math.round(14 - Math.log2(size+1)*2.4)));
+  const semi = SCALE[step%5] + 12*Math.floor(step/5);
+  const f = 130.81 * Math.pow(2, semi/12);
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.01); g.gain.exponentialRampToValueAtTime(.0001, t+1.2);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+1.3);
+  const o2 = AC.createOscillator(), g2 = AC.createGain(); o2.type='sine'; o2.frequency.value=f*2;
+  g2.gain.setValueAtTime(0,t); g2.gain.linearRampToValueAtTime(vol*.3,t+.01); g2.gain.exponentialRampToValueAtTime(.0001,t+.6);
+  o2.connect(g2).connect(AC.destination); o2.start(t); o2.stop(t+.7);
+}
+function whoosh(){
+  if (!soundOn || !AC) return;
+  const t=AC.currentTime, n=AC.createBufferSource(), b=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate), d=b.getChannelData(0);
+  for (let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
+  n.buffer=b; const f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.setValueAtTime(1800,t); f.frequency.exponentialRampToValueAtTime(120,t+.6);
+  const g=AC.createGain(); g.gain.value=.12; n.connect(f).connect(g).connect(AC.destination); n.start(t);
+}
+
+/* ---------------- bodies ---------------- */
+const G = 1, SOFT = 8;
+const TYPES = {
+  small:{mass:4},  big:{mass:40}, sun:{mass:4000}, comet:{mass:1}, hole:{mass:20000}
+};
+let bodies = [], parts = [], nextId = 1, fromPreset = false;
+const radiusOf = b => b.type==='hole' ? 9 + Math.cbrt(b.mass)*0.25 : b.type==='sun' ? Math.cbrt(b.mass)*2.2 : Math.max(2.5, Math.cbrt(b.mass)*2.2);
+function make(type, x, y, vx=0, vy=0, mass){
+  const b = {id:nextId++, type, x, y, vx, vy, mass: mass ?? TYPES[type].mass,
+    hue: type==='comet' ? 195 : type==='sun' ? 45 : Math.random()*360, preset: fromPreset, ang:0, lastA:null, orbits:0, host:null, ate:0, born:performance.now()};
+  b.r = radiusOf(b); bodies.push(b); return b;
+}
+const heavy = b => b.mass >= 30;   // only heavy things pull on others (keeps big galaxies fast)
+
+/* the thing pulling hardest on a point */
+function strongest(x, y, skip){
+  let best=null, bestF=0;
+  for (const o of bodies){ if (o===skip || !heavy(o)) continue;
+    const dx=o.x-x, dy=o.y-y, f=o.mass/(dx*dx+dy*dy+1); if (f>bestF){ bestF=f; best=o; } }
+  return best;
+}
+/* the speed needed for a circle orbit around host */
+function orbitVel(x, y, host, dir=1){
+  if (!host) return [0,0];
+  const dx=x-host.x, dy=y-host.y, d=Math.hypot(dx,dy)||1, v=Math.sqrt(G*host.mass/Math.max(d,host.r+4));
+  return [host.vx - dir*dy/d*v, host.vy + dir*dx/d*v];
+}
+
+/* ---------------- physics ---------------- */
+let slow = false;
+function step(dt){
+  const hv = bodies.filter(heavy);
+  for (const b of bodies){
+    let ax=0, ay=0;
+    for (const o of hv){ if (o===b) continue;
+      const dx=o.x-b.x, dy=o.y-b.y, d2=dx*dx+dy*dy+SOFT*SOFT, inv=G*o.mass/(d2*Math.sqrt(d2));
+      ax+=dx*inv; ay+=dy*inv; }
+    b.vx+=ax*dt; b.vy+=ay*dt;
+  }
+  for (const b of bodies){ b.x+=b.vx*dt; b.y+=b.vy*dt; }
+  collide();
+}
+function collide(){
+  const n = bodies.length, dead = new Set();
+  const check = (a,b) => {
+    if (dead.has(a)||dead.has(b)) return;
+    const dx=a.x-b.x, dy=a.y-b.y, rr=a.r+b.r;
+    if (dx*dx+dy*dy < rr*rr) merge(a,b,dead);
+  };
+  if (n < 160){ for (let i=0;i<n;i++) for (let j=i+1;j<n;j++) check(bodies[i],bodies[j]); }
+  else { const hv=bodies.filter(heavy); for (const h of hv) for (const b of bodies) if (b!==h) check(h,b); }
+  if (dead.size) bodies = bodies.filter(b=>!dead.has(b));
+}
+const RANK = {comet:0, small:1, big:2, sun:3, hole:4};
+function merge(a, b, dead){
+  let big = a, sm = b;
+  if (RANK[b.type]>RANK[a.type] || (RANK[b.type]===RANK[a.type] && b.mass>a.mass)) { big=b; sm=a; }
+  const m = big.mass+sm.mass;
+  big.vx = (big.vx*big.mass + sm.vx*sm.mass)/m; big.vy = (big.vy*big.mass + sm.vy*sm.mass)/m;
+  if (big.type!=='hole'){ big.x=(big.x*big.mass+sm.x*sm.mass)/m; big.y=(big.y*big.mass+sm.y*sm.mass)/m; }
+  big.mass = m;
+  if ((big.type==='small'||big.type==='comet') && m>=30) big.type='big';
+  if (!sm.preset) big.preset = false;
+  if (big.type==='big' && m>=1500) { big.type='sun'; big.hue=45; toast('A new star is born! 🌟','Enough planets crashed together to light up.'); discover('star'); }
+  big.r = radiusOf(big);
+  dead.add(sm);
+  burst(sm.x, sm.y, sm.type==='sun'?45:sm.hue, Math.min(40, 6+sm.r*3), big.type==='hole');
+  if (big.type==='hole'){ big.ate++; if (!sm.preset) holeEaten++; if (holeEaten>=10) discover('snack'); note(300,.12,'triangle'); }
+  else note(m, .18);
+  merges++; if (!a.preset || !b.preset) discover('crash');
+}
+function burst(x,y,hue,count,suck){
+  for (let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2, s=Math.random()*3+.5;
+    parts.push({x,y,vx:Math.cos(a)*s*(suck?-.6:1),vy:Math.sin(a)*s*(suck?-.6:1),life:1,hue});
+  }
+  if (parts.length>900) parts.splice(0, parts.length-900);
+}
+
+/* ---------------- discoveries ---------------- */
+const DISC = [
+  {id:'orbit', em:'🔄', name:'Round and round', d:'A planet went all the way round something once.'},
+  {id:'ten', em:'🏅', name:'Ten laps', d:'One planet did 10 full orbits.'},
+  {id:'moon', em:'🌙', name:'Make a moon', d:'Something orbited a planet, not a sun.'},
+  {id:'crash', em:'💥', name:'Crash!', d:'Two things smashed together.'},
+  {id:'star', em:'🌟', name:'Star maker', d:'Crash enough planets together to make a new sun.'},
+  {id:'snack', em:'⚫', name:'Hungry hole', d:'Black holes ate 10 things.'},
+  {id:'crowd', em:'🌌', name:'Busy sky', d:'Make 60 things yourself that are all in space at once.'},
+  {id:'sling', em:'🎯', name:'Super slingshot', d:'Fling something really, really hard.'},
+  {id:'twins', em:'💫', name:'Twin suns', d:'Two suns orbiting each other for 20 seconds.'},
+];
+let found = new Set(store.get('found', []));
+let merges = 0, holeEaten = 0, twinsSince = 0;
+function discover(id){
+  if (found.has(id)) return; found.add(id); store.set('found',[...found]);
+  const d = DISC.find(x=>x.id===id); toast(`${d.em} Discovery: ${d.name}!`, d.d);
+  note(2,.2,'triangle'); setTimeout(()=>note(1,.18,'triangle'),120); updateHud();
+}
+function trackOrbits(){
+  for (const b of bodies){
+    if (b.type==='sun'||b.type==='hole'||b.preset) continue;
+    const host = strongest(b.x,b.y,b);
+    if (!host || host.mass < b.mass*5){ b.host=null; b.lastA=null; continue; }
+    if (b.host!==host.id){ b.host=host.id; b.ang=0; b.lastA=null; }
+    const a = Math.atan2(b.y-host.y, b.x-host.x);
+    if (b.lastA!==null){ let da=a-b.lastA; if (da>Math.PI) da-=Math.PI*2; if (da<-Math.PI) da+=Math.PI*2; b.ang+=da; }
+    b.lastA = a;
+    if (Math.abs(b.ang) >= Math.PI*2){
+      b.ang = 0; b.orbits++;
+      discover('orbit');
+      if (b.orbits>=10) discover('ten');
+      if (host.type==='big' || host.type==='small') discover('moon');
+    }
+  }
+  if (bodies.filter(b=>!b.preset).length>=60) discover('crowd');
+  const suns = bodies.filter(b=>b.type==='sun' && !b.preset);
+  let twins=false;
+  for (let i=0;i<suns.length&&!twins;i++) for (let j=i+1;j<suns.length;j++){
+    const a=suns[i], c=suns[j], d=Math.hypot(a.x-c.x,a.y-c.y);
+    if (d<Math.min(W,H)*.7 && d>a.r+c.r+10){ twins=true; break; }
+  }
+  if (twins){ if (!twinsSince) twinsSince=performance.now(); else if (performance.now()-twinsSince>20000) discover('twins'); } else twinsSince=0;
+}
+
+/* ---------------- drawing ---------------- */
+let trails = store.get('trails', true);
+function draw(t){
+  if (trails){
+    ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,.10)'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+  } else ctx.clearRect(0,0,W,H);
+
+  // particles
+  for (const p of parts){
+    p.x+=p.vx; p.y+=p.vy; p.vx*=.97; p.vy*=.97; p.life-=.02;
+    if (p.life>0){ ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life})`; ctx.fillRect(p.x-1.2,p.y-1.2,2.4,2.4); }
+  }
+  parts = parts.filter(p=>p.life>0);
+
+  for (const b of bodies){
+    if (b.type==='sun'){
+      const g = ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*3);
+      g.addColorStop(0,'rgba(255,240,180,1)'); g.addColorStop(.3,'rgba(255,200,80,.9)'); g.addColorStop(.36,'rgba(255,150,40,.35)'); g.addColorStop(1,'rgba(255,120,30,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(b.x,b.y,b.r*3,0,Math.PI*2); ctx.fill();
+    } else if (b.type==='hole'){
+      const R=b.r, spin=t/400;
+      for (let i=0;i<3;i++){
+        ctx.strokeStyle=`hsla(${280+i*25},100%,${65-i*8}%,${.55-i*.13})`; ctx.lineWidth=3-i*.6;
+        ctx.beginPath(); ctx.ellipse(b.x,b.y,R*(2.1+i*.5),R*(.75+i*.18),spin*(i%2?-1:1)*.3,0,Math.PI*2); ctx.stroke();
+      }
+      const g=ctx.createRadialGradient(b.x,b.y,R*.6,b.x,b.y,R*2.4); g.addColorStop(0,'rgba(160,80,255,.35)'); g.addColorStop(1,'rgba(160,80,255,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(b.x,b.y,R*2.4,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(b.x,b.y,R,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='rgba(255,200,255,.8)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(b.x,b.y,R+1,0,Math.PI*2); ctx.stroke();
+    } else if (b.type==='comet'){
+      const sp=Math.hypot(b.vx,b.vy)||1, tx=-b.vx/sp, ty=-b.vy/sp, len=14+sp*6;
+      const g=ctx.createLinearGradient(b.x,b.y,b.x+tx*len,b.y+ty*len); g.addColorStop(0,'rgba(190,240,255,.9)'); g.addColorStop(1,'rgba(120,200,255,0)');
+      ctx.strokeStyle=g; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(b.x+tx*len,b.y+ty*len); ctx.stroke();
+      ctx.fillStyle='#eaffff'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill();
+    } else {
+      const g=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);
+      g.addColorStop(0,`hsl(${b.hue},90%,78%)`); g.addColorStop(1,`hsl(${b.hue},75%,42%)`);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill();
+      if (b.type==='big' && b.r>7){ ctx.strokeStyle=`hsla(${(b.hue+40)%360},80%,75%,.55)`; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.ellipse(b.x,b.y,b.r*1.8,b.r*.5,-.4,0,Math.PI*2); ctx.stroke(); }
+    }
+  }
+  if (aim) drawAim();
+}
+
+/* ---------------- input: tap to drop, drag to fling ---------------- */
+let tool = 'small', aim = null;
+const pos = e => { const r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+cv.addEventListener('pointerdown', e => {
+  audio(); cv.setPointerCapture(e.pointerId);
+  const [x,y]=pos(e); aim={x0:x,y0:y,x,y};
+});
+cv.addEventListener('pointermove', e => { if (!aim) return; const [x,y]=pos(e); aim.x=x; aim.y=y; });
+cv.addEventListener('pointerup', e => {
+  if (!aim) return; const {x0,y0,x,y}=aim; aim=null;
+  const dx=x-x0, dy=y-y0, len=Math.hypot(dx,dy);
+  if (len<12){ // a tap: drop it with the right speed to orbit
+    const host = (tool==='sun'||tool==='hole') ? null : strongest(x0,y0);
+    const [vx,vy] = orbitVel(x0,y0,host, Math.random()<.85?1:-1);
+    make(tool,x0,y0,vx,vy);
+  } else {
+    make(tool,x0,y0,dx*.045,dy*.045);
+    if (len>Math.min(W,H)*.45) discover('sling');
+    whoosh();
+  }
+  note(TYPES[tool].mass, .1);
+  updateHud();
+});
+cv.addEventListener('pointercancel', () => aim=null);
+
+function drawAim(){
+  const {x0,y0,x,y}=aim, dx=x-x0, dy=y-y0;
+  if (Math.hypot(dx,dy)<12) return;
+  // where it will go
+  let px=x0, py=y0, vx=dx*.045, vy=dy*.045; const hv=bodies.filter(heavy);
+  ctx.fillStyle='rgba(255,255,255,.75)';
+  for (let i=0;i<220;i++){
+    for (let k=0;k<2;k++){
+      let ax=0, ay=0;
+      for (const o of hv){ const ex=o.x-px, ey=o.y-py, d2=ex*ex+ey*ey+SOFT*SOFT, inv=G*o.mass/(d2*Math.sqrt(d2)); ax+=ex*inv; ay+=ey*inv; }
+      vx+=ax*.5; vy+=ay*.5; px+=vx*.5; py+=vy*.5;
+    }
+    if (i%4===0){ ctx.globalAlpha=1-i/220; ctx.beginPath(); ctx.arc(px,py,1.6,0,Math.PI*2); ctx.fill(); }
+  }
+  ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(62,240,255,.8)'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
+  ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x,y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(62,240,255,.9)'; ctx.beginPath(); ctx.arc(x0,y0,5,0,Math.PI*2); ctx.fill();
+}
+
+/* ---------------- toolbar ---------------- */
+document.querySelectorAll('.tool').forEach(b => b.onclick = () => {
+  tool=b.dataset.t; document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on', x===b));
+});
+function toggle(btn, val){ btn.classList.toggle('on', val); }
+$('#trailBtn').onclick = () => { trails=!trails; store.set('trails',trails); toggle($('#trailBtn'),trails); };
+$('#slowBtn').onclick = () => { slow=!slow; toggle($('#slowBtn'),slow); };
+$('#soundBtn').onclick = () => { soundOn=!soundOn; store.set('sound',soundOn); toggle($('#soundBtn'),soundOn); audio(); };
+$('#clearBtn').onclick = () => { bodies=[]; parts=[]; ctx.clearRect(0,0,W,H); whoosh(); updateHud(); };
+toggle($('#trailBtn'),trails); toggle($('#soundBtn'),soundOn);
+
+const PRESETS = {
+  solar(){ const cx=W/2, cy=H/2; const s=make('sun',cx,cy,0,0);
+    const R=Math.min(W,H)*.45;
+    [.18,.3,.42,.56,.72,.9].forEach((f,i)=>{ const a=Math.random()*Math.PI*2, r=R*f, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      const p=make(i===3||i===4?'big':'small',x,y); const [vx,vy]=orbitVel(x,y,s); p.vx=vx; p.vy=vy;
+      if (i===4){ const mx=x+18, my=y; const m=make('small',mx,my,0,0,2); const [mvx,mvy]=orbitVel(mx,my,p); m.vx=mvx; m.vy=mvy; } }); },
+  dance(){ const cx=W/2, cy=H/2, d=Math.min(W,H)*.14, M=4000, v=Math.sqrt(G*M/(4*d));
+    make('sun',cx-d,cy,0,-v); make('sun',cx+d,cy,0,v);
+    for (let i=0;i<10;i++){ const a=Math.random()*Math.PI*2, r=d*3+Math.random()*d*1.5, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      const vv=Math.sqrt(G*2*M/r); make('small',x,y,-Math.sin(a)*vv,Math.cos(a)*vv); } },
+  galaxy(){ const cx=W/2, cy=H/2; const h=make('hole',cx,cy,0,0);
+    const R=Math.min(W,H)*.46;
+    for (let i=0;i<170;i++){ const arm=i%3, t=Math.random(), r=55+t*(R-55), a=arm*2.094+t*4.2+(Math.random()-.5)*.5;
+      const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r, vv=Math.sqrt(G*h.mass/r);
+      const bg=Math.random()<.08; const b=make(bg?'big':'small',x,y,-Math.sin(a)*vv,Math.cos(a)*vv, bg?24:1+Math.random()*3); b.hue=200+Math.random()*120; } },
+  chaos(){ for (let i=0;i<40;i++){ const types=['small','small','small','big','comet']; make(types[Math.random()*5|0], Math.random()*W, Math.random()*H, (Math.random()-.5)*6, (Math.random()-.5)*6); }
+    make('sun',W*(.3+Math.random()*.4),H*(.3+Math.random()*.4),0,0); whoosh(); }
+};
+function runPreset(name){ fromPreset = true; try { PRESETS[name](); } finally { fromPreset = false; } }
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { audio(); runPreset(b.dataset.p); updateHud(); note(3,.15); });
+
+/* ---------------- HUD, toasts, panels ---------------- */
+function updateHud(){
+  $('#stat').textContent = `${bodies.length} thing${bodies.length===1?'':'s'}`;
+  $('#discBtn').textContent = `⭐ ${found.size}/${DISC.length}`;
+}
+let toastTimer=null;
+function toast(title, sub){
+  const t=$('#toast'); t.innerHTML = `${title}${sub?`<small>${sub}</small>`:''}`; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'), 3200);
+}
+$('#go').onclick = () => { audio(); $('#help').hidden=true; store.set('seen',true); if (!bodies.length) runPreset('solar'); updateHud(); };
+if (store.get('seen',false)) { $('#help').hidden=true; }
+$('#discBtn').onclick = () => {
+  $('#discList').innerHTML = DISC.map(d=>`<li class="${found.has(d.id)?'':'locked'}"><span class="em">${found.has(d.id)?d.em:'❔'}</span><div><b>${found.has(d.id)?d.name:'???'}</b><div class="d">${d.d}</div></div></li>`).join('');
+  $('#discPanel').hidden=false;
+};
+$('#discClose').onclick = () => $('#discPanel').hidden=true;
+
+/* ---------------- main loop ---------------- */
+let last=0, acc=0, orbitTick=0;
+function frame(t){
+  const dtMs = Math.min(50, t-(last||t)); last=t;
+  const speed = slow ? .35 : 1;
+  acc += dtMs/16.67*speed;
+  let n=0;
+  while (acc>=1 && n<4){ for (let k=0;k<4;k++) step(.25); acc-=1; n++; }
+  if (n===4) acc=0;
+  // things that fly far away are gone for good
+  const far = Math.max(W,H)*2;
+  const before = bodies.length;
+  bodies = bodies.filter(b => b.x>-far && b.x<W+far && b.y>-far && b.y<H+far);
+  if (bodies.length!==before) updateHud();
+  if (++orbitTick%2===0) trackOrbits();
+  draw(t);
+  requestAnimationFrame(frame);
+}
+resize();
+if (store.get('seen',false)) runPreset('solar');
+updateHud();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
