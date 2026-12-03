@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>My Profile · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero .name{font-family:var(--display);font-size:24px;font-weight:900}
+.hero .title{color:var(--pink);font-weight:700}
+.money{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.money .card{padding:8px 14px;text-align:center}.money b{font-family:var(--display);font-size:22px;color:var(--gold);display:block}
+.item{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.item .pv{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--panel2)}
+.item .th{width:100%;height:46px;border-radius:10px}
+.item .price{color:var(--gold);font-weight:800}
+.chal{display:flex;gap:12px;align-items:center}.chal .big{font-size:34px}
+.fr{display:flex;gap:10px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>MY PROFILE</h1></div>
+
+  <div class="card hero" id="hero"></div>
+
+  <h2>🎯 Daily challenge</h2>
+  <div class="card chal" id="chal"></div>
+
+  <h2>📊 My stats</h2>
+  <div class="grid" id="stats"></div>
+
+  <h2>🏅 Badges</h2>
+  <div class="grid" id="badges"></div>
+
+  <h2>🛍️ Shop</h2>
+  <p class="mute" style="margin:0">Earn coins from trophies (10), daily challenges (30+), Learn to Code lessons (15), Reader chapters (3) and finished books (50), Pocket Universe discoveries (10), badges (20), events (25) and every day you play (5).</p>
+  <div class="tabs" id="shopTabs"></div>
+  <div class="grid" id="shop"></div>
+  <p class="err" id="shopErr"></p>
+
+  <h2>👥 Friends</h2>
+  <div id="friends" class="card">Loading…</div>
+
+  <h2>More</h2>
+  <div class="row"><a class="btn ghost" href="../leaderboards/">🏆 Leaderboards</a><a class="btn ghost" href="../gallery/">🎨 Gallery</a><a class="btn ghost" href="../parents/">👨‍👩‍👧 For parents</a></div>
+</div>
+<div class="modal" id="modal" hidden><div class="card" id="modalBody"></div></div>
+
+<script>window.KUZEY_SYNC_ONLY=true</script>
+<script src="../account.js"></script>
+<script>
+'use strict';
+let tab = 'frame';
+function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
+whenReady(() => {
+  const K = KZ, $ = s => document.querySelector(s), esc = K.esc;
+  function avatarHtml(av, frameId, sm){ return `<div class="av ${sm ? 'sm' : ''}" style="box-shadow:${K.frameCss(frameId) || 'none'}">${esc(av || '🦊')}</div>`; }
+  function draw(){
+    const a = K.acct() || {}, E = K.equip(), c = K.coins(), s = K.streak(), on = K.online();
+    $('#hero').innerHTML = `${avatarHtml(a.avatar, E.frame)}<div><div class="name" style="color:${esc(a.color || '#fff')}">${esc(a.name || 'Player')}</div>
+      <div class="title">${esc(K.titleOf(E.title))}</div><div class="mute">${on ? '☁️ @' + esc(on.user) : 'Not online · log in with ☁️ on the home page to use friends, leaderboards and the gallery'}</div></div>
+      <div class="money"><div class="card">🪙<b>${c.coins}</b><span class="mute">coins</span></div><div class="card">🔥<b>${s}</b><span class="mute">day streak</span></div></div>`;
+    const ch = K.challenge(), L = K.dailyLog(), done = !!L[K.today()];
+    $('#chal').innerHTML = `<div class="big">${done ? '✅' : '🎯'}</div><div><b>${done ? 'Done for today! +' + L[K.today()].reward + ' 🪙' : esc(ch.text)}</b>
+      <div class="mute">${done ? 'A new challenge appears tomorrow. Keep your streak going!' : 'Reward: 30 🪙, +10 with a 3-day streak, +20 with a 7-day streak'}</div></div>${!done && ch.href ? `<a class="btn sm" style="margin-left:auto" href="../${esc(ch.href)}">Go</a>` : ''}`;
+    const n = K.counts(), b = K.bank();
+    $('#stats').innerHTML = [['🏆', n.trophies, 'trophies'], ['📖', n.books, 'books finished'], ['📑', n.chapters, 'chapters reached'], ['💻', n.lessons, 'lessons done'],
+      ['🌌', n.disc, 'discoveries'], ['🕹️', b.playDays, 'days played'], ['✅', Object.keys(L).length, 'challenges done'], ['🛍️', K.owned().length, 'items bought']]
+      .map(([e, v, l]) => `<div class="card stat">${e}<b>${v}</b><span>${l}</span></div>`).join('');
+    const ev = Object.values(K.badgesEvents());
+    $('#badges').innerHTML = K.badges().map(x => `<div class="card badge ${x.got ? '' : 'off'}"><div class="em">${x.em}</div><b>${esc(x.name)}</b><small>${esc(x.d)}</small></div>`).join('')
+      + ev.map(e => `<div class="card badge"><div class="em">${e.em}</div><b>${esc(e.name)}</b><small>Event badge · ${esc(e.at)}</small></div>`).join('');
+    drawShop();
+  }
+  function drawShop(){
+    const tabs = [['frame', 'Frames'], ['title', 'Titles'], ['avatar', 'Avatars'], ['theme', 'Home themes'], ['event', 'Event ' + ((K.season() || {}).em || '🎁')]];
+    $('#shopTabs').innerHTML = tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
+    $('#shopTabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; drawShop(); });
+    const own = K.owned(), E = K.equip(), a = K.acct() || {}, coins = K.coins().coins, s = K.season();
+    let items = tab === 'event' ? K.SHOP.filter(i => i.event) : K.SHOP.filter(i => i.kind === tab && !i.event);
+    if (tab === 'event' && !items.length) { $('#shop').innerHTML = '<p class="mute">No event items.</p>'; return; }
+    $('#shop').innerHTML = items.map(i => {
+      const has = own.includes(i.id), worn = i.kind === 'avatar' ? a.avatar === i.em : E[i.kind] === i.id;
+      const locked = i.event && (!s || s.kind !== i.event) && !has;
+      const pv = i.kind === 'frame' ? `<div class="pv" style="box-shadow:${i.css}">${esc(a.avatar || '🦊')}</div>`
+        : i.kind === 'avatar' ? `<div class="pv">${i.em}</div>` : i.kind === 'theme' ? `<div class="th" style="background:${i.bg}"></div>` : `<div class="pv" style="font-size:16px;color:var(--pink);font-weight:800">Aa</div>`;
+      const btn = has ? `<button class="btn sm ${worn ? 'gold' : 'ghost'}" data-w="${esc(i.id)}">${worn ? (i.kind === 'avatar' ? 'Wearing' : 'Take off') : 'Use'}</button>`
+        : locked ? `<button class="btn sm ghost" disabled>Event only</button>` : `<button class="btn sm" data-b="${esc(i.id)}" ${coins < i.price ? 'disabled' : ''}>Buy</button>`;
+      return `<div class="card item">${pv}<b>${esc(i.name)}</b>${has ? '<span class="ok">Owned</span>' : `<span class="price">🪙 ${i.price}</span>`}${btn}</div>`;
+    }).join('');
+    $('#shop').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { try { K.buy(b.dataset.b); K.toast('🛍️ Bought!'); draw(); } catch(e){ $('#shopErr').textContent = e.message; } });
+    $('#shop').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { K.wear(b.dataset.w); draw(); });
+  }
+  async function drawFriends(){
+    const F = $('#friends');
+    if (!K.online()) { F.innerHTML = '<p class="mute">Log in to your online account with ☁️ on the home page to see your friends here.</p>'; return; }
+    try {
+      const list = await K.friends();
+      F.innerHTML = list.length ? list.map(f => `<div class="fr" style="margin:6px 0"><div class="av sm">${esc(f.avatar)}</div><b style="color:${esc(f.color)}">${esc(f.name)}</b><span class="mute">${f.online ? '🟢 online' : ''}</span><button class="btn sm ghost" style="margin-left:auto" data-u="${esc(f.username)}">View profile</button></div>`).join('')
+        : '<p class="mute">No friends yet. Use the 👥 button on the home page to find friends.</p>';
+      F.querySelectorAll('[data-u]').forEach(b => b.onclick = () => openFriend(b.dataset.u));
+    } catch(e){ F.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+  async function openFriend(u){
+    const M = $('#modal'), B = $('#modalBody'); M.hidden = false; B.innerHTML = 'Loading…';
+    M.onclick = e => { if (e.target === M) M.hidden = true; };
+    try {
+      const r = await K.rpc('kz_card_get', { p_user:u }), w = r.who, c = r.card || {}, st = c.stats || {};
+      B.innerHTML = `<div class="row">${avatarHtml(w.avatar, c.frame, false)}<div><div style="font-family:var(--display);font-size:20px;font-weight:900;color:${esc(w.color)}">${esc(w.name)}</div><div style="color:var(--pink);font-weight:700">${esc(c.title || '')}</div><div class="mute">@${esc(w.username)} · 🔥 ${c.streak || 0} day streak</div></div></div>
+        <div class="grid" style="margin-top:12px">${[['🏆', st.trophies], ['📖', st.books], ['💻', st.lessons], ['🌌', st.disc]].map(([e, v]) => `<div class="card stat">${e}<b>${v || 0}</b></div>`).join('')}</div>
+        <p style="font-size:26px;letter-spacing:4px;margin:12px 0">${esc(c.badges || '')}${esc(c.events || '')}</p>
+        <h2 style="margin-top:6px">This week's scores</h2>${r.scores.length ? '<table>' + r.scores.map(s => `<tr><td>${esc(K.GAMES[s.game] || s.game)}</td><td style="text-align:right;color:var(--gold);font-weight:800">${s.score}</td></tr>`).join('') + '</table>' : '<p class="mute">No scores this week yet.</p>'}
+        <h2>💬 Send a message</h2><div class="row">${K.MSGS.slice(0, 10).map((m, i) => `<button class="btn sm ghost" data-c="${i}">${esc(m)}</button>`).join('')}</div><p id="fm"></p>
+        <div class="row" style="margin-top:10px"><button class="btn" id="closeM">Close</button></div>`;
+      B.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { try { await K.sendMsg(u, +b.dataset.c); B.querySelector('#fm').innerHTML = '<span class="ok">Sent!</span>'; } catch(e){ B.querySelector('#fm').innerHTML = `<span class="err">${esc(e.message)}</span>`; } });
+      B.querySelector('#closeM').onclick = () => M.hidden = true;
+    } catch(e){ B.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" onclick="this.closest('.modal').hidden=true">Close</button>`; }
+  }
+  draw(); drawFriends(); setInterval(draw, 20000);
+});
+</script>
+</body>
+</html>

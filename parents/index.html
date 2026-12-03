@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>For Parents · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.pin{font-size:24px;letter-spacing:8px;text-align:center;width:180px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:200px;margin-top:10px}
+.bar{display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;background:var(--panel2);height:100%}
+.bar div{width:100%}
+.lbl{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:12px;color:var(--mute)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:middle}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+label.chk{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>FOR PARENTS</h1></div>
+  <div id="gate" class="card login"></div>
+  <div id="dash" hidden>
+    <h2>⏱️ This week</h2>
+    <div class="card"><div class="bars" id="bars"></div><div class="lbl" id="lbl"></div>
+      <div class="key"><span><i style="background:#3ef0ff"></i>Games</span><span><i style="background:#ffd23f"></i>Reading</span><span><i style="background:#5cf2b4"></i>Learn to Code</span><span><i style="background:#b98bff"></i>Pocket Universe</span></div>
+      <p id="todayLine"></p></div>
+    <h2>🎮 Most played (last 7 days)</h2>
+    <div class="card" id="top"></div>
+    <h2>📚 Learning</h2>
+    <div class="grid" id="learn"></div>
+    <h2>⚙️ Daily time limit</h2>
+    <div class="card">
+      <div class="row"><label for="lim">Game time per day:</label>
+        <select id="lim"><option value="0">No limit</option><option>20</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select> minutes</div>
+      <label class="chk" style="margin-top:10px"><input type="checkbox" id="all"> Also count the Reader, Learn to Code and Pocket Universe</label>
+      <p class="mute" style="font-size:14px">When time is up, games show a "Time's up for today" screen. You can add 15 minutes with your PIN. The limit setting is saved in this player's Kuzey Arcade account, so it follows them to other devices. Time is counted on each device separately, and the chart shows this device. It is a friendly limit, not a lock: someone who clears the browser's data can get past it.</p>
+      <div class="row"><button class="btn" id="save">Save</button><span id="saved"></span></div>
+    </div>
+    <h2>🔑 PIN</h2>
+    <div class="card row"><input class="pin" id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="New PIN"><button class="btn ghost" id="chg">Change PIN</button><button class="btn ghost" id="lock">Lock this page</button><span id="pinMsg"></span></div>
+  </div>
+</div>
+<script>window.KUZEY_SYNC_ONLY=true</script>
+<script src="../account.js"></script>
+<script>
+'use strict';
+function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
+whenReady(() => {
+  const K = KZ, $ = s => document.querySelector(s), esc = K.esc, KEY = 'kz:hub:parent';
+  const getP = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } };
+  const setP = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} };
+  function gate(){
+    const P = getP(), G = $('#gate'); $('#dash').hidden = true; G.hidden = false;
+    G.innerHTML = P ? `<p>Enter the parent PIN.</p><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="6" autofocus><div style="margin-top:10px"><button class="btn" id="go">Open</button></div><p class="err" id="e"></p>`
+      : `<p><b>Welcome!</b> Choose a parent PIN (4 to 6 numbers). Keep it secret from your child.</p><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="6" autofocus><div style="margin-top:10px"><button class="btn" id="go">Set PIN</button></div><p class="err" id="e"></p>`;
+    const go = async () => {
+      const v = $('#pin').value.trim(); if (!/^\d{4,6}$/.test(v)) { $('#e').textContent = 'Use 4 to 6 numbers.'; return; }
+      const h = await K.pinHash(v);
+      if (!P) setP({ pin:h, limit:0, countAll:false }); else if (h !== P.pin) { $('#e').textContent = 'Wrong PIN.'; return; }
+      dash();
+    };
+    $('#go').onclick = go; $('#pin').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+  function dash(){
+    $('#gate').hidden = true; $('#dash').hidden = false;
+    const D = K.days(), P = getP(), days = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(K.today(d)); }
+    const mins = s => Math.round((s || 0) / 60), area = k => days.map(d => mins(((D[d] || {}).sec || {})[k]));
+    const g = area('game'), r = area('reader'), l = area('learn'), f = area('fun');
+    const max = Math.max(30, ...days.map((_, i) => g[i] + r[i] + l[i] + f[i]));
+    $('#bars').innerHTML = days.map((d, i) => `<div class="bar" title="${d}: ${g[i]} min games, ${r[i]} reading, ${l[i]} coding, ${f[i]} universe">${[[g[i], '#3ef0ff'], [r[i], '#ffd23f'], [l[i], '#5cf2b4'], [f[i], '#b98bff']].map(([v, c]) => `<div style="height:${v / max * 100}%;background:${c}"></div>`).join('')}</div>`).join('');
+    $('#lbl').innerHTML = days.map(d => `<span>${new Date(d + 'T12:00').toLocaleDateString(undefined, { weekday:'short' })}</span>`).join('');
+    const used = Math.round(K.usedToday() / 60), lim = P.limit;
+    $('#todayLine').innerHTML = `Today: <b>${g[6]}</b> min of games, <b>${r[6]}</b> reading, <b>${l[6]}</b> coding.` + (lim ? ` Limit: <b>${used}</b> / ${Math.round(K.limitToday() / 60)} min used.` : ' No daily limit set.');
+    const per = {};
+    for (const d of days) for (const [p, s] of Object.entries((D[d] || {}).pages || {})) { const m = p.match(/\/([a-z0-9-]+)\.html$/); if (m && K.GAMES[m[1]]) per[m[1]] = (per[m[1]] || 0) + s; }
+    const top = Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    $('#top').innerHTML = top.length ? '<table>' + top.map(([id, s]) => `<tr><td>${esc(K.GAMES[id])}</td><td style="text-align:right">${mins(s)} min</td></tr>`).join('') + '</table>' : '<p class="mute">No games played in the last 7 days.</p>';
+    const c = K.counts(), b = K.bank();
+    $('#learn').innerHTML = [['📖', c.books, 'books finished'], ['📑', c.chapters, 'chapters reached'], ['⏱️', mins(K.time().readSec), 'minutes reading on this device'], ['💻', c.lessons, 'coding lessons done'],
+      ['🏆', c.trophies, 'game trophies'], ['🔥', K.streak(), 'day challenge streak']].map(([e, v, t]) => `<div class="card stat">${e}<b>${v}</b><span>${t}</span></div>`).join('');
+    $('#lim').value = String(P.limit || 0); $('#all').checked = !!P.countAll;
+    $('#save').onclick = () => { const p = getP(); p.limit = +$('#lim').value; p.countAll = $('#all').checked; setP(p); $('#saved').innerHTML = '<span class="ok">Saved ✓</span>'; dash(); };
+    $('#chg').onclick = async () => { const v = $('#newPin').value.trim(); if (!/^\d{4,6}$/.test(v)) { $('#pinMsg').innerHTML = '<span class="err">Use 4 to 6 numbers.</span>'; return; } const p = getP(); p.pin = await K.pinHash(v); setP(p); $('#newPin').value = ''; $('#pinMsg').innerHTML = '<span class="ok">PIN changed ✓</span>'; };
+    $('#lock').onclick = gate;
+  }
+  gate();
+});
+</script>
+</body>
+</html>

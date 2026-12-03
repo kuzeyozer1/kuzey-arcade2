@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<meta name="robots" content="noindex">
+<title>Arcade Stats · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>ARCADE STATS</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
+  <p class="mute">Only the arcade owner can see this page.</p>
+  <div id="out" class="card">Loading…</div>
+</div>
+<script>window.KUZEY_SYNC_ONLY=true</script>
+<script src="../account.js"></script>
+<script>
+'use strict';
+function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
+whenReady(() => {
+  const K = KZ, $ = s => document.querySelector(s), esc = K.esc;
+  async function load(){
+    const O = $('#out');
+    if (!K.online()) { O.innerHTML = '<p>Log in with ☁️ on the home page using the owner account.</p>'; return; }
+    try {
+      const s = await K.rpc('kz_stats');
+      const tile = (e, v, t) => `<div class="card stat">${e}<b>${v}</b><span>${t}</span></div>`;
+      O.className = ''; O.innerHTML = `<div class="grid">${tile('🟢', s.online, 'online now')}${tile('📅', s.active_today, 'played today')}${tile('🗓️', s.active_week, 'played this week')}
+        ${tile('👤', s.accounts, 'accounts')}${tile('🆕', s.new_week, 'new this week')}${tile('🤝', s.friendships, 'friendships')}${tile('🎮', s.invites_week, 'game invites (7 days)')}
+        ${tile('💬', s.messages_week, 'messages (7 days)')}${tile('🎨', s.gallery, 'gallery items')}${tile('📚', s.book_clubs, 'book clubs')}${tile('🙋', s.book_club_members, 'club members')}${tile('🤖', s.fll_groups, 'FLL groups')}</div>
+        <h2>🏆 Games on the leaderboards this week</h2><div class="card">${s.games.length ? '<table><tr><th>Game</th><th>Players</th><th style="text-align:right">Top score</th></tr>' + s.games.map(g => `<tr><td>${esc(K.GAMES[g.game] || g.game)}</td><td>${g.players}</td><td style="text-align:right">${g.top}</td></tr>`).join('') + '</table>' : '<p class="mute">No scores yet this week.</p>'}</div>
+        <h2>🆕 Newest accounts</h2><div class="card"><table>${s.newest.map(n => `<tr><td>@${esc(n.username)}</td><td style="text-align:right" class="mute">${new Date(n.at).toLocaleString()}</td></tr>`).join('')}</table></div>`;
+    } catch(e){ O.className = 'card'; O.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+  $('#re').onclick = load; load();
+});
+</script>
+</body>
+</html>

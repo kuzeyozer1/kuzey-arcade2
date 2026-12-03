@@ -6,9 +6,11 @@
    Everything stays on the devices: there is no server. */
 (function(){
 'use strict';
+const ACCT_BASE=(document.currentScript&&document.currentScript.src||'').replace(/account\.js(\?.*)?$/,'');
 // SKIP: things that belong to this device only. Login sessions (Book Club 'bookclub-auth', FLL 'sb-...-auth-token') must never be
 // copied to another device: Supabase sees one session used in two places as stolen and logs both out. 'kr.dl' = Reader books downloaded here.
-const P='kuzeyacct:',SKIP=['kuzeyacct:','bookClubCache','bookclub-auth','sb-','kr.dl'];
+// 'kz:hub:days' / 'kz:hub:time' = minutes played, counted every 15 seconds: kept per device so the account isn't re-uploaded every minute.
+const P='kuzeyacct:',SKIP=['kuzeyacct:','bookClubCache','bookclub-auth','sb-','kr.dl','kz:hub:days','kz:hub:time'];
 const AV=['🦊','🐼','🐯','🐸','🦁','🐨','🐵','🦄','🐲','🤖','👽','🐧','🦉','🐙','🦖','🐱','🐶','🐰','🦝','🐺'];
 const COL=['#3ef0ff','#ff3d9a','#ffd23f','#5cf2b4','#b98bff','#ff8a3d','#4f8bff','#ff5d5d','#c6ff3e','#ffffff'];
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -431,7 +433,11 @@ function loginUI(){modal(`<h2>📥 Log in from another device</h2><p>On your oth
 
 function toast(html){const t=document.createElement('div');t.className='acm';t.style.cssText='inset:auto 0 auto 0;top:calc(16px + env(safe-area-inset-top,0px));background:none;pointer-events:none';
   t.innerHTML=`<div class="bx" style="width:auto;max-width:90%;border-color:#ffd23f;padding:12px 16px;font-weight:600">${html}</div>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
-window.KuzeyAccount={current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,net,session};
+// setLook: the shop changes your avatar/colour this way
+function setLook(o){reloadA();const a=cur();if(!a)return;if(o.avatar)a.avatar=o.avatar;if(o.color)a.color=o.color;saveA();writeProfile(a);bar()}
+window.KuzeyAccount={current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,net,session,setLook};
+// the hub: coins, shop, daily challenge, leaderboards, notifications, gallery, parents, events
+if(!window.KZ&&!document.querySelector('script[src$="hub.js"]')){const h=document.createElement('script');h.src=ACCT_BASE+'hub.js';(document.head||document.documentElement).appendChild(h)}
 const hub=()=>!!document.getElementById('acct');
 // KUZEY_SYNC_ONLY: apps like the Reader, FLL and Book Club load this file just to save their data to the account (no bar, no invites).
 const syncOnly=!!window.KUZEY_SYNC_ONLY;

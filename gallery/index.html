@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>Gallery · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.tile{display:flex;flex-direction:column;gap:6px}
+.tile .kind{font-size:34px}
+.tile .t{font-weight:800;font-size:17px;word-break:break-word}
+.tile .by{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
+.view{width:100%;height:min(70vh,560px);border:0;border-radius:12px;background:#fff}
+.modal>.card{width:min(900px,100%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>GALLERY</h1></div>
+  <p class="mute">Things you and your friends made. Share from <a href="../learn/">Learn to Code</a> (the 🎨 Share button above the editor) or <a href="../fun/">Pocket Universe</a> (🎨 Share). Only you and your friends can see them.</p>
+  <div class="tabs" id="tabs"><button data-f="all" class="on">Everything</button><button data-f="mine">Mine</button><button data-f="page">💻 Pages</button><button data-f="universe">🌌 Universes</button></div>
+  <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">Loading…</div>
+</div>
+<div class="modal" id="modal" hidden><div class="card" id="mb"></div></div>
+<script>window.KUZEY_SYNC_ONLY=true</script>
+<script src="../account.js"></script>
+<script>
+'use strict';
+function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
+whenReady(async () => {
+  const K = KZ, $ = s => document.querySelector(s), esc = K.esc;
+  let items = [], filter = 'all';
+  if (!K.online()) { $('#list').innerHTML = '<div class="card login" style="grid-column:1/-1"><p>Log in to your online account with ☁️ on the home page to see and share creations.</p><a class="btn" href="../">Go to the arcade</a></div>'; return; }
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  async function load(){ try { items = await K.rpc('kz_gallery_list'); draw(); } catch(e){ $('#list').innerHTML = `<p class="err">${esc(e.message)}</p>`; } }
+  function draw(){
+    const L = items.filter(i => filter === 'all' || (filter === 'mine' ? i.mine : i.kind === filter));
+    $('#list').innerHTML = L.length ? L.map(i => `<div class="card tile"><div class="kind">${i.kind === 'page' ? '💻' : '🌌'}</div><div class="t">${esc(i.title)}</div>
+      <div class="by"><span>${esc(i.who.avatar)}</span>${esc(i.who.name)}${i.mine ? ' (you)' : ''}</div><div class="mute">⭐ ${i.stars} · ${new Date(i.at).toLocaleDateString()}</div>
+      <div class="row"><button class="btn sm" data-o="${i.id}">Open</button>${i.mine ? `<button class="btn sm ghost" data-d="${i.id}">Delete</button>` : `<button class="btn sm ${i.starred ? 'gold' : 'ghost'}" data-s="${i.id}">${i.starred ? '⭐ Starred' : '☆ Star'}</button>`}</div></div>`).join('')
+      : '<p class="mute" style="grid-column:1/-1">Nothing here yet. Make something in Learn to Code or Pocket Universe and press 🎨 Share!</p>';
+    $('#list').querySelectorAll('[data-o]').forEach(b => b.onclick = () => open(b.dataset.o));
+    $('#list').querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { try { const r = await K.rpc('kz_gallery_star', { p_id:b.dataset.s }); const it = items.find(x => x.id === b.dataset.s); it.starred = r.starred; it.stars += r.starred ? 1 : -1; draw(); } catch(e){ K.toast(e.message); } });
+    $('#list').querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { if (!confirm('Delete this from the gallery?')) return; await K.rpc('kz_gallery_delete', { p_id:b.dataset.d }).catch(e => K.toast(e.message)); load(); });
+  }
+  async function open(id){
+    const M = $('#modal'), B = $('#mb'); M.hidden = false; B.innerHTML = 'Loading…'; M.onclick = e => { if (e.target === M) close(); };
+    const close = () => { M.hidden = true; B.innerHTML = ''; };
+    try {
+      const r = await K.rpc('kz_gallery_get', { p_id:id });
+      if (r.kind === 'universe') { location.href = '../fun/?g=' + encodeURIComponent(id); return; }
+      // someone else's code: show it in a locked box that cannot touch this website (no allow-same-origin)
+      B.innerHTML = `<div class="row" style="justify-content:space-between"><div><b style="font-size:18px">${esc(r.title)}</b><div class="mute">by ${esc(r.who.avatar)} ${esc(r.who.name)} · ⭐ ${r.stars}</div></div><button class="btn" id="cl">Close</button></div>
+        <iframe class="view" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${esc(r.title)}"></iframe>
+        <details style="margin-top:8px"><summary>See the code</summary><pre style="white-space:pre-wrap;max-height:240px;overflow:auto;background:#0a0720;padding:10px;border-radius:10px">${esc(r.content)}</pre></details>`;
+      B.querySelector('iframe').srcdoc = r.content;
+      B.querySelector('#cl').onclick = close;
+    } catch(e){ B.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" id="cl">Close</button>`; B.querySelector('#cl').onclick = close; }
+  }
+  const q = new URLSearchParams(location.search).get('open'); await load(); if (q) open(q);
+});
+</script>
+</body>
+</html>

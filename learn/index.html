@@ -690,7 +690,7 @@ function open(i){
   } else {
     h += `<div class="work">
       <div class="box"><div class="boxHead">✏️ Your code<span class="grow"></span>
-        <button class="mini" id="copyBtn">Copy</button><button class="mini" id="saveBtn">Download</button><button class="mini" id="resetBtn">Start over</button></div>
+        <button class="mini" id="shareBtn" title="Share to the gallery">🎨 Share</button><button class="mini" id="copyBtn">Copy</button><button class="mini" id="saveBtn">Download</button><button class="mini" id="resetBtn">Start over</button></div>
         <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div>
       <div class="box"><div class="boxHead">👀 Preview<span class="grow"></span><button class="mini" id="runBtn">Run again</button></div>
         <iframe id="preview" title="Preview" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
@@ -708,6 +708,12 @@ function open(i){
     $('#runBtn').onclick = run;
     $('#resetBtn').onclick = () => { if (confirm('Start this lesson\'s code over? Your changes will be lost.')){ ta.value = L.start; store.set('code:'+i, L.start); run(); } };
     $('#copyBtn').onclick = () => copyText(ta.value, $('#res') || $('#copyBtn'));
+    $('#shareBtn').onclick = async () => {
+      if (!window.KZ) return alert('Still loading, try again in a second.');
+      if (!KZ.online()) return alert('Log in to your online account first: tap ☁️ on the Kuzey Arcade home page.');
+      const title = prompt('Give your creation a name:', L.play ? 'My page' : L.title); if (title === null) return;
+      try { await KZ.share('page', title, ta.value); KZ.toast('🎨 Shared to the gallery!', 'Your friends can see it now'); } catch(e){ alert(e.message); }
+    };
     $('#saveBtn').onclick = () => download(ta.value, (L.play?'my-page':L.title.toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'.html');
     if (!L.play){
       $('#checkBtn').onclick = check;
@@ -794,5 +800,6 @@ function confetti(){
 $('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
 open(cur);
 </script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script>
 </body>
 </html>

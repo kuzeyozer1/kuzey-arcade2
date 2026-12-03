@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>Leaderboards · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:220px}
+.rank{font-family:var(--display);font-weight:900;width:44px;text-align:center;font-size:18px}
+.r1{color:#ffd23f}.r2{color:#d8e2ff}.r3{color:#ff9f5a}
+.who{display:flex;gap:10px;align-items:center}.who small{display:block;color:var(--pink);font-weight:700}
+.score{text-align:right;font-family:var(--display);font-weight:900;color:var(--gold)}
+tr.me td{background:rgba(62,240,255,.08)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>LEADERBOARDS</h1></div>
+  <p class="mute">This week's best scores. Boards start fresh every Monday. Your best score is sent here when you play a game this week while logged in with ☁️.</p>
+  <div class="card">
+    <div class="pick"><select id="game" aria-label="Game"></select>
+      <div class="tabs" id="scope" style="margin:0"><button data-s="all" class="on">🌍 Everyone</button><button data-s="friends">👥 Friends</button></div></div>
+    <div id="board" style="margin-top:10px">Loading…</div>
+  </div>
+</div>
+<script>window.KUZEY_SYNC_ONLY=true</script>
+<script src="../account.js"></script>
+<script>
+'use strict';
+function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
+whenReady(async () => {
+  const K = KZ, $ = s => document.querySelector(s), esc = K.esc;
+  let scope = 'all', game = new URLSearchParams(location.search).get('g') || localStorage.getItem('kz:lb:game') || 'snake';
+  const sel = $('#game');
+  if (!K.online()) { $('#board').innerHTML = '<div class="login"><p>Log in to your online account with ☁️ on the home page to see the leaderboards.</p><a class="btn" href="../">Go to the arcade</a></div>'; return; }
+  let active = [];
+  try { active = await K.rpc('kz_board_games'); } catch(e){}
+  const counts = Object.fromEntries(active.map(a => [a.game, a.players]));
+  const ids = Object.keys(K.GAMES).sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || K.GAMES[a].localeCompare(K.GAMES[b]));
+  sel.innerHTML = ids.map(id => `<option value="${id}">${esc(K.GAMES[id])}${counts[id] ? ' · ' + counts[id] + ' player' + (counts[id] > 1 ? 's' : '') : ''}</option>`).join('');
+  if (!K.GAMES[game]) game = ids[0]; sel.value = game;
+  sel.onchange = () => { game = sel.value; try { localStorage.setItem('kz:lb:game', game); } catch(e){} load(); };
+  document.querySelectorAll('#scope button').forEach(b => b.onclick = () => { scope = b.dataset.s; document.querySelectorAll('#scope button').forEach(x => x.classList.toggle('on', x === b)); load(); });
+  async function load(){
+    const B = $('#board'); B.textContent = 'Loading…';
+    try {
+      const r = await K.rpc('kz_board', { p_game:game, p_friends:scope === 'friends' }), me = K.online().user;
+      if (!r.top.length) { B.innerHTML = `<p class="mute">No scores yet this week. Play <a href="../${esc(game)}.html">${esc(K.GAMES[game])}</a> and be the first! 🥇</p>`; return; }
+      B.innerHTML = `<table><tr><th>#</th><th>Player</th><th style="text-align:right">Score</th></tr>${r.top.map((t, i) => `<tr class="${t.username === me ? 'me' : ''}">
+        <td class="rank r${i + 1}">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td>
+        <td><div class="who"><div class="av sm" style="box-shadow:${K.frameCss(t.who.frame) || 'none'}">${esc(t.who.avatar)}</div><div><b style="color:${esc(t.who.color)}">${esc(t.who.name)}</b><small>${esc(t.who.title || '')}</small></div></div></td>
+        <td class="score">${t.score}</td></tr>`).join('')}</table>
+        ${r.me ? `<p>Your place: <b>#${r.me.rank}</b> with <b>${r.me.score}</b></p>` : `<p class="mute">You're not on this board yet. <a href="../${esc(game)}.html">Play ${esc(K.GAMES[game])}</a> this week!</p>`}`;
+    } catch(e){ B.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+  load();
+});
+</script>
+</body>
+</html>

@@ -99,6 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="opt" id="slowBtn">Slow-mo</button>
     <button class="opt on" id="soundBtn">Sound</button>
     <button class="opt" id="clearBtn">Clear</button>
+    <button class="opt" id="shareBtn">🎨 Share</button>
   </div>
 </div>
 
@@ -414,6 +415,28 @@ function toggle(btn, val){ btn.classList.toggle('on', val); }
 $('#trailBtn').onclick = () => { trails=!trails; store.set('trails',trails); toggle($('#trailBtn'),trails); };
 $('#slowBtn').onclick = () => { slow=!slow; toggle($('#slowBtn'),slow); };
 $('#soundBtn').onclick = () => { soundOn=!soundOn; store.set('sound',soundOn); toggle($('#soundBtn'),soundOn); audio(); };
+// share to the gallery / open one from the gallery
+$('#shareBtn').onclick = async () => {
+  if (!window.KZ) return toast('Still loading…');
+  if (!KZ.online()) return toast('Log in first', 'Tap ☁️ on the Kuzey Arcade home page');
+  if (!bodies.length) return toast('Your universe is empty!', 'Add some planets first');
+  const title = prompt('Name your universe:', 'My universe'); if (title === null) return;
+  const r1 = v => Math.round(v*10)/10;
+  const data = { v:1, w:W, h:H, b:bodies.slice(0,400).map(b => [b.type, r1(b.x), r1(b.y), r1(b.vx), r1(b.vy), r1(b.mass), Math.round(b.hue)]) };
+  try { await KZ.share('universe', title, JSON.stringify(data)); toast('🎨 Shared to the gallery!', 'Your friends can open it now'); } catch(e){ toast('Could not share', e.message); }
+};
+const galleryId = new URLSearchParams(location.search).get('g');
+function loadShared(){
+  if (!galleryId) return;
+  KZ.rpc('kz_gallery_get', { p_id:galleryId }).then(r => {
+    const d = JSON.parse(r.content), sx = W/(d.w||W), sy = H/(d.h||H), s = Math.min(sx, sy), ox = (W-(d.w||W)*s)/2, oy = (H-(d.h||H)*s)/2;
+    bodies = []; parts = []; ctx.clearRect(0,0,W,H); fromPreset = true;
+    for (const [type,x,y,vx,vy,mass,hue] of d.b) { if (!TYPES[type]) continue; const b = make(type, ox+x*s, oy+y*s, vx, vy, mass); b.hue = hue; }
+    fromPreset = false; $('#help').hidden = true; updateHud();
+    toast(`🌌 “${r.title}”`, 'by ' + r.who.name);
+  }).catch(e => toast('Could not open it', e.message));
+}
+if (galleryId) { if (window.KZ) loadShared(); else addEventListener('kz-ready', loadShared, { once:true }); }
 $('#clearBtn').onclick = () => { bodies=[]; parts=[]; ctx.clearRect(0,0,W,H); whoosh(); updateHud(); };
 toggle($('#trailBtn'),trails); toggle($('#soundBtn'),soundOn);
 
@@ -479,5 +502,6 @@ if (store.get('seen',false)) runPreset('solar');
 updateHud();
 requestAnimationFrame(frame);
 </script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script>
 </body>
 </html>
