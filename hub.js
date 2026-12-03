@@ -262,6 +262,8 @@ async function pushScores(){
 const MSGS = ['Hi! 👋','Good game! 🎮','Rematch? 🔁','Wow! 😮','Nice score! 🏆','Want to play? 🕹️','Thanks! 🙏','Haha 😂','Well played! 👏','See you later! 👋',
   "Let's play Snake! 🐍",'Check out my creation! 🎨','Happy birthday! 🎂','Good luck! 🍀','GG! ✨','Be right back 🕐',"I'm reading 📚",'That was close! 😅',"You're on fire! 🔥",'Good night! 🌙'];
 let notes = { unread:0, notes:[] };
+let isAdmin = false;   // the owner sees an Admin button (the server checks again on the stats page)
+async function checkAdmin(){ if (!IS_HOME || !online()) return; try { isAdmin = (await rpc('kz_is_admin')) === true; if (isAdmin) strip(); } catch(e){} }
 async function pollNotes(){ if (!online() || document.hidden) return; try { notes = await rpc('kz_notes_get'); bell(); } catch(e){} }
 function noteText(n){
   const d = n.data || {}, who = d.by ? esc(d.by.name) : 'Someone';
@@ -333,7 +335,7 @@ function strip(){
     <a class="kz-chip" href="profile/" title="Daily streak">🔥 <b>${streak()}</b></a>
     <a class="kz-chip kz-chal ${done ? 'done' : ''}" ${ch.href && !done ? `href="${ch.href}"` : 'href="profile/"'}><span>${done ? '✅' : '🎯'}</span><span class="t">${done ? 'Daily challenge done! Come back tomorrow' : 'Today: ' + esc(ch.text)}${prog}</span></a>
     <span class="kz-chip" id="kzBell" title="Notifications">🔔 <span class="kz-dot" id="kzDot" ${notes.unread ? '' : 'hidden'}>${notes.unread}</span></span>
-    <a class="kz-chip" href="profile/">👤 Profile</a><a class="kz-chip" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip" href="gallery/">🎨 Gallery</a>`;
+    <a class="kz-chip" href="profile/">👤 Profile</a><a class="kz-chip" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip" href="gallery/">🎨 Gallery</a>${isAdmin ? '<a class="kz-chip" href="stats/" style="border-color:#ffd23f">📊 Admin</a>' : ''}`;
   s.querySelector('#kzBell').onclick = openBell;
 }
 function bell(){ const d = document.getElementById('kzDot'); if (d) { d.textContent = notes.unread; d.hidden = !notes.unread; } }
@@ -382,7 +384,7 @@ function startHub(){
   baseline(); markEvent(); const s = streak(); if (s > get(H+'beststreak', 0)) set(H+'beststreak', s);
   touch(1); checkDaily(); checkLimit(); strip(); applyTheme(); decor();
   setInterval(tick, 15000);
-  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); if (online()) friends().catch(() => {}); }, 2500);
+  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); if (online()) friends().catch(() => {}); }, 2500);
   setInterval(() => { pushScores(); pushCard(false); }, 120000);
   if (IS_HOME) setInterval(pollNotes, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDaily(); checkLimit(); if (IS_HOME) { refresh(); pollNotes(); } } });
