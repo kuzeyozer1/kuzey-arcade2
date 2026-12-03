@@ -184,7 +184,7 @@ const equip = () => get(H+'equip', { frame:'', title:'', theme:'' });
 function coins(){
   const c = counts(), B = bank(), L = dailyLog(), E = badgesEvents();
   const earned = c.trophies*10 + c.lessons*15 + c.disc*10 + c.chapters*3 + c.books*50 + B.playDays*5
-    + Object.values(L).reduce((n, x) => n + (x.reward || 30), 0) + Object.keys(E).length*25 + badges().filter(b => b.got).length*20;
+    + Object.values(L).reduce((n, x) => n + (x.reward || 30), 0) + Object.keys(E).length*25 + badges().filter(b => b.got).length*20 + get(H+'bonus', 0);
   const spent = owned().reduce((n, id) => n + ((SHOP.find(s => s.id === id) || {}).price || 0), 0);
   return { earned, spent, coins: Math.max(0, earned - spent) };
 }
@@ -264,6 +264,18 @@ const MSGS = ['Hi! 👋','Good game! 🎮','Rematch? 🔁','Wow! 😮','Nice sco
 let notes = { unread:0, notes:[] };
 let isAdmin = false;   // the owner sees an Admin button (the server checks again on the stats page)
 async function checkAdmin(){ if (!IS_HOME || !online()) return; try { isAdmin = (await rpc('kz_is_admin')) === true; if (isAdmin) strip(); } catch(e){} }
+async function fetchBonus(){ if (!online()) return; try { const r = await rpc('kz_my_extra'); if (typeof r.bonus === 'number') { set(H+'bonus', r.bonus); if (IS_HOME) refresh(); } } catch(e){} }
+async function announce(){
+  if (!IS_HOME) return;
+  let a = null;
+  try { const r = await fetch(URLS.url + '/rest/v1/rpc/kz_announce_get', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:URLS.key }, body:'{}' }); a = await r.json(); } catch(e){ return; }
+  const bar = document.getElementById('kzAnnounce'); if (bar) bar.remove();
+  if (!a || !a.body || get(H+'annRead', 0) === a.id) return;
+  const el = document.createElement('div'); el.id = 'kzAnnounce'; el.className = 'kz-banner'; el.style.cssText = 'border-color:#ffd23f;display:flex;gap:10px;align-items:center;justify-content:center';
+  el.innerHTML = `<span style="font-size:20px">${esc(a.emoji)}</span><span>${esc(a.body)}</span><button class="kz-chip" style="padding:2px 10px" id="kzAnnX">✕</button>`;
+  const host = document.getElementById('kzStrip'); if (host) host.parentNode.insertBefore(el, host.nextSibling); else document.body.prepend(el);
+  el.querySelector('#kzAnnX').onclick = () => { set(H+'annRead', a.id); el.remove(); };
+}
 async function pollNotes(){ if (!online() || document.hidden) return; try { notes = await rpc('kz_notes_get'); bell(); } catch(e){} }
 function noteText(n){
   const d = n.data || {}, who = d.by ? esc(d.by.name) : 'Someone';
@@ -384,8 +396,10 @@ function startHub(){
   baseline(); markEvent(); const s = streak(); if (s > get(H+'beststreak', 0)) set(H+'beststreak', s);
   touch(1); checkDaily(); checkLimit(); strip(); applyTheme(); decor();
   setInterval(tick, 15000);
-  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); if (online()) friends().catch(() => {}); }, 2500);
-  setInterval(() => { pushScores(); pushCard(false); }, 120000);
+  announce();
+  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); fetchBonus(); if (online()) friends().catch(() => {}); }, 2500);
+  setInterval(() => { pushScores(); pushCard(false); fetchBonus(); }, 120000);
+  if (IS_HOME) setInterval(announce, 120000);
   if (IS_HOME) setInterval(pollNotes, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDaily(); checkLimit(); if (IS_HOME) { refresh(); pollNotes(); } } });
   dispatchEvent(new Event('kz-ready'));

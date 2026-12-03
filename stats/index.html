@@ -5,33 +5,131 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0820">
 <meta name="robots" content="noindex">
-<title>Arcade Stats · Kuzey Arcade</title>
+<title>Arcade Admin · Kuzey Arcade</title>
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../hubpages.css">
+<style>
+.who{display:inline-flex;gap:8px;align-items:center;cursor:pointer;border:0;background:transparent;color:inherit;text-align:left;padding:2px 0}
+.who:hover b{text-decoration:underline}
+textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font:inherit;resize:vertical;min-height:60px}
+input.in,select.in{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink)}
+.em-row{display:flex;gap:4px;flex-wrap:wrap}.em-row button{font-size:20px;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:2px 6px;cursor:pointer}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;margin-left:6px}
+.tag.ban{background:#5a1020;color:#ff9fb0}.tag.adm{background:#3a2e00;color:#ffd166}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../">← Arcade</a><h1>ARCADE STATS</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
-  <p class="mute">Only the arcade owner can see this page. It refreshes every 30 seconds.</p>
-  <h2 style="margin-top:12px">🔑 Password resets</h2>
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>ADMIN</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
+  <p class="mute">Only the arcade owner can see this page. Tap any player to manage them.</p>
+
+  <h2>📢 Announcement</h2>
+  <div class="card" id="announce">Loading…</div>
+
+  <h2>🔑 Password resets</h2>
   <div class="card" id="resets">Loading…</div>
-  <h2>📊 Everything else</h2>
+
+  <h2>🛡️ Moderation</h2>
+  <div class="tabs" id="modTabs"><button data-t="gallery" class="on">🎨 Gallery</button><button data-t="messages">💬 Messages</button><button data-t="scores">🏆 Scores</button></div>
+  <div class="card" id="mod">Loading…</div>
+
+  <h2>📊 Stats &amp; players</h2>
   <div id="out" class="card">Loading…</div>
 </div>
+<div class="modal" id="m" hidden><div class="card" id="mb"></div></div>
+
 <script>window.KUZEY_SYNC_ONLY=true</script>
 <script src="../account.js"></script>
 <script>
 'use strict';
 function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
 whenReady(() => {
-  const K = KZ, $ = s => document.querySelector(s), esc = K.esc;
-  // "3 min ago", "yesterday"...
-  function ago(t){ const m = Math.round((Date.now() - new Date(t)) / 60000);
+  const K = KZ, $ = s => document.querySelector(s), esc = K.esc, EM = ['📢','🎉','🏆','🎮','❄️','🌞','🔧','⚠️','🎁','🆕','📚','🚀'];
+  function ago(t){ if (!t) return '<span class="mute">never</span>'; const m = Math.round((Date.now() - new Date(t)) / 60000);
     if (m < 2) return '<b style="color:var(--good)">now</b>'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago';
     const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago'; }
-  const who = w => `<span class="row" style="gap:8px;display:inline-flex"><span class="av sm" style="box-shadow:${K.frameCss(w.frame) || 'none'}">${esc(w.avatar)}</span><span><b style="color:${esc(w.color)}">${esc(w.name)}</b> <span class="mute">@${esc(w.username)}</span>${w.title ? `<br><small style="color:var(--pink)">${esc(w.title)}</small>` : ''}</span></span>`;
+  // a player chip you can tap to manage
+  const who = w => `<button class="who" data-u="${esc(w.username)}"><span class="av sm" style="box-shadow:${K.frameCss(w.frame) || 'none'}">${esc(w.avatar)}</span><span><b style="color:${esc(w.color)}">${esc(w.name)}</b> <span class="mute">@${esc(w.username)}</span>${w.title ? `<br><small style="color:var(--pink)">${esc(w.title)}</small>` : ''}</span></button>`;
+  document.addEventListener('click', e => { const b = e.target.closest('.who'); if (b) openAccount(b.dataset.u); });
+
+  /* ---------- manage one player ---------- */
+  async function openAccount(u){
+    const M = $('#m'), B = $('#mb'); M.hidden = false; B.innerHTML = 'Loading…'; M.onclick = e => { if (e.target === M) M.hidden = true; };
+    let a;
+    try { a = await K.rpc('kz_admin_account', { p_user:u }); if (a.error) throw new Error(a.error); } catch(e){ B.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" onclick="document.getElementById('m').hidden=true">Close</button>`; return; }
+    const w = a.who, act = async (action, value, confirmMsg) => {
+      if (confirmMsg && !confirm(confirmMsg)) return;
+      try { const r = await K.rpc('kz_admin_set', { p_user:u, p_action:action, p_value:String(value ?? '') });
+        if (r.error) { alert({ kz_self:"You can't do that to your own account.", kz_last_admin:'There must be at least one owner.' }[r.error] || r.error); return; }
+        if (action === 'delete') { M.hidden = true; refreshAll(); } else openAccount(u); refreshAll();
+      } catch(e){ alert(e.message); }
+    };
+    B.innerHTML = `<div class="row" style="justify-content:space-between"><div class="row">${avatarBig(w, a)}<div><div style="font-family:var(--display);font-size:20px;font-weight:900;color:${esc(w.color)}">${esc(w.name)}</div>
+        <div class="mute">@${esc(w.username)}${a.is_admin ? '<span class="tag adm">OWNER</span>' : ''}${a.banned ? '<span class="tag ban">PAUSED</span>' : ''}</div></div></div><button class="btn sm ghost" id="x">Close</button></div>
+      <div class="grid" style="margin-top:12px">${[['📅','joined',new Date(a.created).toLocaleDateString()],['👁️','last seen',a.last ? ago(a.last) : 'never'],['🤝','friends',a.friends],['🎨','gallery',a.gallery],['🪙','bonus',a.bonus],['🖥️','devices',(a.devices||[]).join(', ')||'—']].map(([e,l,v])=>`<div class="card stat">${e}<b style="font-size:16px">${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div>
+      ${a.scores.length ? '<h2>This week&#39;s scores</h2><div class="card"><table>' + a.scores.map(s => `<tr><td>${esc(K.GAMES[s.game] || s.game)}</td><td style="text-align:right;color:var(--gold);font-weight:800">${s.score}</td><td style="text-align:right"><button class="btn sm ghost" data-rm="${esc(s.game)}">Remove</button></td></tr>`).join('') + '</table></div>' : ''}
+      <h2>Actions</h2>
+      <div class="row" style="gap:8px"><input class="in" id="renN" placeholder="New display name" maxlength="14" value="${esc(w.name)}"><button class="btn sm" id="renB">Rename</button></div>
+      <div class="row" style="gap:8px;margin-top:8px"><input class="in" id="bonN" type="number" min="0" max="100000" placeholder="Bonus coins" value="${a.bonus}" style="width:120px"><button class="btn sm" id="bonB">Give coins</button></div>
+      <div class="row" style="gap:8px;margin-top:12px">
+        <button class="btn sm" id="rpB">🔑 Reset password</button>
+        ${a.banned ? '<button class="btn sm" id="unbanB">Un-pause</button>' : '<button class="btn sm ghost" id="banB">⏸️ Pause account</button>'}
+        ${a.is_admin ? '<button class="btn sm ghost" id="unadmB">Remove owner</button>' : '<button class="btn sm ghost" id="admB">⭐ Make owner</button>'}
+        <button class="btn sm ghost" id="delB" style="color:var(--bad)">🗑️ Delete</button>
+      </div><div id="rpOut" style="margin-top:10px"></div>`;
+    B.querySelector('#x').onclick = () => M.hidden = true;
+    B.querySelector('#renB').onclick = () => act('rename', B.querySelector('#renN').value);
+    B.querySelector('#bonB').onclick = () => act('bonus', B.querySelector('#bonN').value);
+    B.querySelector('#banB') && (B.querySelector('#banB').onclick = () => act('ban', '', `Pause ${w.name}? They won't be able to log in until you un-pause them.`));
+    B.querySelector('#unbanB') && (B.querySelector('#unbanB').onclick = () => act('unban'));
+    B.querySelector('#admB') && (B.querySelector('#admB').onclick = () => act('admin', '', `Make ${w.name} an owner too? They will see this admin page.`));
+    B.querySelector('#unadmB') && (B.querySelector('#unadmB').onclick = () => act('unadmin'));
+    B.querySelector('#delB').onclick = () => act('delete', '', `Delete ${w.name}'s account forever? This removes their progress, friends and creations. This cannot be undone.`);
+    B.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { await K.rpc('kz_admin_score_del', { p_user:u, p_game:b.dataset.rm }).catch(e => alert(e.message)); openAccount(u); });
+    B.querySelector('#rpB').onclick = async () => { try { const r = await K.rpc('kz_reset_make', { p_user:u }); B.querySelector('#rpOut').innerHTML = `<div class="card" style="text-align:center;border-color:var(--gold)">One-time code for <b>@${esc(u)}</b>:<div style="font-family:var(--display);font-size:34px;letter-spacing:6px;color:var(--gold)">${esc(r.code)}</div><span class="mute">Read it to them. They use "Forgot password" with a new password.</span></div>`; } catch(e){ alert(e.message); } };
+  }
+  function avatarBig(w, a){ return `<div class="av" style="box-shadow:${K.frameCss(w.frame) || 'none'};${a.banned ? 'filter:grayscale(1);opacity:.6' : ''}">${esc(w.avatar)}</div>`; }
+
+  /* ---------- announcement ---------- */
+  async function loadAnnounce(){
+    const A = $('#announce'); if (!K.online()) { A.innerHTML = '<p class="mute">Log in as the owner.</p>'; return; }
+    let cur = null; try { const r = await fetch(K.online() && 'https://ahdidgzraaisooduipkt.supabase.co/rest/v1/rpc/kz_announce_get', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:'sb_publishable_PMvvVoPQYgi9Awd4kmtz-Q_is5vBUfn' }, body:'{}' }); cur = await r.json(); } catch(e){}
+    A.innerHTML = `<p class="mute" style="margin-top:0">Show a banner to everyone on the home page. Leave it empty and tap Clear to take it down.</p>
+      ${cur && cur.body ? `<div class="kz-banner" style="border-color:var(--gold);margin:0 0 10px"><b>Now showing:</b> ${esc(cur.emoji)} ${esc(cur.body)}</div>` : '<p class="mute">Nothing is showing right now.</p>'}
+      <div class="em-row" id="emRow">${EM.map((e, i) => `<button data-e="${e}" class="${i === 0 ? 'on' : ''}" style="${i === 0 ? 'border-color:var(--cyan)' : ''}">${e}</button>`).join('')}</div>
+      <textarea id="annT" maxlength="280" placeholder="Type your message to everyone… e.g. New game out now! 🎮" style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="annSend">📢 Show to everyone</button><button class="btn sm ghost" id="annClear">Clear banner</button><span id="annMsg"></span></div>`;
+    let emoji = EM[0];
+    A.querySelectorAll('#emRow button').forEach(b => b.onclick = () => { emoji = b.dataset.e; A.querySelectorAll('#emRow button').forEach(x => { x.classList.toggle('on', x === b); x.style.borderColor = x === b ? 'var(--cyan)' : ''; }); });
+    A.querySelector('#annSend').onclick = async () => { const t = A.querySelector('#annT').value.trim(); if (!t) { A.querySelector('#annMsg').innerHTML = '<span class="err">Type a message first.</span>'; return; } try { await K.rpc('kz_announce_set', { p_body:t, p_emoji:emoji }); A.querySelector('#annMsg').innerHTML = '<span class="ok">Showing now ✓</span>'; loadAnnounce(); } catch(e){ A.querySelector('#annMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+    A.querySelector('#annClear').onclick = async () => { try { await K.rpc('kz_announce_set', { p_body:'', p_emoji:'' }); loadAnnounce(); } catch(e){ alert(e.message); } };
+  }
+
+  /* ---------- moderation ---------- */
+  let modTab = 'gallery';
+  document.querySelectorAll('#modTabs button').forEach(b => b.onclick = () => { modTab = b.dataset.t; document.querySelectorAll('#modTabs button').forEach(x => x.classList.toggle('on', x === b)); loadMod(); });
+  async function loadMod(){
+    const D = $('#mod'); if (!K.online()) { D.innerHTML = '<p class="mute">Log in as the owner.</p>'; return; }
+    try {
+      if (modTab === 'gallery') {
+        const g = await K.rpc('kz_admin_gallery');
+        D.innerHTML = g.length ? '<table><tr><th>What</th><th>By</th><th>⭐</th><th></th></tr>' + g.map(i => `<tr><td>${i.kind === 'page' ? '💻' : '🌌'} ${esc(i.title)}</td><td>${who(i.who)}</td><td>${i.stars}</td><td style="text-align:right"><a class="btn sm ghost" href="../gallery/?open=${i.id}" target="_blank">Open</a> <button class="btn sm ghost" data-del="${i.id}" style="color:var(--bad)">Delete</button></td></tr>`).join('') + '</table>' : '<p class="mute">Nothing in the gallery.</p>';
+        D.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete this creation?')) return; await K.rpc('kz_admin_gallery_del', { p_id:b.dataset.del }).catch(e => alert(e.message)); loadMod(); });
+      } else if (modTab === 'messages') {
+        const ms = await K.rpc('kz_admin_messages');
+        D.innerHTML = '<p class="mute" style="margin-top:0">The 50 most recent friend messages. Messages are fixed phrases only, so there is nothing to type.</p>' + (ms.length ? '<table><tr><th>From</th><th>To</th><th>Message</th><th style="text-align:right">When</th></tr>' + ms.map(m => `<tr><td>@${esc(m.from)}</td><td>@${esc(m.to)}</td><td>${esc(K.MSGS[m.code] || '?')}</td><td style="text-align:right" class="mute">${ago(m.at)}</td></tr>`).join('') + '</table>' : '<p class="mute">No messages yet.</p>');
+      } else {
+        const ids = Object.keys(K.GAMES);
+        D.innerHTML = `<div class="row"><select class="in" id="scG">${ids.map(g => `<option value="${g}">${esc(K.GAMES[g])}</option>`).join('')}</select><button class="btn sm" id="scGo">Show this week's scores</button></div><div id="scOut" style="margin-top:10px"></div>`;
+        const run = async () => { const g = $('#scG').value; const list = await K.rpc('kz_admin_scores', { p_game:g }); $('#scOut').innerHTML = list.length ? '<table><tr><th>#</th><th>Player</th><th>Score</th><th></th></tr>' + list.map((r, i) => `<tr><td>${i + 1}</td><td>${who(r.who)}</td><td style="color:var(--gold);font-weight:800">${r.score}</td><td style="text-align:right"><button class="btn sm ghost" data-rm="${esc(r.who.username)}|${esc(g)}" style="color:var(--bad)">Remove</button></td></tr>`).join('') + '</table>' : '<p class="mute">No scores for this game this week.</p>'; $('#scOut').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { const [u, gg] = b.dataset.rm.split('|'); if (!confirm('Remove this score from the leaderboard?')) return; await K.rpc('kz_admin_score_del', { p_user:u, p_game:gg }).catch(e => alert(e.message)); run(); }); };
+        $('#scGo').onclick = run;
+      }
+    } catch(e){ D.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+
+  /* ---------- stats ---------- */
   function groups(people){
     people = people || []; const min = t => (Date.now() - new Date(t)) / 60000;
     const on = people.filter(p => min(p.last) < 3), today = people.filter(p => min(p.last) >= 3 && min(p.last) < 1440), week = people.filter(p => min(p.last) >= 1440);
@@ -39,41 +137,37 @@ whenReady(() => {
     return list('🟢 Online now', on, 'Nobody else is online right now.') + list('📅 Earlier today', today, 'Nobody else today.') + list('🗓️ Earlier this week', week, 'Nobody else this week.');
   }
   async function load(){
-    const O = $('#out');
-    if (!K.online()) { O.innerHTML = '<p>Log in with ☁️ on the home page using the owner account.</p>'; return; }
+    const O = $('#out'); if (!K.online()) { O.innerHTML = '<p>Log in with ☁️ on the home page using the owner account.</p>'; return; }
     try {
-      const s = await K.rpc('kz_stats');
-      const tile = (e, v, t) => `<div class="card stat">${e}<b>${v}</b><span>${t}</span></div>`;
+      const s = await K.rpc('kz_stats'); const tile = (e, v, t) => `<div class="card stat">${e}<b>${v}</b><span>${t}</span></div>`;
       O.className = ''; O.innerHTML = `<div class="grid">${tile('🟢', s.online, 'online now')}${tile('📅', s.active_today, 'played today')}${tile('🗓️', s.active_week, 'played this week')}
         ${tile('👤', s.accounts, 'accounts')}${tile('🆕', s.new_week, 'new this week')}${tile('🤝', s.friendships, 'friendships')}${tile('🎮', s.invites_week, 'game invites (7 days)')}
         ${tile('💬', s.messages_week, 'messages (7 days)')}${tile('🎨', s.gallery, 'gallery items')}${tile('📚', s.book_clubs, 'book clubs')}${tile('🙋', s.book_club_members, 'club members')}${tile('🤖', s.fll_groups, 'FLL groups')}</div>
         ${groups(s.people)}
         <h2>🏆 Games on the leaderboards this week</h2><div class="card">${s.games.length ? '<table><tr><th>Game</th><th>Players</th><th style="text-align:right">Top score</th></tr>' + s.games.map(g => `<tr><td>${esc(K.GAMES[g.game] || g.game)}</td><td>${g.players}</td><td style="text-align:right">${g.top}</td></tr>`).join('') + '</table>' : '<p class="mute">No scores yet this week.</p>'}</div>
-        <h2>🎮 Game invites (7 days)</h2><div class="card">${(s.invites || []).length ? '<table>' + s.invites.map(i => `<tr><td>@${esc(i.from)} → @${esc(i.to)}</td><td>${esc(K.GAMES[i.game] || i.game)}</td><td class="mute">${esc(i.status)}</td><td style="text-align:right" class="mute">${ago(i.at)}</td></tr>`).join('') + '</table>' : '<p class="mute">No invites this week.</p>'}</div>
-        <h2>👤 All accounts (${s.accounts})</h2><div class="card"><table><tr><th>Player</th><th>Joined</th><th style="text-align:right">Last seen</th></tr>${(s.all_accounts || []).map(a => `<tr><td>${who(a.who)}</td><td class="mute">${new Date(a.created).toLocaleDateString()}</td><td style="text-align:right">${a.last ? ago(a.last) : '<span class="mute">never online</span>'}</td></tr>`).join('')}</table></div>`;
+        <h2>👤 All accounts (${s.accounts})</h2><div class="card"><table><tr><th>Player</th><th>Joined</th><th style="text-align:right">Last seen</th></tr>${(s.all_accounts || []).map(a => `<tr><td>${who(a.who)}</td><td class="mute">${new Date(a.created).toLocaleDateString()}</td><td style="text-align:right">${ago(a.last)}</td></tr>`).join('')}</table></div>`;
     } catch(e){ O.className = 'card'; O.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   }
+
+  /* ---------- password resets ---------- */
   async function loadResets(){
-    const R = $('#resets');
-    if (!K.online()) { R.innerHTML = '<p class="mute">Log in as the owner.</p>'; return; }
-    let pend = [];
-    try { pend = await K.rpc('kz_reset_pending'); } catch(e){ R.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+    const R = $('#resets'); if (!K.online()) { R.innerHTML = '<p class="mute">Log in as the owner.</p>'; return; }
+    let pend = []; try { pend = await K.rpc('kz_reset_pending'); } catch(e){ R.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
     const waiting = pend.filter(p => p.requested);
-    R.innerHTML = `<p class="mute">When a child taps "Forgot password", they appear here. Tap <b>Make code</b>, then read them the 6-letter code. They type it with a new password. You never see their old password.</p>
-      ${waiting.length ? '<h3 style="margin:10px 0 4px">🙋 Waiting for you</h3>' + waiting.map(p => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${esc(p.who.avatar)} <b>${esc(p.who.name)}</b> <span class="mute">@${esc(p.who.username)} · ${esc(ago(p.at))}</span></span><button class="btn sm" data-mk="${esc(p.who.username)}">Make code</button></div>`).join('') : '<p class="mute" style="margin:8px 0">Nobody is waiting for a reset.</p>'}
-      ${pend.filter(p => p.has_code).length ? '<h3 style="margin:12px 0 4px">⏳ Codes you made (good for 24h)</h3>' + pend.filter(p => p.has_code).map(p => `<div class="row" style="margin:4px 0">${esc(p.who.avatar)} <b>${esc(p.who.name)}</b> <span class="mute">@${esc(p.who.username)} — code already made; tap "Make code" again for a fresh one</span></div>`).join('') : ''}
+    R.innerHTML = `<p class="mute" style="margin-top:0">When a child taps "Forgot password", they appear here. Tap <b>Make code</b> and read them the 6-letter code. You never see their old password.</p>
+      ${waiting.length ? '<h3 style="margin:10px 0 4px">🙋 Waiting for you</h3>' + waiting.map(p => `<div class="row" style="justify-content:space-between;margin:6px 0">${who(p.who)}<button class="btn sm" data-mk="${esc(p.who.username)}">Make code</button></div>`).join('') : '<p class="mute" style="margin:8px 0">Nobody is waiting for a reset.</p>'}
       <h3 style="margin:14px 0 4px">Reset anyone</h3>
-      <div class="row"><input id="rsU" placeholder="username" style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px" autocapitalize="none"><button class="btn sm" id="rsGo">Make code</button></div>
+      <div class="row"><input id="rsU" class="in" placeholder="username" autocapitalize="none"><button class="btn sm" id="rsGo">Make code</button></div>
       <div id="rsOut" style="margin-top:10px"></div>`;
-    const showCode = (user, code) => { $('#rsOut').innerHTML = `<div class="card" style="text-align:center;border-color:var(--gold)"><p style="margin:0">Code for <b>@${esc(user)}</b>:</p><div style="font-family:var(--display);font-size:40px;letter-spacing:8px;color:var(--gold);margin:6px 0">${esc(code)}</div><p class="mute" style="margin:0">Read this to ${esc(user)}. They type it in "Forgot password" with a new password. It works once, for 24 hours.</p></div>`; };
-    const make = async u => { try { const r = await K.rpc('kz_reset_make', { p_user:u }); showCode(r.user, r.code);
-      R.querySelectorAll(`[data-mk="${CSS.escape(u)}"]`).forEach(b => { b.textContent = 'Code made ✓'; b.disabled = true; }); } catch(e){ $('#rsOut').innerHTML = `<p class="err">${esc(e.message)}</p>`; } };
+    const showCode = (user, code) => { $('#rsOut').innerHTML = `<div class="card" style="text-align:center;border-color:var(--gold)"><p style="margin:0">Code for <b>@${esc(user)}</b>:</p><div style="font-family:var(--display);font-size:40px;letter-spacing:8px;color:var(--gold);margin:6px 0">${esc(code)}</div><p class="mute" style="margin:0">Read this to ${esc(user)}. It works once, for 24 hours.</p></div>`; };
+    const make = async u => { try { const r = await K.rpc('kz_reset_make', { p_user:u }); showCode(r.user, r.code); R.querySelectorAll(`[data-mk="${CSS.escape(u)}"]`).forEach(b => { b.textContent = 'Code made ✓'; b.disabled = true; }); } catch(e){ $('#rsOut').innerHTML = `<p class="err">${esc(e.message)}</p>`; } };
     R.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => make(b.dataset.mk));
-    $('#rsGo').onclick = () => { const u = $('#rsU').value.trim().toLowerCase(); if (!u) return; make(u); };
+    $('#rsGo').onclick = () => { const u = $('#rsU').value.trim().toLowerCase(); if (u) make(u); };
   }
-  $('#re').onclick = () => { load(); loadResets(); };
-  load(); loadResets();
-  setInterval(() => { if (!document.hidden) load(); }, 30000);
+
+  function refreshAll(){ load(); loadResets(); loadMod(); loadAnnounce(); }
+  $('#re').onclick = refreshAll; refreshAll();
+  setInterval(() => { if (!document.hidden && $('#m').hidden) load(); }, 30000);
 });
 </script>
 </body>

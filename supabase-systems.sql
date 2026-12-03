@@ -239,3 +239,8 @@ insert into public.kz_admins (username) values ('kuzey') on conflict do nothing;
 -- Added later (Forgot password): kz_resets table + kz_reset_request (kid asks), kz_reset_make (owner approves, returns a
 -- one-time code), kz_reset_pending (owner's list) and kz_reset_apply (kid sets a new password with the code). Applied as
 -- migration kz_password_reset_flow. No password is ever shown; new ones are bcrypt-hashed and all sessions are logged out.
+
+-- Admin tools (migration kz_admin_tools): kz_accounts gains banned + bonus columns; kz_login blocks banned accounts.
+-- Owner-only functions: kz_announce_set/get (home-page banner), kz_admin_account, kz_admin_set (rename/ban/unban/make or
+-- remove owner/bonus/delete), kz_my_extra (player reads bonus coins), kz_admin_gallery(+_del), kz_admin_messages,
+-- kz_admin_scores(+_del for removing a cheat score). kz_admin(token) raises unless the caller is in kz_admins.
