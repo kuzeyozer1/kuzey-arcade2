@@ -6,7 +6,9 @@
    Everything stays on the devices: there is no server. */
 (function(){
 'use strict';
-const P='kuzeyacct:',SKIP=['kuzeyacct:','bookClubCache'];
+// SKIP: things that belong to this device only. Login sessions (Book Club 'bookclub-auth', FLL 'sb-...-auth-token') must never be
+// copied to another device: Supabase sees one session used in two places as stolen and logs both out. 'kr.dl' = Reader books downloaded here.
+const P='kuzeyacct:',SKIP=['kuzeyacct:','bookClubCache','bookclub-auth','sb-','kr.dl'];
 const AV=['🦊','🐼','🐯','🐸','🦁','🐨','🐵','🦄','🐲','🤖','👽','🐧','🦉','🐙','🦖','🐱','🐶','🐰','🦝','🐺'];
 const COL=['#3ef0ff','#ff3d9a','#ffd23f','#5cf2b4','#b98bff','#ff8a3d','#4f8bff','#ff5d5d','#c6ff3e','#ffffff'];
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -431,7 +433,9 @@ function toast(html){const t=document.createElement('div');t.className='acm';t.s
   t.innerHTML=`<div class="bx" style="width:auto;max-width:90%;border-color:#ffd23f;padding:12px 16px;font-weight:600">${html}</div>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
 window.KuzeyAccount={current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,net,session};
 const hub=()=>!!document.getElementById('acct');
-function start(){bar();poll();setInterval(poll,hub()?6000:8000);if(hub()){sync(false)}setInterval(()=>sync(!hub()),hub()?60000:90000)}
+// KUZEY_SYNC_ONLY: apps like the Reader, FLL and Book Club load this file just to save their data to the account (no bar, no invites).
+const syncOnly=!!window.KUZEY_SYNC_ONLY;
+function start(){if(syncOnly){sync(false);setInterval(()=>sync(true),60000);return}bar();poll();setInterval(poll,hub()?6000:8000);if(hub()){sync(false)}setInterval(()=>sync(!hub()),hub()?60000:90000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sync(true);else if(hub())sync(false)});
 addEventListener('online',()=>sync(!hub()));
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

@@ -251,8 +251,15 @@ function errText(e){const m=String(e&&e.message||e||'');
   if(/row-level security|permission denied/i.test(m))return ERR.host;if(/fetch|network|load failed/i.test(m)||!navigator.onLine)return ERR.offline;return ERR.server}
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
-async function ensureUser(){if(!sb)throw new ClubError('nolib');const {data:{session}}=await sb.auth.getSession();if(session)return session.user;
-  const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;return data.user}
+async function ensureUser(){if(!sb)throw new ClubError('nolib');const {data:{session}}=await sb.auth.getSession();if(session){await rejoinClubs(session.user);return session.user}
+  const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;await rejoinClubs(data.user);return data.user}
+// Clubs can arrive from your Kuzey Arcade account (another device). Each device has its own sign-in, so join them again here, once.
+let rejoinDone=false;
+async function rejoinClubs(u){if(rejoinDone)return;rejoinDone=true;let changed=false;
+  for(const c of clubs){if(!c||c.mid===u.id||!c.code)continue;
+    try{const r=await sb.rpc('bc_join',{join_code:c.code,nickname:c.nick||'Someone',key_hash:c.hostKey?await sha(c.hostKey):null});if(r.error)throw r.error;
+      c.mid=u.id;c.role=c.hostKey?'host':'member';changed=true}catch(e){console.warn('Could not rejoin club',c.code,e)}}
+  if(changed)saveMember()}
 const must=r=>{if(r.error)throw r.error;return r.data};
 // everything about one club, in the shape the rest of the page uses
 async function readClub(id){
@@ -704,5 +711,6 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script>
 </body>
 </html>

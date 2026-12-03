@@ -508,7 +508,11 @@ async function sync(){
   syncing=true;setTeamBtn('Syncing…');
   try{
     const {data:{session}}=await sb.auth.getSession();
-    if(!session||session.user.id!==team.mid)throw new Error('Please join the group again on this device.');
+    if(!session||session.user.id!==team.mid){
+      // the group came from your Kuzey Arcade account on another device: join it again here with the saved code
+      if(team.role==='teacher')throw new Error('Sign in with your teacher email on this device.');
+      const u=await ensureUser();const {error}=await sb.rpc('join_group',{join_code:team.code,nickname:team.nick||'Someone',wanted:team.role});if(error)throw error;
+      team.mid=u.id;saveTeam()}
     const [g,m]=await Promise.all([sb.from('groups').select('name,code,teacher').eq('id',team.gid).maybeSingle(),sb.from('members').select('user_id,nick,role').eq('group_id',team.gid)]);
     if(g.error)throw g.error;if(m.error)throw m.error;
     if(!g.data)throw new Error('This group was deleted, or you were removed from it.');
@@ -1076,5 +1080,6 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script>
 </body>
 </html>
