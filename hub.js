@@ -22,7 +22,7 @@ const GAMES = {bandit:'Pine Lake Bandit',bastion:'Bastion Defense',beatblaster:'
   gemcascade:'Gem Cascade',goalrush:'Goal Rush',kuzeytown:'Kuzey World',laser:'Laser Labyrinth',minigolf:'Mini Golf World',monstersurvivors:'Monster Survivors',
   neonswarm:'Neon Swarm',ninjarun:'Ninja Run',pinballplanet:'Pinball Planet',pixelpeaks:'Pixel Peaks',roborampart:'Robo Rampart',skyraiders:'Sky Raiders',
   'snake-arena':'Snake Arena Live',snake:'Neon Snake Rush',stack:'Tower Stack',starsiege:'Star Siege',tankcommander:'Tank Commander',temples:'Five Temples',
-  turbotrails:'Turbo Trails',words:'Word Detective',craft:'Kuzey Craft',voidbridge:'Void Bridge',blockbreakout:'Block Breakout'};
+  turbotrails:'Turbo Trails',words:'Word Detective',craft:'Kuzey Craft',voidbridge:'Void Bridge',blockbreakout:'Block Breakout',giftrush:'Gift Rush'};
 const gameOfPath = p => { const m = p.match(/\/([a-z0-9-]+)\.html$/); return m && GAMES[m[1]] ? m[1] : null; };
 const GAME_HERE = gameOfPath(PATH);
 const areaOf = p => /\/reader\//.test(p) ? 'reader' : /\/learn\//.test(p) ? 'learn' : /\/fun\//.test(p) ? 'fun' : gameOfPath(p) ? 'game' : 'other';
@@ -85,7 +85,7 @@ function counts(){
 }
 
 /* ---------------- daily challenge ---------------- */
-const SEEDGAMES = ['snake','stack','dodger','temples','pinballplanet','minigolf','turbotrails','words','skyraiders','neonswarm','ninjarun','gemcascade'];
+const SEEDGAMES = ['snake','stack','dodger','temples','pinballplanet','minigolf','turbotrails','words','skyraiders','neonswarm','ninjarun','gemcascade','giftrush'];
 function hash(s){ let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function baseline(){
   let B = get(H+'base', null);
