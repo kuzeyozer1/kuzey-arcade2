@@ -21,7 +21,7 @@ tr.me td{background:rgba(62,240,255,.08)}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../">← Arcade</a><h1>LEADERBOARDS</h1></div>
+  <div class="top"><a class="back" href="../">← Arcade</a><span id="langSw" class="langsw"></span><h1>LEADERBOARDS</h1></div>
   <p class="mute">This week's best scores. Boards start fresh every Monday. Your best score is sent here when you play a game this week while logged in with ☁️.</p>
   <div class="card">
     <div class="pick"><select id="game" aria-label="Game"></select>
@@ -31,6 +31,7 @@ tr.me td{background:rgba(62,240,255,.08)}
 </div>
 <script>window.KUZEY_SYNC_ONLY=true</script>
 <script src="../account.js"></script>
+<script src="../lang.js"></script>
 <script>
 'use strict';
 function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }

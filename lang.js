@@ -126,6 +126,38 @@ const TR={
 "No friends yet. Go to":"Henüz arkadaşın yok.","and invite someone!":"bölümüne gidip birini davet et!","🔑 Change password":"🔑 Şifreyi değiştir","Old password":"Eski şifre","New password":"Yeni şifre","CHANGE":"DEĞİŞTİR",
 "PIN":"PIN","OPEN":"AÇ",
 "All":"Hepsi","Adventure":"Macera","Action":"Aksiyon","Puzzle":"Bulmaca","Strategy":"Strateji","Racing & Sports":"Yarış ve Spor","Pretend & Build":"Hayal Et ve İnşa Et","Music & Art":"Müzik ve Sanat","Learning":"Öğrenme","Multiplayer":"Çok oyunculu","Tools":"Araçlar","🔍 Search games":"🔍 Oyun ara","No games found. Try another word!":"Oyun bulunamadı. Başka bir kelime dene!",
+// ---------- new game cards ----------
+"NEW! A winter catch game: scoop up falling presents, chain combos, grab gold gifts and shields, dodge the bombs. Trophies and leaderboards!":"YENİ! Kış yakalama oyunu: düşen hediyeleri topla, kombolar yap, altın hediyeler ve kalkanlar kap, bombalardan kaç. Kupalar ve liderlik tabloları!",
+"NEW! A fan page for the Unstable SMP crew — Spoke, Parrot, FlameFrags and Wemmbu. Every new episode, newest first, updated automatically from YouTube.":"YENİ! Unstable SMP ekibi için hayran sayfası — Spoke, Parrot, FlameFrags ve Wemmbu. Her yeni bölüm, en yeniden eskiye, YouTube'dan otomatik güncellenir.",
+"NEW! Make your own websites and games. 18 lessons on HTML, CSS and JavaScript with a live editor, challenges that check your code, and how to put your site online.":"YENİ! Kendi web sitelerini ve oyunlarını yap. HTML, CSS ve JavaScript üzerine 18 ders, canlı düzenleyici, kodunu kontrol eden görevler ve siteni internete koyma.",
+"NEW! Your own little universe: drop planets that orbit, fling comets, light up suns and feed black holes. Crashes play music. 9 secret discoveries to find!":"YENİ! Kendi küçük evrenin: yörüngeye gezegen bırak, kuyruklu yıldız fırlat, güneşler yak ve kara deliklere yem ver. Çarpışmalar müzik çalar. Bulunacak 9 gizli keşif!",
+// ---------- hub strip ----------
+"👤 Profile":"👤 Profil","🏆 Leaderboards":"🏆 Liderlik","🎨 Gallery":"🎨 Galeri","📊 Admin":"📊 Yönetici","Daily challenge done! Come back tomorrow":"Günlük görev tamam! Yarın tekrar gel",
+// ---------- daily challenges ----------
+"Earn a new 🏆 trophy in any game":"Herhangi bir oyunda yeni bir 🏆 kupa kazan","Play 3 different games today":"Bugün 3 farklı oyun oyna","Beat your best score in any game":"Herhangi bir oyunda rekorunu kır",
+"Read in the 📚 Kuzey Reader for 5 minutes":"📚 Kuzey Okuyucu'da 5 dakika oku","Reach a new chapter in any book":"Herhangi bir kitapta yeni bir bölüme ulaş","Finish a 💻 Learn to Code lesson":"Bir 💻 Kodlamayı Öğren dersini bitir",
+"Find a new 🌌 Pocket Universe discovery":"Yeni bir 🌌 Cep Evreni keşfi bul","Play games for 10 minutes":"10 dakika oyun oyna","Send a friend a message 💬":"Bir arkadaşına mesaj gönder 💬","Play a multiplayer game with a friend":"Bir arkadaşınla çok oyunculu oyna",
+// ---------- profile page ----------
+"MY PROFILE":"PROFİLİM","🎯 Daily challenge":"🎯 Günlük görev","📊 My stats":"📊 İstatistiklerim","🏅 Badges":"🏅 Rozetler","🛍️ Shop":"🛍️ Mağaza","More":"Daha fazla","👨‍👩‍👧 For parents":"👨‍👩‍👧 Ebeveynler için",
+"trophies":"kupa","books finished":"bitirilen kitap","chapters reached":"ulaşılan bölüm","lessons done":"biten ders","discoveries":"keşif","days played":"oynanan gün","challenges done":"biten görev","items bought":"alınan eşya","coins":"jeton","day streak":"günlük seri",
+"Frames":"Çerçeveler","Titles":"Unvanlar","Avatars":"Avatarlar","Home themes":"Ana sayfa temaları","Buy":"Satın al","Use":"Kullan","Take off":"Çıkar","Owned":"Sahip","Wearing":"Takılı","View profile":"Profili gör","Send a message":"Mesaj gönder",
+"A new challenge appears tomorrow. Keep your streak going!":"Yarın yeni bir görev gelir. Serini sürdür!","Reward: 30 🪙, +10 with a 3-day streak, +20 with a 7-day streak":"Ödül: 30 🪙, 3 günlük seride +10, 7 günlük seride +20",
+"Earn coins from trophies (10), daily challenges (30+), Learn to Code lessons (15), Reader chapters (3) and finished books (50), Pocket Universe discoveries (10), badges (20), events (25) and every day you play (5).":"Jetonları şunlardan kazan: kupalar (10), günlük görevler (30+), Kodlama dersleri (15), Okuyucu bölümleri (3) ve bitirilen kitaplar (50), Cep Evreni keşifleri (10), rozetler (20), etkinlikler (25) ve oynadığın her gün (5).",
+// ---------- leaderboards ----------
+"LEADERBOARDS":"LİDERLİK TABLOSU","🌍 Everyone":"🌍 Herkes",
+"This week's best scores. Boards start fresh every Monday. Your best score is sent here when you play a game this week while logged in with ☁️.":"Bu haftanın en iyi skorları. Tablolar her Pazartesi sıfırlanır. ☁️ ile giriş yapıp bu hafta bir oyun oynadığında skorun buraya gönderilir.",
+// ---------- gallery ----------
+"GALLERY":"GALERİ","Everything":"Her şey","Mine":"Benimkiler","💻 Pages":"💻 Sayfalar","🌌 Universes":"🌌 Evrenler","Open":"Aç","Delete":"Sil","☆ Star":"☆ Yıldızla","⭐ Starred":"⭐ Yıldızlı",
+// ---------- parents ----------
+"FOR PARENTS":"EBEVEYNLER İÇİN","⏱️ This week":"⏱️ Bu hafta","🎮 Most played (last 7 days)":"🎮 En çok oynananlar (son 7 gün)","📚 Learning":"📚 Öğrenme","⚙️ Daily time limit":"⚙️ Günlük süre sınırı","🔑 PIN":"🔑 PIN",
+"Save":"Kaydet","No limit":"Sınır yok","Change PIN":"PIN değiştir","Lock this page":"Bu sayfayı kilitle","minutes":"dakika",
+// ---------- admin ----------
+"ADMIN":"YÖNETİCİ","📢 Announcement":"📢 Duyuru","🔑 Password resets":"🔑 Şifre sıfırlama","🛡️ Moderation":"🛡️ Denetim","📊 Stats & players":"📊 İstatistikler ve oyuncular","🎨 Gallery":"🎨 Galeri","💬 Messages":"💬 Mesajlar","🏆 Scores":"🏆 Skorlar","↻ Refresh":"↻ Yenile",
+"Make code":"Kod oluştur","Reset anyone":"Herhangi birini sıfırla","✏️ Edit progress":"✏️ İlerlemeyi düzenle","🔑 Reset password":"🔑 Şifreyi sıfırla","⏸️ Pause account":"⏸️ Hesabı dondur","⭐ Make owner":"⭐ Sahip yap","🗑️ Delete":"🗑️ Sil","Close":"Kapat","← Back":"← Geri",
+// ---------- unstable smp ----------
+"Every new episode from the crew, newest first 🎬":"Ekipten her yeni bölüm, en yeniden eskiye 🎬","🟢 New episode today!":"🟢 Bugün yeni bölüm!","Loading episodes…":"Bölümler yükleniyor…",
+// ---------- learn to code ----------
+"Learn to Code":"Kodlamayı Öğren","← Arcade":"← Oyun Salonu","Lessons":"Dersler","Check my code":"Kodumu kontrol et","Hint":"İpucu","Next lesson →":"Sonraki ders →","Start over":"Baştan başla","🎨 Share":"🎨 Paylaş",
 "Achievement unlocked!":"Başarım açıldı!","👤 Your player":"👤 Oyuncun"};
 // texts with names or numbers in them
 const RX=[[/^🏆 (\d+) trophies in (\d+) games · 🔓 no PIN$/,'🏆 $2 oyunda $1 kupa · 🔓 PIN yok'],[/^🏆 (\d+) trophies in (\d+) games · 🔒 PIN on$/,'🏆 $2 oyunda $1 kupa · 🔒 PIN açık'],

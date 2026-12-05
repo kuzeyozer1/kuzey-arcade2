@@ -61,11 +61,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .center{text-align:center;padding:40px 10px;color:var(--mute)}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:700}
 @media(max-width:620px){.hero{grid-template-columns:1fr}}
+#langSw{margin-left:auto;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}#langSw button{border:0;border-radius:8px;padding:5px 9px;background:transparent;color:var(--mute);font-weight:800;font-size:12px;cursor:pointer}#langSw button.on{background:var(--cyan);color:#071a20}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../">← Arcade</a>
+  <div class="top"><a class="back" href="../">← Arcade</a><span id="langSw"></span>
     <div><h1>UNSTABLE SMP</h1><p class="sub">Every new episode from the crew, newest first 🎬</p></div>
   </div>
 
@@ -155,5 +156,6 @@ load();
 </script>
 <script>window.KUZEY_SYNC_ONLY=true</script>
 <script src="../account.js" defer></script>
+<script src="../lang.js" defer></script>
 </body>
 </html>

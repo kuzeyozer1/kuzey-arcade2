@@ -20,7 +20,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../">← Arcade</a><h1>GALLERY</h1></div>
+  <div class="top"><a class="back" href="../">← Arcade</a><span id="langSw" class="langsw"></span><h1>GALLERY</h1></div>
   <p class="mute">Things you and your friends made. Share from <a href="../learn/">Learn to Code</a> (the 🎨 Share button above the editor) or <a href="../fun/">Pocket Universe</a> (🎨 Share). Only you and your friends can see them.</p>
   <div class="tabs" id="tabs"><button data-f="all" class="on">Everything</button><button data-f="mine">Mine</button><button data-f="page">💻 Pages</button><button data-f="universe">🌌 Universes</button></div>
   <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">Loading…</div>
@@ -28,6 +28,7 @@
 <div class="modal" id="modal" hidden><div class="card" id="mb"></div></div>
 <script>window.KUZEY_SYNC_ONLY=true</script>
 <script src="../account.js"></script>
+<script src="../lang.js"></script>
 <script>
 'use strict';
 function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }

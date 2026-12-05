@@ -34,3 +34,6 @@ h2{font-family:var(--display);font-size:16px;letter-spacing:.1em;color:var(--gol
 table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-size:13px;font-weight:700}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .login{padding:24px;text-align:center}
+.langsw{margin-left:auto;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.langsw button{border:0;border-radius:8px;padding:5px 9px;background:transparent;color:var(--mute);font-weight:800;font-size:12px;cursor:pointer}
+.langsw button.on{background:var(--cyan);color:#071a20}

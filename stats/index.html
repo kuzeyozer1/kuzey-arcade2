@@ -22,7 +22,7 @@ input.in,select.in{background:var(--panel2);border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../">← Arcade</a><h1>ADMIN</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
+  <div class="top"><a class="back" href="../">← Arcade</a><span id="langSw" class="langsw"></span><h1>ADMIN</h1><button class="btn sm ghost" id="re" style="margin-left:auto">↻ Refresh</button></div>
   <p class="mute">Only the arcade owner can see this page. Tap any player to manage them.</p>
 
   <h2>📢 Announcement</h2>
@@ -42,6 +42,7 @@ input.in,select.in{background:var(--panel2);border:1px solid var(--line);border-
 
 <script>window.KUZEY_SYNC_ONLY=true</script>
 <script src="../account.js"></script>
+<script src="../lang.js"></script>
 <script>
 'use strict';
 function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }

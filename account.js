@@ -206,10 +206,10 @@ const MPG=[['starsiege','Star Siege','🚀'],['skyraiders','Sky Raiders','✈️
  ['tankcommander','Tank Commander','🛡️'],['dodger','Space Dodger','☄️'],['temples','Five Temples','🏛️'],['voidbridge','Void Bridge','🌉'],['bastion','Bastion Defense','🏰'],['roborampart','Robo Rampart','🤖'],
  ['castlesiege','Castle Siege','🏯'],['cardquest','Card Quest','🃏'],['crypt','Crypt Crawler','💀'],['turbotrails','Turbo Trails','🏎️'],['ninjarun','Ninja Run','🥷'],['pixelpeaks','Pixel Peaks','⛰️'],
  ['minigolf','Mini Golf World','⛳'],['goalrush','Goal Rush','⚽'],['pinballplanet','Pinball Planet','🪐'],['gemcascade','Gem Cascade','💎'],['stack','Tower Stack','🧱'],['laser','Laser Labyrinth','🔦'],
- ['words','Word Detective','🔎'],['beatblaster','Beat Blaster','🎵'],['bonjourparis','Bonjour Paris','🗼'],['snake','Neon Snake Rush','🐍'],['farm','Little Farmstead','🌾'],['gearworks','Gear Works','⚙️'],['craft','Kuzey Craft','⛏️']];
+ ['words','Word Detective','🔎'],['beatblaster','Beat Blaster','🎵'],['bonjourparis','Bonjour Paris','🗼'],['snake','Neon Snake Rush','🐍'],['farm','Little Farmstead','🌾'],['gearworks','Gear Works','⚙️'],['craft','Kuzey Craft','⛏️'],['giftrush','Gift Rush','🎁']];
 const MODES={coop:['🤝','Fight together'],race:['🏁','Race']};
 const gameInfo=id=>MPG.find(g=>g[0]===id)||[id,id,'🎮'];
-const READY={starsiege:'starsiege.html',stack:'stack.html',gemcascade:'gemcascade.html',ninjarun:'ninjarun.html',galaxyguardian:'galaxyguardian.html',neonswarm:'neonswarm.html',words:'words.html',laser:'laser.html',bonjourparis:'bonjourparis.html',beatblaster:'beatblaster.html',pinballplanet:'pinballplanet.html',turbotrails:'turbotrails.html',pixelpeaks:'pixelpeaks.html',dodger:'dodger.html',snake:'snake.html',minigolf:'minigolf.html'};// games that can really be played together: id -> page
+const READY={giftrush:'giftrush.html',starsiege:'starsiege.html',stack:'stack.html',gemcascade:'gemcascade.html',ninjarun:'ninjarun.html',galaxyguardian:'galaxyguardian.html',neonswarm:'neonswarm.html',words:'words.html',laser:'laser.html',bonjourparis:'bonjourparis.html',beatblaster:'beatblaster.html',pinballplanet:'pinballplanet.html',turbotrails:'turbotrails.html',pixelpeaks:'pixelpeaks.html',dodger:'dodger.html',snake:'snake.html',minigolf:'minigolf.html'};// games that can really be played together: id -> page
 let invSeen={},inbox=[],lobby=null;
 // ---- check for invites every few seconds (friend invites + game invites) ----
 async function poll(){const a=linked();if(!a||document.hidden)return;try{const r=await rpc('kz_inbox',{p_token:a.cloud.token});
