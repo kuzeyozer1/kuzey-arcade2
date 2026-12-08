@@ -238,12 +238,16 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 .upd button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
 .upd .now{background:var(--glow);color:var(--night)}
 .upd .later{background:transparent;color:inherit;opacity:.75}
+.langsw{display:flex;gap:4px}
+.langsw button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+.langsw button.on{background:var(--glow);color:#032019;border-color:var(--glow)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="brand"><img src="icons/icon-192.png" alt=""><div><h1>FLL Pit Crew</h1><p>BIOGLOW · 2026–2027 season</p></div></div>
+    <span id="langSw" class="langsw"></span>
     <button class="teambtn" id="teamBtn"><i></i><span id="teamLabel">Join or start a group</span></button>
   </div>
 </header>
@@ -968,7 +972,7 @@ function renderTeamSheet(){
   }
   const mem=live(data.members).sort((a,b)=>(a[1].role===b[1].role?String(a[1].nick).localeCompare(String(b[1].nick)):a[1].role==='teacher'?-1:b[1].role==='teacher'?1:a[1].role==='computer'?-1:1));
   const r=role();
-  b.innerHTML=`<div><h2>${esc(data.teamName||'Your group')}</h2><p class="mute">You're in the group as <b>${esc(team.nick)}</b> · <b>${ROLE_NAME[r]}</b>. ${syncState?esc(syncState):lastSync?'Synced '+ago(lastSync)+'.':''}</p></div>
+  b.innerHTML=`<div><h2>${esc(data.teamName||'Your group')}</h2><p class="mute">You're in the group as <b>${esc(team.nick)}</b> · <b>${ROLE_NAME[r]}</b>. <span>${syncState?esc(syncState):lastSync?'Synced '+ago(lastSync)+'.':''}</span></p></div>
     <div class="card"><h3>Invite your class</h3><div class="codebox">${esc(fmtCode(team.code))}</div>
       <div class="row"><button class="btn small" id="cpLink">Copy invite link</button><button class="btn quiet small" id="cpCode">Copy code</button></div>
       <p class="small mute" style="margin:0">Students open the link, type their name and choose "A student". On the team computer, choose "The team computer". The code never changes, and each device remembers it.</p></div>
@@ -1080,6 +1084,6 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script><script src="../lang.js" defer></script>
 </body>
 </html>
