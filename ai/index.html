@@ -23,6 +23,7 @@
 .msg .big{font-family:'Orbitron',sans-serif;font-weight:900;font-size:26px;color:var(--good);display:block;margin:2px 0}
 .msg .step{color:var(--mute);font-size:14px}
 .msg a{color:var(--cyan)}
+.msg img{max-width:150px;max-height:210px;border-radius:10px;display:block;margin:2px 0 8px;border:1px solid var(--line)}
 .typing{align-self:flex-start;color:var(--mute);font-style:italic;padding:4px 14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 2px 10px}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer}
@@ -59,8 +60,8 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 
 /* ---------------- UI ---------------- */
 document.documentElement.lang=LANG;
-$('sub').textContent=T('I can do math, convert units, answer about Kuzey Arcade, and look things up. I am not a chatbot — I give real, correct answers.',
-  'Matematik yapabilir, birim çevirebilir, Kuzey Arcade hakkında soruları yanıtlayabilir ve bir şeyleri araştırabilirim. Sohbet botu değilim — gerçek, doğru yanıtlar veririm.');
+$('sub').textContent=T('I can do math, convert units, answer about Kuzey Arcade, and look up facts, books, movies and people. I give real, correct answers.',
+  'Matematik yapabilir, birim çevirebilir, Kuzey Arcade hakkında soruları yanıtlayabilir ve bilgi, kitap, film, kişi araştırabilirim. Gerçek, doğru yanıtlar veririm.');
 $('in').placeholder=T('Ask me anything… e.g. 15% of 80','Bana her şeyi sor… örn. 80\'in %15\'i');
 $('send').setAttribute('aria-label',T('Send','Gönder'));
 
@@ -69,8 +70,8 @@ function botSay(html){bubble(html,'bot')}
 function meSay(txt){bubble(esc(txt),'me')}
 
 const SUGG=TR
-  ?['80\'in %15\'i','√144','2x + 3 = 11','5 km kaç metre','Nasıl coin kazanırım?','Volkan nedir?']
-  :['15% of 80','√144','2x + 3 = 11','5 km in meters','How do I earn coins?','what is a volcano?'];
+  ?['80\'in %15\'i','2x + 3 = 11','5 km kaç metre','Volkan nedir?','Inception filmi','Harry Potter kitabı']
+  :['15% of 80','2x + 3 = 11','5 km in meters','what is a volcano?','the movie Inception','the book Harry Potter'];
 $('chips').innerHTML=SUGG.map(s=>`<button class="chip">${esc(s)}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(b){$('in').value=b.textContent;ask()}};
 
@@ -257,28 +258,58 @@ function tryFAQ(s){
   return null;
 }
 
-/* ================= WEB LOOKUP (free, no key) ================= */
-async function lookup(s){
-  // pull the topic out of common question shapes
-  let q=s.trim();
-  const pats=[/^(?:what\s+is|what\s+are|who\s+is|who\s+was|who\s+are|tell me about)\s+(?:an?\s+|the\s+)?(.+?)\??$/i,
-    /^(.+?)\s+(?:nedir|kimdir|ne demek|ne demektir)\??$/i,
-    /^(?:define|definition of|meaning of)\s+(.+?)\??$/i];
-  let topic=null;for(const p of pats){const m=q.match(p);if(m){topic=m[1].trim();break}}
-  if(!topic)return null;
+/* ================= WEB LOOKUP (free, no key): facts, people, books, movies ================= */
+function parseTopic(s){
+  let q=s.trim().replace(/[?!.]+$/,'');
+  const pats=[
+    [/^(?:the\s+)?(?:movie|film)\s+(.+)$/i,'film'],
+    [/^(?:the\s+)?(?:book|novel)\s+(.+)$/i,'book'],
+    [/^(?:the\s+)?(?:tv\s+)?(?:show|series)\s+(.+)$/i,'series'],
+    [/^(.+?)\s+(?:filmi|filmini|film)$/i,'film'],
+    [/^(.+?)\s+(?:kitabı|kitabını|romanı|romanını|roman)$/i,'book'],
+    [/^(.+?)\s+(?:dizisi|dizisini|dizi)$/i,'series'],
+    [/^(?:what\s+is|what\s+are|what\s+was|who\s+is|who\s+was|who\s+are|tell me about|do you know)\s+(?:an?\s+|the\s+)?(.+)$/i,null],
+    [/^(.+?)\s+(?:nedir|kimdir|ne demek|ne demektir)$/i,null],
+    [/^(?:define|definition of|meaning of)\s+(.+)$/i,null]
+  ];
+  for(const [p,hint] of pats){const m=q.match(p);if(m&&m[1].trim())return{topic:m[1].trim(),hint}}
+  return null;
+}
+async function fetchWiki(topic,hint){
   const wlang=TR?'tr':'en';
-  try{
-    const r=await fetch(`https://${wlang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`,{headers:{'Accept':'application/json'}});
-    if(r.ok){const j=await r.json();
-      if(j.extract&&j.type!=='disambiguation'){
-        const more=` <a href="${esc(j.content_urls?.desktop?.page||'#')}" target="_blank" rel="noopener">${T('Read more','Devamını oku')} ↗</a>`;
-        return `<b>${esc(j.title)}</b>\n${esc(j.extract)}${j.content_urls?more:''}\n<span class="step">${T('from Wikipedia','Vikipedi\'den')}</span>`;
-      }}
-  }catch(e){}
-  // dictionary fallback (English only)
-  if(!TR)try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(topic));
-    if(r.ok){const j=await r.json();const d=j[0]?.meanings?.[0]?.definitions?.[0]?.definition;
-      if(d)return `<b>${esc(topic)}</b>\n${esc(d)}\n<span class="step">from a dictionary</span>`}}catch(e){}
+  const suf={film:'(film)',book:TR?'(roman)':'(novel)',series:TR?'(dizi)':'(TV series)'};
+  const tries=hint&&suf[hint]?[topic,topic+' '+suf[hint]]:[topic];
+  for(const t of tries){
+    const url=`https://${wlang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`;
+    for(let attempt=0;attempt<2;attempt++){
+      try{const r=await fetch(url,{headers:{'Accept':'application/json'}});
+        if(r.status===429){await new Promise(z=>setTimeout(z,700));continue;} // rate-limited: wait and retry once
+        if(r.ok){const j=await r.json();
+          if(j.extract&&j.type!=='disambiguation')
+            return{title:j.title,extract:j.extract,url:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page,thumb:j.thumbnail&&j.thumbnail.source};}
+        break;
+      }catch(e){break}
+    }
+  }
+  return null;
+}
+function renderWiki(j){
+  const img=j.thumb?`<img src="${esc(j.thumb)}" alt="" loading="lazy">`:'';
+  const more=j.url?` <a href="${esc(j.url)}" target="_blank" rel="noopener">${T('Read more','Devamını oku')} ↗</a>`:'';
+  return `${img}<b>${esc(j.title)}</b>\n${esc(j.extract)}${more}\n<span class="step">${T('from Wikipedia','Vikipedi\'den')}</span>`;
+}
+async function lookup(s,loose){
+  const parsed=parseTopic(s);
+  const topic=parsed?parsed.topic:(loose?s.trim().replace(/[?!.]+$/,''):null);
+  const hint=parsed?parsed.hint:null;
+  if(!topic||topic.length<2||topic.length>80)return null;
+  const j=await fetchWiki(topic,hint);
+  if(j)return renderWiki(j);
+  // dictionary fallback for single English words
+  if(!TR&&/^[a-z-]+$/i.test(topic))try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(topic));
+    if(r.ok){const d=await r.json();const def=d[0]&&d[0].meanings&&d[0].meanings[0].definitions[0].definition;
+      if(def)return `<b>${esc(topic)}</b>\n${esc(def)}\n<span class="step">from a dictionary</span>`}}catch(e){}
+  if(loose)return null;
   return T(`I looked but couldn't find "${topic}". Check the spelling, or try asking a different way.`,`Aradım ama "${topic}" bulamadım. Yazımı kontrol et ya da farklı bir şekilde sormayı dene.`);
 }
 
@@ -293,19 +324,23 @@ function greet(s){
 async function handle(s){
   s=s.trim();if(!s)return null;
   const g=greet(s);if(g)return g;
-  // site questions first (strong keywords) unless it's clearly a math expression
+  // explicit "the movie X / X filmi / X kitabı / X dizisi" -> Wikipedia, before the site FAQ grabs words like "book"
+  {const pt=parseTopic(s);if(pt&&pt.hint){const lk=await lookup(s,false);if(lk)return lk;}}
+  // site questions (strong keywords) unless it's clearly a math expression
   if(!looksMath(s)){const f=tryFAQ(s);if(f)return f;}
   const pc=tryPercent(s);if(pc)return pc;
   const sv=trySolve(s);if(sv)return sv;
   const cv=tryConvert(s);if(cv)return cv;
   if(looksMath(s)){const mm=tryMath(s);if(mm)return mm;}
-  // "what is / nedir" -> web lookup
-  if(/\b(what|who|define|meaning)\b/i.test(s)||/\b(nedir|kimdir|ne demek)\b/i.test(s)){const lk=await lookup(s);if(lk)return lk;}
-  // last resort: maybe a bare math expression we didn't flag
+  // web lookup: "what is / nedir", or "the movie / X filmi / X kitabı" etc.
+  {const lk=await lookup(s,false);if(lk)return lk;}
+  // maybe a bare math expression we didn't flag
   const mm=tryMath(s);if(mm)return mm;
   const f=tryFAQ(s);if(f)return f;
-  return T('Hmm, I\'m not sure about that one. I\'m best at math, unit conversions, questions about Kuzey Arcade, and "what is…" facts. Try one of those! 🙂',
-    'Hmm, bundan emin değilim. En iyi olduğum şeyler matematik, birim çevirme, Kuzey Arcade hakkında sorular ve "… nedir" bilgileri. Bunlardan birini dene! 🙂');
+  // last resort: try the whole phrase as a Wikipedia topic (a book, movie, person, place, game…)
+  if(!looksMath(s)&&/[a-zçğıöşü0-9]/i.test(s)&&s.length<=80){const lk=await lookup(s,true);if(lk)return lk;}
+  return T('Hmm, I\'m not sure about that one. I\'m best at math, unit conversions, questions about Kuzey Arcade, and facts, books, movies and people from Wikipedia. Try one of those! 🙂',
+    'Hmm, bundan emin değilim. En iyi olduğum şeyler matematik, birim çevirme, Kuzey Arcade hakkında sorular ve Vikipedi\'den bilgiler, kitaplar, filmler ve kişiler. Bunlardan birini dene! 🙂');
 }
 
 /* ================= wire up ================= */
@@ -318,8 +353,8 @@ async function ask(){
   t.remove();botSay(ans);busy=false;$('send').disabled=false;$('in').focus();
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};
-botSay(T('Hi! 👋 I\'m the Kuzey Helper. I can do <b>math</b>, <b>convert units</b>, answer about <b>Kuzey Arcade</b>, and look up <b>facts</b>. Try a chip below or just type!',
-  'Merhaba! 👋 Ben Kuzey Helper. <b>Matematik</b> yapabilir, <b>birim çevirebilir</b>, <b>Kuzey Arcade</b> hakkında yanıt verebilir ve <b>bilgi</b> araştırabilirim. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
+botSay(T('Hi! 👋 I\'m the Kuzey Helper. I can do <b>math</b>, <b>convert units</b>, answer about <b>Kuzey Arcade</b>, and look up <b>facts, books, movies and people</b>. Try a chip below or just type!',
+  'Merhaba! 👋 Ben Kuzey Helper. <b>Matematik</b> yapabilir, <b>birim çevirebilir</b>, <b>Kuzey Arcade</b> hakkında yanıt verebilir ve <b>bilgi, kitap, film, kişi</b> araştırabilirim. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
 $('in').focus();
 })();
 </script>
