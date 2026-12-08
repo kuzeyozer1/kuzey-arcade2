@@ -406,17 +406,61 @@ async function handle(s){
     'Hmm, bundan emin değilim. En iyi olduğum şeyler matematik, birim çevirme, Kuzey Arcade hakkında sorular ve Vikipedi\'den bilgiler, kitaplar, filmler ve kişiler. Bunlardan birini dene! 🙂');
 }
 
+/* ================= REAL AI MODEL (Gemini via secure Supabase proxy) ================= */
+const AI_URL='https://ahdidgzraaisooduipkt.supabase.co/functions/v1/ai-chat';
+const AI_KEY='sb_publishable_PMvvVoPQYgi9Awd4kmtz-Q_is5vBUfn'; // public publishable key (safe in page)
+const history=[]; // {role:'user'|'model', text}
+const stripHtml=h=>{const d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').trim()};
+// turn the model's plain/markdown text into safe HTML for the chat bubble
+function fmtAI(t){
+  let h=esc(String(t).trim());
+  h=h.replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');          // **bold**
+  h=h.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,'$1<i>$2</i>'); // *italic*
+  h=h.replace(/`([^`\n]+)`/g,'$1');                         // strip code ticks
+  h=h.replace(/https?:\/\/[^\s<)]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  return h;
+}
+// instant, exact, offline answers for math & units (faster and always correct)
+function localFast(s){
+  const pc=tryPercent(s);if(pc)return pc;
+  const sv=trySolve(s);if(sv)return sv;
+  const cv=tryConvert(s);if(cv)return cv;
+  if(looksMath(s)){const mm=tryMath(s);if(mm)return mm;}
+  return null;
+}
+async function askAI(message){
+  const hist=history.slice(0,-1).slice(-12); // prior turns (exclude current msg)
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const r=await fetch(AI_URL,{method:'POST',signal:ctrl.signal,
+      headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},
+      body:JSON.stringify({message,history:hist})});
+    clearTimeout(to);
+    if(!r.ok)return null; // no_key / error -> fall back to built-in brain
+    const j=await r.json();
+    if(j&&j.reply&&j.reply.trim())return fmtAI(j.reply);
+    return null;
+  }catch(e){clearTimeout(to);return null}
+}
+
 /* ================= wire up ================= */
 let busy=false;
 async function ask(){
   const v=$('in').value.trim();if(!v||busy)return;
   $('in').value='';meSay(v);busy=true;$('send').disabled=true;
+  history.push({role:'user',text:v});
   const think=thinking();
-  const minWait=new Promise(r=>setTimeout(r,520)); // let the "thinking" dots show for a beat
-  let ans;try{ans=await handle(v)}catch(e){ans=T('Something went wrong. Try again.','Bir şeyler ters gitti. Tekrar dene.')}
+  const minWait=new Promise(r=>setTimeout(r,420)); // let the "thinking" dots show for a beat
+  let ans=null;
+  try{ans=localFast(v)}catch(e){}                 // 1) instant exact math/units
+  if(ans==null){try{ans=await askAI(v)}catch(e){}} // 2) the real AI model
+  if(ans==null){try{ans=await handle(v)}catch(e){ans=T('Something went wrong. Try again.','Bir şeyler ters gitti. Tekrar dene.')}} // 3) built-in offline brain
   await minWait;
   think.remove();
   const m=botRow();
+  const plain=stripHtml(ans);
+  history.push({role:'model',text:plain});
+  if(history.length>16)history.splice(0,history.length-16);
   streamIn(m,ans,()=>{busy=false;$('send').disabled=false;$('in').focus()});
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};
