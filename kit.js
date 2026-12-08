@@ -143,7 +143,15 @@ const css=`
 .kveh{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 .kveh button{border:2px solid #2c2468;background:#0b0820;color:#fff;border-radius:12px;padding:8px;cursor:pointer;font:600 13px 'Chakra Petch',sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px}
 .kveh button.on{border-color:#ffd23f}.kveh button[disabled]{opacity:.4;cursor:default}
-.kveh canvas{width:90px;height:54px}`;
+.kveh canvas{width:90px;height:54px}
+#kitHelper{position:fixed;z-index:60;display:flex;align-items:center;gap:6px;text-decoration:none;
+  right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  background:rgba(15,10,40,.82);border:1.5px solid #3ef0ff;color:#ecebff;border-radius:999px;
+  padding:7px 12px;font:800 13px 'Chakra Petch',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#kitHelper .kh-i{font-size:16px}
+#kitHelper:hover{border-color:#fff;transform:translateY(-1px)}
+@media (pointer:coarse){#kitHelper{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto}}
+@media (max-width:430px){#kitHelper .kh-t{display:none}#kitHelper{padding:9px;gap:0}#kitHelper .kh-i{font-size:18px}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 let toastQ=[],toastOn=false;
 const ui={
@@ -182,6 +190,16 @@ const util={
   save:LS.set,load:LS.get};
 
 window.KIT={profile,sfx:SFX,FX,scores,ach,pad:{create:makePad},ui,util};
+/* a little "Ask the Helper" button on every game, linking to the free Kuzey AI helper */
+function addHelperFab(){
+  if(document.getElementById('kitHelper'))return;
+  let tr=false;try{tr=JSON.parse(localStorage.getItem('kuzey:lang'))==='tr'}catch(e){}
+  const a=document.createElement('a');a.id='kitHelper';a.href='/ai/';
+  a.title=tr?'Yardımcıya sor':'Ask the Helper';a.setAttribute('aria-label',a.title);
+  a.innerHTML='<span class="kh-i">🤖</span><span class="kh-t">'+(tr?'Yardımcı':'Helper')+'</span>';
+  document.body.appendChild(a);
+}
+if(document.body)addHelperFab();else addEventListener('DOMContentLoaded',addHelperFab);
 // accounts: keeps each player's progress separate and saves it online in the background
 if(!document.querySelector('script[src$="lang.js"]')){const l=document.createElement('script');l.src='lang.js';(document.head||document.documentElement).appendChild(l)}
 if(!document.querySelector('script[src$="account.js"]')){const s=document.createElement('script');s.src='account.js';(document.head||document.documentElement).appendChild(s)}
