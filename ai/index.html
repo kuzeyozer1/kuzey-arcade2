@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kuzey Helper">
+<title>Kuzey Helper · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.chatwrap{display:flex;flex-direction:column;height:calc(100vh - 86px);max-width:760px;margin:0 auto}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 16px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;line-height:1.5}
+.msg.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:var(--cyan);color:#071a20;font-weight:600;border-bottom-right-radius:5px}
+.msg b{color:var(--gold)}.msg.me b{color:#063}
+.msg .big{font-family:'Orbitron',sans-serif;font-weight:900;font-size:26px;color:var(--good);display:block;margin:2px 0}
+.msg .step{color:var(--mute);font-size:14px}
+.msg a{color:var(--cyan)}
+.typing{align-self:flex-start;color:var(--mute);font-style:italic;padding:4px 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 2px 10px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--cyan)}
+.composer{display:flex;gap:8px;padding:10px 2px calc(10px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:linear-gradient(0deg,var(--night) 70%,transparent)}
+.composer input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;color:var(--ink);font:inherit}
+.composer button{border:0;border-radius:14px;padding:0 20px;font-weight:800;background:var(--cyan);color:#071a20;cursor:pointer;font-size:16px}
+.composer button:disabled{opacity:.5}
+.hint{color:var(--mute);font-size:12.5px;margin:0 2px 2px}
+h1{font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>🤖 Kuzey Helper</h1><span id="langSw" class="langsw"></span></div>
+  <p class="hint" id="sub"></p>
+  <div class="chatwrap">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="form" autocomplete="off">
+      <input id="in" maxlength="300">
+      <button type="submit" id="send">➤</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let LANG='en';try{LANG=JSON.parse(localStorage.getItem('kuzey:lang'))||'en'}catch(e){}
+const TR=LANG==='tr';
+const T=(en,tr)=>TR?tr:en;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------------- UI ---------------- */
+document.documentElement.lang=LANG;
+$('sub').textContent=T('I can do math, convert units, answer about Kuzey Arcade, and look things up. I am not a chatbot — I give real, correct answers.',
+  'Matematik yapabilir, birim çevirebilir, Kuzey Arcade hakkında soruları yanıtlayabilir ve bir şeyleri araştırabilirim. Sohbet botu değilim — gerçek, doğru yanıtlar veririm.');
+$('in').placeholder=T('Ask me anything… e.g. 15% of 80','Bana her şeyi sor… örn. 80\'in %15\'i');
+$('send').setAttribute('aria-label',T('Send','Gönder'));
+
+function bubble(html,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;return d}
+function botSay(html){bubble(html,'bot')}
+function meSay(txt){bubble(esc(txt),'me')}
+
+const SUGG=TR
+  ?['80\'in %15\'i','√144','2x + 3 = 11','5 km kaç metre','Nasıl coin kazanırım?','Volkan nedir?']
+  :['15% of 80','√144','2x + 3 = 11','5 km in meters','How do I earn coins?','what is a volcano?'];
+$('chips').innerHTML=SUGG.map(s=>`<button class="chip">${esc(s)}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b){$('in').value=b.textContent;ask()}};
+
+/* ================= MATH ENGINE (no eval) ================= */
+const FUNCS={sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,round:Math.round,floor:Math.floor,ceil:Math.ceil,
+  ln:Math.log,log:x=>Math.log10(x),exp:Math.exp,
+  sin:x=>Math.sin(x*Math.PI/180),cos:x=>Math.cos(x*Math.PI/180),tan:x=>Math.tan(x*Math.PI/180),
+  asin:x=>Math.asin(x)*180/Math.PI,acos:x=>Math.acos(x)*180/Math.PI,atan:x=>Math.atan(x)*180/Math.PI};
+const CONSTS={pi:Math.PI,'π':Math.PI,e:Math.E};
+// tokenise
+function tokenize(s){
+  s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/√/g,'sqrt').replace(/,/g,'.').replace(/\^/g,'^');
+  const t=[];let i=0;
+  const isD=c=>/[0-9.]/.test(c),isA=c=>/[a-zπ]/i.test(c);
+  while(i<s.length){
+    const c=s[i];
+    if(c===' '){i++;continue}
+    if(isD(c)){let j=i;while(j<s.length&&isD(s[j]))j++;t.push({t:'num',v:parseFloat(s.slice(i,j))});i=j;continue}
+    if(isA(c)){let j=i;while(j<s.length&&isA(s[j]))j++;t.push({t:'name',v:s.slice(i,j).toLowerCase()});i=j;continue}
+    if('+-*/^()!'.includes(c)){t.push({t:'op',v:c});i++;continue}
+    if(c==='%'){t.push({t:'op',v:'%'});i++;continue}
+    return null; // unknown char
+  }
+  return t;
+}
+// recursive-descent parser -> value, with variable x
+function evalExpr(tokens,xval){
+  let p=0;
+  const peek=()=>tokens[p],next=()=>tokens[p++];
+  function parseE(){ // + -
+    let v=parseT();
+    while(peek()&&peek().t==='op'&&(peek().v==='+'||peek().v==='-')){const o=next().v;const r=parseT();v=o==='+'?v+r:v-r}
+    return v;
+  }
+  function parseT(){ // * / % and implicit multiply (2x, 2(3+1), 2pi)
+    let v=parseP();
+    while(peek()){
+      const tk=peek();
+      if(tk.t==='op'&&(tk.v==='*'||tk.v==='/'||tk.v==='%')){const o=next().v;const r=parseP();v=o==='*'?v*r:o==='/'?v/r:v%r}
+      else if(tk.t==='num'||tk.t==='name'||(tk.t==='op'&&tk.v==='(')){const r=parseP();v=v*r}
+      else break;
+    }
+    return v;
+  }
+  function parseP(){ // power (right assoc) + postfix factorial
+    let v=parseU();
+    if(peek()&&peek().t==='op'&&peek().v==='^'){next();const r=parseP();v=Math.pow(v,r)}
+    while(peek()&&peek().t==='op'&&peek().v==='!'){next();v=fact(v)}
+    return v;
+  }
+  function parseU(){ // unary minus
+    if(peek()&&peek().t==='op'&&peek().v==='-'){next();return -parseU()}
+    if(peek()&&peek().t==='op'&&peek().v==='+'){next();return parseU()}
+    return parseA();
+  }
+  function parseA(){ // atoms
+    const tk=peek();
+    if(!tk)throw'end';
+    if(tk.t==='num'){next();return tk.v}
+    if(tk.t==='op'&&tk.v==='('){next();const v=parseE();if(!peek()||peek().v!==')')throw')';next();return v}
+    if(tk.t==='name'){
+      next();
+      const nm=tk.v;
+      if(nm==='x')return xval;
+      if(nm in CONSTS)return CONSTS[nm];
+      if(nm in FUNCS){if(!peek()||peek().v!=='(')throw'(';next();const a=parseE();if(!peek()||peek().v!==')')throw')';next();return FUNCS[nm](a)}
+      throw'name:'+nm;
+    }
+    throw'atom';
+  }
+  const res=parseE();
+  if(p<tokens.length)throw'extra';
+  return res;
+}
+function fact(n){if(n<0||n!==Math.round(n)||n>170)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function looksMath(s){
+  // must have a digit or a known function/constant, and only math-ish characters/words
+  if(!/[0-9]/.test(s)&&!/\b(pi|π|e)\b/i.test(s))return false;
+  const stripped=s.replace(/\b(sqrt|cbrt|abs|round|floor|ceil|ln|log|exp|sin|cos|tan|asin|acos|atan|pi|e|x)\b/gi,'');
+  return !/[a-z]/i.test(stripped) && /[-+*/^()!%.,0-9×÷√\s]/.test(s);
+}
+function fmt(n){
+  if(!isFinite(n))return T('undefined (maybe divide by zero?)','tanımsız (sıfıra bölme olabilir mi?)');
+  const r=Math.round(n*1e10)/1e10;
+  return (TR?String(r).replace('.',','):String(r));
+}
+function tryMath(s){
+  const tk=tokenize(s);if(!tk||!tk.length)return null;
+  try{const v=evalExpr(tk,0);if(typeof v!=='number'||Number.isNaN(v))return null;
+    return `<span class="step">${esc(s)} =</span><span class="big">${fmt(v)}</span>`;
+  }catch(e){return null}
+}
+
+/* -------- percent: "X% of Y" / "X percent of Y" / "yüzde X'in Y" -------- */
+function tryPercent(s){
+  if(!/%|percent|yüzde/i.test(s))return null;
+  const nums=(s.match(/[\d.,]+/g)||[]).map(x=>parseFloat(x.replace(',','.'))).filter(n=>!Number.isNaN(n));
+  if(nums.length<2)return null;
+  let p=null; // the percentage value
+  let m;
+  if(m=s.match(/([\d.,]+)\s*%/)) p=parseFloat(m[1].replace(',','.'));           // "15%"  (English order)
+  else if(m=s.match(/%\s*([\d.,]+)/)) p=parseFloat(m[1].replace(',','.'));        // "%15"  (Turkish order)
+  else if(m=s.match(/(?:percent|yüzde)\s*([\d.,]+)/i)) p=parseFloat(m[1].replace(',','.'));
+  if(p==null||Number.isNaN(p))return null;
+  // the base is the other number in the sentence
+  let y=null;for(const n of nums){if(n!==p){y=n;break}}
+  if(y==null)y=p;
+  const r=p/100*y;
+  return `<span class="step">${T(`${fmt(p)}% of ${fmt(y)}`,`${fmt(y)} sayısının %${fmt(p)}'i`)} = ${fmt(p)} ÷ 100 × ${fmt(y)}</span><span class="big">${fmt(r)}</span>`;
+}
+
+/* -------- linear equation solver: anything with x and = -------- */
+function trySolve(s){
+  if(!/=/.test(s)||!/x/i.test(s))return null;
+  const parts=s.split('=');if(parts.length!==2)return null;
+  const L=tokenize(parts[0]),R=tokenize(parts[1]);if(!L||!R)return null;
+  const g=x=>{try{return evalExpr(L,x)-evalExpr(R,x)}catch(e){return NaN}};
+  const g0=g(0),g1=g(1),g2=g(2);
+  if([g0,g1,g2].some(Number.isNaN))return null;
+  const A=g1-g0;
+  // check linearity: g2 should equal g0+2A
+  if(Math.abs((g0+2*A)-g2)>1e-6)return T('I can only solve simple (linear) equations like 2x + 3 = 11.','Yalnızca 2x + 3 = 11 gibi basit (doğrusal) denklemleri çözebilirim.');
+  if(Math.abs(A)<1e-12)return Math.abs(g0)<1e-9?T('That is true for every x. ✨','Bu her x için doğru. ✨'):T('That equation has no solution.','Bu denklemin çözümü yok.');
+  const x=-g0/A;
+  return `<span class="step">${esc(s)}</span><span class="big">x = ${fmt(x)}</span>`;
+}
+
+/* ================= UNIT CONVERSION ================= */
+const U={
+ length:{base:'m',u:{m:1,meter:1,meters:1,metre:1,['metre']:1,cm:.01,santimetre:.01,mm:.001,milimetre:.001,km:1000,kilometre:1000,inch:.0254,inches:.0254,['inç']:.0254,ft:.3048,foot:.3048,feet:.3048,['ayak']:.3048,yd:.9144,yard:.9144,mile:1609.344,miles:1609.344,mil:1609.344}},
+ mass:{base:'g',u:{g:1,gram:1,grams:1,kg:1000,kilo:1000,kilogram:1000,mg:.001,miligram:.001,ton:1e6,tonne:1e6,lb:453.592,lbs:453.592,pound:453.592,['libre']:453.592,oz:28.3495,ounce:28.3495,['ons']:28.3495}},
+ time:{base:'s',u:{s:1,sec:1,second:1,seconds:1,saniye:1,min:60,minute:60,minutes:60,dakika:60,h:3600,hr:3600,hour:3600,hours:3600,saat:3600,day:86400,days:86400,['gün']:86400,week:604800,weeks:604800,hafta:604800}},
+ speed:{base:'ms',u:{ms:1,mps:1,kmh:1/3.6,kph:1/3.6,mph:0.44704,knot:0.514444,knots:0.514444}},
+ area:{base:'m2',u:{m2:1,sqm:1,cm2:1e-4,km2:1e6,ha:1e4,hektar:1e4,acre:4046.86,['dönüm']:1000,sqft:0.092903,['ayakkare']:0.092903}},
+ volume:{base:'l',u:{l:1,litre:1,liter:1,litres:1,liters:1,ml:.001,mililitre:.001,cl:.01,dl:.1,m3:1000,gallon:3.78541,gal:3.78541,['galon']:3.78541,cup:0.236588,['bardak']:0.236588}},
+ data:{base:'b',u:{b:1,byte:1,bytes:1,bayt:1,kb:1024,mb:1048576,gb:1073741824,tb:1099511627776}}
+};
+function findUnit(w){w=w.toLowerCase();for(const cat in U)if(w in U[cat].u)return{cat,f:U[cat].u[w],w};return null}
+function tryConvert(s){
+  // temperature special
+  let tm=s.match(/(-?[\d.,]+)\s*°?\s*(c|celsius|santigrat|f|fahrenheit|k|kelvin)\b.*\b(?:to|in|kaç|cinsinden|=)?\s*°?\s*(c|celsius|santigrat|f|fahrenheit|k|kelvin)\b/i);
+  if(tm){const v=parseFloat(tm[1].replace(',','.'));const a=tn(tm[2]),b=tn(tm[3]);
+    let cC=a==='c'?v:a==='f'?(v-32)*5/9:v-273.15; let out=b==='c'?cC:b==='f'?cC*9/5+32:cC+273.15;
+    return `<span class="step">${fmt(v)}° ${a.toUpperCase()} →</span><span class="big">${fmt(out)}° ${b.toUpperCase()}</span>`}
+  const m=s.match(/(-?[\d.,]+)\s*([a-zçğıöşü²2³3]+)\s*(?:to|in|kaç|cinsinden)\s*([a-zçğıöşü²2³3]+)/i);
+  if(!m)return null;
+  const v=parseFloat(m[1].replace(',','.'));const A=findUnit(norm(m[2])),B=findUnit(norm(m[3]));
+  if(!A||!B)return null;
+  if(A.cat!==B.cat)return T(`I can't convert ${m[2]} to ${m[3]} — they measure different things.`,`${m[2]} birimini ${m[3]} birimine çeviremem — farklı şeyleri ölçüyorlar.`);
+  const out=v*A.f/B.f;
+  return `<span class="step">${fmt(v)} ${m[2]} →</span><span class="big">${fmt(out)} ${m[3]}</span>`;
+}
+function tn(w){w=w.toLowerCase();return w[0]==='c'||w==='santigrat'?'c':w[0]==='f'?'f':'k'}
+function norm(w){return w.toLowerCase().replace('²','2').replace('³','3')}
+
+/* ================= SITE KNOWLEDGE ================= */
+const FAQ=[
+ {k:['what is this','what is kuzey','about the site','bu ne','site ne','nedir bu site','kuzey arcade ne'],en:'Kuzey Arcade is a free game site with over 60 games made with Claude. Every game has awards and your own avatar, and they work offline once you have opened them. There are also tools, books, lessons and this helper!',tr:'Kuzey Arcade, Claude ile yapılmış 60\'tan fazla oyunun olduğu ücretsiz bir oyun sitesidir. Her oyunda ödüller ve kendi avatarın var; bir kez açtıktan sonra internetsiz de çalışırlar. Ayrıca araçlar, kitaplar, dersler ve bu yardımcı da var!'},
+ {k:['how many games','games are there','kaç oyun'],en:'There are over 60 games — space shooters, racing, tower defense, puzzles, platformers, a dungeon crawler, farming, football, mini golf and lots more. New ones get added often!',tr:'60\'tan fazla oyun var — uzay savaşları, yarış, kule savunması, bulmacalar, platform oyunları, zindan macerası, çiftlik, futbol, mini golf ve çok daha fazlası. Sık sık yenileri ekleniyor!'},
+ {k:['make an account','sign up','create account','hesap','kayıt ol','nasıl hesap'],en:'Tap "👤 Your player" on the home page to make a free account. You pick a name and avatar. You can add a PIN to keep it safe, and sign in on other devices to keep your trophies and progress.',tr:'Ücretsiz hesap açmak için ana sayfada "👤 Oyuncun"a dokun. Bir ad ve avatar seçersin. Güvende tutmak için PIN ekleyebilir, kupalarını ve ilerlemeni korumak için başka cihazlarda giriş yapabilirsin.'},
+ {k:['coin','coins','money','buy','shop','coin kazan','para','mağaza','dükkan'],en:'You earn coins 🪙 by playing games, winning, and finishing the daily challenge. Spend them in the shop on avatar items and game extras. The more you play, the more you earn!',tr:'Oyun oynayarak, kazanarak ve günlük görevi bitirerek coin 🪙 kazanırsın. Bunları mağazada avatar eşyalarına ve oyun ekstralarına harcarsın. Ne kadar çok oynarsan o kadar çok kazanırsın!'},
+ {k:['daily challenge','daily','günlük görev','günlük'],en:'The daily challenge gives you a new task every day. Finish it to earn bonus coins and keep your streak going.',tr:'Günlük görev her gün sana yeni bir görev verir. Bonus coin kazanmak ve serini sürdürmek için onu bitir.'},
+ {k:['badge','badges','achievement','rozet','başarım'],en:'Badges are rewards you unlock for doing special things, like winning lots of games or reaching high scores. See them on your player page.',tr:'Rozetler, çok oyun kazanmak veya yüksek skorlara ulaşmak gibi özel şeyler yaptığında açtığın ödüllerdir. Onları oyuncu sayfanda görebilirsin.'},
+ {k:['leaderboard','leaderboards','high score','rank','liderlik','skor tablosu','sıralama'],en:'Leaderboards show the top scores for each game. Beat your friends and climb to the top! Open the Leaderboards page from the home screen.',tr:'Skor tabloları her oyunun en yüksek skorlarını gösterir. Arkadaşlarını geç ve zirveye tırman! Ana ekrandan Skor Tablosu sayfasını aç.'},
+ {k:['friend','friends','add friend','arkadaş','arkadaş ekle'],en:'You can add friends from your player page. Once you are friends you can see each other online and play multiplayer games together.',tr:'Oyuncu sayfandan arkadaş ekleyebilirsin. Arkadaş olunca birbirinizi çevrimiçi görebilir ve birlikte çok oyunculu oyunlar oynayabilirsiniz.'},
+ {k:['multiplayer','play with friends','2 player','two player','çok oyuncu','arkadaşla oyna','2 kişi'],en:'Some action games let you race or play a friend live. Open a game that supports it, invite a friend who is online, and you both play at the same time. (It works best inside Claude.)',tr:'Bazı aksiyon oyunlarında bir arkadaşınla canlı yarışabilir veya oynayabilirsin. Destekleyen bir oyun aç, çevrimiçi bir arkadaşını davet et; ikiniz de aynı anda oynarsınız. (En iyi Claude içinde çalışır.)'},
+ {k:['chat','message','safe chat','sohbet','mesaj','güvenli sohbet'],en:'Chat is safe: you can only send friendly set phrases and emojis, not free typing, so it stays kind and safe for everyone.',tr:'Sohbet güvenlidir: serbest yazı değil, yalnızca dostça hazır ifadeler ve emojiler gönderebilirsin; böylece herkes için nazik ve güvenli kalır.'},
+ {k:['gallery','pixel art','drawing','galeri','çizim','piksel'],en:'The gallery is where players share pixel art they drew. You can make your own in the Pixel Art tool and share it.',tr:'Galeri, oyuncuların çizdiği piksel sanatını paylaştığı yerdir. Kendininkini Piksel Sanatı aracında yapıp paylaşabilirsin.'},
+ {k:['parent','parents','dashboard','ebeveyn','veli','anne','baba'],en:'The parents page lets a parent see play time and progress. Ask a grown-up to open the Parents page from the home screen.',tr:'Ebeveyn sayfası, bir ebeveynin oyun süresini ve ilerlemeyi görmesini sağlar. Bir büyükten ana ekrandan Ebeveyn sayfasını açmasını iste.'},
+ {k:['fll','lego league','pit crew','bioglow'],en:'FLL Pit Crew is a tool for FIRST LEGO League teams: a match timer, the BIOGLOW scorer, practice runs and a run planner. Open it from the home screen.',tr:'FLL Pit Crew, FIRST LEGO League takımları için bir araçtır: maç sayacı, BIOGLOW puanlayıcı, deneme turları ve tur planlayıcı. Ana ekrandan aç.'},
+ {k:['book','books','read','bookclub','kitap','oku'],en:'Kuzey Book Club lets you search any book, read its summary and share a shelf with your club. There are also full story books to read in the site.',tr:'Kuzey Book Club ile herhangi bir kitabı arayabilir, özetini okuyabilir ve kulübünle bir raf paylaşabilirsin. Sitede okunacak tam hikâye kitapları da var.'},
+ {k:['learn to code','coding','learn code','kod','kodlama','kod öğren'],en:'Learn to Code has 18 lessons on HTML, CSS and JavaScript with a live editor and challenges that check your code. It even shows you how to put your own site online.',tr:'Kodlamayı Öğren bölümünde HTML, CSS ve JavaScript üzerine 18 ders, canlı editör ve kodunu kontrol eden meydan okumalar var. Hatta kendi siteni nasıl yayınlayacağını bile gösteriyor.'},
+ {k:['offline','install','app','download','pwa','internetsiz','yükle','uygulama','indir'],en:'Open the site once while online, then it works offline! On a phone you can tap "Add to Home Screen" to install it like an app.',tr:'Siteyi çevrimiçiyken bir kez aç, sonra internetsiz çalışır! Telefonda "Ana Ekrana Ekle"ye dokunarak onu bir uygulama gibi yükleyebilirsin.'},
+ {k:['language','turkish','english','türkçe','ingilizce','dil'],en:'The whole site works in English and Turkish. Tap the 🇬🇧 EN / 🇹🇷 TR buttons at the top of any page to switch.',tr:'Sitenin tamamı İngilizce ve Türkçe çalışır. Değiştirmek için herhangi bir sayfanın üstündeki 🇬🇧 EN / 🇹🇷 TR düğmelerine dokun.'},
+ {k:['who made','who created','creator','owner','kim yaptı','sahibi','kim kurdu'],en:'Kuzey Arcade was made by Kuzey, with Claude (an AI) helping to build it. It is a personal project, not a company.',tr:'Kuzey Arcade, Kuzey tarafından, yapımına Claude (bir yapay zekâ) yardım ederek yapıldı. Bir şirket değil, kişisel bir projedir.'},
+ {k:['forgot password','reset password','lost pin','şifremi unuttum','şifre sıfırla','pin unut'],en:'If you forget your PIN, the owner can reset it. On the sign-in screen use "forgot password", and the owner will see your request on the Admin page.',tr:'PIN\'ini unutursan sahibi sıfırlayabilir. Giriş ekranında "şifremi unuttum"u kullan; sahibi isteğini Yönetici sayfasında görecek.'}
+];
+function tryFAQ(s){
+  const q=' '+s.toLowerCase()+' ';
+  let best=null,bestScore=0;
+  for(const f of FAQ){let sc=0;for(const kw of f.k)if(q.includes(' '+kw+' ')||q.includes(kw))sc=Math.max(sc,kw.length);
+    if(sc>bestScore){bestScore=sc;best=f}}
+  if(best&&bestScore>=3)return (TR?best.tr:best.en);
+  return null;
+}
+
+/* ================= WEB LOOKUP (free, no key) ================= */
+async function lookup(s){
+  // pull the topic out of common question shapes
+  let q=s.trim();
+  const pats=[/^(?:what\s+is|what\s+are|who\s+is|who\s+was|who\s+are|tell me about)\s+(?:an?\s+|the\s+)?(.+?)\??$/i,
+    /^(.+?)\s+(?:nedir|kimdir|ne demek|ne demektir)\??$/i,
+    /^(?:define|definition of|meaning of)\s+(.+?)\??$/i];
+  let topic=null;for(const p of pats){const m=q.match(p);if(m){topic=m[1].trim();break}}
+  if(!topic)return null;
+  const wlang=TR?'tr':'en';
+  try{
+    const r=await fetch(`https://${wlang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`,{headers:{'Accept':'application/json'}});
+    if(r.ok){const j=await r.json();
+      if(j.extract&&j.type!=='disambiguation'){
+        const more=` <a href="${esc(j.content_urls?.desktop?.page||'#')}" target="_blank" rel="noopener">${T('Read more','Devamını oku')} ↗</a>`;
+        return `<b>${esc(j.title)}</b>\n${esc(j.extract)}${j.content_urls?more:''}\n<span class="step">${T('from Wikipedia','Vikipedi\'den')}</span>`;
+      }}
+  }catch(e){}
+  // dictionary fallback (English only)
+  if(!TR)try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(topic));
+    if(r.ok){const j=await r.json();const d=j[0]?.meanings?.[0]?.definitions?.[0]?.definition;
+      if(d)return `<b>${esc(topic)}</b>\n${esc(d)}\n<span class="step">from a dictionary</span>`}}catch(e){}
+  return T(`I looked but couldn't find "${topic}". Check the spelling, or try asking a different way.`,`Aradım ama "${topic}" bulamadım. Yazımı kontrol et ya da farklı bir şekilde sormayı dene.`);
+}
+
+/* ================= ROUTER ================= */
+function greet(s){
+  if(/^(hi|hey|hello|yo|merhaba|selam|naber)\b/i.test(s))return T('Hi! 👋 Ask me a math problem, a unit conversion, something about Kuzey Arcade, or "what is…".','Merhaba! 👋 Bana bir matematik sorusu, birim çevirme, Kuzey Arcade hakkında bir şey ya da "… nedir" diye sor.');
+  if(/\b(thank|thanks|teşekkür|sağ ?ol|eyvallah)\b/i.test(s))return T('You\'re welcome! 😊','Rica ederim! 😊');
+  if(/\b(who are you|what are you|your name|sen kimsin|adın ne|nesin sen)\b/i.test(s))return T('I\'m the Kuzey Helper — a built-in helper for this site. I give real answers for math, units, site questions and quick facts. No robot chit-chat!','Ben Kuzey Helper — bu sitenin yerleşik yardımcısıyım. Matematik, birimler, site soruları ve kısa bilgiler için gerçek yanıtlar veririm. Robot gevezeliği yok!');
+  if(/\b(help|yardım|ne yapabilir|what can you)\b/i.test(s))return T('Try: "15% of 80", "√144", "2x+3=11", "5 km in meters", "20 c in f", "how do I earn coins?", or "what is a volcano?"','Dene: "80\'in %15\'i", "√144", "2x+3=11", "5 km kaç metre", "20 c kaç f", "nasıl coin kazanırım?" ya da "volkan nedir?"');
+  return null;
+}
+async function handle(s){
+  s=s.trim();if(!s)return null;
+  const g=greet(s);if(g)return g;
+  // site questions first (strong keywords) unless it's clearly a math expression
+  if(!looksMath(s)){const f=tryFAQ(s);if(f)return f;}
+  const pc=tryPercent(s);if(pc)return pc;
+  const sv=trySolve(s);if(sv)return sv;
+  const cv=tryConvert(s);if(cv)return cv;
+  if(looksMath(s)){const mm=tryMath(s);if(mm)return mm;}
+  // "what is / nedir" -> web lookup
+  if(/\b(what|who|define|meaning)\b/i.test(s)||/\b(nedir|kimdir|ne demek)\b/i.test(s)){const lk=await lookup(s);if(lk)return lk;}
+  // last resort: maybe a bare math expression we didn't flag
+  const mm=tryMath(s);if(mm)return mm;
+  const f=tryFAQ(s);if(f)return f;
+  return T('Hmm, I\'m not sure about that one. I\'m best at math, unit conversions, questions about Kuzey Arcade, and "what is…" facts. Try one of those! 🙂',
+    'Hmm, bundan emin değilim. En iyi olduğum şeyler matematik, birim çevirme, Kuzey Arcade hakkında sorular ve "… nedir" bilgileri. Bunlardan birini dene! 🙂');
+}
+
+/* ================= wire up ================= */
+let busy=false;
+async function ask(){
+  const v=$('in').value.trim();if(!v||busy)return;
+  $('in').value='';meSay(v);busy=true;$('send').disabled=true;
+  const t=document.createElement('div');t.className='typing';t.textContent=T('thinking…','düşünüyor…');$('msgs').appendChild(t);$('msgs').scrollTop=$('msgs').scrollHeight;
+  let ans;try{ans=await handle(v)}catch(e){ans=T('Something went wrong. Try again.','Bir şeyler ters gitti. Tekrar dene.')}
+  t.remove();botSay(ans);busy=false;$('send').disabled=false;$('in').focus();
+}
+$('form').onsubmit=e=>{e.preventDefault();ask()};
+botSay(T('Hi! 👋 I\'m the Kuzey Helper. I can do <b>math</b>, <b>convert units</b>, answer about <b>Kuzey Arcade</b>, and look up <b>facts</b>. Try a chip below or just type!',
+  'Merhaba! 👋 Ben Kuzey Helper. <b>Matematik</b> yapabilir, <b>birim çevirebilir</b>, <b>Kuzey Arcade</b> hakkında yanıt verebilir ve <b>bilgi</b> araştırabilirim. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
+$('in').focus();
+})();
+</script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../lang.js" defer></script>
+</body>
+</html>

@@ -43,6 +43,7 @@ const TR={
 "English lessons for our Compass units: board, team game and tablet modes, with exercises for every unit.":"Compass üniteleri için İngilizce dersleri: tahta, takım oyunu ve tablet modları, her ünite için alıştırmalar.",
 "Study plan for the written exams: daily tasks, quizzes, flashcards and listening practice.":"Yazılı sınavlar için çalışma planı: günlük görevler, testler, bilgi kartları ve dinleme alıştırması.",
 "Match timer, BIOGLOW scorer, practice runs and run planner for your FIRST LEGO League team.":"FIRST LEGO League takımın için maç sayacı, BIOGLOW puanlayıcı, deneme turları ve tur planlayıcı.",
+"NEW! A free built-in helper that does real math, converts units, answers questions about the arcade, and looks up facts. English and Turkish, works offline.":"YENİ! Gerçek matematik yapan, birim çeviren, oyun salonu hakkında soruları yanıtlayan ve bilgi araştıran ücretsiz yerleşik yardımcı. İngilizce ve Türkçe, internetsiz çalışır.",
 "Search any book, read its summary, and share a shelf with your club.":"Herhangi bir kitabı ara, özetini oku ve kulübünle bir raf paylaş.",
 "Practice quiz for the 5th grade social studies 1st written exam.":"5. sınıf sosyal bilgiler 1. yazılı sınavı için alıştırma testi.",
 "The website for the Elementals Fabric mod for Minecraft 1.21.1.":"Minecraft 1.21.1 için Elementals Fabric modunun web sitesi.",
