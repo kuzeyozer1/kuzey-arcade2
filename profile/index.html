@@ -21,6 +21,8 @@
 .item .price{color:var(--gold);font-weight:800}
 .chal{display:flex;gap:12px;align-items:center}.chal .big{font-size:34px}
 .fr{display:flex;gap:10px;align-items:center}
+.av.look{overflow:hidden;padding:0;background:transparent}
+.av.look svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -28,6 +30,7 @@
   <div class="top"><a class="back" href="../">← Arcade</a><span id="langSw" class="langsw"></span><h1>MY PROFILE</h1></div>
 
   <div class="card hero" id="hero"></div>
+  <div class="row" style="margin-top:10px"><a class="btn" href="../designer/">🎨 Design my avatar</a></div>
 
   <h2>🎯 Daily challenge</h2>
   <div class="card chal" id="chal"></div>
@@ -54,6 +57,7 @@
 
 <script>window.KUZEY_SYNC_ONLY=true</script>
 <script src="../account.js"></script>
+<script src="../look.js"></script>
 <script src="../lang.js"></script>
 <script>
 'use strict';
@@ -64,7 +68,10 @@ whenReady(() => {
   function avatarHtml(av, frameId, sm){ return `<div class="av ${sm ? 'sm' : ''}" style="box-shadow:${K.frameCss(frameId) || 'none'}">${esc(av || '🦊')}</div>`; }
   function draw(){
     const a = K.acct() || {}, E = K.equip(), c = K.coins(), s = K.streak(), on = K.online();
-    $('#hero').innerHTML = `${avatarHtml(a.avatar, E.frame)}<div><div class="name" style="color:${esc(a.color || '#fff')}">${esc(a.name || 'Player')}</div>
+    const heroAv = (window.KZLOOK && KZLOOK.has())
+      ? `<div class="av look" style="box-shadow:${K.frameCss(E.frame) || 'none'}">${KZLOOK.draw(KZLOOK.get())}</div>`
+      : avatarHtml(a.avatar, E.frame);
+    $('#hero').innerHTML = `${heroAv}<div><div class="name" style="color:${esc(a.color || '#fff')}">${esc(a.name || 'Player')}</div>
       <div class="title">${esc(K.titleOf(E.title))}</div><div class="mute">${on ? '☁️ @' + esc(on.user) : 'Not online · log in with ☁️ on the home page to use friends, leaderboards and the gallery'}</div></div>
       <div class="money"><div class="card">🪙<b>${c.coins}</b><span class="mute">coins</span></div><div class="card">🔥<b>${s}</b><span class="mute">day streak</span></div></div>`;
     const ch = K.challenge(), L = K.dailyLog(), done = !!L[K.today()];

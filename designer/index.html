@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avatar Designer">
+<title>Avatar Designer · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.note{color:var(--mute);font-size:13px;margin:0 2px 16px}
+.dmain{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+@media (max-width:720px){.dmain{grid-template-columns:1fr}}
+.preview{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:12px}
+@media (max-width:720px){.preview{position:static}}
+.stage{width:100%;aspect-ratio:1/1;max-width:250px;margin:0 auto;border-radius:18px;overflow:hidden;background:#0d0a26}
+.stage svg{display:block;width:100%;height:100%}
+.pactions{display:flex;gap:8px;margin-top:14px}
+.pactions .b{flex:1;cursor:pointer;border:0;border-radius:12px;padding:12px 8px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;text-align:center;text-decoration:none}
+#rnd{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+#rnd:hover{border-color:var(--cyan)}
+.done{background:var(--good);color:#063}
+.psave{color:var(--mute);font-size:11.5px;text-align:center;margin:10px 2px 0}
+.editor{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px}
+.catbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.cat{cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:7px 11px;font-weight:700;font-size:12.5px}
+.cat:hover{color:var(--ink)}
+.cat[aria-pressed="true"]{background:var(--cyan);color:var(--night);border-color:var(--cyan)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px}
+.opt{position:relative;cursor:pointer;background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.opt:hover{border-color:var(--mute)}
+.opt.on{border-color:var(--cyan);box-shadow:0 0 12px rgba(62,240,255,.35)}
+.opt .thumb{width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#0d0a26}
+.opt .thumb svg{display:block;width:100%;height:100%}
+.opt .thumb.sw{border:1px solid rgba(255,255,255,.12)}
+.opt .nm{font-size:10.5px;color:var(--mute);text-align:center;line-height:1.1}
+.opt.locked{opacity:.86}.opt.locked .thumb{filter:saturate(.5) brightness(.7)}
+.lock{position:absolute;top:4px;right:4px;font-size:11px;line-height:1;background:rgba(10,7,30,.85);border-radius:6px;padding:2px 4px}
+.tag{position:absolute;top:4px;left:4px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:8px;letter-spacing:.3px;border-radius:5px;padding:2px 4px;text-transform:uppercase}
+.tag.premium{background:var(--pink);color:#fff}.tag.pro{background:var(--gold);color:#2a1f00}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;transition:.25s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>🎨 Avatar Designer</h1><span id="langSw" class="langsw"></span></div>
+  <p class="note" id="note">Build your character — tap a part to put it on. It saves to your profile automatically. <b>Premium ✦ and Pro ⭐ items are free during preview.</b></p>
+
+  <div class="dmain">
+    <div class="preview">
+      <div class="stage" id="stage" aria-label="Your avatar"></div>
+      <div class="pactions">
+        <button class="b" id="rnd" type="button">🎲 Random</button>
+        <a class="b done" id="done" href="../profile/">Done →</a>
+      </div>
+      <p class="psave" id="psave">Saved to your profile ✓</p>
+    </div>
+    <div class="editor">
+      <div class="catbar" id="catbar"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../look.js"></script>
+<script>
+(function(){
+'use strict';
+var K=window.KZLOOK, $=function(id){return document.getElementById(id);};
+var state=K.get();
+var activeCat='bg';
+var myTier='free'; // real tier later; while FREE_FOR_NOW nothing is locked
+
+function locked(o){ if(K.FREE_FOR_NOW) return false; return K.TIER_RANK[o.tier] > K.TIER_RANK[myTier]; }
+
+function renderPreview(){ $('stage').innerHTML=K.draw(state); }
+
+function renderCats(){
+  var bar=$('catbar'); bar.innerHTML='';
+  K.CAT.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='cat'; b.textContent=c.label; b.setAttribute('aria-pressed',c.id===activeCat);
+    b.onclick=function(){activeCat=c.id; renderCats(); renderOpts();};
+    bar.appendChild(b);
+  });
+}
+function renderOpts(){
+  var box=$('opts'); box.innerHTML='';
+  var cat=activeCat, isColor=K.COLOR_CATS[cat];
+  K.C[cat].forEach(function(o){
+    var lk=locked(o), sel=state[cat]===o.id;
+    var el=document.createElement('button');
+    el.className='opt'+(sel?' on':'')+(lk?' locked':''); el.type='button';
+    var thumb= isColor ? '<div class="thumb sw" style="background:'+o.id+'"></div>'
+      : '<div class="thumb">'+K.draw(Object.assign({},state,{[cat]:o.id}))+'</div>';
+    var tag= o.tier!=='free' ? '<span class="tag '+o.tier+'">'+(o.tier==='pro'?'PRO':'PREM')+'</span>' : '';
+    var lock= lk ? '<span class="lock">🔒</span>' : '';
+    var nm=K.labelOf(cat,o.id);
+    el.innerHTML=thumb+tag+lock+(nm?'<span class="nm">'+nm+'</span>':'');
+    el.onclick=function(){
+      if(lk){ toast('That item needs a membership.'); return; }
+      state[cat]=o.id; K.set(state); renderPreview(); renderOpts(); flashSaved();
+    };
+    box.appendChild(el);
+  });
+}
+function flashSaved(){ var p=$('psave'); p.style.opacity='1'; }
+function toast(html){ var t=$('toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2400); }
+function randomize(){
+  K.CAT.forEach(function(c){
+    var pool=K.C[c.id].filter(function(o){return !locked(o);});
+    state[c.id]=pool[Math.floor(Math.random()*pool.length)].id;
+  });
+  K.set(state); renderPreview(); renderOpts(); toast('🎲 New random look!');
+}
+$('rnd').onclick=randomize;
+K.set(state); // persist the normalized default so the profile has a look immediately
+renderCats(); renderPreview(); renderOpts();
+})();
+</script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../lang.js" defer></script>
+</body>
+</html>
