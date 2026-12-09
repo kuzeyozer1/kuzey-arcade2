@@ -28,6 +28,8 @@
 .msg a{color:var(--cyan)}
 .msg img{max-width:150px;max-height:210px;border-radius:10px;display:block;margin:2px 0 8px;border:1px solid var(--line)}
 .msg.streaming::after{content:'▍';color:var(--cyan);font-weight:400;animation:blink 1.1s steps(2,start) infinite}
+.aitag{margin-top:7px;padding-top:6px;border-top:1px solid var(--line);font:700 11px 'Chakra Petch',sans-serif;color:var(--mute);letter-spacing:.02em}
+.aitag::before{content:'✦ ';color:var(--cyan)}
 .dots{background:var(--panel);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:14px 16px;display:flex;gap:5px}
 .dots span{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bounce 1.2s infinite}
 .dots span:nth-child(2){animation-delay:.18s}.dots span:nth-child(3){animation-delay:.36s}
@@ -431,6 +433,21 @@ function localFast(s){
   if(looksMath(s)){const mm=tryMath(s);if(mm)return mm;}
   return null;
 }
+// turn a provider+model id into a friendly name, e.g. "Claude Sonnet 5.5" / "Gemini 3.5 Flash"
+function modelLabel(provider,model){
+  model=String(model||'');
+  if(provider==='claude'||/claude/i.test(model)){
+    const m=model.match(/claude-(opus|sonnet|haiku|fable|mythos)-(\d+)(?:-(\d+))?/i);
+    if(m){const fam=m[1][0].toUpperCase()+m[1].slice(1);return 'Claude '+fam+' '+(m[3]?m[2]+'.'+m[3]:m[2]);}
+    return 'Claude';
+  }
+  if(provider==='gemini'||/gemini/i.test(model)){
+    const m=model.match(/gemini-([\d.]+)-(flash|pro)(?:-(lite))?/i);
+    if(m)return 'Gemini '+m[1]+' '+(m[2][0].toUpperCase()+m[2].slice(1))+(m[3]?' Lite':'');
+    return 'Gemini';
+  }
+  return provider||'AI';
+}
 async function askAI(message){
   const hist=history.slice(0,-1).slice(-12); // prior turns (exclude current msg)
   const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),20000);
@@ -441,7 +458,7 @@ async function askAI(message){
     clearTimeout(to);
     if(!r.ok)return null; // no_key / error -> fall back to built-in brain
     const j=await r.json();
-    if(j&&j.reply&&j.reply.trim())return fmtAI(j.reply);
+    if(j&&j.reply&&j.reply.trim())return {html:fmtAI(j.reply),label:modelLabel(j.provider,j.model)};
     return null;
   }catch(e){clearTimeout(to);return null}
 }
@@ -454,17 +471,18 @@ async function ask(){
   history.push({role:'user',text:v});
   const think=thinking();
   const minWait=new Promise(r=>setTimeout(r,420)); // let the "thinking" dots show for a beat
-  let ans=null;
-  try{ans=localFast(v)}catch(e){}                 // 1) instant exact math/units
-  if(ans==null){try{ans=await askAI(v)}catch(e){}} // 2) the real AI model
-  if(ans==null){try{ans=await handle(v)}catch(e){ans=T('Something went wrong. Try again.','Bir şeyler ters gitti. Tekrar dene.')}} // 3) built-in offline brain
+  let ans=null,srcLabel='';
+  const helperName=T('Kuzey Helper','Kuzey Helper');
+  try{ans=localFast(v);if(ans!=null)srcLabel=helperName;}catch(e){}          // 1) instant exact math/units
+  if(ans==null){try{const a=await askAI(v);if(a){ans=a.html;srcLabel=a.label;}}catch(e){}} // 2) the real AI model
+  if(ans==null){try{ans=await handle(v);if(ans!=null)srcLabel=helperName;}catch(e){ans=T('Something went wrong. Try again.','Bir şeyler ters gitti. Tekrar dene.');srcLabel=helperName;}} // 3) built-in offline brain
   await minWait;
   think.remove();
   const m=botRow();
   const plain=stripHtml(ans);
   history.push({role:'model',text:plain});
   if(history.length>16)history.splice(0,history.length-16);
-  streamIn(m,ans,()=>{busy=false;$('send').disabled=false;$('in').focus()});
+  streamIn(m,ans,()=>{if(srcLabel){const t=document.createElement('div');t.className='aitag';t.textContent=srcLabel;m.appendChild(t);}busy=false;$('send').disabled=false;$('in').focus()});
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};
 botSay(T('Hi! 👋 I\'m the Kuzey Helper. I can do <b>math</b>, <b>convert units</b>, answer about <b>Kuzey Arcade</b>, and look up <b>facts, books, movies and people</b>. Try a chip below or just type!',
