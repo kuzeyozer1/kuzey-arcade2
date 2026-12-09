@@ -410,6 +410,9 @@ async function handle(s){
 const AI_URL='https://ahdidgzraaisooduipkt.supabase.co/functions/v1/ai-chat';
 const AI_KEY='sb_publishable_PMvvVoPQYgi9Awd4kmtz-Q_is5vBUfn'; // public publishable key (safe in page)
 const history=[]; // {role:'user'|'model', text}
+// Only the OWNER (kuzey account) may use Claude; the server verifies this with the login token.
+function ownerToken(){try{const L=JSON.parse(localStorage.getItem('kuzeyacct:list'));const a=L&&L.accounts&&L.accounts.find(x=>x.id===L.current);return (a&&a.cloud&&a.cloud.token)||null;}catch(e){return null}}
+let aiPrefer=(()=>{try{return localStorage.getItem('kuzey:ai:prefer')||'claude'}catch(e){return 'claude'}})();
 const stripHtml=h=>{const d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').trim()};
 // turn the model's plain/markdown text into safe HTML for the chat bubble
 function fmtAI(t){
@@ -434,7 +437,7 @@ async function askAI(message){
   try{
     const r=await fetch(AI_URL,{method:'POST',signal:ctrl.signal,
       headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},
-      body:JSON.stringify({message,history:hist})});
+      body:JSON.stringify({message,history:hist,token:ownerToken(),prefer:aiPrefer})});
     clearTimeout(to);
     if(!r.ok)return null; // no_key / error -> fall back to built-in brain
     const j=await r.json();
@@ -467,6 +470,24 @@ $('form').onsubmit=e=>{e.preventDefault();ask()};
 botSay(T('Hi! 👋 I\'m the Kuzey Helper. I can do <b>math</b>, <b>convert units</b>, answer about <b>Kuzey Arcade</b>, and look up <b>facts, books, movies and people</b>. Try a chip below or just type!',
   'Merhaba! 👋 Ben Kuzey Helper. <b>Matematik</b> yapabilir, <b>birim çevirebilir</b>, <b>Kuzey Arcade</b> hakkında yanıt verebilir ve <b>bilgi, kitap, film, kişi</b> araştırabilirim. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
 $('in').focus();
+// ---- Owner-only model switch (shows only for the Kuzey account) ----
+(async function ownerSwitch(){
+  const tok=ownerToken();if(!tok)return;
+  let owner=false;
+  try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},body:JSON.stringify({whoami:true,token:tok})});
+    if(r.ok){const j=await r.json();owner=!!(j&&j.isOwner);}}catch(e){}
+  if(!owner)return;
+  const st=document.createElement('style');
+  st.textContent='.aiswitch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.aiswitch .aisl{font:700 12px "Chakra Petch",sans-serif;color:var(--mute,#9a94c9)}.aiswitch button{padding:6px 11px;border-radius:10px;border:2px solid var(--line,#2c2468);background:var(--panel,#151036);color:var(--ink,#ecebff);font:800 12px "Chakra Petch",sans-serif;cursor:pointer}.aiswitch button.on{border-color:var(--gold,#ffd23f);background:var(--panel2,#1d1648);color:var(--gold,#ffd23f)}';
+  document.head.appendChild(st);
+  const box=document.createElement('div');box.className='aiswitch';
+  const render=()=>{box.innerHTML='<span class="aisl">👑 Owner · AI brain:</span>'+
+    '<button type="button" data-p="claude" class="'+(aiPrefer==='claude'?'on':'')+'">🧠 Claude (smart)</button>'+
+    '<button type="button" data-p="gemini" class="'+(aiPrefer==='gemini'?'on':'')+'">⚡ Gemini (free)</button>';
+    box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{aiPrefer=b.dataset.p;try{localStorage.setItem('kuzey:ai:prefer',aiPrefer)}catch(e){}render();});};
+  render();
+  const sub=document.getElementById('sub');sub.parentNode.insertBefore(box,sub.nextSibling);
+})();
 })();
 </script>
 <script>window.KUZEY_SYNC_ONLY=true</script><script src="../lang.js" defer></script>
