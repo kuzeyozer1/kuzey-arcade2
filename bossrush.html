@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0416">
+<title>Boss Rush</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap">
+<style>
+:root{--night:#0b0416;--panel:#1c1030;--line:#44285e;--ink:#f6ecff;--mute:#bda0dc;--cyan:#3ef0ff;--pink:#ff4fa3;--gold:#ffd23f;--green:#7ae05a;--red:#ff5d5d;--display:'Orbitron',ui-monospace,monospace;--body:'Chakra Petch',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;display:block;width:100%;height:100%;background:#0b0416}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;background:rgba(8,3,18,.9);overflow:auto}
+.screen[hidden]{display:none}
+.box{width:min(560px,100%);display:flex;flex-direction:column;gap:13px;margin:auto}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,10vw,60px);margin:0;line-height:1;text-align:center;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff,var(--pink) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,79,163,.4))}
+h2{font-family:var(--display);font-size:20px;margin:0;color:var(--gold);letter-spacing:.04em;text-align:center}
+.tag{text-align:center;color:var(--mute);margin:-4px 0 2px}
+.btn{font:900 15px var(--display);letter-spacing:.06em;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;width:100%}
+.btn:hover,.btn:focus-visible{border-color:var(--pink);outline:none}
+.btn.main{background:linear-gradient(90deg,var(--pink),#ff8ac0);color:#2a0018;border:0;justify-content:center;font-size:18px}
+.btn small{display:block;font:400 13px var(--body);color:var(--mute);letter-spacing:0}
+.btn.main small{color:#3a1}
+.btn .ic{font-size:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.back{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;text-decoration:none;color:var(--mute);background:rgba(20,10,40,.8);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:900 12px var(--display);letter-spacing:.06em}
+.who{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mute);font-size:15px}
+.who b{color:var(--ink)}
+.who button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.big{font:900 clamp(26px,7vw,40px) var(--display);text-align:center;margin:0;color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font:900 20px var(--display);color:var(--cyan)}
+.stats small{color:var(--mute)}
+.ups{display:flex;flex-direction:column;gap:10px}
+.up{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);cursor:pointer;text-align:left;color:var(--ink)}
+.up:hover,.up:focus-visible{border-color:var(--gold);outline:none;transform:translateY(-2px)}
+.up .ic{font-size:30px;flex:none}
+.up b{font-family:var(--display);font-size:15px;display:block}
+.up small{color:var(--mute);font-size:13px}
+.hint{color:var(--mute);font-size:13px;text-align:center;line-height:1.8}
+.hint kbd{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--display);font-size:11px}
+.pausebtn{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(20,10,40,.8);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<a href="index.html" class="back">← ARCADE</a>
+<button class="pausebtn" id="pauseBtn" hidden>⏸</button>
+
+<div class="screen" id="sMenu"><div class="box">
+  <h1>BOSS RUSH</h1>
+  <p class="tag">No small fry. Just a gauntlet of giant bosses. Survive.</p>
+  <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Pilot <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
+  <button class="btn main" id="mStart">⚔️ START THE GAUNTLET</button>
+  <div class="row">
+    <button class="btn" id="mHow"><span class="ic">❓</span><span>HOW TO PLAY</span></button>
+    <button class="btn" id="mAch"><span class="ic">🏆</span><span>AWARDS<small id="mAchInfo">0/0</small></span></button>
+  </div>
+  <button class="btn" id="mSnd"><span class="ic" id="sndIc">🔊</span><span>SOUND</span></button>
+  <div class="stats"><div><b id="mBest">0</b><small>Bosses beaten</small></div><div><b id="mClears">0</b><small>Gauntlets cleared</small></div></div>
+</div></div>
+
+<div class="screen" id="sHow" hidden><div class="box">
+  <h2>HOW TO PLAY</h2>
+  <p class="hint" style="text-align:left">
+  🕹️ <b>Move</b> with the joystick, or <kbd>WASD</kbd>/<kbd>arrows</kbd>. You auto-fire at the boss.<br>
+  💥 <b>Dodge</b> the glowing bullets — bosses change attack <b>every phase</b> as their health drops.<br>
+  🛡️ Between bosses, pick an <b>upgrade</b>.<br>
+  👑 Beat all bosses to clear the gauntlet — then it loops <b>harder</b>. How far can you get?
+  </p>
+  <button class="btn main" data-back>GOT IT</button>
+</div></div>
+
+<div class="screen" id="sUp" hidden><div class="box">
+  <h2 id="upTitle">BOSS DOWN!</h2>
+  <p class="tag" id="upSub">Choose an upgrade:</p>
+  <div class="ups" id="upList"></div>
+</div></div>
+
+<div class="screen" id="sDead" hidden><div class="box">
+  <p class="big" id="dTitle">💀 DEFEATED</p>
+  <div class="stats">
+    <div><b id="dBoss">0</b><small>Bosses beaten</small></div>
+    <div><b id="dLoop">1</b><small>Gauntlet loop</small></div>
+  </div>
+  <p class="tag" id="dNote"></p>
+  <button class="btn main" id="dAgain">🔁 TRY AGAIN</button>
+  <button class="btn" id="dMenu"><span class="ic">🏠</span><span>MENU</span></button>
+</div></div>
+
+<div class="screen" id="sPause" hidden><div class="box">
+  <p class="big">⏸ PAUSED</p>
+  <button class="btn main" id="pResume">▶ KEEP GOING</button>
+  <button class="btn" id="pQuit"><span class="ic">🏳️</span><span>GIVE UP</span></button>
+</div></div>
+
+<script src="kit.js"></script>
+<script>
+(function(){
+'use strict';
+const GAME='bossrush';
+const {profile:PROF,sfx:SFX,FX,scores:SCORES,ach:ACH,util:U}=KIT;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const TAU=Math.PI*2;
+const fx=new FX();
+
+const META=Object.assign({best:0,clears:0},U.load('kuzey:bossrush:meta',{}));
+function saveMeta(){U.save('kuzey:bossrush:meta',META)}
+
+ACH.define(GAME,[
+  {id:'b1',icon:'⚔️',name:'First Blood',desc:'Beat your first boss'},
+  {id:'b3',icon:'🔥',name:'On a Roll',desc:'Beat 3 bosses in one run'},
+  {id:'clear',icon:'👑',name:'Gauntlet Clear',desc:'Beat all 6 bosses'},
+  {id:'loop2',icon:'💫',name:'Round Two',desc:'Reach the second loop'},
+  {id:'b9',icon:'💀',name:'Unstoppable',desc:'Beat 9 bosses total in one run'},
+  {id:'noht',icon:'🛡️',name:'Flawless',desc:'Beat a boss without being hit'},
+  {id:'fast',icon:'⚡',name:'Speed Kill',desc:'Beat a boss in under 20s'},
+]);
+
+let VW=0,VH=0;
+function resize(){const d=U.fit(cv,2);VW=d.w;VH=d.h}
+addEventListener('resize',resize);resize();
+
+const keys=U.keys();
+let pad=null;
+function makePad(){if(pad)return;pad=KIT.pad.create({joystick:true,buttons:[]})}
+function moveVec(){let x=0,y=0;
+  if(keys['a']||keys['arrowleft'])x-=1;if(keys['d']||keys['arrowright'])x+=1;
+  if(keys['w']||keys['arrowup'])y-=1;if(keys['s']||keys['arrowdown'])y+=1;
+  if(pad){x+=pad.x;y+=pad.y}const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,m:Math.min(1,m)}}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='p'||k==='escape')togglePause()});
+
+/* bosses */
+const BOSSES=[
+  {name:'Sentinel',ic:'👁️',col:'#3ef0ff',hp:900,patt:['ring','aim']},
+  {name:'Hydra',ic:'🐉',col:'#7ae05a',hp:1100,patt:['spiral','aim']},
+  {name:'Warden',ic:'🤖',col:'#ffd23f',hp:1300,patt:['wall','ring']},
+  {name:'Reaper',ic:'💀',col:'#b98bff',hp:1500,patt:['spinner','rain']},
+  {name:'Inferno',ic:'😈',col:'#ff6a3d',hp:1750,patt:['spiral','ring','aim']},
+  {name:'The Void',ic:'🌌',col:'#ff4fa3',hp:2200,patt:['spinner','spiral','rain','aim']},
+];
+
+let hero,boss,eb,pb,bi,loop,state='menu',paused=false,bossTimer,hitless;
+function newHero(){hero={x:VW/2,y:VH*0.76,r:13,hp:5,max:5,inv:0,fireCd:0,fireRate:.16,dmg:14,spd:300,shield:0}}
+function startRun(){loop=1;bi=0;newHero();spawnBoss();state='play';paused=false;
+  ['sMenu','sHow','sUp','sDead','sPause'].forEach(s=>$(s).hidden=true);setPad(true);$('pauseBtn').hidden=false;run={beaten:0}}
+let run={beaten:0};
+function spawnBoss(){
+  const d=BOSSES[bi];const scale=1+(loop-1)*0.6;
+  boss={x:VW/2,y:VH*0.2,r:40,name:d.name,ic:d.ic,col:d.col,hp:d.hp*scale,max:d.hp*scale,patt:d.patt,
+    t:0,phase:0,ang:0,timers:{},mx:VW/2,spd:60+loop*10};
+  eb=[];pb=[];bossTimer=0;hitless=true;
+}
+function setPad(on){if(on)makePad();if(pad)pad.show(on)}
+
+function hurtHero(){
+  if(hero.inv>0)return;
+  if(hero.shield>0){hero.shield--;hero.inv=.6;SFX.hit();fx.burst(hero.x,hero.y,{n:10,color:'#3ef0ff',speed:150,life:.4});return}
+  hero.hp--;hero.inv=1.1;hitless=false;SFX.hurt();fx.shake(10);fx.burst(hero.x,hero.y,{n:14,color:'#ff5d5d',speed:170,life:.5});
+  if(hero.hp<=0)die();
+}
+function die(){state='dead';SFX.lose();
+  if(run.beaten>META.best)META.best=run.beaten;SCORES.submit(GAME,run.beaten,'best');saveMeta();
+  $('dTitle').textContent='💀 DEFEATED';$('dBoss').textContent=run.beaten;$('dLoop').textContent=loop;
+  $('dNote').textContent=run.beaten>=META.best&&run.beaten>0?'🏆 New record!':'The gauntlet is merciless.';
+  show('sDead');setPad(false);$('pauseBtn').hidden=true;
+  if(run.beaten>=3)ACH.unlock(GAME,'b3');if(run.beaten>=9)ACH.unlock(GAME,'b9');
+}
+function bossBeaten(){
+  SFX.win();fx.shake(18);for(let i=0;i<6;i++)setTimeout(()=>fx.burst(boss.x+U.rand(-50,50),boss.y+U.rand(-40,40),{n:24,color:[boss.col,'#fff','#ffd23f'],speed:230,life:.9}),i*80);
+  run.beaten++;eb=[];
+  ACH.unlock(GAME,'b1');
+  if(hitless)ACH.unlock(GAME,'noht');
+  if(bossTimer<20)ACH.unlock(GAME,'fast');
+  if(run.beaten>=3)ACH.unlock(GAME,'b3');
+  bi++;
+  if(bi>=BOSSES.length){ // gauntlet cleared
+    bi=0;loop++;META.clears++;saveMeta();ACH.unlock(GAME,'clear');if(loop>=2)ACH.unlock(GAME,'loop2');
+  }
+  offerUpgrade(()=>spawnBoss());
+}
+const UPS=[
+  {ic:'❤️',name:'Repair',desc:'+1 max HP and full heal',f:()=>{hero.max++;hero.hp=hero.max}},
+  {ic:'🗡️',name:'Overcharge',desc:'+22% damage',f:()=>{hero.dmg*=1.22}},
+  {ic:'⚡',name:'Rapid Fire',desc:'Fire 18% faster',f:()=>{hero.fireRate*=0.82}},
+  {ic:'🥾',name:'Thrusters',desc:'+15% move speed',f:()=>{hero.spd*=1.15}},
+  {ic:'🛡️',name:'Shield',desc:'Block the next 2 hits',f:()=>{hero.shield+=2}},
+  {ic:'💗',name:'Heal',desc:'Restore 2 HP',f:()=>{hero.hp=Math.min(hero.max,hero.hp+2)}},
+];
+function offerUpgrade(done){
+  const pool=UPS.slice(),pick=[];for(let i=0;i<3&&pool.length;i++)pick.push(pool.splice(U.irand(0,pool.length-1),1)[0]);
+  $('upTitle').textContent=bi===0&&loop>1?'GAUNTLET CLEARED! 👑':'BOSS DOWN!';
+  $('upSub').textContent=bi===0&&loop>1?('Loop '+loop+' — harder bosses. Pick an upgrade:'):'Next: '+BOSSES[bi].name+'. Pick an upgrade:';
+  const list=$('upList');list.innerHTML='';
+  pick.forEach(u=>{const el=document.createElement('button');el.className='up';
+    el.innerHTML=`<span class="ic">${u.ic}</span><span><b>${u.name}</b><small>${u.desc}</small></span>`;
+    el.onclick=()=>{SFX.power();u.f();hide('sUp');state='play';paused=false;done()};list.appendChild(el)});
+  state='upgrade';show('sUp');setPad(false);
+}
+
+/* bullet emitters */
+function shot(x,y,a,sp,col,r){eb.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:r||6,col})}
+function emit(b,dt){
+  b.t+=dt;b.ang+=dt;
+  const ph=b.phase,sc=1+ph*0.5+(loop-1)*0.3;
+  for(const p of b.patt){
+    b.timers[p]=(b.timers[p]||0)-dt;
+    if(b.timers[p]>0)continue;
+    if(p==='ring'){b.timers[p]=1.3/sc;const n=10+ph*4;for(let i=0;i<n;i++)shot(b.x,b.y,b.ang+i/n*TAU,140+ph*20,b.col)}
+    else if(p==='spiral'){b.timers[p]=0.07;for(let k=0;k<2;k++)shot(b.x,b.y,b.ang*4+k*Math.PI,160,b.col,5)}
+    else if(p==='aim'){b.timers[p]=1.0/sc;const a=Math.atan2(hero.y-b.y,hero.x-b.x);for(let i=-ph;i<=ph;i++)shot(b.x,b.y,a+i*0.18,200,'#fff',6)}
+    else if(p==='wall'){b.timers[p]=1.6/sc;const gap=U.irand(2,9),n=12;for(let i=0;i<n;i++){if(i>=gap&&i<gap+3)continue;shot(10+i*(VW-20)/n,b.y,Math.PI/2,120+ph*15,b.col,7)}}
+    else if(p==='spinner'){b.timers[p]=0.1;for(let k=0;k<3;k++)shot(b.x,b.y,b.ang*3+k*TAU/3,170,b.col,5)}
+    else if(p==='rain'){b.timers[p]=0.22/sc;shot(U.rand(10,VW-10),-6,Math.PI/2,150+ph*20,'#ff9ad0',6)}
+  }
+}
+
+let last=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000)||0;last=t;
+  if(state==='play'&&!paused)update(dt);
+  render();requestAnimationFrame(frame)}
+
+function update(dt){
+  bossTimer+=dt;
+  // hero
+  const mv=moveVec();hero.x+=mv.x*hero.spd*dt;hero.y+=mv.y*hero.spd*dt;
+  hero.x=U.clamp(hero.x,16,VW-16);hero.y=U.clamp(hero.y,70,VH-20);
+  hero.inv=Math.max(0,hero.inv-dt);
+  // auto fire at boss
+  hero.fireCd-=dt;
+  if(hero.fireCd<=0&&boss){hero.fireCd=hero.fireRate;const a=Math.atan2(boss.y-hero.y,boss.x-hero.x);
+    pb.push({x:hero.x,y:hero.y,vx:Math.cos(a)*560,vy:Math.sin(a)*560,r:5});SFX.shoot()}
+  // boss move + attack
+  if(boss){
+    const phase=boss.hp/boss.max<0.33?2:boss.hp/boss.max<0.66?1:0;
+    if(phase!==boss.phase){boss.phase=phase;SFX.power();fx.shake(6)}
+    boss.mx=VW/2+Math.sin(boss.t*0.8)*Math.min(VW*0.32,220);
+    boss.x=U.lerp(boss.x,boss.mx,.04);boss.y=U.lerp(boss.y,VH*0.2,.04);
+    boss.hit=Math.max(0,(boss.hit||0)-dt);
+    emit(boss,dt);
+  }
+  // player bolts
+  for(let i=pb.length-1;i>=0;i--){const s=pb[i];s.x+=s.vx*dt;s.y+=s.vy*dt;
+    if(s.x<-10||s.x>VW+10||s.y<-10||s.y>VH+10){pb.splice(i,1);continue}
+    if(boss&&U.dist(s.x,s.y,boss.x,boss.y)<boss.r+s.r){boss.hp-=hero.dmg;boss.hit=.08;fx.burst(s.x,s.y,{n:3,color:boss.col,speed:90,life:.25,size:2});pb.splice(i,1);
+      if(boss.hp<=0){const b=boss;boss=null;bossBeaten();break}}}
+  // enemy bullets
+  for(let i=eb.length-1;i>=0;i--){const s=eb[i];s.x+=s.vx*dt;s.y+=s.vy*dt;
+    if(s.x<-16||s.x>VW+16||s.y<-16||s.y>VH+16){eb.splice(i,1);continue}
+    if(U.dist(s.x,s.y,hero.x,hero.y)<hero.r+s.r-2){hurtHero();eb.splice(i,1)}}
+  fx.update(dt);
+}
+
+function render(){
+  ctx.clearRect(0,0,VW,VH);
+  if(state==='menu')return;
+  // starfield
+  ctx.fillStyle='#160a2a';for(let i=0;i<40;i++){const x=(i*97)%VW,y=((i*53)+last/20)%VH;ctx.fillRect(x,y,2,2)}
+  // boss
+  if(boss){
+    if(boss.hit>0){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+4,0,TAU);ctx.fill()}
+    ctx.fillStyle=boss.col;ctx.shadowColor=boss.col;ctx.shadowBlur=28;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.shadowBlur=0;
+    ctx.font=(boss.r*1.5|0)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(boss.ic,boss.x,boss.y+2);
+  }
+  // enemy bullets
+  for(const s of eb){ctx.fillStyle=s.col;ctx.shadowColor=s.col;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}
+  ctx.shadowBlur=0;
+  // player bolts
+  ctx.fillStyle='#fff';for(const s of pb){ctx.fillRect(s.x-2,s.y-2,4,8)}
+  // hero
+  const h=hero;ctx.save();ctx.translate(h.x,h.y);if(h.inv>0&&Math.floor(last/60)%2)ctx.globalAlpha=.5;
+  if(h.shield>0){ctx.strokeStyle='#3ef0ff';ctx.lineWidth=2;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(0,0,h.r+6,0,TAU);ctx.stroke();ctx.globalAlpha=1}
+  ctx.fillStyle=PROF.color;ctx.shadowColor=PROF.color;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(0,0,h.r,0,TAU);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-1,h.r-3,0,TAU);ctx.fill();ctx.font=(h.r*1.5|0)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(PROF.avatar,0,0);
+  ctx.globalAlpha=1;ctx.restore();
+  fx.draw(ctx);
+  drawHUD();
+}
+function drawHUD(){
+  // hearts
+  ctx.font='18px sans-serif';ctx.textAlign='left';ctx.textBaseline='top';
+  let s='';for(let i=0;i<hero.max;i++)s+=i<hero.hp?'❤️':'🤍';
+  ctx.fillText(s,14,52);
+  if(hero.shield>0){ctx.fillStyle='#3ef0ff';ctx.font='900 12px Orbitron';ctx.fillText('🛡️'+hero.shield,14,78)}
+  // boss name + hp
+  if(boss){ctx.textAlign='center';ctx.fillStyle=boss.col;ctx.font='900 15px Orbitron';ctx.fillText(boss.name.toUpperCase()+(loop>1?' +'+(loop-1):''),VW/2,14);
+    const w=Math.min(420,VW-40);ctx.fillStyle='rgba(10,6,20,.8)';ctx.fillRect(VW/2-w/2-3,34,w+6,14);
+    ctx.fillStyle='#2a1030';ctx.fillRect(VW/2-w/2,36,w,10);ctx.fillStyle=boss.col;ctx.fillRect(VW/2-w/2,36,w*Math.max(0,boss.hp/boss.max),10)}
+  // beaten count top-right
+  ctx.textAlign='right';ctx.fillStyle='#ffd23f';ctx.font='900 13px Orbitron';ctx.fillText('👑 '+run.beaten,VW-58,54);
+}
+
+function show(id){['sMenu','sHow','sUp','sDead','sPause'].forEach(s=>$(s).hidden=s!==id)}
+function hide(id){$(id).hidden=true}
+function toMenu(){state='menu';setPad(false);$('pauseBtn').hidden=true;
+  $('whoAv').textContent=PROF.avatar;$('whoName').textContent=PROF.name;
+  $('mBest').textContent=META.best;$('mClears').textContent=META.clears;
+  const c=ACH.count(GAME);$('mAchInfo').textContent=c.got+'/'+c.total;$('sndIc').textContent=SFX.muted?'🔇':'🔊';
+  show('sMenu')}
+function togglePause(){if(state==='play'){paused=true;state='pause';show('sPause');setPad(false)}
+  else if(state==='pause'){paused=false;state='play';$('sPause').hidden=true;setPad(true)}}
+
+$('mStart').onclick=()=>{SFX.click();startRun()};
+$('dAgain').onclick=()=>{SFX.click();startRun()};
+$('dMenu').onclick=()=>{SFX.click();toMenu()};
+$('mHow').onclick=()=>{SFX.click();show('sHow')};
+$('mAch').onclick=()=>{SFX.click();KIT.ui.achievements(GAME,'Boss Rush')};
+$('mSnd').onclick=()=>{SFX.toggle();$('sndIc').textContent=SFX.muted?'🔇':'🔊';SFX.click()};
+$('whoEdit').onclick=()=>KIT.ui.profileEditor(()=>toMenu());
+$('pauseBtn').onclick=()=>togglePause();
+$('pResume').onclick=()=>togglePause();
+$('pQuit').onclick=()=>{SFX.click();die()};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();toMenu()});
+
+toMenu();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

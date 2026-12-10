@@ -93,6 +93,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2
 
   <h2 class="sect">🆕 NEW MEGA GAMES</h2>
   <div class="games" id="mega">
+    <a class="game" href="bossrush.html" style="--acc:#ff4fa3">
+      <canvas id="n29" width="160" height="90" aria-hidden="true"></canvas>
+      <div class="info"><h2>Boss Rush</h2><p>NEW! No small fry — just a gauntlet of 6 giant bosses, each with multiple attack phases and bullet-storm patterns. Dodge, blast, pick upgrades between fights, then loop it harder. How many bosses can you beat?</p><span class="play">PLAY</span></div>
+    </a>
     <a class="game" href="depths.html" style="--acc:#b14fff">
       <canvas id="n28" width="160" height="90" aria-hidden="true"></canvas>
       <div class="info"><h2>Dungeon Depths</h2><p>NEW! A roguelike dungeon crawler. Dive into endless procedurally-built floors, auto-fight monsters, grab loot, pick blessings, beat giant bosses every 5 floors and earn gems for permanent Powers. How deep can you go?</p><span class="play">PLAY</span></div>
@@ -414,6 +418,16 @@ function voidP(t){const x=c8,g=x.createLinearGradient(0,0,0,90);g.addColorStop(0
   const f=still?0:Math.max(0,((t%4000)-2400)/1600);x.globalAlpha=1-f;x.fillStyle='#ff7a59';x.fillRect(132+f*12,38+f*f*48,8,8);x.globalAlpha=1}
 // previews for the new mega games
 const NP={};
+NP.n29=(x,t)=>{x.fillStyle='#0b0416';x.fillRect(0,0,160,90);const T=still?0:t/1000;
+  x.fillStyle='#160a2a';for(let i=0;i<14;i++)x.fillRect((i*37)%160,((i*23)+T*20)%90,2,2);
+  // boss eye top
+  const bx=80+Math.sin(T*.8)*30;x.fillStyle='#ff4fa3';x.shadowColor='#ff4fa3';x.shadowBlur=12;x.beginPath();x.arc(bx,24,16,0,7);x.fill();x.shadowBlur=0;x.font='18px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('👁️',bx,25);
+  // ring bullets
+  for(let i=0;i<10;i++){const a=T*2+i/10*6.283,d=((T*40)%60)+6;x.fillStyle='#ff9ad0';x.beginPath();x.arc(bx+Math.cos(a)*d,24+Math.sin(a)*d,3,0,7);x.fill()}
+  // hero bolts
+  x.fillStyle='#fff';for(let k=0;k<3;k++)x.fillRect(79,70-((T*120+k*20)%50),2,6);
+  // hero fox
+  const hx=80+Math.cos(T*1.5)*18;x.fillStyle='#3ef0ff';x.shadowColor='#3ef0ff';x.shadowBlur=8;x.beginPath();x.arc(hx,74,8,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.beginPath();x.arc(hx,74,6,0,7);x.fill();x.font='11px sans-serif';x.fillText('🦊',hx,75)};
 NP.n28=(x,t)=>{x.fillStyle='#120a22';x.fillRect(0,0,160,90);const T=still?0:t/1000;
   // dungeon walls (purple blocks)
   x.fillStyle='#2e1e5a';for(const[a,b,w,h]of[[0,0,160,10],[0,80,160,10],[0,0,10,90],[150,0,10,90],[40,22,14,46],[104,22,14,46]])x.fillRect(a,b,w,h);
