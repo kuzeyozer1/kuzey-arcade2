@@ -93,6 +93,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2
 
   <h2 class="sect">🆕 NEW MEGA GAMES</h2>
   <div class="games" id="mega">
+    <a class="game" href="depths.html" style="--acc:#b14fff">
+      <canvas id="n28" width="160" height="90" aria-hidden="true"></canvas>
+      <div class="info"><h2>Dungeon Depths</h2><p>NEW! A roguelike dungeon crawler. Dive into endless procedurally-built floors, auto-fight monsters, grab loot, pick blessings, beat giant bosses every 5 floors and earn gems for permanent Powers. How deep can you go?</p><span class="play">PLAY</span></div>
+    </a>
     <a class="game" href="starsiege.html" style="--acc:#3ef0ff">
       <canvas id="n1" width="160" height="90" aria-hidden="true"></canvas>
       <div class="info"><h2>Star Siege</h2><p>NEW! A huge space shooter: 8 sectors, 8 giant bosses, 8 ships to buy and paint, upgrades, Endless and a Daily Run.</p><span class="play">PLAY</span></div>
@@ -410,6 +414,18 @@ function voidP(t){const x=c8,g=x.createLinearGradient(0,0,0,90);g.addColorStop(0
   const f=still?0:Math.max(0,((t%4000)-2400)/1600);x.globalAlpha=1-f;x.fillStyle='#ff7a59';x.fillRect(132+f*12,38+f*f*48,8,8);x.globalAlpha=1}
 // previews for the new mega games
 const NP={};
+NP.n28=(x,t)=>{x.fillStyle='#120a22';x.fillRect(0,0,160,90);const T=still?0:t/1000;
+  // dungeon walls (purple blocks)
+  x.fillStyle='#2e1e5a';for(const[a,b,w,h]of[[0,0,160,10],[0,80,160,10],[0,0,10,90],[150,0,10,90],[40,22,14,46],[104,22,14,46]])x.fillRect(a,b,w,h);
+  x.fillStyle='#43308a';for(const[a,b,w]of[[40,22,14],[104,22,14]])x.fillRect(a,b,w,3);
+  // gold + stairs
+  x.fillStyle='#ffd23f';x.beginPath();x.arc(28,64,4,0,7);x.arc(132,30,4,0,7);x.fill();
+  const pl=.5+.5*Math.sin(T*3);x.fillStyle='#3ef0ff';x.globalAlpha=.6+.4*pl;x.beginPath();x.moveTo(132,58);x.lineTo(141,74);x.lineTo(123,74);x.fill();x.globalAlpha=1;
+  // slimes
+  x.font='13px sans-serif';x.textAlign='center';x.textBaseline='middle';
+  [[60,40,0],[92,58,1.5],[36,46,3]].forEach(([a,b,o],i)=>{const sy=b+Math.sin(T*3+o)*3;x.fillStyle='#6ae05a';x.beginPath();x.arc(a,sy,7,0,7);x.fill();x.fillText('🟢',a,sy)});
+  // hero (fox) with glow
+  const hx=80+Math.cos(T)*14,hy=45+Math.sin(T*1.3)*8;x.fillStyle='#3ef0ff';x.shadowColor='#3ef0ff';x.shadowBlur=10;x.beginPath();x.arc(hx,hy,9,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.beginPath();x.arc(hx,hy,7,0,7);x.fill();x.font='12px sans-serif';x.fillText('🦊',hx,hy+1)};
 NP.n2=(x,t)=>{x.fillStyle='#4a9a3a';x.fillRect(0,0,160,90);x.lineJoin='round';x.lineWidth=26;x.strokeStyle='#ff3d3d';x.beginPath();x.ellipse(80,45,58,28,0,0,7);x.stroke();x.lineWidth=22;x.strokeStyle='#555963';x.stroke();
   x.setLineDash([6,6]);x.lineWidth=1;x.strokeStyle='#fff8';x.stroke();x.setLineDash([]);const T=still?0:t/1000;
   [['#ff8a3d',0],['#3ef0ff',.5],['#ffd23f',1.1]].forEach(([c,o])=>{const a=T*1.3+o,cx=80+Math.cos(a)*58,cy=45+Math.sin(a)*28;x.save();x.translate(cx,cy);x.rotate(a+Math.PI/2+.2);x.fillStyle=c;x.fillRect(-7,-4,14,8);x.fillStyle='#bfe8ff';x.fillRect(1,-3,3,6);x.restore()})};
