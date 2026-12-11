@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0612">
+<title>Dungeon Depths</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap">
+<style>
+:root{--night:#0a0612;--panel:#1a1030;--line:#3a2860;--ink:#f2e9ff;--mute:#b49ad8;--cyan:#3ef0ff;--pink:#ff4fa3;--gold:#ffd23f;--green:#7ae05a;--red:#ff5d5d;--display:'Orbitron',ui-monospace,monospace;--body:'Chakra Petch',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;display:block;width:100%;height:100%;background:#0a0612}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;background:rgba(8,4,18,.9);overflow:auto}
+.screen[hidden]{display:none}
+.box{width:min(560px,100%);display:flex;flex-direction:column;gap:13px;margin:auto}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,10vw,60px);margin:0;line-height:1;text-align:center;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff,var(--cyan) 42%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(62,240,255,.4))}
+h2{font-family:var(--display);font-size:20px;margin:0;color:var(--gold);letter-spacing:.04em;text-align:center}
+.tag{text-align:center;color:var(--mute);margin:-4px 0 2px}
+.btn{font:900 15px var(--display);letter-spacing:.06em;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;width:100%}
+.btn:hover,.btn:focus-visible{border-color:var(--cyan);outline:none}
+.btn.main{background:linear-gradient(90deg,var(--cyan),#8af2ff);color:#0a1430;border:0;justify-content:center;font-size:18px}
+.btn.gold{background:linear-gradient(90deg,var(--gold),#ffe88a);color:#2a1a00;border:0;justify-content:center}
+.btn small{display:block;font:400 13px var(--body);color:var(--mute);letter-spacing:0}
+.btn.main small,.btn.gold small{color:#1a3}
+.btn .ic{font-size:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.back{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;text-decoration:none;color:var(--mute);background:rgba(20,12,40,.8);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:900 12px var(--display);letter-spacing:.06em}
+.who{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mute);font-size:15px}
+.who b{color:var(--ink)}
+.who button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.big{font:900 clamp(26px,7vw,40px) var(--display);text-align:center;margin:0;color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font:900 20px var(--display);color:var(--cyan)}
+.stats small{color:var(--mute)}
+.ups{display:flex;flex-direction:column;gap:10px}
+.up{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);cursor:pointer;text-align:left;color:var(--ink)}
+.up:hover,.up:focus-visible{border-color:var(--gold);outline:none;transform:translateY(-2px)}
+.up .ic{font-size:30px;flex:none}
+.up b{font-family:var(--display);font-size:15px;display:block}
+.up small{color:var(--mute);font-size:13px}
+.perk{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--panel)}
+.perk .ic{font-size:24px;text-align:center}
+.perk b{font-family:var(--display);font-size:13px}
+.perk small{display:block;color:var(--mute);font-size:12px}
+.perk .pips{display:flex;gap:3px;margin-top:3px}.perk .pips i{width:16px;height:6px;border-radius:3px;background:#2a1a50}.perk .pips i.on{background:var(--gold)}
+.perk button{font:900 12px var(--display);border:0;border-radius:9px;padding:9px 11px;background:var(--gold);color:#2a1a00;cursor:pointer;min-width:74px}
+.perk button[disabled]{background:#2a1a50;color:var(--mute);cursor:default}
+.hint{color:var(--mute);font-size:13px;text-align:center;line-height:1.6}
+.hint kbd{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--display);font-size:11px}
+.pausebtn{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(20,12,40,.8);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<a href="index.html" class="back">← ARCADE</a>
+<button class="pausebtn" id="pauseBtn" hidden>⏸</button>
+
+<!-- MENU -->
+<div class="screen" id="sMenu">
+  <div class="box">
+    <h1>DUNGEON DEPTHS</h1>
+    <p class="tag">A roguelike dungeon crawler. Go as deep as you dare.</p>
+    <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Hero <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
+    <button class="btn main" id="mStart">⚔️ ENTER THE DUNGEON</button>
+    <div class="row">
+      <button class="btn" id="mPerks"><span class="ic">💎</span><span>POWERS<small><b id="mGems">0</b> gems</small></span></button>
+      <button class="btn" id="mHow"><span class="ic">❓</span><span>HOW TO PLAY</span></button>
+    </div>
+    <div class="row">
+      <button class="btn" id="mAch"><span class="ic">🏆</span><span>AWARDS<small id="mAchInfo">0/0</small></span></button>
+      <button class="btn" id="mSnd"><span class="ic" id="sndIc">🔊</span><span>SOUND</span></button>
+    </div>
+    <div class="stats"><div><b id="mBest">0</b><small>Deepest floor</small></div><div><b id="mKills">0</b><small>Total kills</small></div></div>
+  </div>
+</div>
+
+<!-- HOW -->
+<div class="screen" id="sHow" hidden><div class="box">
+  <h2>HOW TO PLAY</h2>
+  <p class="hint" style="text-align:left;line-height:1.8">
+  🕹️ <b>Move</b> with the joystick, or <kbd>WASD</kbd>/<kbd>arrows</kbd>.<br>
+  ⚔️ You <b>attack automatically</b> — just get close to monsters and face them.<br>
+  ✨ Tap <b>DASH</b> (or <kbd>Space</kbd>) to dodge — you're invincible for a blink.<br>
+  🚪 Find the glowing <b>stairs</b> to go deeper. Every floor is harder.<br>
+  💰 Grab gold and 💗 potions. Open 📦 chests for upgrades.<br>
+  👑 Every 5th floor has a <b>BOSS</b>. Beat it to descend.<br>
+  💀 If you fall, you keep <b>gems</b> to buy permanent Powers.
+  </p>
+  <button class="btn main" data-back>GOT IT</button>
+</div></div>
+
+<!-- PERKS -->
+<div class="screen" id="sPerks" hidden><div class="box">
+  <h2>💎 PERMANENT POWERS</h2>
+  <p class="tag">Spend gems. These last forever, even after you fall.</p>
+  <div class="ups" id="perkList"></div>
+  <button class="btn main" data-back>BACK</button>
+</div></div>
+
+<!-- UPGRADE CHOICE -->
+<div class="screen" id="sUp" hidden><div class="box">
+  <h2 id="upTitle">CHOOSE A BLESSING</h2>
+  <p class="tag" id="upSub">Floor cleared! Pick one.</p>
+  <div class="ups" id="upList"></div>
+</div></div>
+
+<!-- DEATH -->
+<div class="screen" id="sDead" hidden><div class="box">
+  <p class="big">💀 YOU FELL</p>
+  <div class="stats">
+    <div><b id="dFloor">0</b><small>Reached floor</small></div>
+    <div><b id="dKills">0</b><small>Monsters slain</small></div>
+    <div><b id="dGold">0</b><small>Gold found</small></div>
+    <div><b id="dGems">+0</b><small>Gems earned 💎</small></div>
+  </div>
+  <p class="tag" id="dNote"></p>
+  <button class="btn main" id="dAgain">⚔️ DIVE AGAIN</button>
+  <button class="btn" id="dMenu"><span class="ic">🏠</span><span>MENU</span></button>
+</div></div>
+
+<!-- PAUSE -->
+<div class="screen" id="sPause" hidden><div class="box">
+  <p class="big">⏸ PAUSED</p>
+  <button class="btn main" id="pResume">▶ KEEP GOING</button>
+  <button class="btn" id="pQuit"><span class="ic">🏳️</span><span>GIVE UP<small>Keep your gems</small></span></button>
+</div></div>
+
+<script src="kit.js"></script>
+<script>
+(function(){
+'use strict';
+const GAME='depths';
+const {profile:PROF,sfx:SFX,FX,scores:SCORES,ach:ACH,util:U}=KIT;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const TAU=Math.PI*2;
+
+/* ---------------- meta save ---------------- */
+const META=Object.assign({gems:0,best:0,kills:0,perks:{}},U.load('kuzey:depths:meta',{}));
+function saveMeta(){U.save('kuzey:depths:meta',META)}
+const PERKDEF=[
+  {id:'hp',   ic:'❤️', name:'Tough Heart',  desc:'+15 max health each level', max:5, cost:g=>3+g*3, val:l=>l*15},
+  {id:'dmg',  ic:'🗡️', name:'Sharp Edge',   desc:'+12% damage each level',    max:5, cost:g=>3+g*3, val:l=>l*0.12},
+  {id:'spd',  ic:'🥾', name:'Swift Boots',  desc:'+6% move speed each level',  max:4, cost:g=>3+g*4, val:l=>l*0.06},
+  {id:'pot',  ic:'🧪', name:'Field Kit',    desc:'Start each run with a potion',max:1, cost:()=>6,   val:l=>l},
+  {id:'luck', ic:'🍀', name:'Lucky Find',   desc:'+20% gold & gems each level', max:4, cost:g=>4+g*4, val:l=>l*0.2},
+  {id:'rev',  ic:'👼', name:'Second Wind',  desc:'Revive once per run at half HP',max:1,cost:()=>14,  val:l=>l},
+];
+const perkLv=id=>META.perks[id]||0;
+
+/* ---------------- achievements ---------------- */
+ACH.define(GAME,[
+  {id:'f3', icon:'🗺️', name:'Spelunker', desc:'Reach floor 3'},
+  {id:'f5', icon:'👑', name:'Boss Slayer', desc:'Beat the first boss (floor 5)'},
+  {id:'f10',icon:'🔥', name:'Deep Diver', desc:'Reach floor 10'},
+  {id:'f15',icon:'💀', name:'Abyss Walker', desc:'Reach floor 15'},
+  {id:'k100',icon:'⚔️', name:'Monster Hunter', desc:'Slay 100 monsters in total'},
+  {id:'rich',icon:'💰', name:'Treasure Hound', desc:'Hold 300 gold in one run'},
+  {id:'noht',icon:'🛡️', name:'Untouchable', desc:'Clear a floor without being hit'},
+  {id:'maxp',icon:'💎', name:'Empowered', desc:'Max out any permanent Power'},
+]);
+
+/* ---------------- view ---------------- */
+let VW=0,VH=0,DPR=1;
+function resize(){const d=U.fit(cv,2);VW=d.w;VH=d.h;DPR=d.dpr}
+addEventListener('resize',resize);resize();
+
+/* ---------------- input ---------------- */
+const keys=U.keys();
+let pad=null;
+function makePad(){
+  if(pad)return;
+  pad=KIT.pad.create({joystick:true,buttons:[{id:'dash',label:'✨',name:'dash'}],onButton(id,d){if(id==='dash'&&d)tryDash()}});
+}
+function moveVec(){
+  let x=0,y=0;
+  if(keys['a']||keys['arrowleft'])x-=1;
+  if(keys['d']||keys['arrowright'])x+=1;
+  if(keys['w']||keys['arrowup'])y-=1;
+  if(keys['s']||keys['arrowdown'])y+=1;
+  if(pad){x+=pad.x;y+=pad.y}
+  const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}
+  return{x,y,m:Math.min(1,m)};
+}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' ')tryDash();if(k==='p'||k==='escape')togglePause();});
+
+/* ---------------- map ---------------- */
+const TILE=40;
+let map=[],MW=0,MH=0,rooms=[];
+function gen(floor){
+  MW=28+Math.min(16,floor);MH=24+Math.min(14,floor);
+  map=Array.from({length:MH},()=>Array(MW).fill(0));
+  rooms=[];
+  const tryRooms=7+Math.min(10,floor);
+  for(let i=0;i<tryRooms*3&&rooms.length<tryRooms;i++){
+    const w=U.irand(5,9),h=U.irand(4,7),x=U.irand(1,MW-w-2),y=U.irand(1,MH-h-2);
+    const r={x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)};
+    if(rooms.some(o=>x<o.x+o.w+1&&x+w+1>o.x&&y<o.y+o.h+1&&y+h+1>o.y))continue;
+    rooms.push(r);
+    for(let ty=y;ty<y+h;ty++)for(let tx=x;tx<x+w;tx++)map[ty][tx]=1;
+  }
+  // connect in order
+  for(let i=1;i<rooms.length;i++){
+    const a=rooms[i-1],b=rooms[i];
+    let cx=a.cx,cy=a.cy;
+    while(cx!==b.cx){map[cy][cx]=1;cx+=cx<b.cx?1:-1}
+    while(cy!==b.cy){map[cy][cx]=1;cy+=cy<b.cy?1:-1}
+    map[cy][cx]=1;
+  }
+}
+const isWall=(tx,ty)=>tx<0||ty<0||tx>=MW||ty>=MH||map[ty][tx]===0;
+const pxWall=(x,y)=>isWall(Math.floor(x/TILE),Math.floor(y/TILE));
+function freeCell(not){
+  for(let i=0;i<400;i++){const r=U.pick(rooms);if(not&&r===not)continue;
+    const tx=U.irand(r.x,r.x+r.w-1),ty=U.irand(r.y,r.y+r.h-1);
+    return{x:tx*TILE+TILE/2,y:ty*TILE+TILE/2};}
+  return{x:rooms[0].cx*TILE,y:rooms[0].cy*TILE};
+}
+
+/* ---------------- entities ---------------- */
+let hero,enemies,shots,drops,stairs,cam,floor,run,boss,floorHitless,paused=false,state='menu';
+const ETYPES={
+  slime:{ic:'🟢',hp:26,dmg:8,spd:46,r:15,xp:1,col:'#6ae05a'},
+  bat:  {ic:'🦇',hp:16,dmg:6,spd:95,r:12,xp:1,col:'#b98bff',erratic:1},
+  skel: {ic:'💀',hp:40,dmg:14,spd:60,r:15,xp:2,col:'#e8e2d0'},
+  mage: {ic:'🧙',hp:34,dmg:12,spd:40,r:15,xp:3,col:'#5a8aff',ranged:1},
+  brute:{ic:'👹',hp:90,dmg:22,spd:50,r:20,xp:4,col:'#ff6a4a'},
+};
+function newHero(){
+  const sp=freeCell();
+  const maxhp=100+PERKDEF[0].val(perkLv('hp'));
+  hero={x:sp.x,y:sp.y,r:14,hp:maxhp,max:maxhp,
+    dmg:20*(1+PERKDEF[1].val(perkLv('dmg'))),
+    spd:150*(1+PERKDEF[2].val(perkLv('spd'))),
+    range:62,atkCd:0,atkRate:.55,face:0,dashCd:0,inv:0,dashT:0,
+    pots:perkLv('pot')?1:0,revived:!perkLv('rev')};
+}
+function spawnFloor(){
+  gen(floor);
+  newHeroKeepStats();
+  enemies=[];shots=[];drops=[];boss=null;floorHitless=true;
+  const first=rooms[0];
+  const isBoss=floor%5===0;
+  if(isBoss){
+    const c=freeCell(first);
+    const t=floor>=15?'void':floor>=10?'demon':'ogre';
+    const hp=220+floor*70;
+    boss={x:c.x,y:c.y,r:34,hp,max:hp,dmg:20+floor*2,spd:46+floor,t,ic:t==='void'?'👁️':t==='demon'?'😈':'👺',
+      col:t==='void'?'#b14fff':t==='demon'?'#ff4a4a':'#ff8a3d',cd:0,phase:0,ang:0};
+  }else{
+    const n=3+Math.floor(floor*1.6);
+    const pool=['slime'];
+    if(floor>=2)pool.push('bat');
+    if(floor>=3)pool.push('skel');
+    if(floor>=4)pool.push('mage');
+    if(floor>=7)pool.push('brute');
+    for(let i=0;i<n;i++){const c=freeCell(first);spawnEnemy(U.pick(pool),c.x,c.y)}
+  }
+  // drops: gold + chests + potion
+  const goldN=4+Math.floor(floor*0.8);
+  for(let i=0;i<goldN;i++){const c=freeCell(first);drops.push({t:'gold',x:c.x,y:c.y,v:U.irand(3,8)+floor})}
+  if(Math.random()<.7){const c=freeCell(first);drops.push({t:'chest',x:c.x,y:c.y})}
+  if(Math.random()<.45){const c=freeCell(first);drops.push({t:'pot',x:c.x,y:c.y})}
+  // stairs (locked until cleared)
+  let far=rooms[0],best=-1;
+  for(const r of rooms){const d=U.dist(first.cx,first.cy,r.cx,r.cy);if(d>best){best=d;far=r}}
+  stairs={x:far.cx*TILE+TILE/2,y:far.cy*TILE+TILE/2,open:false};
+  cam={x:hero.x,y:hero.y};
+}
+function newHeroKeepStats(){
+  const sp=freeCell();
+  if(!hero)newHero();
+  hero.x=sp.x;hero.y=sp.y;hero.atkCd=0;hero.inv=.4;hero.dashT=0;
+}
+function spawnEnemy(k,x,y){const d=ETYPES[k];const s=1+floor*0.12;
+  enemies.push({k,x,y,r:d.r,hp:d.hp*s,max:d.hp*s,dmg:d.dmg*(1+floor*0.08),spd:d.spd,ic:d.ic,col:d.col,
+    ranged:d.ranged,erratic:d.erratic,cd:U.rand(.5,1.6),hit:0,wob:Math.random()*TAU});}
+
+/* ---------------- combat helpers ---------------- */
+function moveEnt(e,dx,dy){
+  // axis-separated with wall sliding
+  if(!pxWall(e.x+dx,e.y)&&!pxWall(e.x+dx+Math.sign(dx)*e.r,e.y-e.r)&&!pxWall(e.x+dx+Math.sign(dx)*e.r,e.y+e.r))e.x+=dx;
+  if(!pxWall(e.x,e.y+dy)&&!pxWall(e.x-e.r,e.y+dy+Math.sign(dy)*e.r)&&!pxWall(e.x+e.r,e.y+dy+Math.sign(dy)*e.r))e.y+=dy;
+}
+function tryDash(){
+  if(state!=='play'||paused)return;
+  if(hero.dashCd>0)return;
+  const mv=moveVec();let a=hero.face;
+  if(mv.m>.2)a=Math.atan2(mv.y,mv.x);
+  hero.dashT=.16;hero.dashA=a;hero.inv=.28;hero.dashCd=1.1;SFX.whoosh();
+  fxBurst(hero.x,hero.y,{n:10,color:PROF.color,speed:150,life:.3});
+}
+function fxBurst(x,y,o){fx.burst(x,y,o)}
+const fx=new FX();
+
+function damageEnemy(e,dmg,kx,ky){
+  e.hp-=dmg;e.hit=.12;
+  fx.burst(e.x,e.y,{n:6,color:e.col,speed:120,life:.35,size:3});
+  fx.text(e.x,e.y-e.r-4,Math.round(dmg),'#fff',14);
+  if(e.hp<=0)killEnemy(e,kx,ky);
+}
+function killEnemy(e){
+  SFX.explode();fx.burst(e.x,e.y,{n:16,color:[e.col,'#fff'],speed:170,life:.5,size:3});fx.shake(5);
+  run.kills++;META.kills++;
+  if(Math.random()<.5)drops.push({t:'gold',x:e.x,y:e.y,v:U.irand(2,6)+floor});
+  if(Math.random()<.12)drops.push({t:'pot',x:e.x,y:e.y});
+  enemies.splice(enemies.indexOf(e),1);
+}
+function hurtHero(dmg){
+  if(hero.inv>0)return;
+  hero.hp-=dmg;hero.inv=.7;floorHitless=false;SFX.hurt();fx.shake(8);
+  fx.burst(hero.x,hero.y,{n:10,color:'#ff5d5d',speed:140,life:.4});
+  if(hero.hp<=0){
+    if(!hero.revived){hero.revived=true;hero.hp=hero.max*.5;hero.inv=1.5;SFX.power();fx.text(hero.x,hero.y-30,'REVIVED!','#7ae05a',20);return}
+    die();
+  }
+}
+
+/* ---------------- floor flow ---------------- */
+function cleared(){return enemies.length===0&&!boss}
+function descend(){
+  SFX.levelup();floor++;
+  offerUpgrade(()=>{spawnFloor();});
+  checkAch();
+}
+function die(){
+  state='dead';SFX.lose();
+  const earn=Math.max(1,Math.round((floor+run.gold/40)*(1+PERKDEF[4].val(perkLv('luck')))));
+  META.gems+=earn;
+  if(floor-1>META.best)META.best=floor-1;
+  SCORES.submit(GAME,floor,'best');SCORES.set(GAME,'kills',META.kills);
+  saveMeta();
+  $('dFloor').textContent=floor;$('dKills').textContent=run.kills;$('dGold').textContent=run.gold;$('dGems').textContent='+'+earn;
+  $('dNote').textContent=floor-1>=META.best&&floor>1?'🏆 New deepest floor!':'The dungeon always wants more…';
+  show('sDead');setPad(false);$('pauseBtn').hidden=true;
+  checkAch();
+}
+
+/* ---------------- upgrades (in-run blessings) ---------------- */
+const BLESS=[
+  {ic:'❤️',name:'Vitality',desc:'+25 max HP and full heal',f:()=>{hero.max+=25;hero.hp=hero.max}},
+  {ic:'🗡️',name:'Power',desc:'+18% damage',f:()=>{hero.dmg*=1.18}},
+  {ic:'⚡',name:'Frenzy',desc:'Attack 15% faster',f:()=>{hero.atkRate*=0.85}},
+  {ic:'🎯',name:'Reach',desc:'+15% attack range',f:()=>{hero.range*=1.15}},
+  {ic:'🥾',name:'Speed',desc:'+12% move speed',f:()=>{hero.spd*=1.12}},
+  {ic:'🩸',name:'Lifesteal',desc:'Heal 3 HP per kill',f:()=>{hero.steal=(hero.steal||0)+3}},
+  {ic:'🌀',name:'Swift Dash',desc:'Dash recharges faster',f:()=>{hero.dashRate=(hero.dashRate||1.1)*0.7}},
+  {ic:'🛡️',name:'Guard',desc:'+20 max HP and heal 20',f:()=>{hero.max+=20;hero.hp=Math.min(hero.max,hero.hp+20)}},
+];
+function offerUpgrade(done){
+  const pool=BLESS.slice();const pick=[];
+  for(let i=0;i<3&&pool.length;i++)pick.push(pool.splice(U.irand(0,pool.length-1),1)[0]);
+  $('upTitle').textContent=floor%5===1&&floor>1?'BOSS DEFEATED!':'DESCEND';
+  $('upSub').textContent='Floor '+floor+' awaits. Choose a blessing:';
+  const list=$('upList');list.innerHTML='';
+  pick.forEach(b=>{const el=document.createElement('button');el.className='up';
+    el.innerHTML=`<span class="ic">${b.ic}</span><span><b>${b.name}</b><small>${b.desc}</small></span>`;
+    el.onclick=()=>{SFX.power();b.f();hide('sUp');state='play';paused=false;done()};list.appendChild(el)});
+  state='upgrade';show('sUp');setPad(false);
+}
+function openChest(d){
+  SFX.coin();fx.burst(d.x,d.y,{n:20,color:['#ffd23f','#fff'],speed:150,life:.6});
+  const g=U.irand(8,18)+floor*2;run.gold+=Math.round(g*(1+PERKDEF[4].val(perkLv('luck'))));
+  fx.text(d.x,d.y-20,'+'+g+' gold','#ffd23f',16);
+  // chest also gives an instant small blessing sometimes
+  if(Math.random()<.5){const b=U.pick(BLESS);b.f();fx.text(d.x,d.y-40,b.name+'!','#3ef0ff',15);SFX.power()}
+}
+
+/* ---------------- loop ---------------- */
+let last=0;
+function frame(t){
+  const dt=Math.min(.05,(t-last)/1000)||0;last=t;
+  if(state==='play'&&!paused)update(dt);
+  render();
+  requestAnimationFrame(frame);
+}
+function update(dt){
+  // hero move
+  const mv=moveVec();
+  let sp=hero.spd;
+  if(hero.dashT>0){sp=620;hero.dashT-=dt;moveEnt(hero,Math.cos(hero.dashA)*sp*dt,Math.sin(hero.dashA)*sp*dt);}
+  else if(mv.m>0){moveEnt(hero,mv.x*sp*dt,mv.y*sp*dt);hero.face=Math.atan2(mv.y,mv.x);}
+  hero.dashCd=Math.max(0,hero.dashCd-dt);
+  if(hero.dashRate&&hero.dashCd===0)hero.dashBase=hero.dashRate;
+  hero.inv=Math.max(0,hero.inv-dt);
+  // camera
+  cam.x=U.lerp(cam.x,hero.x,.12);cam.y=U.lerp(cam.y,hero.y,.12);
+  // auto attack
+  hero.atkCd-=dt;
+  if(hero.atkCd<=0){
+    const tgt=nearestEnemy(hero.range);
+    if(tgt){hero.atkCd=hero.dashRate?hero.atkRate:hero.atkRate;hero.atkCd=hero.atkRate;hero.face=Math.atan2(tgt.y-hero.y,tgt.x-hero.x);swing();}
+  }
+  // enemies
+  for(const e of enemies)updateEnemy(e,dt);
+  if(boss)updateBoss(boss,dt);
+  // shots
+  for(let i=shots.length-1;i>=0;i--){const s=shots[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;
+    if(s.life<=0||pxWall(s.x,s.y)){shots.splice(i,1);continue}
+    if(U.dist(s.x,s.y,hero.x,hero.y)<hero.r+s.r){hurtHero(s.dmg);shots.splice(i,1)}}
+  // drops
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i];const dd=U.dist(d.x,d.y,hero.x,hero.y);
+    if(d.t==='chest'){if(dd<hero.r+22){openChest(d);drops.splice(i,1)}continue}
+    if(dd<hero.r+16){
+      if(d.t==='gold'){run.gold+=Math.round(d.v*(1+PERKDEF[4].val(perkLv('luck'))));SFX.coin();fx.text(d.x,d.y-10,'+'+d.v,'#ffd23f',13)}
+      else if(d.t==='pot'){if(hero.hp<hero.max){hero.hp=Math.min(hero.max,hero.hp+hero.max*.35);SFX.power();fx.text(d.x,d.y-10,'+HP','#ff7aa8',14)}else{hero.pots++;}}
+      drops.splice(i,1);
+    }}
+  if(run.gold>=300)ACH.unlock(GAME,'rich');
+  // potion use
+  if((keys['e']||keys['q'])&&hero.pots>0&&hero.hp<hero.max){hero.pots--;hero.hp=Math.min(hero.max,hero.hp+hero.max*.4);SFX.power();keys['e']=keys['q']=false}
+  // stairs
+  if(cleared()){stairs.open=true;if(U.dist(stairs.x,stairs.y,hero.x,hero.y)<hero.r+20){if(floorHitless&&floor>1)ACH.unlock(GAME,'noht');descend()}}
+  fx.update(dt);
+  updateHUDpad();
+}
+function nearestEnemy(range){
+  let best=null,bd=range*range;
+  const all=boss?enemies.concat([boss]):enemies;
+  for(const e of all){const dx=e.x-hero.x,dy=e.y-hero.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=e}}
+  return best;
+}
+function swing(){
+  SFX.shoot();hero.swingT=.14;
+  const all=boss?enemies.concat([boss]):enemies;
+  for(const e of all){
+    const dx=e.x-hero.x,dy=e.y-hero.y,d=Math.hypot(dx,dy);
+    if(d>hero.range+e.r)continue;
+    const a=Math.atan2(dy,dx),diff=Math.abs(((a-hero.face+Math.PI*3)%TAU)-Math.PI);
+    if(diff<1.1){
+      const dealt=hero.dmg*(hero.dashT>0?1.5:1);
+      if(e===boss)damageBoss(dealt);else damageEnemy(e,dealt);
+      if(hero.steal){hero.hp=Math.min(hero.max,hero.hp+(e.hp<=0?hero.steal:0))}
+    }
+  }
+}
+function updateEnemy(e,dt){
+  e.hit=Math.max(0,e.hit-dt);e.cd-=dt;
+  const dx=hero.x-e.x,dy=hero.y-e.y,d=Math.hypot(dx,dy)||1;
+  if(e.ranged){
+    // keep distance ~200, shoot
+    const want=200;let mvx=dx/d,mvy=dy/d;if(d<want){mvx=-mvx;mvy=-mvy}
+    moveEnt(e,mvx*e.spd*dt,mvy*e.spd*dt);
+    if(e.cd<=0&&d<420){e.cd=1.6;const sp=200;shots.push({x:e.x,y:e.y,vx:dx/d*sp,vy:dy/d*sp,r:7,dmg:e.dmg,life:3,col:e.col});SFX.laser()}
+  }else{
+    let ax=dx/d,ay=dy/d;
+    if(e.erratic){e.wob+=dt*6;ax+=Math.cos(e.wob)*.5;ay+=Math.sin(e.wob)*.5;const m=Math.hypot(ax,ay);ax/=m;ay/=m}
+    moveEnt(e,ax*e.spd*dt,ay*e.spd*dt);
+    if(d<e.r+hero.r+2)hurtHero(e.dmg*dt*2.2);
+  }
+}
+function damageBoss(dmg){boss.hp-=dmg;boss.hit=.1;fx.text(boss.x,boss.y-boss.r-6,Math.round(dmg),'#fff',16);
+  fx.burst(boss.x+U.rand(-20,20),boss.y+U.rand(-20,20),{n:5,color:boss.col,speed:120,life:.3});
+  if(boss.hp<=0){bossDie()}}
+function bossDie(){
+  SFX.win();fx.shake(16);for(let i=0;i<5;i++)setTimeout(()=>fx.burst(boss.x+U.rand(-40,40),boss.y+U.rand(-40,40),{n:24,color:[boss.col,'#fff','#ffd23f'],speed:220,life:.8}),i*90);
+  run.kills++;META.kills++;run.gold+=40+floor*6;
+  for(let i=0;i<6;i++)drops.push({t:'gold',x:boss.x+U.rand(-30,30),y:boss.y+U.rand(-30,30),v:U.irand(6,12)+floor});
+  drops.push({t:'pot',x:boss.x,y:boss.y});
+  if(floor===5)ACH.unlock(GAME,'f5');
+  boss=null;
+}
+function updateBoss(b,dt){
+  b.hit=Math.max(0,b.hit-dt);b.cd-=dt;b.ang+=dt;
+  const dx=hero.x-b.x,dy=hero.y-b.y,d=Math.hypot(dx,dy)||1;
+  moveEnt(b,dx/d*b.spd*dt,dy/d*b.spd*dt);
+  if(d<b.r+hero.r)hurtHero(b.dmg*dt*2);
+  if(b.cd<=0){
+    b.cd=b.t==='void'?1.4:2;
+    const n=b.t==='void'?12:b.t==='demon'?8:6;
+    for(let i=0;i<n;i++){const a=b.ang+i/n*TAU,sp=180;shots.push({x:b.x,y:b.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:8,dmg:b.dmg*.7,life:3.5,col:b.col})}
+    SFX.laser();
+    if(b.t!=='ogre'&&enemies.length<4){const c=freeCell();spawnEnemy('bat',c.x,c.y)}
+  }
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  ctx.clearRect(0,0,VW,VH);
+  if(state==='menu'){return}
+  const ox=VW/2-cam.x,oy=VH/2-cam.y;
+  ctx.save();ctx.translate(ox,oy);
+  // tiles (only visible)
+  const tx0=Math.max(0,Math.floor((cam.x-VW/2)/TILE)-1),tx1=Math.min(MW-1,Math.ceil((cam.x+VW/2)/TILE)+1);
+  const ty0=Math.max(0,Math.floor((cam.y-VH/2)/TILE)-1),ty1=Math.min(MH-1,Math.ceil((cam.y+VH/2)/TILE)+1);
+  for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){
+    const X=tx*TILE,Y=ty*TILE;
+    if(map[ty][tx]===1){
+      ctx.fillStyle=(tx+ty)&1?'#1c1130':'#19102b';ctx.fillRect(X,Y,TILE,TILE);
+    }else{
+      // wall only draw if adjacent to floor (edge) for depth
+      let edge=false;for(let a=-1;a<=1&&!edge;a++)for(let b=-1;b<=1;b++){const nx=tx+b,ny=ty+a;if(nx>=0&&ny>=0&&nx<MW&&ny<MH&&map[ny][nx]===1){edge=true;break}}
+      if(edge){ctx.fillStyle='#30205a';ctx.fillRect(X,Y,TILE,TILE);ctx.fillStyle='#43308a';ctx.fillRect(X,Y,TILE,5)}
+    }
+  }
+  // stairs
+  if(stairs){const s=stairs,pulse=.5+.5*Math.sin(last/300);
+    ctx.save();ctx.translate(s.x,s.y);
+    ctx.globalAlpha=s.open?1:.3;
+    ctx.fillStyle=s.open?'#3ef0ff':'#555';ctx.shadowColor='#3ef0ff';ctx.shadowBlur=s.open?20*pulse+8:0;
+    ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(16,10);ctx.lineTo(-16,10);ctx.closePath();ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle='#0a0612';ctx.font='900 16px Orbitron';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('▼',0,0);
+    ctx.restore();ctx.globalAlpha=1;
+    if(!s.open){ctx.fillStyle='#777';ctx.font='11px Chakra Petch';ctx.textAlign='center';ctx.fillText('clear the floor',s.x,s.y+26)}
+  }
+  // drops
+  for(const d of drops){ctx.textAlign='center';ctx.textBaseline='middle';
+    if(d.t==='gold'){const b=Math.sin(last/200+d.x)*2;ctx.fillStyle='#ffd23f';ctx.shadowColor='#ffd23f';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(d.x,d.y+b,6,0,TAU);ctx.fill();ctx.shadowBlur=0}
+    else if(d.t==='pot'){ctx.font='22px sans-serif';ctx.fillText('💗',d.x,d.y+Math.sin(last/300+d.y)*2)}
+    else if(d.t==='chest'){ctx.font='26px sans-serif';ctx.fillText('📦',d.x,d.y)}
+  }
+  // enemies
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const e of enemies)drawCreature(e,e.r);
+  if(boss)drawBoss(boss);
+  // shots
+  for(const s of shots){ctx.fillStyle=s.col;ctx.shadowColor=s.col;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill();ctx.shadowBlur=0}
+  // hero
+  drawHero();
+  // fx
+  fx.draw(ctx);
+  ctx.restore();
+  // HUD
+  drawHUD();
+}
+function drawCreature(e,r){
+  if(e.hit>0){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(e.x,e.y,r+2,0,TAU);ctx.fill()}
+  ctx.fillStyle=e.col;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(e.x,e.y,r,0,TAU);ctx.fill();ctx.globalAlpha=1;
+  ctx.font=(r*1.4|0)+'px sans-serif';ctx.fillText(e.ic,e.x,e.y+1);
+  if(e.hp<e.max){ctx.fillStyle='#000';ctx.fillRect(e.x-r,e.y-r-7,r*2,4);ctx.fillStyle='#ff5d5d';ctx.fillRect(e.x-r,e.y-r-7,r*2*Math.max(0,e.hp/e.max),4)}
+}
+function drawBoss(b){
+  if(b.hit>0){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(b.x,b.y,b.r+3,0,TAU);ctx.fill()}
+  ctx.fillStyle=b.col;ctx.shadowColor=b.col;ctx.shadowBlur=24;ctx.globalAlpha=.92;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.shadowBlur=0;
+  ctx.font=(b.r*1.5|0)+'px sans-serif';ctx.fillText(b.ic,b.x,b.y+2);
+}
+function drawHero(){
+  const h=hero;
+  if(h.swingT>0){const a=1-h.swingT/.14;ctx.save();ctx.translate(h.x,h.y);ctx.rotate(h.face);
+    ctx.globalAlpha=.5*(1-a);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,h.range,-1.1,1.1);ctx.lineTo(0,0);ctx.fill();ctx.globalAlpha=1;ctx.restore();h.swingT-=.016}
+  ctx.save();ctx.translate(h.x,h.y);
+  if(h.inv>0&&Math.floor(last/60)%2)ctx.globalAlpha=.5;
+  ctx.fillStyle=PROF.color;ctx.shadowColor=PROF.color;ctx.shadowBlur=16;ctx.beginPath();ctx.arc(0,0,h.r,0,TAU);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-1,h.r-3,0,TAU);ctx.fill();
+  ctx.font=(h.r*1.5|0)+'px sans-serif';ctx.fillText(PROF.avatar,0,0);
+  ctx.globalAlpha=1;ctx.restore();
+}
+function drawHUD(){
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  // HP bar (below the back button)
+  const bw=Math.min(240,VW-28),bx=14,by=54;
+  ctx.fillStyle='rgba(10,6,20,.7)';ctx.fillRect(bx-4,by-4,bw+8,22);
+  ctx.fillStyle='#2a1030';ctx.fillRect(bx,by,bw,14);
+  ctx.fillStyle='#ff5d5d';ctx.fillRect(bx,by,bw*Math.max(0,hero.hp/hero.max),14);
+  ctx.strokeStyle='#5a3a6a';ctx.strokeRect(bx,by,bw,14);
+  ctx.fillStyle='#fff';ctx.font='900 12px Orbitron';ctx.fillText(Math.ceil(hero.hp)+' / '+Math.round(hero.max),bx+6,by+11);
+  // floor + gold top-right
+  ctx.textAlign='right';ctx.font='900 16px Orbitron';
+  ctx.fillStyle='#3ef0ff';ctx.fillText('FLOOR '+floor+(floor%5===0?' 👑':''),VW-58,by+13);
+  ctx.fillStyle='#ffd23f';ctx.font='900 14px Orbitron';ctx.fillText('💰 '+run.gold,VW-58,by+32);
+  if(hero.pots>0){ctx.fillStyle='#ff7aa8';ctx.fillText('💗 '+hero.pots,VW-58,by+50)}
+  // dash cd (bottom center)
+  ctx.textAlign='center';
+  if(hero.dashCd>0){ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='11px Chakra Petch';ctx.fillText('dash…',VW/2,VH-14)}
+  else{ctx.fillStyle='#3ef0ff';ctx.font='900 11px Orbitron';ctx.fillText('DASH READY',VW/2,VH-14)}
+  // boss hp bar
+  if(boss){const w=Math.min(360,VW-80);ctx.fillStyle='rgba(10,6,20,.8)';ctx.fillRect(VW/2-w/2-4,VH-54,w+8,20);
+    ctx.fillStyle='#2a1030';ctx.fillRect(VW/2-w/2,VH-50,w,12);ctx.fillStyle=boss.col;ctx.fillRect(VW/2-w/2,VH-50,w*Math.max(0,boss.hp/boss.max),12);
+    ctx.fillStyle='#fff';ctx.font='900 11px Orbitron';ctx.textAlign='center';ctx.fillText('BOSS',VW/2,VH-58)}
+}
+let hudPadShown=false;
+function updateHUDpad(){}
+
+/* ---------------- screens ---------------- */
+function show(id){['sMenu','sHow','sPerks','sUp','sDead','sPause'].forEach(s=>$(s).hidden=s!==id);}
+function hide(id){$(id).hidden=true}
+function setPad(on){if(on)makePad();if(pad)pad.show(on)}
+function startRun(){
+  floor=1;run={kills:0,gold:0};hero=null;spawnFloor();
+  state='play';paused=false;['sMenu','sHow','sPerks','sUp','sDead','sPause'].forEach(s=>$(s).hidden=true);
+  setPad(true);$('pauseBtn').hidden=false;
+}
+function toMenu(){
+  state='menu';setPad(false);$('pauseBtn').hidden=true;
+  $('whoAv').textContent=PROF.avatar;$('whoName').textContent=PROF.name;
+  $('mGems').textContent=META.gems;$('mBest').textContent=META.best;$('mKills').textContent=META.kills;
+  const c=ACH.count(GAME);$('mAchInfo').textContent=c.got+'/'+c.total;
+  $('sndIc').textContent=SFX.muted?'🔇':'🔊';
+  show('sMenu');
+}
+function togglePause(){
+  if(state==='play'){paused=true;state='pause';show('sPause');setPad(false)}
+  else if(state==='pause'){paused=false;state='play';$('sPause').hidden=true;setPad(true)}
+}
+function renderPerks(){
+  const list=$('perkList');list.innerHTML='';
+  PERKDEF.forEach(p=>{const lv=perkLv(p.id),cost=p.cost(lv),maxed=lv>=p.max;
+    const el=document.createElement('div');el.className='perk';
+    el.innerHTML=`<span class="ic">${p.ic}</span><div><b>${p.name}</b><small>${p.desc}</small>
+      <div class="pips">${Array.from({length:p.max},(_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div></div>
+      <button ${maxed||META.gems<cost?'disabled':''}>${maxed?'MAX':'💎 '+cost}</button>`;
+    const btn=el.querySelector('button');
+    if(!maxed)btn.onclick=()=>{if(META.gems<cost)return;META.gems-=cost;META.perks[p.id]=lv+1;SFX.coin();if(lv+1>=p.max)ACH.unlock(GAME,'maxp');saveMeta();$('mGems').textContent=META.gems;renderPerks()};
+    list.appendChild(el)});
+}
+function checkAch(){
+  if(floor>=3)ACH.unlock(GAME,'f3');
+  if(floor>=10)ACH.unlock(GAME,'f10');
+  if(floor>=15)ACH.unlock(GAME,'f15');
+  if(META.kills>=100)ACH.unlock(GAME,'k100');
+}
+
+/* ---------------- wire ---------------- */
+$('mStart').onclick=()=>{SFX.click();startRun()};
+$('dAgain').onclick=()=>{SFX.click();startRun()};
+$('dMenu').onclick=()=>{SFX.click();toMenu()};
+$('mHow').onclick=()=>{SFX.click();show('sHow')};
+$('mPerks').onclick=()=>{SFX.click();renderPerks();show('sPerks')};
+$('mAch').onclick=()=>{SFX.click();KIT.ui.achievements(GAME,'Dungeon Depths')};
+$('mSnd').onclick=()=>{SFX.toggle();$('sndIc').textContent=SFX.muted?'🔇':'🔊';SFX.click()};
+$('whoEdit').onclick=()=>KIT.ui.profileEditor(()=>toMenu());
+$('pauseBtn').onclick=()=>togglePause();
+$('pResume').onclick=()=>togglePause();
+$('pQuit').onclick=()=>{SFX.click();die()};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();toMenu()});
+
+toMenu();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

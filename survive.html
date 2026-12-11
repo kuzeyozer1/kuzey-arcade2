@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0e18">
+<title>Last Stand</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap">
+<style>
+:root{--night:#0a0e18;--panel:#141b2e;--line:#2a3550;--ink:#eaf1ff;--mute:#9db0d0;--cyan:#3ef0ff;--pink:#ff5d9a;--gold:#ffd23f;--green:#7ae05a;--red:#ff5d5d;--display:'Orbitron',ui-monospace,monospace;--body:'Chakra Petch',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;display:block;width:100%;height:100%}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;background:rgba(5,8,16,.9);overflow:auto}
+.screen[hidden]{display:none}
+.box{width:min(560px,100%);display:flex;flex-direction:column;gap:13px;margin:auto}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,10vw,58px);margin:0;line-height:1;text-align:center;letter-spacing:.03em;
+  background:linear-gradient(180deg,#fff,var(--gold) 45%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,210,63,.4))}
+h2{font-family:var(--display);font-size:20px;margin:0;color:var(--gold);letter-spacing:.04em;text-align:center}
+.tag{text-align:center;color:var(--mute);margin:-4px 0 2px}
+.btn{font:900 15px var(--display);letter-spacing:.06em;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;width:100%}
+.btn:hover,.btn:focus-visible{border-color:var(--cyan);outline:none}
+.btn.main{background:linear-gradient(90deg,var(--gold),#ffe88a);color:#2a1a00;border:0;justify-content:center;font-size:18px}
+.btn small{display:block;font:400 13px var(--body);color:var(--mute);letter-spacing:0}
+.btn.main small{color:#3a2a00}
+.btn .ic{font-size:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.back{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;text-decoration:none;color:var(--mute);background:rgba(14,20,34,.8);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:900 12px var(--display);letter-spacing:.06em}
+.who{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mute);font-size:15px}
+.who b{color:var(--ink)}
+.who button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.big{font:900 clamp(26px,7vw,40px) var(--display);text-align:center;margin:0;color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font:900 20px var(--display);color:var(--cyan)}
+.stats small{color:var(--mute)}
+.hint{color:var(--mute);font-size:13px;text-align:center;line-height:1.8}
+.hint kbd{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--display);font-size:11px}
+.pausebtn{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(14,20,34,.8);color:var(--ink);font-size:18px;cursor:pointer}
+/* build toolbar */
+#build{position:fixed;left:0;right:0;top:calc(54px + env(safe-area-inset-top,0px));z-index:11;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:0 10px}
+#build button{border:2px solid var(--line);background:rgba(16,22,38,.92);color:var(--ink);border-radius:11px;padding:7px 9px;font:900 11px var(--display);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px}
+#build button.on{border-color:var(--gold);background:#2a2410}
+#build button.go{background:linear-gradient(90deg,var(--green),#aef29a);color:#0a2a00;border:0}
+#build button[disabled]{opacity:.4;cursor:default}
+#build button small{font:400 10px var(--body);color:var(--mute)}
+#build button.go small{color:#0a2a00}
+#buildHint{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:11;text-align:center;color:var(--gold);font:700 13px var(--body);pointer-events:none;text-shadow:0 2px 6px #000}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<a href="index.html" class="back">← ARCADE</a>
+<button class="pausebtn" id="pauseBtn" hidden>⏸</button>
+<div id="build" hidden></div>
+<div id="buildHint" hidden></div>
+
+<div class="screen" id="sMenu"><div class="box">
+  <h1>LAST STAND</h1>
+  <p class="tag">Build turrets by day. Survive the monster waves by night.</p>
+  <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Defender <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
+  <button class="btn main" id="mStart">🛡️ DEFEND THE CORE</button>
+  <div class="row">
+    <button class="btn" id="mHow"><span class="ic">❓</span><span>HOW TO PLAY</span></button>
+    <button class="btn" id="mAch"><span class="ic">🏆</span><span>AWARDS<small id="mAchInfo">0/0</small></span></button>
+  </div>
+  <button class="btn" id="mSnd"><span class="ic" id="sndIc">🔊</span><span>SOUND</span></button>
+  <div class="stats"><div><b id="mBest">0</b><small>Best night</small></div><div><b id="mKills">0</b><small>Total kills</small></div></div>
+</div></div>
+
+<div class="screen" id="sHow" hidden><div class="box">
+  <h2>HOW TO PLAY</h2>
+  <p class="hint" style="text-align:left">
+  🏰 Protect your <b>Core</b> in the middle. If its health hits zero, it's over.<br>
+  🕹️ <b>Move</b> with the joystick / <kbd>WASD</kbd> — you auto-shoot the nearest monster.<br>
+  🔨 In the <b>BUILD</b> phase, pick a turret and <b>tap the ground</b> to place it. Turrets shoot by themselves.<br>
+  💰 Earn gold from kills. Spend it on turrets, repairs and upgrades.<br>
+  🌙 Press <b>START NIGHT</b> when ready. Each night is bigger — bosses every 5 nights!
+  </p>
+  <button class="btn main" data-back>GOT IT</button>
+</div></div>
+
+<div class="screen" id="sDead" hidden><div class="box">
+  <p class="big">💥 THE CORE FELL</p>
+  <div class="stats"><div><b id="dNight">0</b><small>Reached night</small></div><div><b id="dKills">0</b><small>Monsters slain</small></div></div>
+  <p class="tag" id="dNote"></p>
+  <button class="btn main" id="dAgain">🔁 TRY AGAIN</button>
+  <button class="btn" id="dMenu"><span class="ic">🏠</span><span>MENU</span></button>
+</div></div>
+
+<div class="screen" id="sPause" hidden><div class="box">
+  <p class="big">⏸ PAUSED</p>
+  <button class="btn main" id="pResume">▶ KEEP GOING</button>
+  <button class="btn" id="pQuit"><span class="ic">🏳️</span><span>GIVE UP</span></button>
+</div></div>
+
+<script src="kit.js"></script>
+<script>
+(function(){
+'use strict';
+const GAME='survive';
+const {profile:PROF,sfx:SFX,FX,scores:SCORES,ach:ACH,util:U}=KIT;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const TAU=Math.PI*2;const fx=new FX();
+
+const META=Object.assign({best:0,kills:0},U.load('kuzey:survive:meta',{}));
+function saveMeta(){U.save('kuzey:survive:meta',META)}
+ACH.define(GAME,[
+  {id:'n1',icon:'🌙',name:'Survivor',desc:'Survive night 1'},
+  {id:'n5',icon:'👑',name:'Boss Night',desc:'Beat the night-5 boss'},
+  {id:'n10',icon:'🔥',name:'Veteran',desc:'Reach night 10'},
+  {id:'n15',icon:'💀',name:'Last Hero',desc:'Reach night 15'},
+  {id:'build',icon:'🔫',name:'Engineer',desc:'Build 10 turrets total'},
+  {id:'k200',icon:'⚔️',name:'Exterminator',desc:'Slay 200 monsters total'},
+  {id:'rich',icon:'💰',name:'Tycoon',desc:'Hold 400 gold at once'},
+  {id:'perfect',icon:'🛡️',name:'Fortress',desc:'Finish a night with full Core HP'},
+]);
+
+let VW=0,VH=0;
+function resize(){const d=U.fit(cv,2);VW=d.w;VH=d.h}
+addEventListener('resize',resize);resize();
+
+const keys=U.keys();let pad=null;
+function makePad(){if(pad)return;pad=KIT.pad.create({joystick:true,buttons:[]})}
+function moveVec(){let x=0,y=0;if(keys['a']||keys['arrowleft'])x-=1;if(keys['d']||keys['arrowright'])x+=1;if(keys['w']||keys['arrowup'])y-=1;if(keys['s']||keys['arrowdown'])y+=1;if(pad){x+=pad.x;y+=pad.y}const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y,m:Math.min(1,m)}}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='p'||k==='escape')togglePause()});
+
+const TURRETS={
+  blaster:{ic:'🔫',name:'Blaster',cost:20,range:160,rate:.5,dmg:10,col:'#3ef0ff'},
+  cannon:{ic:'💥',name:'Cannon',cost:45,range:150,rate:1.3,dmg:34,col:'#ff8a3d',splash:48},
+  frost:{ic:'❄️',name:'Frost',cost:35,range:140,rate:.8,dmg:6,col:'#8ad8ff',slow:.5},
+};
+let core,hero,enemies,bolts,turrets,boss,wave,gold,phase,state='menu',paused=false,spawnLeft,spawnCd,sel,builtCount,run;
+
+function startRun(){
+  core={x:VW/2,y:VH/2,r:30,hp:200,max:200};
+  hero={x:VW/2,y:VH/2+90,r:13,hp:100,max:100,spd:230,dmg:16,fireCd:0,fireRate:.28,range:210,inv:0};
+  enemies=[];bolts=[];turrets=[];boss=null;wave=0;gold=60;builtCount=0;run={kills:0};
+  state='play';paused=false;sel=null;
+  ['sMenu','sHow','sDead','sPause'].forEach(s=>$(s).hidden=true);setPad(true);$('pauseBtn').hidden=false;
+  toBuild();
+}
+function setPad(on){if(on)makePad();if(pad)pad.show(on)}
+
+function toBuild(){phase='build';sel=null;renderToolbar();$('build').hidden=false;$('buildHint').hidden=false;$('buildHint').textContent='BUILD PHASE — place turrets, then START NIGHT';}
+function startWave(){
+  wave++;phase='wave';$('build').hidden=true;$('buildHint').hidden=true;
+  const isBoss=wave%5===0;
+  if(isBoss){spawnLeft=Math.floor(4+wave*1.5);}else{spawnLeft=6+Math.floor(wave*3.2);}
+  spawnCd=0;
+  if(isBoss){const hp=300+wave*120;boss={x:VW/2,y:-40,r:36,hp,max:hp,dmg:24+wave,spd:34+wave,ic:wave>=15?'👁️':wave>=10?'😈':'👹',col:wave>=15?'#b14fff':wave>=10?'#ff4a4a':'#ff8a3d',hit:0,slow:0};}
+  SFX.levelup();
+}
+function waveDone(){
+  phase='build';gold+=20+wave*4;
+  if(core.hp>=core.max)ACH.unlock(GAME,'perfect');
+  if(wave===5)ACH.unlock(GAME,'n5');
+  if(wave>META.best)META.best=wave;SCORES.submit(GAME,wave,'best');saveMeta();
+  checkAch();toBuild();
+}
+function die(){state='dead';SFX.lose();if(wave-1>META.best)META.best=Math.max(META.best,wave-1);if(wave>META.best)META.best=wave;
+  SCORES.submit(GAME,wave,'best');saveMeta();
+  $('dNight').textContent=wave;$('dKills').textContent=run.kills;$('dNote').textContent=wave>=META.best&&wave>0?'🏆 New best!':'The darkness wins… this time.';
+  $('build').hidden=true;$('buildHint').hidden=true;show('sDead');setPad(false);$('pauseBtn').hidden=true;checkAch();
+}
+
+function renderToolbar(){
+  const b=$('build');b.innerHTML='';
+  for(const k in TURRETS){const t=TURRETS[k];const el=document.createElement('button');el.className=sel===k?'on':'';el.disabled=gold<t.cost;
+    el.innerHTML=`<span style="font-size:18px">${t.ic}</span>${t.name}<small>💰${t.cost}</small>`;
+    el.onclick=()=>{sel=sel===k?null:k;renderToolbar();SFX.click()};b.appendChild(el)}
+  const rep=document.createElement('button');rep.disabled=gold<15||core.hp>=core.max;rep.innerHTML=`<span style="font-size:18px">🔧</span>Repair<small>💰15</small>`;
+  rep.onclick=()=>{if(gold<15||core.hp>=core.max)return;gold-=15;core.hp=Math.min(core.max,core.hp+60);SFX.power();renderToolbar()};b.appendChild(rep);
+  const up=document.createElement('button');up.disabled=gold<40;up.innerHTML=`<span style="font-size:18px">⬆️</span>Upgrade<small>💰40</small>`;
+  up.onclick=()=>{if(gold<40)return;gold-=40;hero.dmg*=1.2;hero.max+=20;hero.hp+=20;core.max+=40;core.hp+=40;SFX.power();renderToolbar()};b.appendChild(up);
+  const go=document.createElement('button');go.className='go';go.innerHTML=`<span style="font-size:18px">🌙</span>START<small>night ${wave+1}</small>`;
+  go.onclick=()=>{SFX.click();startWave()};b.appendChild(go);
+}
+
+cv.addEventListener('pointerdown',e=>{
+  if(state!=='play'||phase!=='build'||!sel)return;
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const t=TURRETS[sel];if(gold<t.cost)return;
+  if(U.dist(x,y,core.x,core.y)<core.r+22)return;
+  if(turrets.some(q=>U.dist(x,y,q.x,q.y)<40))return;
+  if(x<20||y<110||x>VW-20||y>VH-20)return;
+  turrets.push({x,y,r:14,k:sel,cd:0});gold-=t.cost;builtCount++;META.builtTotal=(META.builtTotal||0)+1;
+  if((META.builtTotal||0)>=10)ACH.unlock(GAME,'build');
+  SFX.place();fx.burst(x,y,{n:8,color:t.col,speed:90,life:.3});renderToolbar();
+});
+
+function spawnEnemy(){
+  const edge=U.irand(0,3);let x,y;
+  if(edge===0){x=U.rand(0,VW);y=-20}else if(edge===1){x=VW+20;y=U.rand(0,VH)}else if(edge===2){x=U.rand(0,VW);y=VH+20}else{x=-20;y=U.rand(0,VH)}
+  const tier=Math.random();const s=1+wave*0.13;
+  let k='grub';if(wave>=3&&tier>.7)k='runner';if(wave>=5&&tier>.85)k='tank';
+  const base={grub:{hp:24,dmg:8,spd:42,r:13,ic:'🟣',col:'#b06ad0'},runner:{hp:16,dmg:7,spd:95,r:11,ic:'🦗',col:'#7ae05a'},tank:{hp:70,dmg:16,spd:32,r:18,ic:'🪨',col:'#9aa0b0'}}[k];
+  enemies.push({x,y,r:base.r,hp:base.hp*s,max:base.hp*s,dmg:base.dmg*(1+wave*0.07),spd:base.spd,ic:base.ic,col:base.col,hit:0,slow:0});
+}
+
+let last=0;
+function frame(t){const dt=Math.min(.04,(t-last)/1000)||0;last=t;if(state==='play'&&!paused)update(dt);render();requestAnimationFrame(frame)}
+
+function update(dt){
+  const mv=moveVec();hero.x+=mv.x*hero.spd*dt;hero.y+=mv.y*hero.spd*dt;
+  hero.x=U.clamp(hero.x,14,VW-14);hero.y=U.clamp(hero.y,14,VH-14);
+  hero.inv=Math.max(0,hero.inv-dt);
+  // hero auto fire
+  hero.fireCd-=dt;
+  if(hero.fireCd<=0){const tgt=nearest(hero.x,hero.y,hero.range);if(tgt){hero.fireCd=hero.fireRate;const a=Math.atan2(tgt.y-hero.y,tgt.x-hero.x);bolts.push({x:hero.x,y:hero.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460,r:5,dmg:hero.dmg,from:'h'});SFX.shoot()}}
+  // turrets
+  for(const q of turrets){q.cd-=dt;const t=TURRETS[q.k];if(q.cd<=0){const tgt=nearest(q.x,q.y,t.range);if(tgt){q.cd=t.rate;const a=Math.atan2(tgt.y-q.y,tgt.x-q.x);bolts.push({x:q.x,y:q.y,vx:Math.cos(a)*440,vy:Math.sin(a)*440,r:t.cannon?7:5,dmg:t.dmg,col:t.col,splash:t.splash,slow:t.slow});SFX.tone(700,.05,{vol:.03})}}}
+  // spawn
+  if(phase==='wave'){spawnCd-=dt;if(spawnLeft>0&&spawnCd<=0){spawnCd=Math.max(.25,1-wave*0.03);spawnEnemy();spawnLeft--}}
+  // enemies
+  for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];e.hit=Math.max(0,e.hit-dt);e.slow=Math.max(0,e.slow-dt);
+    const sp=e.spd*(e.slow>0?.5:1);
+    const dx=core.x-e.x,dy=core.y-e.y,d=Math.hypot(dx,dy)||1;
+    if(d>core.r+e.r){e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt}else{core.hp-=e.dmg*dt;if(core.hp<=0){die();return}}
+    // hit hero
+    if(U.dist(e.x,e.y,hero.x,hero.y)<e.r+hero.r){hurtHero(e.dmg*dt*2)}
+  }
+  if(boss)updateBoss(boss,dt);
+  // bolts
+  for(let i=bolts.length-1;i>=0;i--){const s=bolts[i];s.x+=s.vx*dt;s.y+=s.vy*dt;
+    if(s.x<-20||s.x>VW+20||s.y<-20||s.y>VH+20){bolts.splice(i,1);continue}
+    let hit=null;const all=boss?enemies.concat([boss]):enemies;
+    for(const e of all){if(U.dist(s.x,s.y,e.x,e.y)<e.r+s.r){hit=e;break}}
+    if(hit){
+      if(s.splash){for(const e of (boss?enemies.concat([boss]):enemies))if(U.dist(s.x,s.y,e.x,e.y)<s.splash)dmg(e,s.dmg);fx.burst(s.x,s.y,{n:10,color:s.col||'#ff8a3d',speed:120,life:.3})}
+      else dmg(hit,s.dmg);
+      if(s.slow)hit.slow=1.2;
+      bolts.splice(i,1);
+    }}
+  if(gold>=400)ACH.unlock(GAME,'rich');
+  // wave end
+  if(phase==='wave'&&spawnLeft<=0&&enemies.length===0&&!boss)waveDone();
+  fx.update(dt);
+}
+function nearest(x,y,range){let best=null,bd=range*range;const all=boss?enemies.concat([boss]):enemies;for(const e of all){const dx=e.x-x,dy=e.y-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=e}}return best}
+function dmg(e,v){if(e===boss)return dmgBoss(v);e.hp-=v;e.hit=.1;fx.burst(e.x,e.y,{n:3,color:e.col,speed:80,life:.2,size:2});if(e.hp<=0)killEnemy(e)}
+function killEnemy(e){const i=enemies.indexOf(e);if(i<0)return;enemies.splice(i,1);run.kills++;META.kills++;gold+=U.irand(2,5)+Math.floor(wave/2);
+  SFX.hit();fx.burst(e.x,e.y,{n:10,color:[e.col,'#fff'],speed:150,life:.4});if(META.kills>=200)ACH.unlock(GAME,'k200')}
+function hurtHero(v){if(hero.inv>0)return;hero.hp-=v;if(v>3){hero.inv=.5;SFX.hurt();fx.shake(5)}if(hero.hp<=0){hero.hp=hero.max*.5;hero.inv=2;hero.x=core.x;hero.y=core.y+90;SFX.power();fx.text(hero.x,hero.y-26,'RESPAWN','#7ae05a',16)}}
+function dmgBoss(v){boss.hp-=v;boss.hit=.08;fx.text(boss.x,boss.y-boss.r-6,Math.round(v),'#fff',14);if(boss.hp<=0)bossDie()}
+function bossDie(){SFX.win();fx.shake(16);for(let i=0;i<5;i++)setTimeout(()=>fx.burst(boss.x+U.rand(-40,40),boss.y+U.rand(-40,40),{n:22,color:[boss.col,'#fff','#ffd23f'],speed:220,life:.8}),i*80);
+  run.kills++;META.kills++;gold+=40+wave*5;boss=null}
+function updateBoss(b,dt){b.hit=Math.max(0,b.hit-dt);b.slow=Math.max(0,b.slow-dt);const sp=b.spd*(b.slow>0?.5:1);
+  const dx=core.x-b.x,dy=core.y-b.y,d=Math.hypot(dx,dy)||1;
+  if(d>core.r+b.r){b.x+=dx/d*sp*dt;b.y+=dy/d*sp*dt}else{core.hp-=b.dmg*dt;if(core.hp<=0){die();return}}
+  if(U.dist(b.x,b.y,hero.x,hero.y)<b.r+hero.r)hurtHero(b.dmg*dt*1.5);
+}
+
+function render(){
+  ctx.clearRect(0,0,VW,VH);
+  if(state==='menu')return;
+  // ground
+  const dayT=phase==='build';
+  ctx.fillStyle=dayT?'#16203a':'#0c1020';ctx.fillRect(0,0,VW,VH);
+  ctx.strokeStyle=dayT?'#1d2c4a':'#141a2e';ctx.lineWidth=1;for(let x=0;x<VW;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,VH);ctx.stroke()}for(let y=0;y<VH;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(VW,y);ctx.stroke()}
+  // placement range hint
+  if(phase==='build'&&sel){ctx.strokeStyle='rgba(255,210,63,.4)';ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(core.x,core.y,core.r+22,0,TAU);ctx.stroke();ctx.setLineDash([])}
+  // core
+  const cpulse=.5+.5*Math.sin(last/300);ctx.save();ctx.translate(core.x,core.y);
+  ctx.fillStyle='#3ef0ff';ctx.shadowColor='#3ef0ff';ctx.shadowBlur=20+cpulse*10;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(0,0,core.r,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.shadowBlur=0;
+  ctx.fillStyle='#0a1430';ctx.beginPath();ctx.arc(0,0,core.r-8,0,TAU);ctx.fill();ctx.font='24px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🏰',0,1);ctx.restore();
+  // core hp ring
+  ctx.strokeStyle='#2a1030';ctx.lineWidth=5;ctx.beginPath();ctx.arc(core.x,core.y,core.r+6,0,TAU);ctx.stroke();
+  ctx.strokeStyle=core.hp/core.max>.3?'#7ae05a':'#ff5d5d';ctx.beginPath();ctx.arc(core.x,core.y,core.r+6,-Math.PI/2,-Math.PI/2+TAU*Math.max(0,core.hp/core.max));ctx.stroke();
+  // turrets
+  for(const q of turrets){const t=TURRETS[q.k];ctx.fillStyle=t.col;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,TAU);ctx.fill();ctx.fillStyle='#0a1020';ctx.beginPath();ctx.arc(q.x,q.y,q.r-4,0,TAU);ctx.fill();ctx.font='16px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t.ic,q.x,q.y+1)}
+  // enemies
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const e of enemies){if(e.hit>0){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(e.x,e.y,e.r+2,0,TAU);ctx.fill()}ctx.fillStyle=e.col;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.font=(e.r*1.3|0)+'px sans-serif';ctx.fillText(e.ic,e.x,e.y+1);if(e.slow>0){ctx.strokeStyle='#8ad8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,e.r+2,0,TAU);ctx.stroke()}}
+  if(boss){if(boss.hit>0){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+3,0,TAU);ctx.fill()}ctx.fillStyle=boss.col;ctx.shadowColor=boss.col;ctx.shadowBlur=22;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.font=(boss.r*1.4|0)+'px sans-serif';ctx.fillText(boss.ic,boss.x,boss.y+2)}
+  // bolts
+  for(const s of bolts){ctx.fillStyle=s.col||'#fff';ctx.shadowColor=s.col||'#fff';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}ctx.shadowBlur=0;
+  // hero
+  const h=hero;ctx.save();ctx.translate(h.x,h.y);if(h.inv>0&&Math.floor(last/60)%2)ctx.globalAlpha=.5;
+  ctx.fillStyle=PROF.color;ctx.shadowColor=PROF.color;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(0,0,h.r,0,TAU);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-1,h.r-3,0,TAU);ctx.fill();ctx.font=(h.r*1.5|0)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(PROF.avatar,0,0);ctx.globalAlpha=1;ctx.restore();
+  fx.draw(ctx);
+  drawHUD();
+}
+function drawHUD(){
+  // hero hp
+  ctx.textAlign='left';ctx.textBaseline='top';const bw=Math.min(200,VW-28);
+  ctx.fillStyle='rgba(8,12,24,.7)';ctx.fillRect(10,VH-28,bw+8,20);
+  ctx.fillStyle='#2a1030';ctx.fillRect(14,VH-24,bw,12);ctx.fillStyle='#ff5d5d';ctx.fillRect(14,VH-24,bw*Math.max(0,hero.hp/hero.max),12);
+  ctx.fillStyle='#fff';ctx.font='900 10px Orbitron';ctx.fillText('HP',18,VH-23);
+  // gold + night top-right
+  ctx.textAlign='right';ctx.fillStyle='#ffd23f';ctx.font='900 16px Orbitron';ctx.fillText('💰 '+gold,VW-58,52);
+  ctx.fillStyle=phase==='wave'?'#ff5d5d':'#7ae05a';ctx.font='900 14px Orbitron';ctx.fillText((phase==='wave'?'🌙 NIGHT ':'☀️ DAY · next ')+ (phase==='wave'?wave:(wave+1)),VW-58,72);
+  // core hp text + wave progress
+  ctx.textAlign='center';ctx.fillStyle='#3ef0ff';ctx.font='900 12px Orbitron';ctx.fillText('CORE '+Math.ceil(Math.max(0,core.hp))+'/'+core.max,core.x,core.y-core.r-16);
+  if(phase==='wave'){ctx.fillStyle='#ff9ad0';ctx.font='900 12px Orbitron';ctx.textAlign='center';ctx.fillText('Monsters left: '+(enemies.length+spawnLeft+(boss?1:0)),VW/2,VH-24)}
+  if(boss){const w=Math.min(380,VW-40);ctx.fillStyle='rgba(10,6,20,.8)';ctx.fillRect(VW/2-w/2-3,10,w+6,16);ctx.fillStyle='#2a1030';ctx.fillRect(VW/2-w/2,12,w,10);ctx.fillStyle=boss.col;ctx.fillRect(VW/2-w/2,12,w*Math.max(0,boss.hp/boss.max),10);ctx.fillStyle='#fff';ctx.font='900 10px Orbitron';ctx.textAlign='center';ctx.fillText('BOSS',VW/2,13)}
+}
+
+function show(id){['sMenu','sHow','sDead','sPause'].forEach(s=>$(s).hidden=s!==id)}
+function toMenu(){state='menu';setPad(false);$('pauseBtn').hidden=true;$('build').hidden=true;$('buildHint').hidden=true;
+  $('whoAv').textContent=PROF.avatar;$('whoName').textContent=PROF.name;$('mBest').textContent=META.best;$('mKills').textContent=META.kills;
+  const c=ACH.count(GAME);$('mAchInfo').textContent=c.got+'/'+c.total;$('sndIc').textContent=SFX.muted?'🔇':'🔊';show('sMenu')}
+function togglePause(){if(state==='play'){paused=true;state='pause';show('sPause');setPad(false);$('build').hidden=true;$('buildHint').hidden=true}
+  else if(state==='pause'){paused=false;state='play';$('sPause').hidden=true;setPad(true);if(phase==='build'){$('build').hidden=false;$('buildHint').hidden=false}}}
+function checkAch(){if(wave>=1)ACH.unlock(GAME,'n1');if(wave>=10)ACH.unlock(GAME,'n10');if(wave>=15)ACH.unlock(GAME,'n15')}
+
+$('mStart').onclick=()=>{SFX.click();startRun()};
+$('dAgain').onclick=()=>{SFX.click();startRun()};
+$('dMenu').onclick=()=>{SFX.click();toMenu()};
+$('mHow').onclick=()=>{SFX.click();show('sHow')};
+$('mAch').onclick=()=>{SFX.click();KIT.ui.achievements(GAME,'Last Stand')};
+$('mSnd').onclick=()=>{SFX.toggle();$('sndIc').textContent=SFX.muted?'🔇':'🔊';SFX.click()};
+$('whoEdit').onclick=()=>KIT.ui.profileEditor(()=>toMenu());
+$('pauseBtn').onclick=()=>togglePause();
+$('pResume').onclick=()=>togglePause();
+$('pQuit').onclick=()=>{SFX.click();die()};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();toMenu()});
+
+toMenu();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

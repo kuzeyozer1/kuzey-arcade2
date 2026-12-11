@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a1226">
+<title>Platform Peril</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap">
+<style>
+:root{--night:#0a1226;--panel:#16213f;--line:#2c3e68;--ink:#eaf2ff;--mute:#9fb3d8;--cyan:#3ef0ff;--pink:#ff5d9a;--gold:#ffd23f;--green:#7ae05a;--red:#ff5d5d;--display:'Orbitron',ui-monospace,monospace;--body:'Chakra Petch',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;display:block;width:100%;height:100%}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;background:rgba(6,10,24,.9);overflow:auto}
+.screen[hidden]{display:none}
+.box{width:min(560px,100%);display:flex;flex-direction:column;gap:13px;margin:auto}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,9vw,56px);margin:0;line-height:1;text-align:center;letter-spacing:.03em;
+  background:linear-gradient(180deg,#fff,var(--cyan) 42%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(62,240,255,.4))}
+h2{font-family:var(--display);font-size:20px;margin:0;color:var(--gold);letter-spacing:.04em;text-align:center}
+.tag{text-align:center;color:var(--mute);margin:-4px 0 2px}
+.btn{font:900 15px var(--display);letter-spacing:.06em;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;width:100%}
+.btn:hover,.btn:focus-visible{border-color:var(--cyan);outline:none}
+.btn.main{background:linear-gradient(90deg,var(--cyan),#8af2ff);color:#0a1430;border:0;justify-content:center;font-size:18px}
+.btn small{display:block;font:400 13px var(--body);color:var(--mute);letter-spacing:0}
+.btn.main small{color:#1a3}
+.btn .ic{font-size:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.back{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;text-decoration:none;color:var(--mute);background:rgba(14,22,44,.8);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:900 12px var(--display);letter-spacing:.06em}
+.who{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mute);font-size:15px}
+.who b{color:var(--ink)}
+.who button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.big{font:900 clamp(26px,7vw,40px) var(--display);text-align:center;margin:0;color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font:900 20px var(--display);color:var(--cyan)}
+.stats small{color:var(--mute)}
+.hint{color:var(--mute);font-size:13px;text-align:center;line-height:1.8}
+.hint kbd{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--display);font-size:11px}
+.pausebtn{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:11;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(14,22,44,.8);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<a href="index.html" class="back">← ARCADE</a>
+<button class="pausebtn" id="pauseBtn" hidden>⏸</button>
+
+<div class="screen" id="sMenu"><div class="box">
+  <h1>PLATFORM PERIL</h1>
+  <p class="tag">An endless platforming adventure. Run, jump, dash — survive the peaks.</p>
+  <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Hero <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
+  <button class="btn main" id="mStart">🏃 START THE ADVENTURE</button>
+  <div class="row">
+    <button class="btn" id="mHow"><span class="ic">❓</span><span>HOW TO PLAY</span></button>
+    <button class="btn" id="mAch"><span class="ic">🏆</span><span>AWARDS<small id="mAchInfo">0/0</small></span></button>
+  </div>
+  <button class="btn" id="mSnd"><span class="ic" id="sndIc">🔊</span><span>SOUND</span></button>
+  <div class="stats"><div><b id="mBest">0</b><small>Best level</small></div><div><b id="mCoins">0</b><small>Total coins</small></div></div>
+</div></div>
+
+<div class="screen" id="sHow" hidden><div class="box">
+  <h2>HOW TO PLAY</h2>
+  <p class="hint" style="text-align:left">
+  🕹️ <b>Move</b> left/right with the joystick or <kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd>.<br>
+  ⬆️ <b>Jump</b> with the button, <kbd>Space</kbd> or <kbd>↑</kbd> — press again in the air to <b>double-jump</b>.<br>
+  ✨ <b>Dash</b> through gaps (button or <kbd>Shift</kbd>).<br>
+  👟 <b>Stomp</b> enemies from above. Avoid 🔺 spikes and don't fall in pits!<br>
+  🚩 Reach the flag to beat the level. Levels never end and keep getting harder.
+  </p>
+  <button class="btn main" data-back>GOT IT</button>
+</div></div>
+
+<div class="screen" id="sWin" hidden><div class="box">
+  <p class="big">🚩 LEVEL CLEAR!</p>
+  <div class="stats"><div><b id="wLevel">1</b><small>Level</small></div><div><b id="wCoins">0</b><small>Coins this run</small></div></div>
+  <button class="btn main" id="wNext">➡️ NEXT LEVEL</button>
+</div></div>
+
+<div class="screen" id="sDead" hidden><div class="box">
+  <p class="big">💀 GAME OVER</p>
+  <div class="stats"><div><b id="dLevel">1</b><small>Reached level</small></div><div><b id="dCoins">0</b><small>Coins collected</small></div></div>
+  <p class="tag" id="dNote"></p>
+  <button class="btn main" id="dAgain">🔁 TRY AGAIN</button>
+  <button class="btn" id="dMenu"><span class="ic">🏠</span><span>MENU</span></button>
+</div></div>
+
+<div class="screen" id="sPause" hidden><div class="box">
+  <p class="big">⏸ PAUSED</p>
+  <button class="btn main" id="pResume">▶ KEEP GOING</button>
+  <button class="btn" id="pQuit"><span class="ic">🏳️</span><span>GIVE UP</span></button>
+</div></div>
+
+<script src="kit.js"></script>
+<script>
+(function(){
+'use strict';
+const GAME='peril';
+const {profile:PROF,sfx:SFX,FX,scores:SCORES,ach:ACH,util:U}=KIT;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const fx=new FX();
+
+const META=Object.assign({best:0,coins:0},U.load('kuzey:peril:meta',{}));
+function saveMeta(){U.save('kuzey:peril:meta',META)}
+ACH.define(GAME,[
+  {id:'l1',icon:'🏁',name:'First Steps',desc:'Clear level 1'},
+  {id:'l5',icon:'⛰️',name:'Climber',desc:'Reach level 5'},
+  {id:'l10',icon:'🔥',name:'Mountaineer',desc:'Reach level 10'},
+  {id:'l20',icon:'👑',name:'Peak Master',desc:'Reach level 20'},
+  {id:'stomp',icon:'👟',name:'Stomper',desc:'Stomp 50 enemies total'},
+  {id:'coin',icon:'💰',name:'Coin Hoarder',desc:'Collect 500 coins total'},
+  {id:'nocoin',icon:'🎯',name:'Perfectionist',desc:'Collect every coin in a level'},
+  {id:'nohit',icon:'🛡️',name:'No Scratch',desc:'Clear a level without losing a life'},
+]);
+
+let VW=0,VH=0;
+function resize(){const d=U.fit(cv,2);VW=d.w;VH=d.h}
+addEventListener('resize',resize);resize();
+
+const keys=U.keys();
+let pad=null;
+function makePad(){if(pad)return;pad=KIT.pad.create({joystick:true,buttons:[{id:'jump',label:'⬆️',name:'jump'},{id:'dash',label:'✨',name:'dash'}],onButton(id,d){if(!d)return;if(id==='jump')jump();if(id==='dash')dash()}})}
+function moveX(){let x=0;if(keys['a']||keys['arrowleft'])x-=1;if(keys['d']||keys['arrowright'])x+=1;if(pad)x+=pad.x;return U.clamp(x,-1,1)}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k===' '||k==='arrowup'||k==='w')&&!e.repeat)jump();if(k==='shift')dash();if(k==='p'||k==='escape')togglePause()});
+
+const GRAV=2100,JUMP=780,SPEED=270,TILE=44;
+let hero,plats,spikes,coins,foes,goal,camX,camY,levelW,level,run,state='menu',paused=false,lvlHitless,lvlCoinTotal;
+
+function rnd(a,b){return U.rand(a,b)}
+function genLevel(n){
+  plats=[];spikes=[];coins=[];foes=[];
+  const diff=Math.min(1,(n-1)/18);
+  const segs=14+Math.min(26,n*2);
+  let x=0,y=VH*0.72;
+  // starting ground
+  plats.push({x:-40,y,w:260,h:VH});x=220;
+  for(let i=0;i<segs;i++){
+    const gap=rnd(50,70+diff*90);
+    x+=gap;
+    const dy=rnd(-60,60)*(0.4+diff);
+    y=U.clamp(y+dy,VH*0.38,VH*0.82);
+    const w=rnd(90,180-diff*40);
+    plats.push({x,y,w,h:VH});
+    // spikes on some platforms (not first few)
+    if(i>2&&Math.random()<0.25+diff*0.35){const sx=x+rnd(14,w-34);spikes.push({x:sx,y:y-14,w:26})}
+    // floating platform with coins above
+    if(Math.random()<0.5){const fx2=x+rnd(-10,w-60),fy=y-rnd(90,150),fw=rnd(60,100);plats.push({x:fx2,y:fy,w:fw,h:18,float:1});
+      for(let c=0;c<3;c++)coins.push({x:fx2+16+c*24,y:fy-24,got:0})}
+    // coins along ground
+    for(let c=0;c<U.irand(1,3);c++)coins.push({x:x+rnd(10,w-10),y:y-26,got:0});
+    // enemy
+    if(i>1&&Math.random()<0.4+diff*0.3){foes.push({x:x+w/2,y:y-18,x0:x+12,x1:x+w-12,r:15,dir:Math.random()<.5?-1:1,spd:50+diff*70,ic:U.pick(['🦀','🐛','👾','🦎']),alive:1})}
+    x+=w;
+  }
+  // goal
+  x+=rnd(60,100);plats.push({x,y,w:160,h:VH});
+  goal={x:x+70,y:y-64};
+  levelW=x+220;
+  lvlCoinTotal=coins.length;lvlHitless=true;
+  hero={x:60,y:VH*0.5,w:26,h:30,vx:0,vy:0,onGround:0,jumps:0,dashCd:0,dashT:0,face:1,inv:0};
+  camX=0;camY=0;
+}
+function startRun(){level=1;run={coins:0,lives:3,stomps:0};genLevel(level);state='play';paused=false;
+  ['sMenu','sHow','sWin','sDead','sPause'].forEach(s=>$(s).hidden=true);setPad(true);$('pauseBtn').hidden=false}
+function setPad(on){if(on)makePad();if(pad)pad.show(on)}
+
+function jump(){if(state!=='play'||paused)return;
+  if(hero.onGround>0){hero.vy=-JUMP;hero.onGround=0;hero.jumps=1;SFX.jump();fx.burst(hero.x+hero.w/2,hero.y+hero.h,{n:6,color:'#fff',speed:80,life:.3,dir:Math.PI/2,spread:1})}
+  else if(hero.jumps<2){hero.vy=-JUMP*0.92;hero.jumps++;SFX.jump();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:8,color:'#3ef0ff',speed:110,life:.3})}
+}
+function dash(){if(state!=='play'||paused)return;if(hero.dashCd>0)return;hero.dashT=.18;hero.dashCd=.9;hero.inv=Math.max(hero.inv,.2);SFX.whoosh();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:10,color:PROF.color,speed:150,life:.3})}
+
+function hurt(){
+  if(hero.inv>0)return;
+  run.lives--;lvlHitless=false;SFX.hurt();fx.shake(8);
+  if(run.lives<=0){die()}else{hero.inv=1.4;respawn()}
+}
+function respawn(){hero.x=Math.max(20,camX+40);
+  // place on nearest ground
+  let by=VH*0.4;for(const p of plats){if(hero.x+hero.w>p.x&&hero.x<p.x+p.w){by=Math.min(by,p.y)}}
+  hero.y=by-hero.h-40;hero.vx=hero.vy=0;hero.inv=1.4;
+}
+function die(){state='dead';SFX.lose();if(level>META.best)META.best=level;SCORES.submit(GAME,level,'best');saveMeta();
+  $('dLevel').textContent=level;$('dCoins').textContent=run.coins;$('dNote').textContent=level>=META.best&&level>1?'🏆 New best level!':'The peaks claim another.';
+  show('sDead');setPad(false);$('pauseBtn').hidden=true;checkAch()}
+function winLevel(){state='win';SFX.win();if(lvlHitless)ACH.unlock(GAME,'nohit');
+  if(coins.every(c=>c.got))ACH.unlock(GAME,'nocoin');
+  if(level>META.best)META.best=level;SCORES.submit(GAME,level,'best');saveMeta();
+  $('wLevel').textContent=level;$('wCoins').textContent=run.coins;show('sWin');setPad(false);$('pauseBtn').hidden=true;checkAch()}
+function nextLevel(){level++;genLevel(level);state='play';$('sWin').hidden=true;setPad(true);$('pauseBtn').hidden=false;checkAch()}
+
+function rectHit(ax,ay,aw,ah,bx,by,bw,bh){return ax<bx+bw&&ax+aw>bx&&ay<by+bh&&ay+ah>by}
+
+let last=0;
+function frame(t){const dt=Math.min(.033,(t-last)/1000)||0;last=t;if(state==='play'&&!paused)update(dt);render();requestAnimationFrame(frame)}
+
+function update(dt){
+  const h=hero;
+  const mx=moveX();
+  let sp=SPEED;
+  if(h.dashT>0){h.dashT-=dt;sp=640;if(mx!==0)h.face=Math.sign(mx);h.vx=h.face*sp;}
+  else h.vx=mx*sp;
+  if(mx!==0)h.face=Math.sign(mx);
+  h.dashCd=Math.max(0,h.dashCd-dt);h.inv=Math.max(0,h.inv-dt);
+  // gravity
+  if(h.dashT<=0)h.vy+=GRAV*dt;h.vy=Math.min(h.vy,1200);
+  // move X + collide
+  h.x+=h.vx*dt;
+  for(const p of plats){if(rectHit(h.x,h.y,h.w,h.h,p.x,p.y,p.w,p.h)){
+    if(h.vx>0)h.x=p.x-h.w;else if(h.vx<0)h.x=p.x+p.w;h.vx=0}}
+  h.x=U.clamp(h.x,0,levelW-h.w);
+  // move Y + collide
+  h.onGround=Math.max(0,h.onGround-dt);
+  h.y+=h.vy*dt;
+  for(const p of plats){if(rectHit(h.x,h.y,h.w,h.h,p.x,p.y,p.w,p.h)){
+    if(h.vy>0){h.y=p.y-h.h;h.vy=0;h.onGround=.12;h.jumps=0}
+    else if(h.vy<0){h.y=p.y+p.h;h.vy=0}}}
+  // fall in pit
+  if(h.y>VH+200)hurt();
+  // spikes
+  for(const s of spikes){if(rectHit(h.x,h.y,h.w,h.h,s.x,s.y,s.w,14))hurt()}
+  // coins
+  for(const c of coins){if(!c.got&&U.dist(c.x,c.y,h.x+h.w/2,h.y+h.h/2)<24){c.got=1;run.coins++;META.coins++;SFX.coin();fx.text(c.x,c.y-6,'+1','#ffd23f',13)}}
+  if(META.coins>=500)ACH.unlock(GAME,'coin');
+  // foes
+  for(const f of foes){if(!f.alive)continue;
+    f.x+=f.dir*f.spd*dt;if(f.x<f.x0){f.x=f.x0;f.dir=1}if(f.x>f.x1){f.x=f.x1;f.dir=-1}
+    if(rectHit(h.x,h.y,h.w,h.h,f.x-f.r,f.y-f.r,f.r*2,f.r*2)){
+      if(h.vy>0&&h.y+h.h<f.y+8){f.alive=0;h.vy=-JUMP*0.7;run.stomps++;META.stomps=(META.stomps||0)+1;SFX.kick();fx.burst(f.x,f.y,{n:12,color:'#ffd23f',speed:150,life:.4});if((META.stomps||0)>=50)ACH.unlock(GAME,'stomp')}
+      else hurt();
+    }}
+  // goal
+  if(rectHit(h.x,h.y,h.w,h.h,goal.x-16,goal.y-10,46,74))winLevel();
+  // camera
+  camX=U.clamp(h.x-VW*0.36,0,Math.max(0,levelW-VW));
+  camY=U.clamp((h.y-VH*0.55),-80,120);
+  fx.update(dt);
+}
+
+function render(){
+  ctx.clearRect(0,0,VW,VH);
+  if(state==='menu')return;
+  // sky
+  const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#1b2c5a');g.addColorStop(1,'#0a1226');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  // parallax hills
+  for(let l=0;l<2;l++){ctx.fillStyle=l?'#17305a':'#13264a';const off=-camX*(l?0.3:0.15);const base=VH*(l?0.78:0.7);
+    ctx.beginPath();ctx.moveTo(0,VH);for(let i=0;i<=10;i++){const hx=((i*180+off)%(VW+360))-180;ctx.lineTo(hx,base-Math.sin(i*1.3+l)*40)}ctx.lineTo(VW,VH);ctx.fill()}
+  ctx.save();ctx.translate(-camX,-camY);
+  // platforms
+  for(const p of plats){
+    if(p.x+p.w<camX-20||p.x>camX+VW+20)continue;
+    if(p.float){ctx.fillStyle='#3a5a9a';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#6ab04a';ctx.fillRect(p.x,p.y,p.w,6)}
+    else{ctx.fillStyle='#4a3a2a';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#6ab04a';ctx.fillRect(p.x,p.y,p.w,10);ctx.fillStyle='#7ac25a';ctx.fillRect(p.x,p.y,p.w,4)}
+  }
+  // spikes
+  ctx.fillStyle='#d0d6e0';for(const s of spikes){for(let i=0;i<2;i++){const sx=s.x+i*13;ctx.beginPath();ctx.moveTo(sx,s.y+14);ctx.lineTo(sx+6,s.y);ctx.lineTo(sx+12,s.y+14);ctx.fill()}}
+  // coins
+  for(const c of coins){if(c.got)continue;const b=Math.sin(last/200+c.x)*2;ctx.fillStyle='#ffd23f';ctx.shadowColor='#ffd23f';ctx.shadowBlur=8;ctx.beginPath();ctx.ellipse(c.x,c.y+b,5,7,0,0,7);ctx.fill();ctx.shadowBlur=0}
+  // goal flag
+  ctx.fillStyle='#8a6a4a';ctx.fillRect(goal.x,goal.y,5,64);ctx.fillStyle='#ff5d5d';ctx.beginPath();ctx.moveTo(goal.x+5,goal.y);ctx.lineTo(goal.x+34,goal.y+10);ctx.lineTo(goal.x+5,goal.y+20);ctx.fill();
+  ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('🚩',goal.x+2,goal.y+2);
+  // foes
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const f of foes){if(!f.alive)continue;ctx.font=(f.r*1.6|0)+'px sans-serif';ctx.fillText(f.ic,f.x,f.y)}
+  // hero
+  const h=hero;ctx.save();ctx.translate(h.x+h.w/2,h.y+h.h/2);if(h.inv>0&&Math.floor(last/60)%2)ctx.globalAlpha=.5;
+  ctx.scale(h.face,1);
+  ctx.fillStyle=PROF.color;ctx.shadowColor=PROF.color;ctx.shadowBlur=10;ctx.beginPath();ctx.roundRect(-h.w/2,-h.h/2,h.w,h.h,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-3,h.w/2-3,0,7);ctx.fill();ctx.font=(h.w*0.9|0)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(PROF.avatar,0,-2);
+  ctx.globalAlpha=1;ctx.restore();
+  fx.draw(ctx);
+  ctx.restore();
+  drawHUD();
+}
+function drawHUD(){
+  ctx.textAlign='left';ctx.textBaseline='top';ctx.font='18px sans-serif';
+  let s='';for(let i=0;i<3;i++)s+=i<run.lives?'❤️':'🤍';ctx.fillText(s,14,52);
+  ctx.fillStyle='#ffd23f';ctx.font='900 14px Orbitron';ctx.fillText('💰 '+run.coins,14,80);
+  ctx.textAlign='right';ctx.fillStyle='#3ef0ff';ctx.font='900 16px Orbitron';ctx.fillText('LEVEL '+level,VW-58,54);
+  // progress bar
+  const w=Math.min(300,VW-120),px=(VW-w)/2,prog=U.clamp(hero.x/(levelW-200),0,1);
+  ctx.fillStyle='rgba(10,16,32,.7)';ctx.fillRect(px-3,14,w+6,10);ctx.fillStyle='#2c3e68';ctx.fillRect(px,16,w,6);ctx.fillStyle='#7ae05a';ctx.fillRect(px,16,w*prog,6);
+  ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🚩',px+w+12,10);ctx.fillText('🏃',px-12+w*prog,8);
+  if(hero.dashCd<=0){ctx.fillStyle='#3ef0ff';ctx.font='900 10px Orbitron';ctx.fillText('DASH',VW/2,VH-16)}
+}
+
+function show(id){['sMenu','sHow','sWin','sDead','sPause'].forEach(s=>$(s).hidden=s!==id)}
+function toMenu(){state='menu';setPad(false);$('pauseBtn').hidden=true;
+  $('whoAv').textContent=PROF.avatar;$('whoName').textContent=PROF.name;$('mBest').textContent=META.best;$('mCoins').textContent=META.coins;
+  const c=ACH.count(GAME);$('mAchInfo').textContent=c.got+'/'+c.total;$('sndIc').textContent=SFX.muted?'🔇':'🔊';show('sMenu')}
+function togglePause(){if(state==='play'){paused=true;state='pause';show('sPause');setPad(false)}else if(state==='pause'){paused=false;state='play';$('sPause').hidden=true;setPad(true)}}
+function checkAch(){if(level>=1&&(state==='win'||level>1))ACH.unlock(GAME,'l1');if(level>=5)ACH.unlock(GAME,'l5');if(level>=10)ACH.unlock(GAME,'l10');if(level>=20)ACH.unlock(GAME,'l20')}
+
+$('mStart').onclick=()=>{SFX.click();startRun()};
+$('wNext').onclick=()=>{SFX.click();nextLevel()};
+$('dAgain').onclick=()=>{SFX.click();startRun()};
+$('dMenu').onclick=()=>{SFX.click();toMenu()};
+$('mHow').onclick=()=>{SFX.click();show('sHow')};
+$('mAch').onclick=()=>{SFX.click();KIT.ui.achievements(GAME,'Platform Peril')};
+$('mSnd').onclick=()=>{SFX.toggle();$('sndIc').textContent=SFX.muted?'🔇':'🔊';SFX.click()};
+$('whoEdit').onclick=()=>KIT.ui.profileEditor(()=>toMenu());
+$('pauseBtn').onclick=()=>togglePause();
+$('pResume').onclick=()=>togglePause();
+$('pQuit').onclick=()=>{SFX.click();die()};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();toMenu()});
+
+toMenu();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
