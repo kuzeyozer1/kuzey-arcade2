@@ -19,6 +19,8 @@
 .item .pv{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--panel2)}
 .item .th{width:100%;height:46px;border-radius:10px}
 .item .price{color:var(--gold);font-weight:800}
+.item .rar{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid;border-radius:999px;padding:1px 8px}
+.av-wrap{position:relative}.av-wrap .pet{position:absolute;right:-14px;bottom:-6px;font-size:28px;filter:drop-shadow(0 2px 3px #0008)}
 .chal{display:flex;gap:12px;align-items:center}.chal .big{font-size:34px}
 .fr{display:flex;gap:10px;align-items:center}
 .av.look{overflow:hidden;padding:0;background:transparent}
@@ -71,7 +73,8 @@ whenReady(() => {
     const heroAv = (window.KZLOOK && KZLOOK.has())
       ? `<div class="av look" style="box-shadow:${K.frameCss(E.frame) || 'none'}">${KZLOOK.draw(KZLOOK.get())}</div>`
       : avatarHtml(a.avatar, E.frame);
-    $('#hero').innerHTML = `${heroAv}<div><div class="name" style="color:${esc(a.color || '#fff')}">${esc(a.name || 'Player')}</div>
+    const pet = K.petOf ? K.petOf(E.pet) : '';
+    $('#hero').innerHTML = `<div class="av-wrap">${heroAv}${pet ? `<span class="pet" title="Your pet">${pet}</span>` : ''}</div><div><div class="name" style="color:${esc(a.color || '#fff')}">${esc(a.name || 'Player')}</div>
       <div class="title">${esc(K.titleOf(E.title))}</div><div class="mute">${on ? '☁️ @' + esc(on.user) : 'Not online · log in with ☁️ on the home page to use friends, leaderboards and the gallery'}</div></div>
       <div class="money"><div class="card">🪙<b>${c.coins}</b><span class="mute">coins</span></div><div class="card">🔥<b>${s}</b><span class="mute">day streak</span></div></div>`;
     const ch = K.challenge(), L = K.dailyLog(), done = !!L[K.today()];
@@ -88,7 +91,7 @@ whenReady(() => {
     drawShop();
   }
   function drawShop(){
-    const tabs = [['frame', 'Frames'], ['title', 'Titles'], ['avatar', 'Avatars'], ['theme', 'Home themes'], ['event', 'Event ' + ((K.season() || {}).em || '🎁')]];
+    const tabs = [['frame', 'Frames'], ['title', 'Titles'], ['avatar', 'Avatars'], ['theme', 'Home themes'], ['pet', 'Pets'], ['event', 'Event ' + ((K.season() || {}).em || '🎁')]];
     $('#shopTabs').innerHTML = tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
     $('#shopTabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; drawShop(); });
     const own = K.owned(), E = K.equip(), a = K.acct() || {}, coins = K.coins().coins, s = K.season();
@@ -98,10 +101,11 @@ whenReady(() => {
       const has = own.includes(i.id), worn = i.kind === 'avatar' ? a.avatar === i.em : E[i.kind] === i.id;
       const locked = i.event && (!s || s.kind !== i.event) && !has;
       const pv = i.kind === 'frame' ? `<div class="pv" style="box-shadow:${i.css}">${esc(a.avatar || '🦊')}</div>`
-        : i.kind === 'avatar' ? `<div class="pv">${i.em}</div>` : i.kind === 'theme' ? `<div class="th" style="background:${i.bg}"></div>` : `<div class="pv" style="font-size:16px;color:var(--pink);font-weight:800">Aa</div>`;
+        : i.kind === 'avatar' || i.kind === 'pet' ? `<div class="pv">${i.em}</div>` : i.kind === 'theme' ? `<div class="th" style="background:${i.bg}"></div>` : `<div class="pv" style="font-size:16px;color:var(--pink);font-weight:800">Aa</div>`;
       const btn = has ? `<button class="btn sm ${worn ? 'gold' : 'ghost'}" data-w="${esc(i.id)}">${worn ? (i.kind === 'avatar' ? 'Wearing' : 'Take off') : 'Use'}</button>`
         : locked ? `<button class="btn sm ghost" disabled>Event only</button>` : `<button class="btn sm" data-b="${esc(i.id)}" ${coins < i.price ? 'disabled' : ''}>Buy</button>`;
-      return `<div class="card item">${pv}<b>${esc(i.name)}</b>${has ? '<span class="ok">Owned</span>' : `<span class="price">🪙 ${i.price}</span>`}${btn}</div>`;
+      const [rn, rc] = K.rarity ? K.rarity(i) : ['', ''];
+      return `<div class="card item">${pv}<b>${esc(i.name)}</b>${rn ? `<span class="rar" style="color:${rc}">${rn}</span>` : ''}${has ? '<span class="ok">Owned</span>' : `<span class="price">🪙 ${i.price}</span>`}${btn}</div>`;
     }).join('');
     $('#shop').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { try { K.buy(b.dataset.b); K.toast('🛍️ Bought!'); draw(); } catch(e){ $('#shopErr').textContent = e.message; } });
     $('#shop').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { K.wear(b.dataset.w); draw(); });
@@ -121,7 +125,7 @@ whenReady(() => {
     M.onclick = e => { if (e.target === M) M.hidden = true; };
     try {
       const r = await K.rpc('kz_card_get', { p_user:u }), w = r.who, c = r.card || {}, st = c.stats || {};
-      B.innerHTML = `<div class="row">${avatarHtml(w.avatar, c.frame, false)}<div><div style="font-family:var(--display);font-size:20px;font-weight:900;color:${esc(w.color)}">${esc(w.name)}</div><div style="color:var(--pink);font-weight:700">${esc(c.title || '')}</div><div class="mute">@${esc(w.username)} · 🔥 ${c.streak || 0} day streak</div></div></div>
+      B.innerHTML = `<div class="row">${avatarHtml(w.avatar, c.frame, false)}<div><div style="font-family:var(--display);font-size:20px;font-weight:900;color:${esc(w.color)}">${esc(w.name)}</div><div style="color:var(--pink);font-weight:700">${esc(c.title || '')}${c.pet ? ' · ' + esc(c.pet) : ''}</div><div class="mute">@${esc(w.username)} · 🔥 ${c.streak || 0} day streak</div></div></div>
         <div class="grid" style="margin-top:12px">${[['🏆', st.trophies], ['📖', st.books], ['💻', st.lessons], ['🌌', st.disc]].map(([e, v]) => `<div class="card stat">${e}<b>${v || 0}</b></div>`).join('')}</div>
         <p style="font-size:26px;letter-spacing:4px;margin:12px 0">${esc(c.badges || '')}${esc(c.events || '')}</p>
         <h2 style="margin-top:6px">This week's scores</h2>${r.scores.length ? '<table>' + r.scores.map(s => `<tr><td>${esc(K.GAMES[s.game] || s.game)}</td><td style="text-align:right;color:var(--gold);font-weight:800">${s.score}</td></tr>`).join('') + '</table>' : '<p class="mute">No scores this week yet.</p>'}
