@@ -15,7 +15,7 @@ Visual pricing chart (design + the real preview): Claude artifact "Arcade member
 - Standard Kuzey AI helper (Gemini)
 - Try the 4 mega games
 
-### ✨ Pro (mid) — "Level up & stand out" — ~$2.99/mo (or ~$24/yr)
+### ✨ Pro (mid) — "Level up & stand out" — ~$3.99/mo (or ~$29/yr, ~5 months free)
 Everything in Free, plus:
 - 🥇 Gold **Pro badge**
 - ✨ **Glowing name** + join sparkle
@@ -25,7 +25,7 @@ Everything in Free, plus:
 - 🌈 2 premium **home themes**
 - 🏅 Exclusive Pro achievements + loyalty rewards
 
-### 💎 Premium (top, BEST VALUE) — "The ultimate pass" — ~$4.99/mo (or ~$39/yr)
+### 💎 Premium (top, BEST VALUE) — "The ultimate pass" — ~$6.99/mo (or ~$49/yr, ~5 months free)
 Everything in Pro, plus:
 - 💎 **Animated Premium badge**
 - 👑 **Founding Member** numbered badge — first 100 only, never earnable again (scarcity hook)
@@ -36,7 +36,8 @@ Everything in Pro, plus:
 - 🎂 Birthday bonus + full **loyalty tiers**
 - ⭐ Eligible for **Member of the Week**
 
-Prices are examples — Kuzey + Dad set the final ones. Yearly = ~2 months free (conversion lever).
+Prices are examples — Kuzey + Dad set the final ones. Monthly is priced higher and yearly lower
+on purpose, so yearly (~5 months free, ~40% off) is the obvious deal — pushes up-front yearly signups.
 
 ## What makes it sell (the thinking)
 1. **Visible status** — badge, glowing name, join sparkle (others see it → kids want it).
