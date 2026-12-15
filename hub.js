@@ -218,9 +218,56 @@ const SHOP = [
   { id:'theme:sunset', kind:'theme', name:'Sunset home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#7a2a5a 0%,#1a0a26 65%)' },
   { id:'theme:forest', kind:'theme', name:'Forest home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#1f5a34 0%,#061a10 65%)' },
   { id:'theme:candy', kind:'theme', name:'Candy home', price:200, bg:'radial-gradient(ellipse at 50% -10%,#8a3a8a 0%,#2a0a3a 65%)' },
+  // ---- big shop update: more frames ----
+  { id:'frame:mint', kind:'frame', name:'Mint frame', price:90, css:'0 0 0 3px #5cf2b4, 0 0 12px #5cf2b4' },
+  { id:'frame:bubblegum', kind:'frame', name:'Bubblegum frame', price:90, css:'0 0 0 3px #ff8ad8, 0 0 12px #ff8ad8' },
+  { id:'frame:lime', kind:'frame', name:'Laser lime frame', price:110, css:'0 0 0 3px #b6ff3d, 0 0 14px #b6ff3d' },
+  { id:'frame:ruby', kind:'frame', name:'Ruby frame', price:160, css:'0 0 0 3px #ff2a5a, 0 0 0 5px #5a0a1a, 0 0 14px #ff2a5a' },
+  { id:'frame:emerald', kind:'frame', name:'Emerald frame', price:160, css:'0 0 0 3px #2ee08a, 0 0 0 5px #0a3a22, 0 0 14px #2ee08a' },
+  { id:'frame:sapphire', kind:'frame', name:'Sapphire frame', price:160, css:'0 0 0 3px #3d6bff, 0 0 0 5px #0a1a5a, 0 0 14px #3d6bff' },
+  { id:'frame:toxic', kind:'frame', name:'Toxic frame', price:220, css:'0 0 0 3px #9dff00, 0 0 0 6px #1a2a00, 0 0 22px #9dff00' },
+  { id:'frame:lava', kind:'frame', name:'Lava frame', price:250, css:'0 0 0 3px #ffb02e, 0 0 0 6px #ff3d00, 0 0 22px #ff3d00' },
+  { id:'frame:shadow', kind:'frame', name:'Shadow frame', price:250, css:'0 0 0 3px #1a1030, 0 0 0 5px #6a4aa8, 0 0 20px #000' },
+  { id:'frame:pixel', kind:'frame', name:'Pixel frame', price:280, css:'4px 0 0 0 #3ef0ff, -4px 0 0 0 #ff3d9a, 0 4px 0 0 #ffd23f, 0 -4px 0 0 #5cf2b4' },
+  { id:'frame:aurora', kind:'frame', name:'Aurora frame', price:380, css:'0 0 0 3px #5cf2b4, 0 0 0 6px #3ef0ff, 0 0 0 9px #b98bff, 0 0 24px #5cf2b4' },
+  { id:'frame:diamond', kind:'frame', name:'Diamond frame', price:550, css:'0 0 0 2px #fff, 0 0 0 4px #bfefff, 0 0 0 6px #fff, 0 0 26px #e8fbff, 0 0 40px #7ad8ff' },
+  { id:'frame:legend', kind:'frame', name:'👑 Legend frame', price:900, css:'0 0 0 3px #ffd23f, 0 0 0 6px #1a1030, 0 0 0 9px #ffd23f, 0 0 0 12px #ff3d9a, 0 0 34px #ffd23f' },
+  // ---- more titles ----
+  { id:'title:Button Masher', kind:'title', name:'“Button Masher”', price:60 },
+  { id:'title:High Scorer', kind:'title', name:'“High Scorer”', price:100 },
+  { id:'title:Pixel Artist', kind:'title', name:'“Pixel Artist”', price:120 },
+  { id:'title:Boss Slayer', kind:'title', name:'“Boss Slayer”', price:160 },
+  { id:'title:Dungeon Diver', kind:'title', name:'“Dungeon Diver”', price:160 },
+  { id:'title:Puzzle Master', kind:'title', name:'“Puzzle Master”', price:160 },
+  { id:'title:Robot Builder', kind:'title', name:'“Robot Builder”', price:160 },
+  { id:'title:Combo King', kind:'title', name:'“Combo King”', price:180 },
+  { id:'title:Combo Queen', kind:'title', name:'“Combo Queen”', price:180 },
+  { id:'title:Dragon Tamer', kind:'title', name:'“Dragon Tamer”', price:220 },
+  { id:'title:Galaxy Brain', kind:'title', name:'“Galaxy Brain”', price:250 },
+  { id:'title:Unstoppable', kind:'title', name:'“Unstoppable”', price:300 },
+  { id:'title:Hall of Famer', kind:'title', name:'“Hall of Famer”', price:450 },
+  { id:'title:Kuzey Champion', kind:'title', name:'“Kuzey Champion”', price:800 },
+  // ---- more avatars ----
+  ...['🦩','🦚','🦥','🦘','🐊','🦭','🦇','🐞','🧞','🧝','🦹','🎅','🐻','🦓','🦒','🎮'].map((e, i) => ({ id:'avatar:'+e, kind:'avatar', name:e+' avatar', em:e, price:100 + (i%4)*50 })),
+  // ---- more home themes ----
+  { id:'theme:midnight', kind:'theme', name:'Midnight home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#1a2a6c 0%,#02030f 65%)' },
+  { id:'theme:lava', kind:'theme', name:'Volcano home', price:200, bg:'radial-gradient(ellipse at 50% -10%,#8a2a0a 0%,#1a0500 65%)' },
+  { id:'theme:arctic', kind:'theme', name:'Arctic home', price:200, bg:'radial-gradient(ellipse at 50% -10%,#3a7a9a 0%,#06141e 65%)' },
+  { id:'theme:jungle', kind:'theme', name:'Jungle home', price:200, bg:'radial-gradient(ellipse at 30% -10%,#2a7a2a 0%,#0a2a10 45%,#020a04 80%)' },
+  { id:'theme:retro', kind:'theme', name:'Retro grid home', price:250, bg:'linear-gradient(transparent 0 96%,#ff3d9a55 96%) 0 0/100% 40px, linear-gradient(90deg,transparent 0 96%,#ff3d9a55 96%) 0 0/40px 100%, linear-gradient(#1a0a3a,#3a0a4a)' },
+  { id:'theme:nebula', kind:'theme', name:'Nebula home', price:300, bg:'radial-gradient(circle at 20% 20%,#ff3d9a44 0,transparent 40%), radial-gradient(circle at 80% 30%,#3ef0ff33 0,transparent 40%), radial-gradient(ellipse at 50% -10%,#3a1a6a 0%,#05041a 70%)' },
+  { id:'theme:gold', kind:'theme', name:'Golden home', price:450, bg:'radial-gradient(ellipse at 50% -10%,#8a6a0a 0%,#2a1a00 55%,#0a0600 85%)' },
+  { id:'theme:rainbow', kind:'theme', name:'Rainbow home', price:600, bg:'linear-gradient(160deg,#3a0a2a 0%,#3a2a0a 25%,#0a3a1a 50%,#0a2a4a 75%,#2a0a4a 100%)' },
+  // ---- pets: a little buddy who follows you around the arcade ----
+  ...[['🐶','Puppy',100],['🐱','Kitten',100],['🐹','Hamster',120],['🐰','Bunny',120],['🐢','Turtle',150],['🦔','Hedgehog',150],
+      ['🐥','Chick',150],['🦖','Baby T-Rex',220],['🐉','Mini dragon',300],['🦄','Unicorn',300],['🤖','Robo buddy',350],['👾','Space invader',400]]
+    .map(([e, n, price]) => ({ id:'pet:'+n, kind:'pet', name:n, em:e, price })),
   // event-only items (can only be bought while the event is on)
   { id:'frame:frost', kind:'frame', name:'❄️ Frosty frame', price:100, css:'0 0 0 3px #e8f8ff, 0 0 18px #9fe3ff', event:'winter' },
   { id:'avatar:⛄', kind:'avatar', name:'⛄ avatar', em:'⛄', price:80, event:'winter' },
+  { id:'pet:Penguin', kind:'pet', name:'🐧 Penguin pet', em:'🐧', price:120, event:'winter' },
+  { id:'title:Snow Day Hero', kind:'title', name:'❄️ “Snow Day Hero”', price:100, event:'winter' },
+  { id:'theme:snowglobe', kind:'theme', name:'🎄 Snow globe home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#2a5a7a 0%,#0a1a2a 60%,#050a14 90%)', event:'winter' },
   { id:'avatar:🎃', kind:'avatar', name:'🎃 avatar', em:'🎃', price:80, event:'halloween' },
   { id:'frame:moon', kind:'frame', name:'🌙 Moonlight frame', price:100, css:'0 0 0 3px #f6e7a8, 0 0 18px #c9b6ff', event:'ramadan' },
   { id:'frame:festival', kind:'frame', name:'🎈 Festival frame', price:100, css:'0 0 0 3px #ff3d3d, 0 0 0 6px #fff', event:'april' },
@@ -228,7 +275,10 @@ const SHOP = [
 ];
 for (const it of seasonItems()) if (!SHOP.some(x => x.id === it.id)) SHOP.push(it);
 const owned = () => get(H+'owned', []);
-const equip = () => get(H+'equip', { frame:'', title:'', theme:'' });
+const equip = () => get(H+'equip', { frame:'', title:'', theme:'', pet:'' });
+const petOf = id => (SHOP.find(s => s.id === id) || {}).em || '';
+// rarity comes from the price: common, rare, epic, legendary
+const rarity = it => it.season ? ['Season','#7ad8ff'] : it.event ? ['Event','#ff8ad8'] : it.price >= 600 ? ['Legendary','#ffd23f'] : it.price >= 300 ? ['Epic','#b98bff'] : it.price >= 150 ? ['Rare','#3ef0ff'] : ['Common','#9aa0b8'];
 function coins(){
   const c = counts(), B = bank(), L = dailyLog(), E = badgesEvents();
   const earned = c.trophies*10 + c.lessons*15 + c.disc*10 + c.chapters*3 + c.books*50 + B.playDays*5
@@ -286,7 +336,7 @@ async function pushCard(force){
   if (!online()) return;
   const c = counts(), E = equip();
   const look = (get('kuzey:profile', {}) || {}).look || null;
-  const card = { frame:E.frame, title:titleOf(E.title), streak:streak(), coins:coins().coins, look,
+  const card = { frame:E.frame, title:titleOf(E.title), pet:petOf(E.pet), streak:streak(), coins:coins().coins, look,
     stats:{ trophies:c.trophies, books:c.books, chapters:c.chapters, lessons:c.lessons, disc:c.disc },
     badges:badges().filter(b => b.got).map(b => b.em).join(''), events:Object.values(badgesEvents()).map(e => e.em).join('') };
   const s = JSON.stringify(card); if (!force && s === lastCard) return;
@@ -478,6 +528,9 @@ const css = `
 .kz-toast.on{opacity:1;transform:translate(-50%,0)}.kz-toast small{display:block;opacity:.8;font-weight:600}
 .kz-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:stretch;margin:10px auto 0;max-width:980px}
 .kz-chip{display:flex;align-items:center;gap:6px;background:#151036;border:1px solid #2c2468;border-radius:12px;padding:6px 12px;color:#ecebff;text-decoration:none;font-weight:700;font-size:14px;cursor:pointer}
+.kz-pet{font-size:18px;padding:3px 10px;animation:kzPetIdle 2.4s ease-in-out infinite}.kz-pet.hop{animation:kzPetHop .6s ease}
+@keyframes kzPetIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes kzPetHop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14px) rotate(-12deg)}70%{transform:translateY(0) rotate(8deg)}}
+@media (prefers-reduced-motion: reduce){.kz-pet,.kz-pet.hop{animation:none}}
 .kz-chip:hover{border-color:#3ef0ff}.kz-chip b{color:#ffd23f}
 .kz-chal{flex:1 1 320px;min-width:0}.kz-chal .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kz-chal.done{border-color:#5cf2b4}
 .kz-dot{background:#ff3d9a;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;min-width:20px;text-align:center}
@@ -513,9 +566,10 @@ function strip(){
   s.innerHTML = `<a class="kz-chip" id="kzCoins" href="profile/" title="Coins and shop">🪙 <b>${c.coins}</b></a>
     <a class="kz-chip" href="profile/" title="Daily streak">🔥 <b>${streak()}</b></a>
     <a class="kz-chip kz-chal ${done ? 'done' : ''}" ${ch.href && !done ? `href="${ch.href}"` : 'href="profile/"'}><span>${done ? '✅' : '🎯'}</span><span class="t">${done ? 'Daily challenge done! Come back tomorrow' : 'Today: ' + esc(ch.text)}${prog}</span></a>
-    <span class="kz-chip" id="kzBell" title="Notifications">🔔 <span class="kz-dot" id="kzDot" ${notes.unread ? '' : 'hidden'}>${notes.unread}</span></span>
+    ${petOf(equip().pet) ? `<span class="kz-chip kz-pet" id="kzPet" title="Your pet">${petOf(equip().pet)}</span>` : ''}<span class="kz-chip" id="kzBell" title="Notifications">🔔 <span class="kz-dot" id="kzDot" ${notes.unread ? '' : 'hidden'}>${notes.unread}</span></span>
     <a class="kz-chip kz-wide" href="profile/">👤 Profile</a><a class="kz-chip kz-wide" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip kz-wide" href="gallery/">🎨 Gallery</a>${isAdmin ? '<a class="kz-chip" href="stats/" style="border-color:#ffd23f">📊 Admin</a>' : ''}`;
   s.querySelector('#kzBell').onclick = openBell;
+  const pt = s.querySelector('#kzPet'); if (pt) pt.onclick = () => { pt.classList.remove('hop'); void pt.offsetWidth; pt.classList.add('hop'); };
 }
 function bell(){ const d = document.getElementById('kzDot'); if (d) { d.textContent = notes.unread; d.hidden = !notes.unread; } }
 async function openBell(){
@@ -569,7 +623,7 @@ function decor(){
 function refresh(){ strip(); }
 
 /* ---------------- start ---------------- */
-window.KZ = { BASE, GAMES, SHOP, MSGS, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
+window.KZ = { BASE, GAMES, SHOP, MSGS, petOf, rarity, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
   days, bank, time, season, badgesEvents, share, sendMsg, friends, parent, pinHash, usedToday, limitToday, toast, esc, today, pushCard, noteText, notes:() => notes,
   seasonState, seasonNow, claimTier, rewards, boss, friendsNow, sendChallenge, challenges, challengeable, confetti, coinFly, openBell,
   levels:{ attach:levelsAttach, browse:levelBrowser } };
