@@ -75,8 +75,8 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 
 /* ---------------- UI ---------------- */
 document.documentElement.lang=LANG;
-$('sub').textContent=T('I can do math, convert units, answer about Kuzey Arcade, and look up facts, books, movies and people. I give real, correct answers.',
-  'Matematik yapabilir, birim çevirebilir, Kuzey Arcade hakkında soruları yanıtlayabilir ve bilgi, kitap, film, kişi araştırabilirim. Gerçek, doğru yanıtlar veririm.');
+$('sub').textContent=T('Ask me almost anything — homework, math, science, tech, robotics, facts, and questions about Kuzey Arcade. I give real answers, and I\'ll say so if I\'m not sure.',
+  'Neredeyse her şeyi sorabilirsin — ödev, matematik, fen, teknoloji, robotik, bilgiler ve Kuzey Arcade hakkında sorular. Gerçek yanıtlar veririm ve emin değilsem bunu söylerim.');
 $('in').placeholder=T('Message Kuzey AI…','Kuzey AI\'a yaz…');
 $('send').setAttribute('aria-label',T('Send','Gönder'));
 
@@ -110,8 +110,8 @@ function streamIn(el,html,done){
 }
 
 const SUGG=TR
-  ?['80\'in %15\'i','2x + 3 = 11','5 km kaç metre','Volkan nedir?','Inception filmi','Harry Potter kitabı']
-  :['15% of 80','2x + 3 = 11','5 km in meters','what is a volcano?','the movie Inception','the book Harry Potter'];
+  ?['80\'in %15\'i','2x + 3 = 11','FTC nedir?','Volkan nedir?','Güneş sistemi','Harry Potter kitabı']
+  :['15% of 80','2x + 3 = 11','what is FTC?','what is a volcano?','the solar system','the book Harry Potter'];
 $('chips').innerHTML=SUGG.map(s=>`<button class="chip">${esc(s)}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(b){$('in').value=b.textContent;ask()}};
 
@@ -380,10 +380,10 @@ async function lookup(s,loose){
 
 /* ================= ROUTER ================= */
 function greet(s){
-  if(/^(hi|hey|hello|yo|merhaba|selam|naber)\b/i.test(s))return T('Hi! 👋 Ask me a math problem, a unit conversion, something about Kuzey Arcade, or "what is…".','Merhaba! 👋 Bana bir matematik sorusu, birim çevirme, Kuzey Arcade hakkında bir şey ya da "… nedir" diye sor.');
+  if(/^(hi|hey|hello|yo|merhaba|selam|naber)\b/i.test(s))return T('Hi! 👋 Ask me anything — homework, a math problem, something about Kuzey Arcade, robotics, or "what is…".','Merhaba! 👋 Bana her şeyi sorabilirsin — ödev, matematik, Kuzey Arcade, robotik ya da "… nedir" diye sor.');
   if(/\b(thank|thanks|teşekkür|sağ ?ol|eyvallah)\b/i.test(s))return T('You\'re welcome! 😊','Rica ederim! 😊');
-  if(/\b(who are you|what are you|your name|sen kimsin|adın ne|nesin sen)\b/i.test(s))return T('I\'m the Kuzey Helper — a built-in helper for this site. I give real answers for math, units, site questions and quick facts. No robot chit-chat!','Ben Kuzey Helper — bu sitenin yerleşik yardımcısıyım. Matematik, birimler, site soruları ve kısa bilgiler için gerçek yanıtlar veririm. Robot gevezeliği yok!');
-  if(/\b(help|yardım|ne yapabilir|what can you)\b/i.test(s))return T('Try: "15% of 80", "√144", "2x+3=11", "5 km in meters", "20 c in f", "how do I earn coins?", or "what is a volcano?"','Dene: "80\'in %15\'i", "√144", "2x+3=11", "5 km kaç metre", "20 c kaç f", "nasıl coin kazanırım?" ya da "volkan nedir?"');
+  if(/\b(who are you|what are you|your name|sen kimsin|adın ne|nesin sen)\b/i.test(s))return T('I\'m Kuzey AI — the helper for this site. I can help with homework, math, science, tech, robotics and facts, plus anything about Kuzey Arcade. I give real answers and I\'ll tell you when I\'m not sure.','Ben Kuzey AI — bu sitenin yardımcısıyım. Ödev, matematik, fen, teknoloji, robotik ve bilgiler, ayrıca Kuzey Arcade hakkında yardımcı olabilirim. Gerçek yanıtlar veririm ve emin değilsem söylerim.');
+  if(/\b(help|yardım|ne yapabilir|what can you)\b/i.test(s))return T('Ask me anything! Try: "15% of 80", "2x+3=11", "5 km in meters", "what is a volcano?", "what is FTC?", "how do I earn coins?", or any homework question.','Bana her şeyi sorabilirsin! Dene: "80\'in %15\'i", "2x+3=11", "5 km kaç metre", "volkan nedir?", "FTC nedir?", "nasıl coin kazanırım?" ya da herhangi bir ödev sorusu.');
   return null;
 }
 async function handle(s){
@@ -404,8 +404,8 @@ async function handle(s){
   const f=tryFAQ(s);if(f)return f;
   // last resort: try the whole phrase as a Wikipedia topic (a book, movie, person, place, game…)
   if(!looksMath(s)&&/[a-zçğıöşü0-9]/i.test(s)&&s.length<=80){const lk=await lookup(s,true);if(lk)return lk;}
-  return T('Hmm, I\'m not sure about that one. I\'m best at math, unit conversions, questions about Kuzey Arcade, and facts, books, movies and people from Wikipedia. Try one of those! 🙂',
-    'Hmm, bundan emin değilim. En iyi olduğum şeyler matematik, birim çevirme, Kuzey Arcade hakkında sorular ve Vikipedi\'den bilgiler, kitaplar, filmler ve kişiler. Bunlardan birini dene! 🙂');
+  return T('Hmm, I couldn\'t reach my AI brain just now. Please check your connection and try again in a moment! 🙂',
+    'Hmm, şu an yapay zekâ beynime ulaşamadım. Bağlantını kontrol edip birazdan tekrar dener misin? 🙂');
 }
 
 /* ================= REAL AI MODEL (Gemini via secure Supabase proxy) ================= */
@@ -490,8 +490,8 @@ async function ask(){
   streamIn(m,ans,()=>{if(srcLabel){const t=document.createElement('div');t.className='aitag';t.textContent=srcLabel;m.appendChild(t);}busy=false;$('send').disabled=false;$('in').focus()});
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};
-botSay(T('Hi! 👋 I\'m the Kuzey Helper. I can do <b>math</b>, <b>convert units</b>, answer about <b>Kuzey Arcade</b>, and look up <b>facts, books, movies and people</b>. Try a chip below or just type!',
-  'Merhaba! 👋 Ben Kuzey Helper. <b>Matematik</b> yapabilir, <b>birim çevirebilir</b>, <b>Kuzey Arcade</b> hakkında yanıt verebilir ve <b>bilgi, kitap, film, kişi</b> araştırabilirim. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
+botSay(T('Hi! 👋 I\'m Kuzey AI. Ask me almost anything — <b>homework</b>, <b>math</b>, <b>science</b>, <b>tech & robotics</b>, <b>facts</b>, or anything about <b>Kuzey Arcade</b>. Try a chip below or just type!',
+  'Merhaba! 👋 Ben Kuzey AI. Neredeyse her şeyi sorabilirsin — <b>ödev</b>, <b>matematik</b>, <b>fen</b>, <b>teknoloji ve robotik</b>, <b>bilgiler</b> ya da <b>Kuzey Arcade</b> hakkında. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
 $('in').focus();
 // ---- Owner-only model switch (shows only for the Kuzey account) ----
 (async function ownerSwitch(){
