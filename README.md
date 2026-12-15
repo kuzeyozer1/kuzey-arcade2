@@ -1,70 +1,150 @@
 # Kuzey Arcade
 
-Two browser games as an installable web app that works offline:
+Over 60 browser games, learning apps and little tools, made with Claude. Every game has awards and
+uses your own avatar, and the site works offline once you've opened it.
 
-- **Neon Snake Rush**: snake with combos, gold food, portals and power-ups.
-- **Five Temples**: a boss rush through the five temples of the Elementals mod.
+- **Play:** https://kuzeyarcade.fun (also at https://kuzeyozer1.github.io/kuzey-arcade2/)
+- **Install it like an app:** Safari: Share → Add to Home Screen. Chrome: ⋮ → Install app.
+- English and Turkish: the language switch on the home page translates the site.
 
-Play at https://kuzeyozer1.github.io/kuzey-arcade2/ and add it to your home screen
-(Safari: Share → Add to Home Screen; Chrome: ⋮ → Add to Home screen / Install app).
+## 🆕 MEGA games
+| Game | File | What it is |
+|---|---|---|
+| Last Stand | `survive.html` | Survival tower defense: build turrets by day, survive monster nights, bosses every 5 nights. |
+| Platform Peril | `peril.html` | Endless platformer with your avatar: double-jump, dash, stomp enemies. |
+| Boss Rush | `bossrush.html` | A gauntlet of 6 giant bullet-storm bosses with upgrades between fights. |
+| Dungeon Depths | `depths.html` | Roguelike dungeon crawler with blessings, bosses every 5 floors and permanent Powers. |
+| Star Siege | `starsiege.html` | Space shooter: 8 sectors, 8 bosses, 8 ships to buy and paint. |
+| Turbo Trails | `turbotrails.html` | Top-down racing: 15 tracks, 5 cups, 12 cars, ghosts. |
+| Bastion Defense | `bastion.html` | Tower defense with 8 towers, a hero in your avatar and 16 battlefields. |
+| Laser Labyrinth | `laser.html` | Light puzzles with mirrors and colours, plus a level maker. |
+| Mini Golf World | `minigolf.html` | 54 holes in 6 courses, up to 4 players, hole builder. |
+| Goal Rush | `goalrush.html` | Arcade 4-a-side football: cup, league, 2 players, penalties. |
+| Pixel Peaks | `pixelpeaks.html` | Platformer: 5 worlds, 35 levels, 5 bosses, level maker. |
+| Crypt Crawler | `crypt.html` | Dungeon adventure, different every time: 6 heroes, pets, shops. |
+| Little Farmstead | `farm.html` | Farming: crops, seasons, animals, cooking, fishing, festivals. |
+| Gear Works | `gearworks.html` | Factory builder: belts, smelting, robots, 20 missions. |
+| Sky Raiders | `skyraiders.html` | Side-scrolling plane shooter with 6 bosses. |
+| Robo Rampart | `roborampart.html` | Tower defense where you build the maze. |
+| Neon Swarm | `neonswarm.html` | Twin-stick arena shooter: 30 waves, upgrade cards. |
+| Tank Commander | `tankcommander.html` | Top-down tank battles: 15 missions, boss tanks. |
+| Castle Siege | `castlesiege.html` | Lane defense against goblin armies. |
+| Galaxy Guardian | `galaxyguardian.html` | Arcade space shooter: 40 stages in 4 galaxies. |
+| Monster Survivors | `monstersurvivors.html` | Your weapons fire by themselves: survive 10 minutes. |
+| Gem Cascade | `gemcascade.html` | Match-3 puzzle: 60 levels, special gems, Zen mode. |
+| Ninja Run | `ninjarun.html` | Endless runner through 4 worlds. |
+| Beat Blaster | `beatblaster.html` | Rhythm game with 12 songs the game composes itself. |
+| Pinball Planet | `pinballplanet.html` | Real pinball physics on 3 tables. |
+| Card Quest | `cardquest.html` | Deck-building card battle adventure. |
 
-When you change a file, bump `VERSION` in `sw.js` so installed copies pick up the update.
+Most games have a shop where you buy and sell ships, cars or outfits, plus a Daily challenge and Endless mode.
 
-## Kuzey Book Club
+## More games and worlds
+- `kuzeytown.html`: **Kuzey World**, a whole town with 15 places, decorating, hidden gifts and a secret space station.
+- `craft.html`: **Kuzey Craft**, a 3D block world (survival or creative, monsters, farming, Elemental ores). Uses three.js 0.160.0 from jsDelivr.
+- `voidbridge.html`: **Void Bridge**, SkyWars seen from above: loot, bridge across the void, knock bots off.
+- `blockbreakout.html`: **Block Breakout**, escape Rock Bottom Prison by mining and ranking up A to Z. Has a Bedrock version (`blockbreakout-prison.mcworld` / `.mcaddon`).
+- `bandit.html`: **Pine Lake Bandit**, an open-world raccoon adventure.
+- `snake.html`: **Neon Snake Rush**, 20 mazes, time trial, skins.
+- `temples.html`: **Five Temples**, a boss rush through the five temples of the Elementals mod.
+- `stack.html` (Tower Stack), `dodger.html` (Space Dodger), `words.html` (Word Detective, Turkish or English), `giftrush.html` (Gift Rush).
+- `bonjourparis.html`: **Bonjour Paris**, Paris games and French words, with a Minecraft add-on (`paris-pack*.mc*`).
+- `snake-arena.html` and `app-forge.html`: live multiplayer and AI app making only work inside Claude; solo play and saved apps work here.
 
-A separate app at https://kuzeyozer1.github.io/kuzey-arcade2/bookclub/ (add it to the home screen on its own).
-Search any book through Open Library, read its summary from Wikipedia, and keep the club's shelf,
-pick, meeting date, ratings and notes on the device.
+## Apps in their own folders
+Folders with their own `sw.js` and `manifest.webmanifest` can be added to the home screen as separate apps.
 
-### Book clubs
-
-Start a club from the club bar: the app creates one shared record on the free restful-api.dev storage
-(about 50 requests a day per device), and its id is the club code. Only the device holding the host key
-can change the shelf, pick and meeting date; every member's ratings and notes are shared.
-
-## FLL Pit Crew
-
-https://kuzeyozer1.github.io/kuzey-arcade2/fll/ — a FIRST LEGO League BIOGLOW (2026–2027) team app:
-match timer, live scorer built from the season score sheet, practice-run log with charts, robot run
-planner, Innovation Project notes, competition-day checklist and judge practice questions.
-A team code shares everything between teammates (same free storage as the book club).
-
-## Yazılı Planı
-
-https://kuzeyozer1.github.io/kuzey-arcade2/yazili/ — a study plan for the 5th grade 1st term written exams
-(8–13 November 2026): about an hour of tasks a day, with quizzes, flashcards, read-aloud listening practice
-and game breaks. Progress is saved on the device. The questions and the plan live in the `SETS` and `DAYS`
-lists at the top of the script in `yazili/index.html`.
-
-## More pages
-- `sosyal.html` — Sosyal Bilgiler 1. Yazılı practice quiz.
-- `elementals.html` — website for the Elementals mod.
-- `minecraft/` — Food Vending Machine schematics (.litematic, Java 1.21.1) with setup steps.
-- `snake-arena.html` — Snake Arena (live multiplayer only works inside Claude; solo here).
-- `app-forge.html` — App Forge (AI app making only works inside Claude).
-
-- `craft.html` — Kuzey Craft: a 3D block world (survival/creative, medium or endless worlds, monsters or peaceful, animals, farming, tools, Elemental ores). Uses three.js 0.160.0 from jsDelivr.
-- `voidbridge.html` — Void Bridge: SkyWars seen from above. Loot chests on floating islands, bridge across the void and knock 1-7 bots off the edge before the sky collapses. TNT, bows, fireballs, Solo/Teams/Lucky Blocks modes, 5 maps and chiptune sound.
-- `space.html` — Planet Lab: an interactive solar system explorer (orbits, NASA facts, weight on each planet, travel times, size comparison), English and Turkish.
+| Folder | App |
+|---|---|
+| `reader/` | **Kuzey Reader**: a Kindle-style reader with 90+ books (`reader/books/*.json`, listed in `catalog.json`), highlights, notes and fonts. |
+| `bookclub/` | **Kuzey Book Club**: search books (Open Library), read summaries (Wikipedia), share a club shelf, pick, meeting date, ratings and notes. Clubs are stored in Supabase. |
+| `fll/` | **FLL Pit Crew**: a FIRST LEGO League BIOGLOW (2026–2027) team app: match timer, live scorer, practice-run log, run planner, Innovation Project notes, checklist and judge questions. Teams share through Supabase; `fll/kurulum.html` is a Turkish setup guide for the teacher. |
+| `yazili/` | **Yazılı Planı**: a study plan for the 5th grade 1st term written exams, with quizzes, flashcards and listening practice. The questions and plan are the `SETS` and `DAYS` lists at the top of `yazili/index.html`. |
+| `blockpeek/` | **Block Peek**: open Minecraft `.mcworld` / `.mcaddon` files and walk around them in 3D. |
+| `english/` | **Kuzey English Class**: lessons for our Compass units, with board, team game and tablet modes. |
+| `learn/` | **Learn to Code**: 18 HTML, CSS and JavaScript lessons with a live editor. |
+| `ai/` | **Kuzey Helper**: a built-in helper for math, units, facts and arcade questions; works offline. |
+| `fun/` | **Pocket Universe**: planets, comets, suns and black holes, with 9 secret discoveries. |
+| `unstable/` | **Unstable SMP** fan page: newest episodes from YouTube. |
 
 ## Labs & Tools
-- `pixel.html` — Pixel Studio: Draw pixel art with a pen, fill bucket and mirror mode. Save a gallery and download your art.
-- `beats.html` — Beat Maker: A 16-step drum machine: kick, snare, hi-hat, clap and more. Make a beat and save it.
-- `piano.html` — Piano: Play a two-octave piano with 5 sounds, record yourself, and learn songs with glowing keys.
-- `elements.html` — Element Explorer: The periodic table: all 118 elements with facts, Turkish names and fun “did you know?” notes.
-- `codes.html` — Secret Codes: Morse code with beeps and a tap key, Caesar cipher, binary and an emoji alphabet.
-- `timer.html` — Study Timer: Pomodoro focus timer, countdown with alarm, and a stopwatch with laps.
-- `convert.html` — Unit Converter: Length, weight, temperature, speed, time, area, volume and computer data.
-- `weather.html` — Weather: Live weather, the next 24 hours and a 7-day forecast for any city.
-- `fractal.html` — Fractal Explorer: Tap to zoom forever into the Mandelbrot set and find seahorses and spirals.
-- `illusions.html` — Illusion Lab: 8 optical illusions that trick your brain, each with a button that shows the truth.
-- `kaleido.html` — Kaleidoscope Paint: Draw once and your lines are mirrored around the middle into amazing patterns. Save your art.
-- `typing.html` — Typing Trainer: Test your typing speed in English or Turkish and beat your best WPM score.
-- `cards.html` — Flashcards: Make your own flashcards for any subject. Tricky cards come back more often.
-- `mathgym.html` — Times Table Gym: Practise times tables with a big number pad, sprints and a mastery map.
-- `planner.html` — Homework Planner: Write down homework by subject and due date, tick it off and keep your streak.
-- `picker.html` — Decision Kit: Spin a wheel, roll dice, flip a coin, pick a number or make fair teams.
-- `flags.html` — World Flags: Flags, capitals and continents of 130 countries, plus a flag quiz.
-- `voice.html` — Voice Changer: Record your voice and play it as a chipmunk, giant, robot, alien, echo or backwards.
-- `qr.html` — QR Code Maker: Turn a link, a message or a Wi-Fi password into a QR code and download it.
-- `flipbook.html` — Flipbook Animator: Draw page after page with onion skin, then press play to watch your cartoon move.
+| File | Tool |
+|---|---|
+| `pixel.html` | Pixel Studio: pixel art with pen, fill and mirror mode. |
+| `beats.html` | Beat Maker: a 16-step drum machine. |
+| `piano.html` | Piano: two octaves, 5 sounds, recording and song lessons. |
+| `elements.html` | Element Explorer: all 118 elements with Turkish names. |
+| `codes.html` | Secret Codes: Morse, Caesar cipher, binary, emoji alphabet. |
+| `timer.html` | Study Timer: Pomodoro, countdown and stopwatch. |
+| `convert.html` | Unit Converter. |
+| `weather.html` | Weather: live, next 24 hours and 7 days. |
+| `fractal.html` | Fractal Explorer: zoom into the Mandelbrot set. |
+| `illusions.html` | Illusion Lab: 8 optical illusions. |
+| `kaleido.html` | Kaleidoscope Paint. |
+| `typing.html` | Typing Trainer in English or Turkish. |
+| `cards.html` | Flashcards: tricky cards come back more often. |
+| `mathgym.html` | Times Table Gym. |
+| `planner.html` | Homework Planner with streaks. |
+| `picker.html` | Decision Kit: wheel, dice, coin, teams. |
+| `flags.html` | World Flags: 130 countries and a quiz. |
+| `voice.html` | Voice Changer. |
+| `qr.html` | QR Code Maker. |
+| `flipbook.html` | Flipbook Animator. |
+
+Other pages: `space.html` (Planet Lab), `sosyal.html` (Sosyal Bilgiler quiz), `elementals.html` (website for the
+Elementals mod), `minecraft/` (Food Vending Machine `.litematic` schematics for Java 1.21.1).
+
+## Your profile and the arcade hub
+- `profile/`: your profile. `designer/`: Avatar Designer. `leaderboards/`: weekly boards. `gallery/`: shared art.
+- `parents/`: For Parents page with time limits. `stats/`: admin page (only for accounts in `kz_admins`).
+
+## How the code fits together
+Every page is plain HTML, CSS and JavaScript. There is nothing to build.
+
+| File | What it does |
+|---|---|
+| `kit.js` | Shared by every game: profile and avatar, sound effects, particles and screen shake, best scores, achievements, touch joystick, pop-ups and pause button. |
+| `account.js` | Accounts: several players on one device, cloud log-in that syncs progress between devices, friends and live multiplayer. Loads `hub.js`. |
+| `hub.js` | Coins and shop, daily challenge and streak, badges, weekly leaderboards, notifications and safe chat, gallery sharing, parent time limits, seasonal events. |
+| `look.js` | The avatar character system (`window.KZLOOK`): parts, colours and free / premium / pro tiers. |
+| `lang.js` | English / Turkish switch: swaps English text for the Turkish in its list, including pop-ups. |
+| `cats.js` | Category buttons and search on the home page. Add each new game to a category here. |
+| `supabase.js` | A local copy of the Supabase client, loaded only when multiplayer is needed. |
+| `sw.js` | The service worker that caches the site for offline play. |
+| `hubpages.css`, `lab.css` | Styles for the hub pages and the Labs & Tools. |
+
+Progress is saved in `localStorage` on the device. When you log in, it is also stored online so it follows you.
+
+## Online database (Supabase)
+The site uses one Supabase project. The key in the code is the **publishable** key, which is safe to be
+public: the database only lets it call the `kz_*` functions. Never put the secret / service_role key in the site.
+
+- `supabase-setup.sql`: accounts, sessions, friends and game invites.
+- `supabase-systems.sql`: scores and leaderboards, player cards, messages, gallery and stars, admins and stats.
+- `fll/supabase-setup.sql`: FLL teams (`groups`, `members`, `items`) and book clubs (`bc_*`).
+- `supabase-setup.html`: a page with the SQL and a COPY button. Run it in the Supabase SQL editor after the SQL changes.
+
+## Minecraft projects
+These are built by GitHub Actions; each push to their folder puts the newest jar on the Releases page.
+
+- `kuzeycraft-plugin/`: **KuzeyCraft**, a Paper 1.21.1 plugin with SkyWars, Survival Games, Spleef, TNT Run, Parkour,
+  Prison and a daily prize wheel. Needs Java 21. Workflow: `.github/workflows/kuzeycraft.yml`.
+- `unstable-freeplay/`: **Unstable SMP: Free Play**, a fan-made Fabric mod for Minecraft 1.21.11 with factions, jail,
+  coins and shops, bosses and quests. See its own README. Workflow: `.github/workflows/unstable-freeplay.yml`.
+
+## Publishing
+- **Netlify** publishes this folder to kuzeyarcade.fun on every push to `main` (settings in `netlify.toml`).
+  Each deploy costs 15 of the 300 free credits a month, so Netlify skips pushes that only change the
+  Minecraft code, workflows, SQL files, this README or `netlify.toml`.
+- `CNAME` points GitHub Pages at the same domain.
+
+## Rules when changing the site
+1. **Bump `VERSION` in `sw.js`** whenever a file changes, so installed copies pick up the update. Add new files to its `FILES` list.
+   The folder apps (`reader/`, `bookclub/`, `fll/`, `yazili/`) have their own `sw.js` with their own version.
+2. A new game needs: its card in `index.html`, a category in `cats.js`, its file in `sw.js`, and Turkish text in `lang.js`.
+3. Use `kit.js` for scores, sounds and awards so the game joins the rest of the arcade.
+4. Batch small changes into one push to save Netlify credits.
+
+## Plans
+`premium-ideas.md` lists ideas for Premium and Pro memberships. Nothing is paid yet:
+`KZLOOK.FREE_FOR_NOW = true` in `look.js` keeps everything free.
