@@ -40,7 +40,8 @@ async function rpc(fn, args = {}){
   return j;
 }
 const ERRS = { kz_not_friends:'You can only do that with friends.', kz_slow_down:'Slow down a little!', kz_too_big:'That is too big to share.',
-  kz_gallery_full:'Your gallery is full (40). Delete an old one first.', kz_not_found:'Not found, or it is not shared with you.', kz_not_admin:'This page is only for the arcade owner.' };
+  kz_gallery_full:'Your gallery is full (40). Delete an old one first.', kz_not_found:'Not found, or it is not shared with you.', kz_not_admin:'This page is only for the arcade owner.',
+  kz_no_score:'Play that game this week first, so you have a score to send.', kz_levels_full:'You have shared 30 levels. Delete an old one first.', kz_bad_score:'That score is too high to be real.' };
 
 /* ---------------- activity: which pages, how long (for challenges and the parent page) ---------------- */
 function days(){ return get(H+'days', {}); }
@@ -61,6 +62,7 @@ function touch(sec){
   const T = time();
   if (area === 'reader') T.readSec += sec; if (area === 'game') T.gameSec += sec; if (area === 'learn') T.learnSec += sec;
   set(H+'time', T);
+  if (area === 'game') set(H+'bossSec', Math.min(1800, get(H+'bossSec', 0) + sec));
 }
 
 /* ---------------- what you have achieved (read from the saves) ---------------- */
@@ -127,7 +129,7 @@ function checkDaily(){
   if (ch.test(counts(), B, d)) {
     const s = streak() + 1, reward = 30 + (s >= 7 ? 20 : s >= 3 ? 10 : 0);
     L[t] = { id:ch.id, reward }; set(H+'daily', L);
-    toast(`✅ Daily challenge done! +${reward} 🪙`, `🔥 ${s} day streak`);
+    toast(`✅ Daily challenge done! +${reward} 🪙`, `🔥 ${s} day streak`); confetti();
     refresh();
   }
 }
@@ -145,6 +147,51 @@ function season(d = new Date()){
 }
 function badgesEvents(){ return get(H+'events', {}); }
 function markEvent(){ const s = season(); if (!s) return; const E = badgesEvents(); if (!E[s.id]) { E[s.id] = { name:s.name, em:s.em, at:today() }; set(H+'events', E); toast(`${s.em} ${s.name} has started!`, 'You got an event badge +25 🪙'); } }
+
+/* ---------------- season pass: a new season every month ----------------
+   Season XP = coins you earn during the month (season rewards themselves don't count). Every 80 XP is a tier.
+   Tier rewards are coins, a title at tier 5 and a frame you can only get this season at tier 10. */
+const SEASONS = [
+  // January … December
+  ['New Year Neon','🎆','#ff3d9a'],['Heart Hack','💘','#ff5d8a'],['Spring Circuit','🌱','#7ae05a'],['Kite Quest','🪁','#ffd23f'],
+  ['Ocean Run','🌊','#3ef0ff'],['Sun Blaster','☀️','#ffb02e'],['Dino Days','🦕','#5cf2b4'],['Star Forge','⭐','#ffd23f'],
+  ['Back to Code','💻','#4f8bff'],['Ghost Signal','👻','#b98bff'],['Leaf Storm','🍂','#ff8a3d'],['Frost Byte','🧊','#7ad8ff']];
+const TIER_XP = 80, TIERS = [
+  { coins:20 }, { coins:20 }, { coins:30 }, { coins:30 }, { title:true },
+  { coins:40 }, { coins:40 }, { coins:50 }, { coins:60 }, { frame:true }];
+function seasonNow(d = new Date()){
+  const id = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'), [name, em, color] = SEASONS[d.getMonth()];
+  const ends = new Date(d.getFullYear(), d.getMonth()+1, 1);
+  return { id, name, em, color, ends, frame:'frame:s-' + id, title:'title:' + name + ' Hero', featured:SEEDGAMES[hash('season' + id) % SEEDGAMES.length] };
+}
+function seasonItems(){
+  // the current season's frame and title, plus any you won in earlier seasons, so they still show
+  const ids = new Set(get(H+'owned', []).filter(i => /^(frame:s-|title:.* Hero$)/.test(i)));
+  const S = seasonNow(); ids.add(S.frame); ids.add(S.title);
+  const out = [];
+  for (const id of ids) {
+    if (id.startsWith('frame:s-')) { const m = id.slice(8).split('-'), sn = SEASONS[(+m[1] - 1) % 12] || SEASONS[0];
+      out.push({ id, kind:'frame', name:sn[1] + ' ' + sn[0] + ' frame', price:0, season:true, css:`0 0 0 3px ${sn[2]}, 0 0 0 6px #0b0820, 0 0 0 8px ${sn[2]}, 0 0 18px ${sn[2]}` }); }
+    else out.push({ id, kind:'title', name:'“' + id.slice(6) + '”', price:0, season:true });
+  }
+  return out;
+}
+function earnedNoSeason(){ return coins().earned - get(H+'seasonCoins', 0); }
+function seasonState(){
+  const S = seasonNow(); let st = get(H+'season', null);
+  if (!st || st.id !== S.id) { st = { id:S.id, base:earnedNoSeason(), claimed:[] }; set(H+'season', st); }
+  const xp = Math.max(0, earnedNoSeason() - st.base), tier = Math.min(TIERS.length, Math.floor(xp / TIER_XP));
+  return { S, xp, tier, next:tier < TIERS.length ? (tier+1)*TIER_XP : null, claimed:st.claimed, tiers:TIERS, TIER_XP };
+}
+function claimTier(i){
+  const ss = seasonState(), st = get(H+'season', null);
+  if (i >= ss.tier || st.claimed.includes(i)) return false;
+  const t = TIERS[i];
+  if (t.coins) set(H+'seasonCoins', get(H+'seasonCoins', 0) + t.coins);
+  if (t.title || t.frame) { const id = t.title ? ss.S.title : ss.S.frame; if (!owned().includes(id)) set(H+'owned', owned().concat(id)); wear(id); }
+  st.claimed.push(i); set(H+'season', st); confetti(); toast(`${ss.S.em} Tier ${i+1} reward!`, t.coins ? `+${t.coins} 🪙` : t.title ? 'New title: ' + titleOf(ss.S.title) : 'New season frame!');
+  refresh(); pushCard(true); return true;
+}
 
 /* ---------------- shop ---------------- */
 const SHOP = [
@@ -179,18 +226,21 @@ const SHOP = [
   { id:'frame:festival', kind:'frame', name:'🎈 Festival frame', price:100, css:'0 0 0 3px #ff3d3d, 0 0 0 6px #fff', event:'april' },
   { id:'title:Summer Champ', kind:'title', name:'🌞 “Summer Champ”', price:100, event:'summer' },
 ];
+for (const it of seasonItems()) if (!SHOP.some(x => x.id === it.id)) SHOP.push(it);
 const owned = () => get(H+'owned', []);
 const equip = () => get(H+'equip', { frame:'', title:'', theme:'' });
 function coins(){
   const c = counts(), B = bank(), L = dailyLog(), E = badgesEvents();
   const earned = c.trophies*10 + c.lessons*15 + c.disc*10 + c.chapters*3 + c.books*50 + B.playDays*5
-    + Object.values(L).reduce((n, x) => n + (x.reward || 30), 0) + Object.keys(E).length*25 + badges().filter(b => b.got).length*20 + get(H+'bonus', 0);
+    + Object.values(L).reduce((n, x) => n + (x.reward || 30), 0) + Object.keys(E).length*25 + badges().filter(b => b.got).length*20 + get(H+'bonus', 0)
+    + get(H+'rewards', 0) + get(H+'seasonCoins', 0);
   const spent = owned().reduce((n, id) => n + ((SHOP.find(s => s.id === id) || {}).price || 0), 0);
   return { earned, spent, coins: Math.max(0, earned - spent) };
 }
 function buy(id){
   const it = SHOP.find(s => s.id === id); if (!it) throw new Error('No such item.');
   if (owned().includes(id)) return;
+  if (it.season) throw new Error('This one is a season pass reward. Reach its tier to get it.');
   const s = season(); if (it.event && (!s || s.kind !== it.event)) throw new Error('This item is only in the shop during its event.');
   if (coins().coins < it.price) throw new Error('Not enough coins yet. Keep playing!');
   set(H+'owned', owned().concat(id)); wear(id); refresh(); pushCard(true);
@@ -235,7 +285,8 @@ let lastCard = '';
 async function pushCard(force){
   if (!online()) return;
   const c = counts(), E = equip();
-  const card = { frame:E.frame, title:titleOf(E.title), streak:streak(), coins:coins().coins,
+  const look = (get('kuzey:profile', {}) || {}).look || null;
+  const card = { frame:E.frame, title:titleOf(E.title), streak:streak(), coins:coins().coins, look,
     stats:{ trophies:c.trophies, books:c.books, chapters:c.chapters, lessons:c.lessons, disc:c.disc },
     badges:badges().filter(b => b.got).map(b => b.em).join(''), events:Object.values(badgesEvents()).map(e => e.em).join('') };
   const s = JSON.stringify(card); if (!force && s === lastCard) return;
@@ -282,6 +333,10 @@ function noteText(n){
   if (n.kind === 'msg') return `<b>${who}</b>: ${esc(MSGS[d.code] || '👋')}`;
   if (n.kind === 'beat') return `<b>${who}</b> beat your ${esc(GAMES[d.game] || d.game)} score: <b>${d.score}</b> vs your ${d.yours} 😱`;
   if (n.kind === 'star') return `<b>${who}</b> gave a ⭐ to “${esc(d.title)}”`;
+  if (n.kind === 'chal') return `⚔️ <b>${who}</b> challenges you: beat <b>${d.score}</b> in ${esc(GAMES[d.game] || d.game)}! <a class="kz-btn" style="padding:2px 10px" href="${BASE}${esc(d.game)}.html">Play</a>`;
+  if (n.kind === 'chal_won') return `⚔️ <b>${who}</b> beat your challenge in ${esc(GAMES[d.game] || d.game)}: <b>${d.score}</b> vs your ${d.yours}. Rematch?`;
+  if (n.kind === 'lvlstar') return `<b>${who}</b> gave a ⭐ to your level “${esc(d.title)}”`;
+  if (n.kind === 'boss') return `${esc(d.em)} The Community Boss <b>${esc(d.name)}</b> is beaten! You helped: +60 🪙 and a badge.`;
   return esc(n.kind);
 }
 async function sendMsg(to, code){
@@ -313,6 +368,110 @@ function checkLimit(){
   };
 }
 
+/* ---------------- together: who's playing now, the Community Boss, rewards, challenges ---------------- */
+// every minute: tell friends where you are, and turn the minutes you played into hits on the Community Boss
+async function heartbeat(){
+  if (!online() || document.hidden) return;
+  const where = GAME_HERE || (IS_HOME ? 'home' : areaOf(PATH));
+  try { await rpc('kz_here', { p_game:where }); } catch(e){ return; }
+  const sec = get(H+'bossSec', 0), min = Math.floor(sec / 60);
+  if (min >= 1) { try { const r = await rpc('kz_boss_hit', { p_minutes:min }); set(H+'bossSec', sec - min*60); if (r.dmg) { set(H+'bossDmg', get(H+'bossDmg', 0) + r.dmg); dispatchEvent(new Event('kz-boss')); } } catch(e){} }
+}
+async function fetchRewards(){
+  if (!online()) return;
+  try { const r = await rpc('kz_rewards_get'); const before = get(H+'rewards', 0); set(H+'rewards', r.coins || 0); set(H+'rewardList', r.list || []);
+    if ((r.coins || 0) > before && before >= 0 && get(H+'rewardsSeen', false)) { confetti(); toast('🎁 You got a reward!', `+${(r.coins || 0) - before} 🪙`); }
+    set(H+'rewardsSeen', true); refresh(); } catch(e){}
+}
+const rewards = () => get(H+'rewardList', []);
+async function boss(){
+  const c = online();
+  try { const r = await fetch(URLS.url + '/rest/v1/rpc/kz_boss_get', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:URLS.key }, body:JSON.stringify(c ? { p_token:c.token } : {}) }); return await r.json(); }
+  catch(e){ return null; }
+}
+async function friendsNow(){ if (!online()) return []; try { return await rpc('kz_friends_now'); } catch(e){ return []; } }
+async function sendChallenge(to, game){ return rpc('kz_challenge_send', { p_to:to, p_game:game }); }
+async function challenges(){ return rpc('kz_challenges'); }
+// games you have a leaderboard score for this week (the server only accepts challenges for those)
+function challengeable(){
+  const sent = get(H+'sent', {}), out = [];
+  for (const k of Object.keys(sent)) { const [g] = k.split('@'); if (GAMES[g] && !out.includes(g)) out.push(g); }
+  return out;
+}
+
+/* ---------------- shared levels (used by the level makers in Laser Labyrinth, Pixel Peaks and Mini Golf World) ---------------- */
+// KZ.levels.attach({ game:'laser', code:'#edCode', load:'#edLoad', where:'#edCode' })
+// adds "Share online" and "Friends' levels" buttons next to the game's own share-code box.
+function levelsAttach(o){
+  const box = document.querySelector(o.code), loadBtn = document.querySelector(o.load); if (!box || !loadBtn || box.dataset.kzLv) return;
+  box.dataset.kzLv = 1;
+  const row = document.createElement('div'); row.className = 'kz-lvrow';
+  row.innerHTML = `<button type="button" class="kz-btn" data-a="share">🌍 Share online</button><button type="button" class="kz-btn" data-a="browse">📂 Friends' levels</button>`;
+  box.insertAdjacentElement('afterend', row);
+  row.querySelector('[data-a=share]').onclick = async () => {
+    const code = box.value.trim();
+    if (!code) { toast('First finish your level to get its code.'); return; }
+    if (!online()) { toast('Log in to your online account first (☁️ on the home page).'); return; }
+    const title = prompt('Give your level a name:', 'My level'); if (title === null) return;
+    try { const r = await rpc('kz_level_share', { p_game:o.game, p_title:title, p_code:code }); toast(r.again ? 'Already shared! 👍' : 'Shared with your friends! 🌍', 'Everyone else can see it after the arcade owner checks it.'); }
+    catch(e){ toast(e.message); }
+  };
+  row.querySelector('[data-a=browse]').onclick = () => levelBrowser(o.game, code => { box.value = code; loadBtn.click(); });
+}
+async function levelBrowser(game, use){
+  const p = document.createElement('div'); p.className = 'kz-panel';
+  p.innerHTML = `<div class="kz-box"><div class="kz-row" style="justify-content:space-between;align-items:center"><h3>📂 Shared levels</h3><button class="kz-btn" data-x>Close</button></div>
+    <div class="kz-row" id="kzLt"><button class="kz-btn" data-k="friends">👥 Friends</button><button class="kz-btn" data-k="all">🌍 Everyone</button><button class="kz-btn" data-k="mine">⭐ Mine</button></div><div id="kzLl" style="margin-top:8px">Loading…</div></div>`;
+  document.body.appendChild(p); p.onclick = e => { if (e.target === p || e.target.dataset.x !== undefined) p.remove(); };
+  const L = p.querySelector('#kzLl');
+  if (!online()) { L.innerHTML = '<p>Log in to your online account (☁️ on the home page) to see your friends\' levels.</p>'; return; }
+  let kind = 'friends';
+  async function draw(){
+    p.querySelectorAll('#kzLt [data-k]').forEach(b => b.style.borderColor = b.dataset.k === kind ? '#3ef0ff' : '');
+    L.textContent = 'Loading…';
+    let list; try { list = await rpc('kz_level_list', { p_game:game, p_kind:kind }); } catch(e){ L.textContent = e.message; return; }
+    L.innerHTML = list.length ? list.map(l => `<div class="kz-n kz-lv"><div><b>${esc(l.title)}</b><small>${esc(l.who.avatar)} ${esc(l.who.name)} · ▶ ${l.plays} · ⭐ ${l.stars}${l.mine && !l.public ? ' · 👀 friends only' : ''}</small></div>
+      <div class="kz-row">${l.mine ? `<button class="kz-btn" data-del="${l.id}">🗑️</button>` : `<button class="kz-btn" data-star="${l.id}">${l.starred ? '⭐' : '☆'}</button>`}<button class="kz-btn" data-play="${l.id}" style="border-color:#5cf2b4">▶ Play</button></div></div>`).join('')
+      : `<p>${kind === 'mine' ? 'You have not shared a level yet. Finish one, then press 🌍 Share online.' : 'No levels here yet. Ask a friend to share one!'}</p>`;
+    L.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => { try { const r = await rpc('kz_level_get', { p_id:b.dataset.play }); p.remove(); use(r.code); toast('▶ ' + r.title, 'by ' + r.who.name); } catch(e){ toast(e.message); } });
+    L.querySelectorAll('[data-star]').forEach(b => b.onclick = async () => { try { await rpc('kz_level_star', { p_id:b.dataset.star }); draw(); } catch(e){ toast(e.message); } });
+    L.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete this shared level?')) return; try { await rpc('kz_level_delete', { p_id:b.dataset.del }); draw(); } catch(e){ toast(e.message); } });
+  }
+  p.querySelectorAll('#kzLt [data-k]').forEach(b => b.onclick = () => { kind = b.dataset.k; draw(); });
+  draw();
+}
+
+/* ---------------- little celebrations (they respect "reduce motion") ---------------- */
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){
+  if (calm()) return;
+  const cv = document.createElement('canvas'); cv.className = 'kz-confetti'; document.body.appendChild(cv);
+  const x = cv.getContext('2d'), W = cv.width = innerWidth, Hh = cv.height = innerHeight, cols = ['#3ef0ff','#ff3d9a','#ffd23f','#5cf2b4','#b98bff'];
+  const P = Array.from({ length:110 }, () => ({ x:W/2 + (Math.random()-.5)*80, y:Hh*.35, vx:(Math.random()-.5)*14, vy:-Math.random()*13-4, r:Math.random()*6.3, c:cols[Math.random()*5|0], s:5+Math.random()*6 }));
+  let f = 0; (function step(){ x.clearRect(0, 0, W, Hh);
+    for (const q of P) { q.vy += .35; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.r += .2; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.s/2, -q.s/4, q.s, q.s/2); x.restore(); }
+    if (++f < 110) requestAnimationFrame(step); else cv.remove(); })();
+}
+let lastCoins = null;
+function coinFly(from, n){
+  const chip = document.getElementById('kzCoins'); if (!chip || calm()) return;
+  const r = chip.getBoundingClientRect();
+  for (let i = 0; i < Math.min(8, n); i++) {
+    const c = document.createElement('div'); c.className = 'kz-coinfly'; c.textContent = '🪙';
+    const sx = from ? from.x : innerWidth/2, sy = from ? from.y : innerHeight/2;
+    c.style.left = sx + 'px'; c.style.top = sy + 'px'; document.body.appendChild(c);
+    setTimeout(() => { c.style.transform = `translate(${r.left + r.width/2 - sx}px,${r.top + r.height/2 - sy}px) scale(.6)`; c.style.opacity = '.2'; }, 30 + i*70);
+    setTimeout(() => c.remove(), 900 + i*70);
+  }
+}
+function checkBadges(){
+  const got = badges().filter(b => b.got), ids = got.map(b => b.id).join(',');
+  const seen = get(H+'badgesSeen', null);
+  if (seen === null) { set(H+'badgesSeen', ids); return; }
+  const fresh = got.filter(b => !seen.split(',').includes(b.id));
+  if (fresh.length) { set(H+'badgesSeen', ids); confetti(); toast(`${fresh[0].em} New badge: ${fresh[0].name}!`, '+20 🪙'); }
+}
+
 /* ---------------- look: styles, toast, home strip, bell, theme, seasonal decor ---------------- */
 const css = `
 .kz-toast{position:fixed;z-index:99999;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;transition:.35s;background:#1c1550;color:#fff;border:2px solid #ffd23f;border-radius:16px;padding:10px 16px;font:700 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;max-width:calc(100% - 24px)}
@@ -329,7 +488,13 @@ const css = `
 .kz-msgs button:hover,.kz-btn:hover{border-color:#3ef0ff}.kz-err{color:#ff7a8a;font-weight:700}
 .kz-limit{position:fixed;inset:0;z-index:99995;background:rgba(5,4,26,.92);display:grid;place-items:center;color:#fff;text-align:center;font:16px/1.5 system-ui,sans-serif}
 .kz-limit .kz-card{max-width:380px;padding:24px}.kz-limit input{margin:8px 0;padding:8px;border-radius:8px;border:1px solid #444;background:#111;color:#fff;font-size:18px;width:140px;text-align:center}
-.kz-decor{position:fixed;inset:0;pointer-events:none;z-index:0}.kz-banner{margin:8px auto 0;max-width:980px;text-align:center;font-weight:700;padding:6px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(62,240,255,.12),rgba(255,61,154,.12));border:1px solid #2c2468}
+.kz-decor{position:fixed;inset:0;pointer-events:none;z-index:0}
+.kz-confetti{position:fixed;inset:0;pointer-events:none;z-index:99998}
+.kz-coinfly{position:fixed;z-index:99997;font-size:22px;pointer-events:none;transition:transform .75s cubic-bezier(.5,-.3,.7,1),opacity .75s;margin:-11px 0 0 -11px}
+.kz-lvrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.kz-lv{display:flex;justify-content:space-between;align-items:center;gap:8px}.kz-lv small{display:block;opacity:.7}
+.kz-chal-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media (max-width:600px){.kz-toast{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px)}.kz-toast.on{transform:translate(-50%,0)}}.kz-banner{margin:8px auto 0;max-width:980px;text-align:center;font-weight:700;padding:6px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(62,240,255,.12),rgba(255,61,154,.12));border:1px solid #2c2468}
 `;
 const st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 let toastT;
@@ -343,27 +508,39 @@ function strip(){
   if (!s) { s = document.createElement('div'); s.id = 'kzStrip'; s.className = 'kz-strip'; const a = document.getElementById('acct'); a.parentNode.insertBefore(s, a.nextSibling); }
   const c = coins(), ch = challenge(), L = dailyLog(), done = !!L[today()], d = days()[today()] || {}, B = baseline();
   const prog = !done && ch.prog ? ` <span style="opacity:.7">(${ch.prog(counts(), B, d)})</span>` : '';
-  s.innerHTML = `<a class="kz-chip" href="profile/" title="Coins and shop">🪙 <b>${c.coins}</b></a>
+  if (lastCoins !== null && c.coins > lastCoins) coinFly(null, Math.ceil((c.coins - lastCoins) / 10));
+  lastCoins = c.coins;
+  s.innerHTML = `<a class="kz-chip" id="kzCoins" href="profile/" title="Coins and shop">🪙 <b>${c.coins}</b></a>
     <a class="kz-chip" href="profile/" title="Daily streak">🔥 <b>${streak()}</b></a>
     <a class="kz-chip kz-chal ${done ? 'done' : ''}" ${ch.href && !done ? `href="${ch.href}"` : 'href="profile/"'}><span>${done ? '✅' : '🎯'}</span><span class="t">${done ? 'Daily challenge done! Come back tomorrow' : 'Today: ' + esc(ch.text)}${prog}</span></a>
     <span class="kz-chip" id="kzBell" title="Notifications">🔔 <span class="kz-dot" id="kzDot" ${notes.unread ? '' : 'hidden'}>${notes.unread}</span></span>
-    <a class="kz-chip" href="profile/">👤 Profile</a><a class="kz-chip" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip" href="gallery/">🎨 Gallery</a>${isAdmin ? '<a class="kz-chip" href="stats/" style="border-color:#ffd23f">📊 Admin</a>' : ''}`;
+    <a class="kz-chip kz-wide" href="profile/">👤 Profile</a><a class="kz-chip kz-wide" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip kz-wide" href="gallery/">🎨 Gallery</a>${isAdmin ? '<a class="kz-chip" href="stats/" style="border-color:#ffd23f">📊 Admin</a>' : ''}`;
   s.querySelector('#kzBell').onclick = openBell;
 }
 function bell(){ const d = document.getElementById('kzDot'); if (d) { d.textContent = notes.unread; d.hidden = !notes.unread; } }
 async function openBell(){
   const p = document.createElement('div'); p.className = 'kz-panel';
   p.innerHTML = `<div class="kz-box"><div class="kz-row" style="justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button class="kz-btn" data-x>Close</button></div><div id="kzN">Loading…</div>
+    <h3>⚔️ Challenge a friend</h3><div id="kzC">Loading…</div>
     <h3>💬 Send a friend a message</h3><div id="kzF">Loading…</div></div>`;
   document.body.appendChild(p); p.onclick = e => { if (e.target === p || e.target.dataset.x !== undefined) p.remove(); };
-  const N = p.querySelector('#kzN'), F = p.querySelector('#kzF');
-  if (!online()) { N.innerHTML = '<p>Log in to your online account (☁️) to get notifications and messages from friends.</p>'; F.innerHTML = ''; return; }
+  const N = p.querySelector('#kzN'), F = p.querySelector('#kzF'), C = p.querySelector('#kzC');
+  if (!online()) { N.innerHTML = '<p>Log in to your online account (☁️) to get notifications and messages from friends.</p>'; F.innerHTML = ''; C.innerHTML = ''; return; }
   try { notes = await rpc('kz_notes_get'); } catch(e){ N.textContent = e.message; }
   N.innerHTML = notes.notes.length ? notes.notes.map(n => `<div class="kz-n ${n.read ? '' : 'new'}">${noteText(n)}${n.kind === 'msg' ? `<div class="kz-row kz-msgs" style="margin-top:6px">${[1,6,2,4].map(i => `<button data-to="${esc(n.data.by.username)}" data-c="${i}">${esc(MSGS[i])}</button>`).join('')}</div>` : ''}<time>${new Date(n.at).toLocaleString()}</time></div>`).join('') : '<p>Nothing new yet.</p>';
   rpc('kz_notes_read').then(() => { notes.unread = 0; bell(); }).catch(() => {});
   const fl = await friends().catch(() => []);
   F.innerHTML = fl.length ? `<select id="kzTo" class="kz-btn">${fl.map(f => `<option value="${esc(f.username)}">${esc(f.avatar)} ${esc(f.name)}</option>`).join('')}</select><div class="kz-row kz-msgs" style="margin-top:8px">${MSGS.map((m, i) => `<button data-c="${i}">${esc(m)}</button>`).join('')}</div><p id="kzMe" class="kz-err"></p>`
     : '<p>Add friends with the 👥 button on the home page, then you can send them messages.</p>';
+  const cg = challengeable();
+  C.innerHTML = !fl.length ? '<p>Add friends first, then you can challenge them.</p>' : !cg.length ? '<p>Play a game this week (while online) to get a score you can challenge friends with.</p>'
+    : `<div class="kz-chal-row"><select id="kzCf" class="kz-btn">${fl.map(f => `<option value="${esc(f.username)}">${esc(f.avatar)} ${esc(f.name)}</option>`).join('')}</select>
+       <select id="kzCg" class="kz-btn">${cg.map(g => `<option value="${g}">${esc(GAMES[g])}</option>`).join('')}</select><button class="kz-btn" id="kzCgo" style="border-color:#ff3d9a">⚔️ Send</button></div>
+       <p style="font-size:13px;opacity:.75;margin:6px 0 0">They have to beat your best score this week. You'll get a note when they do.</p><div id="kzCl"></div>`;
+  const go = p.querySelector('#kzCgo');
+  if (go) go.onclick = async () => { try { const r = await sendChallenge(p.querySelector('#kzCf').value, p.querySelector('#kzCg').value); toast('⚔️ Challenge sent!', 'Score to beat: ' + r.score); } catch(e){ toast(e.message); } };
+  challenges().then(list => { const el = p.querySelector('#kzCl'); if (!el || !list.length) return;
+    el.innerHTML = list.slice(0, 6).map(c => `<div class="kz-n">${c.mine ? 'You → ' : '⚔️ '}${esc(c.who.avatar)} <b>${esc(c.who.name)}</b>${c.mine ? '' : ' → you'}: ${esc(GAMES[c.game] || c.game)} <b>${c.score}</b> ${c.status === 'won' ? `· beaten with ${c.beaten} ✅` : '· open'}</div>`).join(''); }).catch(() => {});
   p.querySelectorAll('.kz-msgs button').forEach(b => b.onclick = async () => {
     const to = b.dataset.to || (p.querySelector('#kzTo') || {}).value; if (!to) return;
     try { await sendMsg(to, +b.dataset.c); toast('Sent! ' + MSGS[+b.dataset.c]); } catch(e){ const m = p.querySelector('#kzMe'); if (m) m.textContent = e.message; else toast(e.message); }
@@ -375,13 +552,16 @@ function applyTheme(){
 }
 function decor(){
   const s = season(); if (!IS_HOME || !s) return;
-  const a = document.getElementById('kzStrip'); if (a && !document.getElementById('kzBanner')) { const b = document.createElement('div'); b.id = 'kzBanner'; b.className = 'kz-banner'; b.innerHTML = `${s.em} <b>${esc(s.name)}</b> is on! Special items in the <a href="profile/" style="color:#3ef0ff">shop</a> and an event badge. ${s.em}`; a.parentNode.insertBefore(b, a.nextSibling); }
+  const a = document.getElementById('kzStrip');
+  if (a && !document.getElementById('kzBanner') && get(H+'bannerX', '') !== s.id) { const b = document.createElement('div'); b.id = 'kzBanner'; b.className = 'kz-banner'; b.innerHTML = `${s.em} <b>${esc(s.name)}</b> is on! Special items in the <a href="profile/" style="color:#3ef0ff">shop</a> and an event badge. <button class="kz-chip" style="padding:2px 10px;display:inline-flex" aria-label="Close">✕</button>`; a.parentNode.insertBefore(b, a.nextSibling);
+    b.querySelector('button').onclick = () => { set(H+'bannerX', s.id); b.remove(); }; }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.createElement('canvas'); cv.className = 'kz-decor'; document.body.prepend(cv); const x = cv.getContext('2d');
   let W, Hh; const fit = () => { W = cv.width = innerWidth; Hh = cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
   const glyph = { snow:'❄', bats:'🦇', balloons:'🎈', stars:'✦', sun:'☀' }[s.decor];
-  const P = Array.from({ length: s.decor === 'snow' ? 34 : 14 }, () => ({ x:Math.random()*innerWidth, y:Math.random()*innerHeight, v:.3+Math.random()*1.2, s:10+Math.random()*16, w:Math.random()*6 }));
-  (function f(t){ x.clearRect(0, 0, W, Hh); x.globalAlpha = .4;
+  const small = innerWidth < 600;
+  const P = Array.from({ length: (s.decor === 'snow' ? 34 : 14) / (small ? 2.5 : 1) | 0 }, () => ({ x:Math.random()*innerWidth, y:Math.random()*innerHeight, v:.3+Math.random()*1.2, s:10+Math.random()*16, w:Math.random()*6 }));
+  (function f(t){ x.clearRect(0, 0, W, Hh); x.globalAlpha = small ? .22 : .3;
     for (const p of P) { if (s.decor === 'balloons' || s.decor === 'sun') { p.y -= p.v*.6; if (p.y < -30) { p.y = Hh + 20; p.x = Math.random()*W; } } else { p.y += p.v*(s.decor === 'bats' ? .5 : 1); if (p.y > Hh + 20) { p.y = -20; p.x = Math.random()*W; } }
       const dx = Math.sin(t/900 + p.w)*(s.decor === 'bats' ? 30 : 12); x.font = p.s + 'px system-ui'; x.fillStyle = s.decor === 'stars' ? '#f6e7a8' : '#fff'; x.fillText(glyph, p.x + dx, p.y); }
     requestAnimationFrame(f); })(0);
@@ -390,15 +570,22 @@ function refresh(){ strip(); }
 
 /* ---------------- start ---------------- */
 window.KZ = { BASE, GAMES, SHOP, MSGS, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
-  days, bank, time, season, badgesEvents, share, sendMsg, friends, parent, pinHash, usedToday, limitToday, toast, esc, today, pushCard, noteText, notes:() => notes };
-function tick(){ if (!document.hidden) { touch(15); checkDaily(); checkLimit(); if (IS_HOME) refresh(); } }
+  days, bank, time, season, badgesEvents, share, sendMsg, friends, parent, pinHash, usedToday, limitToday, toast, esc, today, pushCard, noteText, notes:() => notes,
+  seasonState, seasonNow, claimTier, rewards, boss, friendsNow, sendChallenge, challenges, challengeable, confetti, coinFly, openBell,
+  levels:{ attach:levelsAttach, browse:levelBrowser } };
+function tick(){ if (!document.hidden) { touch(15); checkDaily(); checkLimit(); checkBadges(); if (IS_HOME) refresh(); } }
 function startHub(){
   baseline(); markEvent(); const s = streak(); if (s > get(H+'beststreak', 0)) set(H+'beststreak', s);
   touch(1); checkDaily(); checkLimit(); strip(); applyTheme(); decor();
   setInterval(tick, 15000);
   announce();
-  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); fetchBonus(); if (online()) friends().catch(() => {}); }, 2500);
-  setInterval(() => { pushScores(); pushCard(false); fetchBonus(); }, 120000);
+  checkBadges(); seasonState();
+  // the three level makers get "Share online" and "Friends' levels" buttons next to their share-code box
+  const LV = { laser:['#edCode','#edLoad'], pixelpeaks:['#mkCode','#mkLoad'], minigolf:['#edCodeTx','#edLoadB'] }[GAME_HERE];
+  if (LV) levelsAttach({ game:GAME_HERE, code:LV[0], load:LV[1] });
+  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); fetchBonus(); fetchRewards(); heartbeat(); if (online()) friends().catch(() => {}); }, 2500);
+  setInterval(() => { pushScores(); pushCard(false); fetchBonus(); fetchRewards(); }, 120000);
+  setInterval(heartbeat, 60000);
   if (IS_HOME) setInterval(announce, 120000);
   if (IS_HOME) setInterval(pollNotes, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDaily(); checkLimit(); if (IS_HOME) { refresh(); pollNotes(); } } });

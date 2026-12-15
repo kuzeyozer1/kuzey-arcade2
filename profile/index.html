@@ -83,7 +83,8 @@ whenReady(() => {
       .map(([e, v, l]) => `<div class="card stat">${e}<b>${v}</b><span>${l}</span></div>`).join('');
     const ev = Object.values(K.badgesEvents());
     $('#badges').innerHTML = K.badges().map(x => `<div class="card badge ${x.got ? '' : 'off'}"><div class="em">${x.em}</div><b>${esc(x.name)}</b><small>${esc(x.d)}</small></div>`).join('')
-      + ev.map(e => `<div class="card badge"><div class="em">${e.em}</div><b>${esc(e.name)}</b><small>Event badge · ${esc(e.at)}</small></div>`).join('');
+      + ev.map(e => `<div class="card badge"><div class="em">${e.em}</div><b>${esc(e.name)}</b><small>Event badge · ${esc(e.at)}</small></div>`).join('')
+      + (K.rewards ? K.rewards() : []).map(r => `<div class="card badge"><div class="em">${esc(r.em)}</div><b>${esc(r.name)}</b><small>Community Boss · +${r.coins} 🪙</small></div>`).join('');
     drawShop();
   }
   function drawShop(){
@@ -91,7 +92,7 @@ whenReady(() => {
     $('#shopTabs').innerHTML = tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
     $('#shopTabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; drawShop(); });
     const own = K.owned(), E = K.equip(), a = K.acct() || {}, coins = K.coins().coins, s = K.season();
-    let items = tab === 'event' ? K.SHOP.filter(i => i.event) : K.SHOP.filter(i => i.kind === tab && !i.event);
+    let items = tab === 'event' ? K.SHOP.filter(i => i.event) : K.SHOP.filter(i => i.kind === tab && !i.event && (!i.season || own.includes(i.id)));
     if (tab === 'event' && !items.length) { $('#shop').innerHTML = '<p class="mute">No event items.</p>'; return; }
     $('#shop').innerHTML = items.map(i => {
       const has = own.includes(i.id), worn = i.kind === 'avatar' ? a.avatar === i.em : E[i.kind] === i.id;
