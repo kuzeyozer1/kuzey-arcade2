@@ -219,55 +219,97 @@ const SHOP = [
   { id:'theme:forest', kind:'theme', name:'Forest home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#1f5a34 0%,#061a10 65%)' },
   { id:'theme:candy', kind:'theme', name:'Candy home', price:200, bg:'radial-gradient(ellipse at 50% -10%,#8a3a8a 0%,#2a0a3a 65%)' },
   // ---- big shop update: more frames ----
-  { id:'frame:mint', kind:'frame', name:'Mint frame', price:90, css:'0 0 0 3px #5cf2b4, 0 0 12px #5cf2b4' },
-  { id:'frame:bubblegum', kind:'frame', name:'Bubblegum frame', price:90, css:'0 0 0 3px #ff8ad8, 0 0 12px #ff8ad8' },
-  { id:'frame:lime', kind:'frame', name:'Laser lime frame', price:110, css:'0 0 0 3px #b6ff3d, 0 0 14px #b6ff3d' },
-  { id:'frame:ruby', kind:'frame', name:'Ruby frame', price:160, css:'0 0 0 3px #ff2a5a, 0 0 0 5px #5a0a1a, 0 0 14px #ff2a5a' },
-  { id:'frame:emerald', kind:'frame', name:'Emerald frame', price:160, css:'0 0 0 3px #2ee08a, 0 0 0 5px #0a3a22, 0 0 14px #2ee08a' },
-  { id:'frame:sapphire', kind:'frame', name:'Sapphire frame', price:160, css:'0 0 0 3px #3d6bff, 0 0 0 5px #0a1a5a, 0 0 14px #3d6bff' },
-  { id:'frame:toxic', kind:'frame', name:'Toxic frame', price:220, css:'0 0 0 3px #9dff00, 0 0 0 6px #1a2a00, 0 0 22px #9dff00' },
-  { id:'frame:lava', kind:'frame', name:'Lava frame', price:250, css:'0 0 0 3px #ffb02e, 0 0 0 6px #ff3d00, 0 0 22px #ff3d00' },
-  { id:'frame:shadow', kind:'frame', name:'Shadow frame', price:250, css:'0 0 0 3px #1a1030, 0 0 0 5px #6a4aa8, 0 0 20px #000' },
-  { id:'frame:pixel', kind:'frame', name:'Pixel frame', price:280, css:'4px 0 0 0 #3ef0ff, -4px 0 0 0 #ff3d9a, 0 4px 0 0 #ffd23f, 0 -4px 0 0 #5cf2b4' },
-  { id:'frame:aurora', kind:'frame', name:'Aurora frame', price:380, css:'0 0 0 3px #5cf2b4, 0 0 0 6px #3ef0ff, 0 0 0 9px #b98bff, 0 0 24px #5cf2b4' },
-  { id:'frame:diamond', kind:'frame', name:'Diamond frame', price:550, css:'0 0 0 2px #fff, 0 0 0 4px #bfefff, 0 0 0 6px #fff, 0 0 26px #e8fbff, 0 0 40px #7ad8ff' },
-  { id:'frame:legend', kind:'frame', name:'👑 Legend frame', price:900, css:'0 0 0 3px #ffd23f, 0 0 0 6px #1a1030, 0 0 0 9px #ffd23f, 0 0 0 12px #ff3d9a, 0 0 34px #ffd23f' },
+  { id:'frame:mint', kind:'frame', name:'Mint frame', price:110, was:90, css:'0 0 0 3px #5cf2b4, 0 0 12px #5cf2b4' },
+  { id:'frame:bubblegum', kind:'frame', name:'Bubblegum frame', price:110, was:90, css:'0 0 0 3px #ff8ad8, 0 0 12px #ff8ad8' },
+  { id:'frame:lime', kind:'frame', name:'Laser lime frame', price:140, was:110, css:'0 0 0 3px #b6ff3d, 0 0 14px #b6ff3d' },
+  { id:'frame:ruby', kind:'frame', name:'Ruby frame', price:200, was:160, css:'0 0 0 3px #ff2a5a, 0 0 0 5px #5a0a1a, 0 0 14px #ff2a5a' },
+  { id:'frame:emerald', kind:'frame', name:'Emerald frame', price:200, was:160, css:'0 0 0 3px #2ee08a, 0 0 0 5px #0a3a22, 0 0 14px #2ee08a' },
+  { id:'frame:sapphire', kind:'frame', name:'Sapphire frame', price:200, was:160, css:'0 0 0 3px #3d6bff, 0 0 0 5px #0a1a5a, 0 0 14px #3d6bff' },
+  { id:'frame:toxic', kind:'frame', name:'Toxic frame', price:280, was:220, css:'0 0 0 3px #9dff00, 0 0 0 6px #1a2a00, 0 0 22px #9dff00' },
+  { id:'frame:lava', kind:'frame', name:'Lava frame', price:310, was:250, css:'0 0 0 3px #ffb02e, 0 0 0 6px #ff3d00, 0 0 22px #ff3d00' },
+  { id:'frame:shadow', kind:'frame', name:'Shadow frame', price:310, was:250, css:'0 0 0 3px #1a1030, 0 0 0 5px #6a4aa8, 0 0 20px #000' },
+  { id:'frame:pixel', kind:'frame', name:'Pixel frame', price:350, was:280, css:'4px 0 0 0 #3ef0ff, -4px 0 0 0 #ff3d9a, 0 4px 0 0 #ffd23f, 0 -4px 0 0 #5cf2b4' },
+  { id:'frame:aurora', kind:'frame', name:'Aurora frame', price:480, was:380, css:'0 0 0 3px #5cf2b4, 0 0 0 6px #3ef0ff, 0 0 0 9px #b98bff, 0 0 24px #5cf2b4' },
+  { id:'frame:diamond', kind:'frame', name:'Diamond frame', price:690, was:550, css:'0 0 0 2px #fff, 0 0 0 4px #bfefff, 0 0 0 6px #fff, 0 0 26px #e8fbff, 0 0 40px #7ad8ff' },
+  { id:'frame:legend', kind:'frame', name:'👑 Legend frame', price:1120, was:900, css:'0 0 0 3px #ffd23f, 0 0 0 6px #1a1030, 0 0 0 9px #ffd23f, 0 0 0 12px #ff3d9a, 0 0 34px #ffd23f' },
   // ---- more titles ----
-  { id:'title:Button Masher', kind:'title', name:'“Button Masher”', price:60 },
-  { id:'title:High Scorer', kind:'title', name:'“High Scorer”', price:100 },
-  { id:'title:Pixel Artist', kind:'title', name:'“Pixel Artist”', price:120 },
-  { id:'title:Boss Slayer', kind:'title', name:'“Boss Slayer”', price:160 },
-  { id:'title:Dungeon Diver', kind:'title', name:'“Dungeon Diver”', price:160 },
-  { id:'title:Puzzle Master', kind:'title', name:'“Puzzle Master”', price:160 },
-  { id:'title:Robot Builder', kind:'title', name:'“Robot Builder”', price:160 },
-  { id:'title:Combo King', kind:'title', name:'“Combo King”', price:180 },
-  { id:'title:Combo Queen', kind:'title', name:'“Combo Queen”', price:180 },
-  { id:'title:Dragon Tamer', kind:'title', name:'“Dragon Tamer”', price:220 },
-  { id:'title:Galaxy Brain', kind:'title', name:'“Galaxy Brain”', price:250 },
-  { id:'title:Unstoppable', kind:'title', name:'“Unstoppable”', price:300 },
-  { id:'title:Hall of Famer', kind:'title', name:'“Hall of Famer”', price:450 },
-  { id:'title:Kuzey Champion', kind:'title', name:'“Kuzey Champion”', price:800 },
+  { id:'title:Button Masher', kind:'title', name:'“Button Masher”', price:80, was:60 },
+  { id:'title:High Scorer', kind:'title', name:'“High Scorer”', price:120, was:100 },
+  { id:'title:Pixel Artist', kind:'title', name:'“Pixel Artist”', price:150, was:120 },
+  { id:'title:Boss Slayer', kind:'title', name:'“Boss Slayer”', price:200, was:160 },
+  { id:'title:Dungeon Diver', kind:'title', name:'“Dungeon Diver”', price:200, was:160 },
+  { id:'title:Puzzle Master', kind:'title', name:'“Puzzle Master”', price:200, was:160 },
+  { id:'title:Robot Builder', kind:'title', name:'“Robot Builder”', price:200, was:160 },
+  { id:'title:Combo King', kind:'title', name:'“Combo King”', price:220, was:180 },
+  { id:'title:Combo Queen', kind:'title', name:'“Combo Queen”', price:220, was:180 },
+  { id:'title:Dragon Tamer', kind:'title', name:'“Dragon Tamer”', price:280, was:220 },
+  { id:'title:Galaxy Brain', kind:'title', name:'“Galaxy Brain”', price:310, was:250 },
+  { id:'title:Unstoppable', kind:'title', name:'“Unstoppable”', price:380, was:300 },
+  { id:'title:Hall of Famer', kind:'title', name:'“Hall of Famer”', price:560, was:450 },
+  { id:'title:Kuzey Champion', kind:'title', name:'“Kuzey Champion”', price:1000, was:800 },
   // ---- more avatars ----
-  ...['🦩','🦚','🦥','🦘','🐊','🦭','🦇','🐞','🧞','🧝','🦹','🎅','🐻','🦓','🦒','🎮'].map((e, i) => ({ id:'avatar:'+e, kind:'avatar', name:e+' avatar', em:e, price:100 + (i%4)*50 })),
+  ...['🦩','🦚','🦥','🦘','🐊','🦭','🦇','🐞','🧞','🧝','🦹','🎅','🐻','🦓','🦒','🎮'].map((e, i) => ({ id:'avatar:'+e, kind:'avatar', name:e+' avatar', em:e, price:120, was:100 + (i%4)*50 })),
   // ---- more home themes ----
-  { id:'theme:midnight', kind:'theme', name:'Midnight home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#1a2a6c 0%,#02030f 65%)' },
-  { id:'theme:lava', kind:'theme', name:'Volcano home', price:200, bg:'radial-gradient(ellipse at 50% -10%,#8a2a0a 0%,#1a0500 65%)' },
-  { id:'theme:arctic', kind:'theme', name:'Arctic home', price:200, bg:'radial-gradient(ellipse at 50% -10%,#3a7a9a 0%,#06141e 65%)' },
-  { id:'theme:jungle', kind:'theme', name:'Jungle home', price:200, bg:'radial-gradient(ellipse at 30% -10%,#2a7a2a 0%,#0a2a10 45%,#020a04 80%)' },
-  { id:'theme:retro', kind:'theme', name:'Retro grid home', price:250, bg:'linear-gradient(transparent 0 96%,#ff3d9a55 96%) 0 0/100% 40px, linear-gradient(90deg,transparent 0 96%,#ff3d9a55 96%) 0 0/40px 100%, linear-gradient(#1a0a3a,#3a0a4a)' },
-  { id:'theme:nebula', kind:'theme', name:'Nebula home', price:300, bg:'radial-gradient(circle at 20% 20%,#ff3d9a44 0,transparent 40%), radial-gradient(circle at 80% 30%,#3ef0ff33 0,transparent 40%), radial-gradient(ellipse at 50% -10%,#3a1a6a 0%,#05041a 70%)' },
-  { id:'theme:gold', kind:'theme', name:'Golden home', price:450, bg:'radial-gradient(ellipse at 50% -10%,#8a6a0a 0%,#2a1a00 55%,#0a0600 85%)' },
-  { id:'theme:rainbow', kind:'theme', name:'Rainbow home', price:600, bg:'linear-gradient(160deg,#3a0a2a 0%,#3a2a0a 25%,#0a3a1a 50%,#0a2a4a 75%,#2a0a4a 100%)' },
+  { id:'theme:midnight', kind:'theme', name:'Midnight home', price:190, was:150, bg:'radial-gradient(ellipse at 50% -10%,#1a2a6c 0%,#02030f 65%)' },
+  { id:'theme:lava', kind:'theme', name:'Volcano home', price:250, was:200, bg:'radial-gradient(ellipse at 50% -10%,#8a2a0a 0%,#1a0500 65%)' },
+  { id:'theme:arctic', kind:'theme', name:'Arctic home', price:250, was:200, bg:'radial-gradient(ellipse at 50% -10%,#3a7a9a 0%,#06141e 65%)' },
+  { id:'theme:jungle', kind:'theme', name:'Jungle home', price:250, was:200, bg:'radial-gradient(ellipse at 30% -10%,#2a7a2a 0%,#0a2a10 45%,#020a04 80%)' },
+  { id:'theme:retro', kind:'theme', name:'Retro grid home', price:310, was:250, bg:'linear-gradient(transparent 0 96%,#ff3d9a55 96%) 0 0/100% 40px, linear-gradient(90deg,transparent 0 96%,#ff3d9a55 96%) 0 0/40px 100%, linear-gradient(#1a0a3a,#3a0a4a)' },
+  { id:'theme:nebula', kind:'theme', name:'Nebula home', price:380, was:300, bg:'radial-gradient(circle at 20% 20%,#ff3d9a44 0,transparent 40%), radial-gradient(circle at 80% 30%,#3ef0ff33 0,transparent 40%), radial-gradient(ellipse at 50% -10%,#3a1a6a 0%,#05041a 70%)' },
+  { id:'theme:gold', kind:'theme', name:'Golden home', price:560, was:450, bg:'radial-gradient(ellipse at 50% -10%,#8a6a0a 0%,#2a1a00 55%,#0a0600 85%)' },
+  { id:'theme:rainbow', kind:'theme', name:'Rainbow home', price:750, was:600, bg:'linear-gradient(160deg,#3a0a2a 0%,#3a2a0a 25%,#0a3a1a 50%,#0a2a4a 75%,#2a0a4a 100%)' },
   // ---- pets: a little buddy who follows you around the arcade ----
   ...[['🐶','Puppy',100],['🐱','Kitten',100],['🐹','Hamster',120],['🐰','Bunny',120],['🐢','Turtle',150],['🦔','Hedgehog',150],
       ['🐥','Chick',150],['🦖','Baby T-Rex',220],['🐉','Mini dragon',300],['🦄','Unicorn',300],['🤖','Robo buddy',350],['👾','Space invader',400]]
-    .map(([e, n, price]) => ({ id:'pet:'+n, kind:'pet', name:n, em:e, price })),
+    .map(([e, n, price]) => ({ id:'pet:'+n, kind:'pet', name:n, em:e, price:Math.round(price*1.25/10)*10, was:price })),
+  // ---- mega shop update: 50 expensive items. tier:'pro' / tier:'premium' = may need a membership later (see premium-ideas.md) ----
+  { id:'frame:holo', kind:'frame', name:'Hologram frame', price:1200, tier:'pro', css:'0 0 0 2px #3ef0ff, 0 0 0 4px #ff3d9a, 0 0 0 6px #ffd23f, 0 0 0 8px #5cf2b4, 0 0 28px #b98bff' },
+  { id:'frame:plasma', kind:'frame', name:'Plasma frame', price:500, css:'0 0 0 3px #ff5df2, 0 0 0 6px #3a0a4a, 0 0 24px #ff5df2, 0 0 44px #7a3dff' },
+  { id:'frame:thunder', kind:'frame', name:'Thunder frame', price:550, css:'0 0 0 3px #fff36a, 0 0 0 5px #2a2a6a, 0 0 0 7px #fff36a, 0 0 26px #fff36a' },
+  { id:'frame:sakura', kind:'frame', name:'Sakura frame', price:500, css:'0 0 0 3px #ffc4dd, 0 0 0 6px #ff7ab0, 0 0 20px #ffc4dd' },
+  { id:'frame:deepsea', kind:'frame', name:'Deep sea frame', price:600, css:'0 0 0 3px #1ad0c8, 0 0 0 6px #04304a, 0 0 0 8px #1ad0c8, 0 0 24px #0a7aff' },
+  { id:'frame:obsidian', kind:'frame', name:'Obsidian frame', price:700, css:'0 0 0 3px #2a1a3a, 0 0 0 5px #8a5aff, 0 0 0 8px #0a0612, 0 0 22px #8a5aff' },
+  { id:'frame:circuit', kind:'frame', name:'Circuit frame', price:750, css:'3px 3px 0 0 #5cf2b4, -3px -3px 0 0 #5cf2b4, 0 0 0 5px #0a2a1a, 0 0 24px #5cf2b4' },
+  { id:'frame:crystal', kind:'frame', name:'Crystal frame', price:900, css:'0 0 0 2px #e8fbff, 0 0 0 4px #9fe3ff, 0 0 0 6px #e8fbff, 0 0 0 8px #9fe3ff, 0 0 30px #e8fbff' },
+  { id:'frame:cosmic', kind:'frame', name:'Cosmic frame', price:1100, css:'0 0 0 3px #b98bff, 0 0 0 6px #1a0a3a, 0 0 0 9px #3ef0ff, 0 0 30px #b98bff, 0 0 50px #3ef0ff' },
+  { id:'frame:phoenix', kind:'frame', name:'🔥 Phoenix frame', price:2400, tier:'premium', css:'0 0 0 3px #ffd23f, 0 0 0 6px #ff6a2a, 0 0 0 9px #ff2a2a, 0 0 32px #ff6a2a, 0 0 60px #ffd23f' },
+  { id:'frame:blackhole', kind:'frame', name:'🕳️ Black hole frame', price:2800, tier:'premium', css:'0 0 0 4px #000, 0 0 0 6px #ff9a3d, 0 0 0 10px #000, 0 0 0 12px #b98bff, 0 0 40px #ff9a3d' },
+  { id:'frame:prism', kind:'frame', name:'💠 Prism frame', price:3500, tier:'premium', css:'0 0 0 2px #ff5d5d, 0 0 0 4px #ff9a3d, 0 0 0 6px #ffd23f, 0 0 0 8px #5cf2b4, 0 0 0 10px #3ef0ff, 0 0 0 12px #4f8bff, 0 0 0 14px #b98bff, 0 0 36px #fff' },
+  // ---- titles ----
+  { id:'title:Speedrunner', kind:'title', name:'“Speedrunner”', price:400 },
+  { id:'title:Coin Collector', kind:'title', name:'“Coin Collector”', price:450 },
+  { id:'title:Level Architect', kind:'title', name:'“Level Architect”', price:500 },
+  { id:'title:Pixel Wizard', kind:'title', name:'“Pixel Wizard”', price:500 },
+  { id:'title:Star Captain', kind:'title', name:'“Star Captain”', price:550 },
+  { id:'title:Season Veteran', kind:'title', name:'“Season Veteran”', price:600 },
+  { id:'title:Final Boss', kind:'title', name:'“Final Boss”', price:750 },
+  { id:'title:The Unbeatable', kind:'title', name:'“The Unbeatable”', price:900 },
+  { id:'title:Grandmaster', kind:'title', name:'“Grandmaster”', price:1200 },
+  { id:'title:Myth', kind:'title', name:'“Myth”', price:1500 },
+  { id:'title:Arcade Royalty', kind:'title', name:'“Arcade Royalty”', price:2000, tier:'pro' },
+  { id:'title:Legend of Kuzey', kind:'title', name:'“Legend of Kuzey”', price:3000, tier:'premium' },
+  // ---- avatars ----
+  ...[['🐋',500],['🦅',500],['🐆',550],['🦢',550],['🦀',600],['🐘',600],['🦏',700],['🐅',800],['🤴',1500,'pro'],['👸',1500,'pro']]
+    .map(([e, price, tier]) => ({ id:'avatar:'+e, kind:'avatar', name:e+' avatar', em:e, price, ...(tier ? { tier } : {}) })),
+  // ---- home themes ----
+  { id:'theme:cyber', kind:'theme', name:'Cyber city home', price:600, bg:'linear-gradient(transparent 0 97%,#3ef0ff33 97%) 0 0/100% 32px, radial-gradient(ellipse at 50% 120%,#ff3d9a55 0%,transparent 60%), linear-gradient(#05041a,#1a0a3a)' },
+  { id:'theme:sakura', kind:'theme', name:'Cherry blossom home', price:600, bg:'radial-gradient(circle at 15% 10%,#ffc4dd33 0,transparent 35%), radial-gradient(ellipse at 50% -10%,#7a2a4a 0%,#1a0614 65%)' },
+  { id:'theme:underwater', kind:'theme', name:'Underwater home', price:700, bg:'linear-gradient(180deg,#0a6a8a 0%,#043a5a 35%,#02142a 80%)' },
+  { id:'theme:storm', kind:'theme', name:'Thunderstorm home', price:750, bg:'radial-gradient(ellipse at 70% -10%,#4a4a7a 0%,#14142a 50%,#05050f 85%)' },
+  { id:'theme:deepspace', kind:'theme', name:'Deep space home', price:900, bg:'radial-gradient(circle at 80% 15%,#ffffff22 0,transparent 8%), radial-gradient(circle at 25% 70%,#3ef0ff18 0,transparent 30%), radial-gradient(ellipse at 50% 50%,#0a0a2a 0%,#000 80%)' },
+  { id:'theme:aurora', kind:'theme', name:'Aurora sky home', price:1600, tier:'pro', bg:'radial-gradient(ellipse at 30% -5%,#5cf2b466 0,transparent 45%), radial-gradient(ellipse at 70% -5%,#b98bff55 0,transparent 45%), linear-gradient(#041a26,#02050f)' },
+  { id:'theme:blackgold', kind:'theme', name:'Black & gold home', price:2500, tier:'premium', bg:'radial-gradient(ellipse at 50% -10%,#ffd23f44 0%,transparent 50%), linear-gradient(135deg,#0a0800 0%,#1a1400 50%,#000 100%)' },
+  { id:'theme:galaxycore', kind:'theme', name:'Galaxy core home', price:3200, tier:'premium', bg:'radial-gradient(circle at 50% 30%,#ffd23f55 0,#ff3d9a33 15%,#7a3dff33 35%,transparent 60%), radial-gradient(ellipse at 50% 50%,#0a0420 0%,#000 85%)' },
+  // ---- pets ----
+  ...[['🦊','Fox cub',500],['🦉','Owlet',500],['🐼','Panda',600],['🐙','Octopus',650],['👻','Ghost buddy',800],['🦈','Baby shark',900],
+      ['🛸','UFO',1800,'pro'],['🐲','Dragon king',4000,'premium']]
+    .map(([e, n, price, tier]) => ({ id:'pet:'+n, kind:'pet', name:n, em:e, price, ...(tier ? { tier } : {}) })),
   // event-only items (can only be bought while the event is on)
   { id:'frame:frost', kind:'frame', name:'❄️ Frosty frame', price:100, css:'0 0 0 3px #e8f8ff, 0 0 18px #9fe3ff', event:'winter' },
   { id:'avatar:⛄', kind:'avatar', name:'⛄ avatar', em:'⛄', price:80, event:'winter' },
-  { id:'pet:Penguin', kind:'pet', name:'🐧 Penguin pet', em:'🐧', price:120, event:'winter' },
-  { id:'title:Snow Day Hero', kind:'title', name:'❄️ “Snow Day Hero”', price:100, event:'winter' },
-  { id:'theme:snowglobe', kind:'theme', name:'🎄 Snow globe home', price:150, bg:'radial-gradient(ellipse at 50% -10%,#2a5a7a 0%,#0a1a2a 60%,#050a14 90%)', event:'winter' },
+  { id:'pet:Penguin', kind:'pet', name:'🐧 Penguin pet', em:'🐧', price:150, was:120, event:'winter' },
+  { id:'title:Snow Day Hero', kind:'title', name:'❄️ “Snow Day Hero”', price:120, was:100, event:'winter' },
+  { id:'theme:snowglobe', kind:'theme', name:'🎄 Snow globe home', price:190, was:150, bg:'radial-gradient(ellipse at 50% -10%,#2a5a7a 0%,#0a1a2a 60%,#050a14 90%)', event:'winter' },
   { id:'avatar:🎃', kind:'avatar', name:'🎃 avatar', em:'🎃', price:80, event:'halloween' },
   { id:'frame:moon', kind:'frame', name:'🌙 Moonlight frame', price:100, css:'0 0 0 3px #f6e7a8, 0 0 18px #c9b6ff', event:'ramadan' },
   { id:'frame:festival', kind:'frame', name:'🎈 Festival frame', price:100, css:'0 0 0 3px #ff3d3d, 0 0 0 6px #fff', event:'april' },
@@ -277,14 +319,24 @@ for (const it of seasonItems()) if (!SHOP.some(x => x.id === it.id)) SHOP.push(i
 const owned = () => get(H+'owned', []);
 const equip = () => get(H+'equip', { frame:'', title:'', theme:'', pet:'' });
 const petOf = id => (SHOP.find(s => s.id === id) || {}).em || '';
-// rarity comes from the price: common, rare, epic, legendary
-const rarity = it => it.season ? ['Season','#7ad8ff'] : it.event ? ['Event','#ff8ad8'] : it.price >= 600 ? ['Legendary','#ffd23f'] : it.price >= 300 ? ['Epic','#b98bff'] : it.price >= 150 ? ['Rare','#3ef0ff'] : ['Common','#9aa0b8'];
+// Premium / Pro shop items: anyone can buy them with coins while KZLOOK.FREE_FOR_NOW is true (as today).
+// When memberships launch, flip that switch in look.js and set the member's tier in kuzey:profile.tier.
+const myTier = () => ((get('kuzey:profile', {}) || {}).tier) || 'free';
+function tierLocked(it){
+  if (!it.tier || !window.KZLOOK || KZLOOK.FREE_FOR_NOW !== false) return false;
+  const R = { free:0, pro:1, premium:2 };   // Premium is the top tier (premium-ideas.md)
+  return (R[myTier()] || 0) < (R[it.tier] || 0);
+}
+// rarity comes from the price: common, rare, epic, legendary, mythic
+const rarity = it => it.season ? ['Season','#7ad8ff'] : it.event ? ['Event','#ff8ad8'] : it.price >= 1500 ? ['Mythic','#ff3d9a'] : it.price >= 600 ? ['Legendary','#ffd23f'] : it.price >= 300 ? ['Epic','#b98bff'] : it.price >= 150 ? ['Rare','#3ef0ff'] : ['Common','#9aa0b8'];
 function coins(){
   const c = counts(), B = bank(), L = dailyLog(), E = badgesEvents();
   const earned = c.trophies*10 + c.lessons*15 + c.disc*10 + c.chapters*3 + c.books*50 + B.playDays*5
     + Object.values(L).reduce((n, x) => n + (x.reward || 30), 0) + Object.keys(E).length*25 + badges().filter(b => b.got).length*20 + get(H+'bonus', 0)
     + get(H+'rewards', 0) + get(H+'seasonCoins', 0);
-  const spent = owned().reduce((n, id) => n + ((SHOP.find(s => s.id === id) || {}).price || 0), 0);
+  // what you paid: saved when you buy. Older buys of items whose price went up count at the old price ('was').
+  const paid = get(H+'paid', {});
+  const spent = owned().reduce((n, id) => { const it = SHOP.find(s => s.id === id) || {}; return n + (paid[id] ?? it.was ?? it.price ?? 0); }, 0);
   return { earned, spent, coins: Math.max(0, earned - spent) };
 }
 function buy(id){
@@ -292,7 +344,9 @@ function buy(id){
   if (owned().includes(id)) return;
   if (it.season) throw new Error('This one is a season pass reward. Reach its tier to get it.');
   const s = season(); if (it.event && (!s || s.kind !== it.event)) throw new Error('This item is only in the shop during its event.');
+  if (tierLocked(it)) throw new Error(it.tier === 'pro' ? 'This is a Pro item.' : 'This is a Premium item.');
   if (coins().coins < it.price) throw new Error('Not enough coins yet. Keep playing!');
+  set(H+'paid', Object.assign(get(H+'paid', {}), { [id]: it.price }));
   set(H+'owned', owned().concat(id)); wear(id); refresh(); pushCard(true);
 }
 function wear(id){
@@ -623,7 +677,7 @@ function decor(){
 function refresh(){ strip(); }
 
 /* ---------------- start ---------------- */
-window.KZ = { BASE, GAMES, SHOP, MSGS, petOf, rarity, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
+window.KZ = { BASE, GAMES, SHOP, MSGS, petOf, rarity, tierLocked, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
   days, bank, time, season, badgesEvents, share, sendMsg, friends, parent, pinHash, usedToday, limitToday, toast, esc, today, pushCard, noteText, notes:() => notes,
   seasonState, seasonNow, claimTier, rewards, boss, friendsNow, sendChallenge, challenges, challengeable, confetti, coinFly, openBell,
   levels:{ attach:levelsAttach, browse:levelBrowser } };

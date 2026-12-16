@@ -39,6 +39,19 @@ Everything in Pro, plus:
 Prices are examples — Kuzey + Dad set the final ones. Monthly is priced higher and yearly lower
 on purpose, so yearly (~5 months free, ~40% off) is the obvious deal — pushes up-front yearly signups.
 
+## 🛍️ Shop items marked for members
+Added 2026-12-16. In `hub.js` these SHOP items have `tier:'pro'` or `tier:'premium'`. They show a ✨ PRO / 💎 PREMIUM tag
+and are listed in the **💎 Members** tab of the profile shop. Today anyone can buy them with coins.
+- ✨ Pro: Hologram frame, "Arcade Royalty" title, 🤴 and 👸 avatars, Aurora sky home, 🛸 UFO pet
+- 💎 Premium: Phoenix, Black hole and Prism frames, "Legend of Kuzey" title, Black & gold and Galaxy core homes, 🐲 Dragon king pet
+
+When tiers go live: set `KZLOOK.FREE_FOR_NOW = false` (look.js) and save the member's tier as
+`tier: 'pro' | 'premium'` in `kuzey:profile`. Others then see "Pro only" / "Premium only";
+anything already bought stays theirs. The shop ranks Free < Pro < Premium.
+
+⚠️ `look.js` still has `TIER_RANK = { free:0, premium:1, pro:2 }` (Pro above Premium), which is the
+old order. The Avatar Designer uses it, so its items tagged PRO are treated as the top tier there.
+
 ## What makes it sell (the thinking)
 1. **Visible status** — badge, glowing name, join sparkle (others see it → kids want it).
 2. **Don't break free play** — perks = flair + content + convenience, NOT pay-to-win.
