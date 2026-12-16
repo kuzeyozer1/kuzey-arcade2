@@ -441,7 +441,7 @@
 "cat": "Fantasy",
 "year": 1902,
 "blurb": "Five children find a grumpy sand-fairy who grants one wish a day. It always goes wrong.",
-"words": 55291,
+"words": 53541,
 "chapters": 13,
 "c1": "#511956",
 "c2": "#e54ca8"
@@ -513,7 +513,7 @@
 "cat": "Classics",
 "year": 1881,
 "blurb": "Heidi goes to live with her grumpy grandfather in the Swiss mountains, and makes everyone happier.",
-"words": 93649,
+"words": 91585,
 "chapters": 25,
 "c1": "#563519",
 "c2": "#e5da4c"
@@ -769,18 +769,6 @@
 "chapters": 36,
 "c1": "#545619",
 "c2": "#96e54c"
-},
-{
-"id": "g7477",
-"title": "The Book of Wonder",
-"author": "Lord Dunsany",
-"cat": "Fantasy",
-"year": 1912,
-"blurb": "Strange, short fantasy stories about dragons, gods and thieves.",
-"words": 22638,
-"chapters": 15,
-"c1": "#4c5619",
-"c2": "#82e54c"
 },
 {
 "id": "g215",
@@ -1189,17 +1177,5 @@
 "chapters": 25,
 "c1": "#561941",
 "c2": "#e54c66"
-},
-{
-"id": "g67098",
-"title": "Winnie-the-Pooh",
-"author": "A. A. Milne",
-"cat": "Animals",
-"year": 1926,
-"blurb": "Pooh Bear, Piglet, Eeyore and friends in the Hundred Acre Wood.",
-"words": 22035,
-"chapters": 9,
-"c1": "#291956",
-"c2": "#be4ce5"
 }
 ]
