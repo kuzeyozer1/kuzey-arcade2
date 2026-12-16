@@ -87,7 +87,7 @@ function picture(scale){const c=document.createElement('canvas');c.width=c.heigh
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=picture(Math.max(8,Math.floor(512/N))).toDataURL('image/png');a.download='pixel-art.png';a.click()};
 const GK='pixelGallery';
 function gallery(){try{return JSON.parse(localStorage.getItem(GK))||[]}catch(e){return[]}}
-function renderGal(){const g=gallery();$('gal').innerHTML=g.length?g.map((a,i)=>`<figure><img src="${a.img}" alt="Saved drawing ${i+1}" data-i="${i}"><button data-del="${i}">delete</button></figure>`).join(''):'<p class="note">Nothing saved yet. Draw something and press SAVE!</p>'}
+function renderGal(){const g=gallery();$('gal').innerHTML=g.length?g.map((a,i)=>`<figure><img src="${a.img}" alt="Saved drawing ${i+1}" data-i="${i}"><button data-del="${i}">delete</button></figure>`).join(''):'<p class="note" style="grid-column:1/-1;margin:0">Nothing saved yet. Draw something and press SAVE!</p>'}
 $('save').onclick=()=>{if(!px.some(Boolean)){toast('Draw something first!');return}const g=gallery();g.unshift({n:N,px:px.slice(),img:picture(4).toDataURL()});try{localStorage.setItem(GK,JSON.stringify(g.slice(0,40)));toast('Saved to your gallery!')}catch(e){toast('Gallery is full. Delete some drawings.')}renderGal()};
 $('gal').onclick=e=>{const d=e.target.dataset;if(d.del!==undefined){const g=gallery();g.splice(+d.del,1);localStorage.setItem(GK,JSON.stringify(g));renderGal()}else if(d.i!==undefined){const a=gallery()[+d.i];undo.push(px.slice());$('size').value=a.n;setSize(a.n,true);px=a.px.slice();draw();scrollTo({top:0,behavior:'smooth'});toast('Opened! Keep drawing.')}};
 function autosave(){try{localStorage.setItem('pixelWork',JSON.stringify({n:N,px}))}catch(e){}}

@@ -77,11 +77,90 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
   box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px var(--acc),0 10px 40px color-mix(in srgb,var(--acc) 42%,transparent)}
 .game canvas{box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
 @media (prefers-reduced-motion:reduce){.game{transition:none}}
+/* ---------- the new top: slim account bar, featured banner, friends playing now ---------- */
+.wrap{position:relative;z-index:1;gap:20px}
+.sub{font-size:15px}
+.acrow{flex-wrap:nowrap!important;margin-top:12px!important}
+.acrow .acbar{flex:1 1 auto!important;padding:6px 10px;gap:10px}
+.acrow .acav{width:42px;height:42px;font-size:24px;border-width:2px}
+.acrow .acbar b{font-size:16px}.acrow .acbar small{font-size:12px;line-height:1.3}
+.acrow .acbar .go{padding:6px 10px;font-size:11px}
+.acrow .frbtn{flex:0 0 auto;height:auto;padding:0 14px;font-size:12px}
+.kz-strip{margin-top:10px!important}
+.kz-chal{flex:1 1 180px!important}
+#hero{position:relative}
+.hm-stage{position:relative;border-radius:20px;overflow:hidden}
+.hm-slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;min-height:220px;text-decoration:none;color:inherit;border-radius:20px;
+  background:radial-gradient(circle at 20% 40%,color-mix(in srgb,var(--acc,#3ef0ff) 32%,transparent),transparent 60%),linear-gradient(120deg,#1a1148,#0f0b2e);
+  border:2px solid color-mix(in srgb,var(--acc,#3ef0ff) 55%,#2c2468);box-shadow:0 10px 40px color-mix(in srgb,var(--acc,#3ef0ff) 18%,transparent);animation:hmIn .45s ease-out}
+@keyframes hmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hm-art{display:grid;place-items:center;min-height:180px;position:relative;overflow:hidden}
+.hm-art canvas{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.hm-bossem{font-size:clamp(84px,16vw,132px);line-height:1;filter:drop-shadow(0 0 24px var(--acc,#3ef0ff));animation:hmFloat 3.2s ease-in-out infinite}
+.hm-bossem.down{filter:grayscale(.8) drop-shadow(0 0 10px #000);transform:rotate(-12deg);animation:none}
+@keyframes hmFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.hm-boss:hover .hm-bossem{animation:hmShake .35s linear infinite}
+@keyframes hmShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px) rotate(-3deg)}75%{transform:translate(3px,-1px) rotate(3deg)}}
+.hm-txt{padding:18px 20px;display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0}
+.hm-kick{font:900 11px var(--display);letter-spacing:.14em;color:var(--acc,#3ef0ff)}
+.hm-txt h2{margin:0;font:900 clamp(22px,4.4vw,32px)/1.1 var(--display);color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--acc,#3ef0ff) 60%,transparent)}
+.hm-txt p{margin:0;color:#c8c4ee;font-size:15px}
+.hm-hp{position:relative;height:22px;border-radius:11px;background:#0b0820;border:2px solid #2c2468;overflow:hidden}
+.hm-hp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc,#3ef0ff),#ff3d9a);border-radius:9px;transition:width .8s}
+.hm-hp span{position:relative;display:block;text-align:center;font:900 11px/18px var(--display);letter-spacing:.06em;color:#fff;text-shadow:0 1px 2px #000}
+.hm-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.hm-mute{color:var(--mute);font-size:13px;margin-left:6px}
+.hm-btn{align-self:flex-start;border:0;cursor:pointer;font:900 13px var(--display);letter-spacing:.1em;background:var(--acc,#3ef0ff);color:#0b0820;padding:10px 18px;border-radius:10px;text-decoration:none;box-shadow:0 0 18px color-mix(in srgb,var(--acc,#3ef0ff) 50%,transparent)}
+.hm-game:hover .hm-btn,.hm-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.hm-dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.hm-dots button{width:9px;height:9px;border-radius:5px;border:0;background:#2c2468;cursor:pointer;padding:0;transition:width .2s}
+.hm-dots button.on{width:26px;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.hm-face{display:inline-grid;place-items:center;border-radius:50%;border:2px solid;background:#0b0820;overflow:hidden;flex:none;line-height:1}
+.hm-face svg{width:100%;height:100%;display:block}
+#hmNow{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;scrollbar-width:thin}
+#hmNow[hidden]{display:none}
+.hm-live{font:900 11px var(--display);color:#5cf2b4;letter-spacing:.1em;flex:none;animation:hmBlink 1.6s infinite}
+@keyframes hmBlink{50%{opacity:.4}}
+.hm-lbl{color:var(--mute);font-size:13px;flex:none}
+.hm-friend{display:flex;align-items:center;gap:8px;background:#0b0820;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;flex:none}
+.hm-friend b{display:block;font-size:13px}.hm-friend small{display:block;color:var(--mute);font-size:11px}
+.hm-mini{font:900 10px var(--display);background:#5cf2b4;color:#0b0820;border-radius:8px;padding:5px 8px;text-decoration:none}
+.hm-tiers{display:grid;gap:6px}
+.hm-tier{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0b0820;border:1px solid #2c2468;opacity:.65}
+.hm-tier b{font:900 14px Orbitron,monospace;color:var(--acc,#ffd23f);text-align:center}.hm-tier small{opacity:.7}
+.hm-tier.got{opacity:1;border-color:var(--acc,#ffd23f)}.hm-tier.done{opacity:.85}.hm-tier.big{background:linear-gradient(90deg,#1d1648,#0b0820)}
+.hm-tier.pro{margin-top:10px;opacity:.7;border-style:dashed}
+/* game cards wear their own colour */
+.game{background:linear-gradient(180deg,var(--panel) 45%,color-mix(in srgb,var(--acc) 16%,var(--panel)));border-color:color-mix(in srgb,var(--acc) 22%,var(--line))}
+.game .play{box-shadow:0 0 14px color-mix(in srgb,var(--acc) 45%,transparent)}
+.game canvas{border-bottom:2px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+/* phones: a tab bar at the bottom holds Profile, Boards and Friends, so the top stays short */
+#hmTabs{display:none}
+@media (max-width:600px){
+  .wrap{padding-bottom:96px}
+  .sub{display:none}
+  .brand{margin-top:40px}
+  .acrow .frbtn{display:none!important}
+  .acrow .acbar>span:nth-child(2){min-width:0;flex:1}
+  .acrow .acbar small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acrow .acbar small br,.acrow .acbar #acSync{display:none}
+  .kz-banner{font-size:13px;padding:5px 10px!important}
+  .kz-wide{display:none!important}
+  .kz-chal{flex-basis:100%!important;order:5}
+  .hm-slide{grid-template-columns:1fr;min-height:0}
+  .hm-art{min-height:120px;max-height:150px}.hm-bossem{font-size:84px}
+  .hm-txt{padding:12px 14px 16px}.hm-txt p{font-size:14px}
+  #hmTabs{display:flex;position:fixed;z-index:80;left:0;right:0;bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:rgba(11,8,32,.94);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #hmTabs a,#hmTabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:var(--mute);font:600 10px var(--body);text-decoration:none;cursor:pointer;padding:4px 0}
+  #hmTabs span{font-size:21px}
+  #hmTabs a:active,#hmTabs button:active{color:var(--cyan)}
+}
+@media (prefers-reduced-motion:reduce){.hm-slide,.hm-bossem,.hm-live{animation:none}.game:hover{transform:none}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<div class="wrap">
+<div class="wrap" id="top">
   <header style="position:relative">
     <div id="langSw"></div>
     <h1 class="brand" aria-label="Kuzey Arcade">
@@ -103,6 +182,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
     <p class="sub">Over 75 games, made with Claude, all with awards and your own avatar. They work offline once you've opened them.</p>
       <div id="acct"></div>
   </header>
+
+  <section id="hero" aria-label="Featured"></section>
+  <div id="hmNow" hidden aria-live="polite"></div>
 
   <div id="cats"></div>
 
@@ -395,7 +477,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
 </div>
 <script src="lang.js"></script>
 <script src="cats.js"></script>
+<script src="look.js"></script>
 <script src="account.js"></script>
+<script src="home.js"></script>
 <script>
 // tiny animated previews
 const c1=document.getElementById('c1').getContext('2d'),c2=document.getElementById('c2').getContext('2d');

@@ -6,6 +6,18 @@
 const KEY='kuzey:lang';let lang='en';try{lang=JSON.parse(localStorage.getItem(KEY))||'en'}catch(e){}
 const TR={
 // ---------- arcade home page ----------
+"⚔️ COMMUNITY BOSS · THIS WEEK":"⚔️ TOPLULUK BOSSU · BU HAFTA","🌟 GAME OF THE WEEK":"🌟 HAFTANIN OYUNU","🎉 EVENT":"🎉 ETKİNLİK",
+"▶ PLAY":"▶ OYNA","☁️ Log in to join the fight":"☁️ Savaşa katılmak için giriş yap","Open season pass":"Sezon kartını aç","🛍️ Open the shop":"🛍️ Mağazayı aç",
+"Every minute you play ":"Oynadığın her dakika ","any game":"herhangi bir oyunda","hits it. A new best score this week hits it for ":"ona vurur. Bu haftaki yeni rekorun ona ",
+". Beat it together for ":" vurur. Birlikte yenin, kazanın: ","and a badge!":"ve bir rozet!","Every coin you earn this month is season XP. Reach tier 10 for a frame you can only get this season.":"Bu ay kazandığın her altın sezon XP'si. Sadece bu sezon alınabilen çerçeve için 10. seviyeye ulaş.",
+"Special items in the shop and an event badge, only while it lasts.":"Mağazada özel eşyalar ve bir etkinlik rozeti, sadece etkinlik boyunca.",
+"● LIVE":"● CANLI","Friends playing now":"Şu an oynayan arkadaşlar","Join":"Katıl","in the arcade":"arcade'de","reading 📚":"okuyor 📚","online":"çevrimiçi",
+"Home":"Ana sayfa","Play together":"Birlikte oyna","Friends":"Arkadaşlar","Boards":"Sıralama","Me":"Ben",
+"Pro track: extra rewards every tier":"Pro yolu: her seviyede ekstra ödül","Coming soon":"Yakında","Claim":"Al",
+"⚔️ Challenge a friend":"⚔️ Arkadaşına meydan oku","⚔️ Send":"⚔️ Gönder","They have to beat your best score this week. You'll get a note when they do.":"Bu haftaki en iyi skorunu geçmeleri gerek. Geçtiklerinde haber alırsın.",
+"Add friends first, then you can challenge them.":"Önce arkadaş ekle, sonra onlara meydan okuyabilirsin.","Play a game this week (while online) to get a score you can challenge friends with.":"Arkadaşlarına meydan okumak için bu hafta (çevrimiçiyken) bir oyun oyna.",
+"🌍 Share online":"🌍 Çevrimiçi paylaş","📂 Friends' levels":"📂 Arkadaşların bölümleri","📂 Shared levels":"📂 Paylaşılan bölümler","👥 Friends":"👥 Arkadaşlar","🌍 Everyone":"🌍 Herkes","⭐ Mine":"⭐ Benimkiler",
+"▶ Play":"▶ Oyna","No levels here yet. Ask a friend to share one!":"Burada henüz bölüm yok. Bir arkadaşından paylaşmasını iste!",
 "Over 60 games, made with Claude, all with awards and your own avatar. They work offline once you've opened them.":"60'tan fazla oyun, Claude ile yapıldı. Hepsinde ödüller ve kendi avatarın var. Bir kez açtıktan sonra internetsiz de çalışırlar.",
 "🆕 NEW MEGA GAMES":"🆕 YENİ MEGA OYUNLAR","LABS & TOOLS":"LABORATUVAR VE ARAÇLAR","PLAY":"OYNA","OPEN":"AÇ",
 "NEW! A huge space shooter: 8 sectors, 8 giant bosses, 8 ships to buy and paint, upgrades, Endless and a Daily Run.":"YENİ! Dev bir uzay savaşı: 8 bölge, 8 dev boss, satın alıp boyayabileceğin 8 gemi, geliştirmeler, Sonsuz mod ve Günlük Uçuş.",
@@ -141,7 +153,7 @@ const TR={
 // ---------- profile page ----------
 "MY PROFILE":"PROFİLİM","🎯 Daily challenge":"🎯 Günlük görev","📊 My stats":"📊 İstatistiklerim","🏅 Badges":"🏅 Rozetler","🛍️ Shop":"🛍️ Mağaza","More":"Daha fazla","👨‍👩‍👧 For parents":"👨‍👩‍👧 Ebeveynler için",
 "trophies":"kupa","books finished":"bitirilen kitap","chapters reached":"ulaşılan bölüm","lessons done":"biten ders","discoveries":"keşif","days played":"oynanan gün","challenges done":"biten görev","items bought":"alınan eşya","coins":"jeton","day streak":"günlük seri",
-"Frames":"Çerçeveler","Titles":"Unvanlar","Avatars":"Avatarlar","Home themes":"Ana sayfa temaları","Buy":"Satın al","Use":"Kullan","Take off":"Çıkar","Owned":"Sahip","Wearing":"Takılı","View profile":"Profili gör","Send a message":"Mesaj gönder",
+"Frames":"Çerçeveler","Titles":"Unvanlar","Avatars":"Avatarlar","Home themes":"Ana sayfa temaları","Pets":"Evcil hayvanlar","Common":"Sıradan","Rare":"Nadir","Epic":"Destansı","Legendary":"Efsanevi","Season":"Sezon","Event":"Etkinlik","Your pet":"Evcil hayvanın","Buy":"Satın al","Use":"Kullan","Take off":"Çıkar","Owned":"Sahip","Wearing":"Takılı","View profile":"Profili gör","Send a message":"Mesaj gönder",
 "A new challenge appears tomorrow. Keep your streak going!":"Yarın yeni bir görev gelir. Serini sürdür!","Reward: 30 🪙, +10 with a 3-day streak, +20 with a 7-day streak":"Ödül: 30 🪙, 3 günlük seride +10, 7 günlük seride +20",
 "Earn coins from trophies (10), daily challenges (30+), Learn to Code lessons (15), Reader chapters (3) and finished books (50), Pocket Universe discoveries (10), badges (20), events (25) and every day you play (5).":"Jetonları şunlardan kazan: kupalar (10), günlük görevler (30+), Kodlama dersleri (15), Okuyucu bölümleri (3) ve bitirilen kitaplar (50), Cep Evreni keşifleri (10), rozetler (20), etkinlikler (25) ve oynadığın her gün (5).",
 // ---------- leaderboards ----------

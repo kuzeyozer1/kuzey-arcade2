@@ -96,16 +96,32 @@ Elementals mod), `minecraft/` (Food Vending Machine `.litematic` schematics for 
 
 ## Your profile and the arcade hub
 - `profile/`: your profile. `designer/`: Avatar Designer. `leaderboards/`: weekly boards. `gallery/`: shared art.
-- `parents/`: For Parents page with time limits. `stats/`: admin page (only for accounts in `kz_admins`).
+- `parents/`: For Parents page with time limits. `stats/`: admin page (only for accounts in `kz_admins`):
+  announcements, password resets, moderation, shared-level approval and score limits.
+
+## Playing together
+- **Featured banner** on the home page: the Community Boss, the game of the week, the season pass and any event.
+- **Community Boss:** one boss a week that everyone fights together. Every minute you play any game hits it,
+  and a new weekly best score hits it for 25 (at most 150 a day per player). When it is beaten, everyone who
+  helped gets 60 🪙 and a badge; the biggest hitter gets 40 more. A new boss starts every Monday by itself.
+- **Friends playing now:** the home page shows which friends are online and what they're playing, with a Join button.
+- **Challenges:** 🔔 → Challenge a friend sends your best score this week; they get a note, and you get one when they beat it.
+- **Shared levels:** the level makers in Laser Labyrinth, Pixel Peaks and Mini Golf World have 🌍 Share online and
+  📂 Friends' levels. Friends see shared levels at once; everyone else only after the owner approves them on the admin page.
+- **Season pass:** a new season every month. Coins earned that month are season XP; 10 tiers of coins, a title and a
+  season-only frame. The Pro track is shown as "coming soon".
+- **Celebrations:** confetti for a new badge, a finished daily challenge or a reward, and coins that fly to your coin counter.
+  All animations stop when the device asks for reduced motion.
 
 ## How the code fits together
 Every page is plain HTML, CSS and JavaScript. There is nothing to build.
 
 | File | What it does |
 |---|---|
-| `kit.js` | Shared by every game: profile and avatar, sound effects, particles and screen shake, best scores, achievements, touch joystick, pop-ups and pause button. |
+| `kit.js` | Shared by every game: profile and avatar, sound effects, particles and screen shake, best scores, achievements, touch joystick, pop-ups and pause button. It also gives every game with the arcade menu layout (`#sMenu` with a `.btn.main`) the shared title screen: the game's own colour, a big glowing play button and round icon buttons for sound, help, records and awards. |
 | `account.js` | Accounts: several players on one device, cloud log-in that syncs progress between devices, friends and live multiplayer. Loads `hub.js`. |
-| `hub.js` | Coins and shop, daily challenge and streak, badges, weekly leaderboards, notifications and safe chat, gallery sharing, parent time limits, seasonal events. |
+| `hub.js` | Coins and shop, daily challenge and streak, badges, weekly leaderboards, notifications and safe chat, gallery sharing, parent time limits, seasonal events, the season pass, Community Boss hits, challenges, "who's playing now" and the shared-level browser. |
+| `home.js` | Home page only: the featured banner, friends playing now, the season pass panel and the tab bar on phones. |
 | `look.js` | The avatar character system (`window.KZLOOK`): parts, colours and free / premium / pro tiers. |
 | `lang.js` | English / Turkish switch: swaps English text for the Turkish in its list, including pop-ups. |
 | `cats.js` | Category buttons and search on the home page. Add each new game to a category here. |
@@ -121,6 +137,8 @@ public: the database only lets it call the `kz_*` functions. Never put the secre
 
 - `supabase-setup.sql`: accounts, sessions, friends and game invites.
 - `supabase-systems.sql`: scores and leaderboards, player cards, messages, gallery and stars, admins and stats.
+- `supabase-social.sql`: who's playing now, the Community Boss, rewards, challenges, shared levels and score limits
+  (anti-cheat: a per-game highest score set on the admin page, and at most one new best per game every 5 seconds).
 - `fll/supabase-setup.sql`: FLL teams (`groups`, `members`, `items`) and book clubs (`bc_*`).
 - `supabase-setup.html`: a page with the SQL and a COPY button. Run it in the Supabase SQL editor after the SQL changes.
 
@@ -141,7 +159,8 @@ These are built by GitHub Actions; each push to their folder puts the newest jar
 ## Rules when changing the site
 1. **Bump `VERSION` in `sw.js`** whenever a file changes, so installed copies pick up the update. Add new files to its `FILES` list.
    The folder apps (`reader/`, `bookclub/`, `fll/`, `yazili/`) have their own `sw.js` with their own version.
-2. A new game needs: its card in `index.html`, a category in `cats.js`, its file in `sw.js`, and Turkish text in `lang.js`.
+2. A new game needs: its card in `index.html`, a category in `cats.js`, its file in `sw.js`, its name in `GAMES` in `hub.js`
+   (for leaderboards, challenges and the boss), and Turkish text in `lang.js`.
 3. Use `kit.js` for scores, sounds and awards so the game joins the rest of the arcade.
 4. Batch small changes into one push to save Netlify credits.
 

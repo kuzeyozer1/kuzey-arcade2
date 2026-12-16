@@ -200,6 +200,43 @@ function addHelperFab(){
   document.body.appendChild(a);
 }
 if(document.body)addHelperFab();else addEventListener('DOMContentLoaded',addHelperFab);
+/* a shared title screen for every game that uses the arcade menu layout (#sMenu with a .btn.main):
+   the game's own colour on everything, a big glowing PLAY button, a moving backdrop, and the small things
+   (sound, how to play, records, awards, codex) tucked into a row of round icon buttons. The buttons are moved,
+   not copied, so the game's own click handlers keep working. */
+function menuPolish(){
+  const scr=document.getElementById('sMenu'),box=scr&&scr.querySelector('.box'),main=box&&box.querySelector('.btn.main');
+  if(!main||scr.classList.contains('kmenu'))return;
+  const m=(getComputedStyle(main).backgroundImage+' '+getComputedStyle(main).backgroundColor).match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/i);
+  scr.style.setProperty('--kacc',m?m[0]:'#3ef0ff');scr.classList.add('kmenu');main.classList.add('kplay');
+  const label=b=>{const c=b.cloneNode(true);c.querySelectorAll('.ic,small').forEach(x=>x.remove());return c.textContent.trim().toUpperCase()};
+  const tools=[...box.querySelectorAll(':scope > .btn, :scope > .row > .btn')].filter(b=>b!==main&&b.querySelector('.ic')&&/^(SOUND|HOW TO|RECORDS|AWARDS|CODEX|STATS|TROPHIES)\b/.test(label(b)));
+  if(tools.length>=2){const row=document.createElement('div');row.className='ktools';
+    for(const b of tools){const parent=b.parentElement,sm=b.querySelector('small');b.title=label(b).replace(/\s+/g,' ')+(sm?' · '+sm.textContent.trim():'');b.setAttribute('aria-label',b.title);b.classList.add('ktool');row.appendChild(b);
+      if(parent!==box&&!parent.children.length)parent.remove()}
+    box.appendChild(row)}
+}
+const mcss=document.createElement('style');mcss.textContent=`
+.kmenu{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--kacc) 26%,transparent),transparent 62%),rgba(5,3,15,.86)!important}
+.kmenu::before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;opacity:.55;
+  background:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(2px 2px at 85% 20%,#fff5,transparent),
+    radial-gradient(circle at 30% 70%,color-mix(in srgb,var(--kacc) 18%,transparent),transparent 40%),radial-gradient(circle at 75% 30%,color-mix(in srgb,var(--kacc) 14%,transparent),transparent 35%);
+  background-size:220px 220px,260px 260px,180px 180px,300px 300px,100% 100%,100% 100%;animation:kdrift 40s linear infinite}
+@keyframes kdrift{to{transform:translate3d(0,-220px,0)}}
+.kmenu h1{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--kacc) 55%,transparent))}
+.kmenu .btn:not(.kplay):not(.ktool){border-color:color-mix(in srgb,var(--kacc) 30%,#2c2468)}
+.kmenu .btn:not(.kplay):hover,.kmenu .btn:not(.kplay):focus-visible{border-color:var(--kacc);box-shadow:0 0 16px color-mix(in srgb,var(--kacc) 30%,transparent)}
+.kmenu .kplay{padding:22px 18px!important;font-size:24px!important;letter-spacing:.12em;border-radius:16px!important;flex-direction:column;gap:4px!important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--kacc) 60%,#fff),0 10px 34px color-mix(in srgb,var(--kacc) 45%,transparent);animation:kpulse 2.4s ease-in-out infinite}
+.kmenu .kplay small{font-size:13px!important;letter-spacing:0;opacity:.85}
+.kmenu .kplay:hover{transform:translateY(-2px) scale(1.01)}
+@keyframes kpulse{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--kacc) 60%,#fff),0 10px 34px color-mix(in srgb,var(--kacc) 40%,transparent)}50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--kacc) 60%,#fff),0 10px 48px color-mix(in srgb,var(--kacc) 70%,transparent)}}
+.ktools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.kmenu .ktool{width:56px!important;height:56px;flex:none!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;border:2px solid color-mix(in srgb,var(--kacc) 35%,#2c2468)!important;background:rgba(11,8,32,.7)!important}
+.kmenu .ktool>*:not(.ic){display:none!important}.kmenu .ktool .ic{font-size:24px!important;margin:0!important}
+@media (prefers-reduced-motion:reduce){.kmenu::before,.kmenu .kplay{animation:none}}`;
+document.head.appendChild(mcss);
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',menuPolish);else menuPolish();
 // accounts: keeps each player's progress separate and saves it online in the background
 if(!document.querySelector('script[src$="lang.js"]')){const l=document.createElement('script');l.src='lang.js';(document.head||document.documentElement).appendChild(l)}
 if(!document.querySelector('script[src$="account.js"]')){const s=document.createElement('script');s.src='account.js';(document.head||document.documentElement).appendChild(s)}
