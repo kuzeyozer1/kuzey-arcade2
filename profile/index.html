@@ -19,6 +19,8 @@
 .item .pv{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--panel2)}
 .item .th{width:100%;height:46px;border-radius:10px}
 .item .price{color:var(--gold);font-weight:800}
+.item .tier{font-size:11px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:2px 9px;color:#1a1000;background:linear-gradient(90deg,#ffd23f,#ffb02e)}.item .tier.premium{background:linear-gradient(90deg,#7ad8ff,#b98bff);color:#0a0620}
+.item.pro{border-color:#ffd23f88;box-shadow:0 0 18px #ffd23f22 inset}
 .item .rar{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid;border-radius:999px;padding:1px 8px}
 .av-wrap{position:relative}.av-wrap .pet{position:absolute;right:-14px;bottom:-6px;font-size:28px;filter:drop-shadow(0 2px 3px #0008)}
 .chal{display:flex;gap:12px;align-items:center}.chal .big{font-size:34px}
@@ -91,21 +93,23 @@ whenReady(() => {
     drawShop();
   }
   function drawShop(){
-    const tabs = [['frame', 'Frames'], ['title', 'Titles'], ['avatar', 'Avatars'], ['theme', 'Home themes'], ['pet', 'Pets'], ['event', 'Event ' + ((K.season() || {}).em || '🎁')]];
+    const tabs = [['frame', 'Frames'], ['title', 'Titles'], ['avatar', 'Avatars'], ['theme', 'Home themes'], ['pet', 'Pets'], ['pro', '👑 Pro'], ['event', 'Event ' + ((K.season() || {}).em || '🎁')]];
     $('#shopTabs').innerHTML = tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
     $('#shopTabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; drawShop(); });
     const own = K.owned(), E = K.equip(), a = K.acct() || {}, coins = K.coins().coins, s = K.season();
-    let items = tab === 'event' ? K.SHOP.filter(i => i.event) : K.SHOP.filter(i => i.kind === tab && !i.event && (!i.season || own.includes(i.id)));
+    let items = tab === 'event' ? K.SHOP.filter(i => i.event) : tab === 'pro' ? K.SHOP.filter(i => i.tier) : K.SHOP.filter(i => i.kind === tab && !i.event && (!i.season || own.includes(i.id)));
+    const proNote = tab === 'pro' ? '<p class="mute" style="grid-column:1/-1;margin:0 0 4px">👑 These are extra-special items. Right now anyone can buy them with coins. One day some may be just for Pro or Premium members, but anything you buy now stays yours.</p>' : '';
     if (tab === 'event' && !items.length) { $('#shop').innerHTML = '<p class="mute">No event items.</p>'; return; }
-    $('#shop').innerHTML = items.map(i => {
+    $('#shop').innerHTML = proNote + items.map(i => {
       const has = own.includes(i.id), worn = i.kind === 'avatar' ? a.avatar === i.em : E[i.kind] === i.id;
       const locked = i.event && (!s || s.kind !== i.event) && !has;
       const pv = i.kind === 'frame' ? `<div class="pv" style="box-shadow:${i.css}">${esc(a.avatar || '🦊')}</div>`
         : i.kind === 'avatar' || i.kind === 'pet' ? `<div class="pv">${i.em}</div>` : i.kind === 'theme' ? `<div class="th" style="background:${i.bg}"></div>` : `<div class="pv" style="font-size:16px;color:var(--pink);font-weight:800">Aa</div>`;
       const btn = has ? `<button class="btn sm ${worn ? 'gold' : 'ghost'}" data-w="${esc(i.id)}">${worn ? (i.kind === 'avatar' ? 'Wearing' : 'Take off') : 'Use'}</button>`
-        : locked ? `<button class="btn sm ghost" disabled>Event only</button>` : `<button class="btn sm" data-b="${esc(i.id)}" ${coins < i.price ? 'disabled' : ''}>Buy</button>`;
+        : locked ? `<button class="btn sm ghost" disabled>Event only</button>` : K.tierLocked && K.tierLocked(i) ? `<button class="btn sm ghost" disabled>${i.tier === 'pro' ? 'Pro only' : 'Premium only'}</button>` : `<button class="btn sm" data-b="${esc(i.id)}" ${coins < i.price ? 'disabled' : ''}>Buy</button>`;
       const [rn, rc] = K.rarity ? K.rarity(i) : ['', ''];
-      return `<div class="card item">${pv}<b>${esc(i.name)}</b>${rn ? `<span class="rar" style="color:${rc}">${rn}</span>` : ''}${has ? '<span class="ok">Owned</span>' : `<span class="price">🪙 ${i.price}</span>`}${btn}</div>`;
+      const tg = i.tier ? `<span class="tier ${i.tier}">${i.tier === 'pro' ? '👑 PRO' : '💎 PREMIUM'}</span>` : '';
+      return `<div class="card item ${i.tier ? 'pro' : ''}">${pv}<b>${esc(i.name)}</b>${tg}${rn ? `<span class="rar" style="color:${rc}">${rn}</span>` : ''}${has ? '<span class="ok">Owned</span>' : `<span class="price">🪙 ${i.price}</span>`}${btn}</div>`;
     }).join('');
     $('#shop').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { try { K.buy(b.dataset.b); K.toast('🛍️ Bought!'); draw(); } catch(e){ $('#shopErr').textContent = e.message; } });
     $('#shop').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { K.wear(b.dataset.w); draw(); });
