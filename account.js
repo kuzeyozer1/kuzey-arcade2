@@ -28,6 +28,8 @@ function newId(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>
 if(!A||!A.accounts||!A.accounts.length){const p=profile();A={current:null,accounts:[]};const id=newId();A.accounts.push({id,name:p.name||'Player',avatar:p.avatar||'🦊',color:p.color||'#3ef0ff',pin:null,created:Date.now(),fresh:true});A.current=id;saveA()}
 // keep the account card in step with the game profile (games can change name/avatar)
 (()=>{const p=profile(),a=cur();if(a&&(p.name!==a.name||p.avatar!==a.avatar||p.color!==a.color)){a.name=p.name||a.name;a.avatar=p.avatar||a.avatar;a.color=p.color||a.color;saveA()}})();
+// Referral: remember who invited this visitor (from ?ref=) until they MAKE an account.
+try{const _rf=new URLSearchParams(location.search).get('ref');if(_rf){const r=_rf.trim().toLowerCase();if(/^[a-z0-9_]{3,20}$/.test(r))set(P+'refpending',{ref:r,at:Date.now()});try{const u=new URL(location.href);u.searchParams.delete('ref');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}}catch(e){}
 function writeProfile(a){const p=profile();p.name=a.name;p.avatar=a.avatar;p.color=a.color;set('kuzey:profile',p)}
 
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
@@ -112,7 +114,30 @@ async function cloudLogin(user,pass){const r=await rpc('kz_login',{p_user:user,p
     cloud:{user:r.username,token:r.token,base:r.updated_at,hash:await hashOf(r.data||{}),at:Date.now()}};
   login({acct,data:r.data||{}})}
 async function cloudSignup(user,pass){const a=cur(),snap=snapshot();const r=await rpc('kz_signup',{p_user:user,p_pass:pass,p_profile:profOut(a),p_data:snap,p_device:devName()});
-  reloadA();const b=cur();b.cloud={user:r.username,token:r.token,base:r.updated_at,hash:await hashOf(snap),at:Date.now()};delete b.fresh;saveA();return b}
+  reloadA();const b=cur();b.cloud={user:r.username,token:r.token,base:r.updated_at,hash:await hashOf(snap),at:Date.now()};delete b.fresh;saveA();try{await redeemReferral(b)}catch(e){}return b}
+// ---- Invite a friend: share a ?ref= link; both get coins when the friend MAKES an account ----
+function inviteLink(user){const base=ACCT_BASE||(location.origin+'/');return base+'?ref='+encodeURIComponent(user)}
+async function redeemReferral(a){let pend;try{pend=get(P+'refpending',null)}catch(e){pend=null}
+  if(!pend||!pend.ref||!a||!a.cloud||!a.cloud.token)return;
+  if(pend.ref===(a.cloud.user||'').toLowerCase()){localStorage.removeItem(P+'refpending');return}
+  try{const r=await rpc('kz_refer_redeem',{p_token:a.cloud.token,p_ref:pend.ref});
+    localStorage.removeItem(P+'refpending');
+    if(r&&r.ok){try{if(typeof r.bonus==='number')localStorage.setItem('kz:hub:bonus',JSON.stringify(r.bonus))}catch(e){}
+      setTimeout(()=>toast('🎉 You and @'+esc(r.inviter)+' both got '+r.reward+' coins! 🪙'),900)}
+  }catch(e){/* offline now: keep it pending for a later try */}}
+function inviteUI(){const a=linked();
+  if(!cloudOn()){toast('Online accounts are not switched on yet.');return}
+  if(!a){modal(`<h2>🎁 Invite friends</h2><p>Make a free <b>online account</b> first — then you get your own invite link. When a friend joins with it, <b>you both get 50 coins</b> 🪙.</p><button class="acb" id="iGo">☁️ MAKE AN ACCOUNT</button><button class="acb alt" data-x>CLOSE</button>`,(m,close)=>{m.querySelector('#iGo').onclick=()=>{close();const c=cur();c.fresh?editor(c,true):cloudForm(c.cloud?'login':'signup',c.cloud?c.cloud.user:'')}});return}
+  const link=inviteLink(a.cloud.user),shareText='🎮 Come play Kuzey Arcade with me — 75+ free games! Make an account with my link and we BOTH get 50 coins 🪙',canShare=!!navigator.share;
+  modal(`<h2>🎁 Invite a friend</h2><p>Share your link. When a friend opens it and <b>makes an account</b>, <b>you both get 50 coins</b> 🪙.</p>
+    <div class="mpnote">⚠️ Your friend has to <b>create an account</b> for the coins to arrive — just opening the link doesn't count.</div>
+    ${canShare?'<button class="acb" id="iShare">📲 SHARE MY LINK</button>':''}
+    <button class="acb ${canShare?'alt':''}" id="iCopy">📋 COPY MY LINK</button>
+    <textarea readonly id="iT" style="font-size:12px">${esc(link)}</textarea>
+    <p style="font-size:12px;color:#9a94c9">Friends who use this link are counted as invited by <b>@${esc(a.cloud.user)}</b>.</p>
+    <button class="acb alt" data-x>DONE</button>`,(m)=>{const t=m.querySelector('#iT');
+    const sh=m.querySelector('#iShare');if(sh)sh.onclick=()=>{navigator.share({title:'Kuzey Arcade',text:shareText,url:link}).catch(()=>{})};
+    m.querySelector('#iCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText+' '+link);toast('Link copied! Send it to a friend 🎉')}catch(e){t.select();try{document.execCommand('copy');toast('Link copied!')}catch(_){}}}})}
 function cloudUI(){const a=cur();if(!cloudOn()){modal(`<h2>☁️ Online accounts</h2><p>Online accounts are not switched on yet. (The arcade owner has to add the Supabase settings.)</p><button class="acb alt" data-x>OK</button>`);return}
   if(a.cloud&&a.cloud.token){modal(`<h2>☁️ Online account</h2><div class="achead">${av(a)}<div><b>${esc(a.cloud.user)}</b><p id="cuS">${syncMsg||'☁️ Linked'}</p></div></div>
     <p>Your progress saves online by itself. On another device, open Kuzey Arcade → Account → <b>Log in</b> with <b>${esc(a.cloud.user)}</b> and your password.</p>
@@ -382,7 +407,7 @@ function modal(html,bind){const m=document.createElement('div');m.className='acm
   const close=()=>m.remove();m.addEventListener('click',e=>{if(e.target===m&&!m.dataset.sticky)close()});m.querySelectorAll('[data-x]').forEach(b=>b.onclick=close);bind&&bind(m,close);return close}
 const av=(a,cls='')=>`<span class="acav ${cls}" style="border-color:${a.color};background:${a.color}22">${a.avatar}</span>`;
 function bar(){const el=document.getElementById('acct');if(!el)return;const a=cur(),t=trophies();
-  el.innerHTML=`<div class="acrow"><button class="acbar" id="acOpen">${av(a)}<span><b>${esc(a.name)}</b><small>${a.fresh?'Tap to create your account':`🏆 ${t.n} trophies · ${A.accounts.length>1?A.accounts.length+' players on this device':'Your account'}`}<br><span id="acSync">${a.cloud?(syncMsg||(a.cloud.token?'☁️ Online: '+esc(a.cloud.user):'☁️ Logged out · tap to log in')):cloudOn()&&!a.fresh?'☁️ Not online yet · tap to save online':''}</span></small></span><span class="go">${a.fresh?'CREATE':'ACCOUNT'}</span></button>${cloudOn()?'<button class="frbtn mpbtn" id="mpOpen" aria-label="Multiplayer"><span>🎮</span>MULTIPLAYER</button><button class="frbtn" id="frOpen" aria-label="Friends"><span>👥</span>FRIENDS<b id="frN" hidden>0</b></button>':''}</div>`;const fo=document.getElementById('frOpen');if(fo)fo.onclick=friendsUI;const mo=document.getElementById('mpOpen');if(mo)mo.onclick=()=>mpUI();frBadge();
+  el.innerHTML=`<div class="acrow"><button class="acbar" id="acOpen">${av(a)}<span><b>${esc(a.name)}</b><small>${a.fresh?'Tap to create your account':`🏆 ${t.n} trophies · ${A.accounts.length>1?A.accounts.length+' players on this device':'Your account'}`}<br><span id="acSync">${a.cloud?(syncMsg||(a.cloud.token?'☁️ Online: '+esc(a.cloud.user):'☁️ Logged out · tap to log in')):cloudOn()&&!a.fresh?'☁️ Not online yet · tap to save online':''}</span></small></span><span class="go">${a.fresh?'CREATE':'ACCOUNT'}</span></button>${cloudOn()?'<button class="frbtn mpbtn" id="mpOpen" aria-label="Multiplayer"><span>🎮</span>MULTIPLAYER</button><button class="frbtn" id="frOpen" aria-label="Friends"><span>👥</span>FRIENDS<b id="frN" hidden>0</b></button><button class="frbtn" id="inOpen" style="flex:1 1 100%;border-color:var(--gold,#ffd23f)" aria-label="Invite friends"><span>🎁</span>INVITE FRIENDS · +50 🪙</button>':''}</div>`;const fo=document.getElementById('frOpen');if(fo)fo.onclick=friendsUI;const mo=document.getElementById('mpOpen');if(mo)mo.onclick=()=>mpUI();const io=document.getElementById('inOpen');if(io)io.onclick=inviteUI;frBadge();
   document.getElementById('acOpen').onclick=()=>{const c=cur();c.fresh?editor(c,true):c.cloud&&!c.cloud.token?cloudForm('login',c.cloud.user):menu()}}
 
 function menu(){const a=cur(),t=trophies(),kb=Math.ceil(bytes()/1024);
@@ -454,7 +479,7 @@ function toast(html){const t=document.createElement('div');t.className='acm';t.s
   t.innerHTML=`<div class="bx" style="width:auto;max-width:90%;border-color:#ffd23f;padding:12px 16px;font-weight:600">${html}</div>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
 // setLook: the shop changes your avatar/colour this way
 function setLook(o){reloadA();const a=cur();if(!a)return;if(o.avatar)a.avatar=o.avatar;if(o.color)a.color=o.color;saveA();writeProfile(a);bar()}
-window.KuzeyAccount={current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,net,session,setLook};
+window.KuzeyAccount={current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,invite:inviteUI,net,session,setLook};
 // the hub: coins, shop, daily challenge, leaderboards, notifications, gallery, parents, events
 if(!window.KZ&&!document.querySelector('script[src$="hub.js"]')){const h=document.createElement('script');h.src=ACCT_BASE+'hub.js';(document.head||document.documentElement).appendChild(h)}
 const hub=()=>!!document.getElementById('acct');
