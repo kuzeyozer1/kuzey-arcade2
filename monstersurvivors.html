@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#140a1a">
-<title>Monster Survivors</title>
+<title>Horde Night</title>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,11 +111,11 @@ h1{background:linear-gradient(180deg,#fff,#ffd23f 50%,#ff5d8a);-webkit-backgroun
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="cv" width="1280" height="720" aria-label="Monster Survivors field"></canvas></div>
+<div id="stage"><canvas id="cv" width="1280" height="720" aria-label="Horde Night field"></canvas></div>
 <div id="hudBtns" hidden><button id="bPause" aria-label="Pause">⏸</button></div>
 <div class="screen" id="sMenu"><div class="box">
   <a href="index.html" class="back">← ARCADE</a>
-  <h1>MONSTER SURVIVORS</h1>
+  <h1>HORDE NIGHT</h1>
   <p class="tag">Just move. Your weapons do the rest. Survive 10 minutes!</p>
   <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Hero <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
   <div class="credits">🪙 <span id="mCoins">0</span></div>
@@ -185,7 +185,7 @@ function twinSticks(cv,toGame){const st={move:null,aim:null,mx:0,my:0,ax:0,ay:0,
   return st}
 
 /* ================================================================
-   MONSTER SURVIVORS — data
+   HORDE NIGHT — data
    ================================================================ */
 const GAME='monstersurvivors',W=1280,H=720,RUN=600;
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -362,7 +362,7 @@ ONSHOW.sHeroes=()=>hangar($('heroList'),{game:GAME,items:HEROES.map(h=>Object.as
 ONSHOW.sShop=()=>upgradeList($('shopList'),{list:SHOP,save:D,key:'shop',coinKey:'coins',icon:'🪙',onChange:()=>{save();document.querySelectorAll('.coins').forEach(e=>e.textContent=fmtN(D.coins))}});
 ONSHOW.sPause=()=>{$('pzOwned').innerHTML=Object.keys(G.w).map(id=>`<span style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 8px">${WEAPONS[id].e} ${WEAPONS[id].name} ${G.w[id]}</span>`).join('')+Object.keys(G.ps).map(id=>`<span style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 8px">${PASSIVES[id].e} ${G.ps[id]}</span>`).join('')};
 $('whoEdit').onclick=()=>UI.profileEditor(ONSHOW.sMenu);$('mPlay').onclick=()=>show('sMaps');$('mDaily').onclick=()=>start(MAPS[hashStr('msm'+todayKey())%3].id,true);
-$('mHeroes').onclick=()=>show('sHeroes');$('mShop').onclick=()=>show('sShop');$('mHelp').onclick=()=>show('sHelp');$('mAch').onclick=()=>UI.achievements(GAME,'Monster Survivors awards');$('mSound').onclick=()=>{SFX.toggle();ONSHOW.sMenu()};
+$('mHeroes').onclick=()=>show('sHeroes');$('mShop').onclick=()=>show('sShop');$('mHelp').onclick=()=>show('sHelp');$('mAch').onclick=()=>UI.achievements(GAME,'Horde Night awards');$('mSound').onclick=()=>{SFX.toggle();ONSHOW.sMenu()};
 let lastMap='meadow',lastDaily=false;
 function start(map,daily){lastMap=map;lastDaily=daily;newRun(map,daily);paused=false;show(null);G.banner={t:2.2,a:G.M.name.toUpperCase(),b:daily?'DAILY RUN with '+G.Hh.name:'Survive 10:00!'}}
 function togglePause(){if(!G||G.phase!=='play')return;paused=!paused;show(paused?'sPause':null);last=performance.now()}

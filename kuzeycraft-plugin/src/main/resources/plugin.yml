@@ -2,7 +2,7 @@ name: KuzeyCraft
 version: '${version}'
 main: kuzey.craft.KuzeyCraft
 api-version: '1.21'
-description: A Lifeboat-style hub with SkyWars, Survival Games, Spleef, TNT Run, Parkour and Prison (A to Z).
+description: A multi-minigame hub with Sky Battle, Survival Games, Spleef, TNT Run, Parkour and Prison (A to Z).
 author: Kuzey
 commands:
   hub:

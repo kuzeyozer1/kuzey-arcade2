@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kuzey Arcade">
-<title>Kuzey Craft</title>
+<title>Kuzey Cubes</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -107,7 +107,7 @@ input,select{font:inherit;background:#0e0b26;color:var(--ink);border:1px solid v
 <div class="toast" id="toast"></div>
 
 <div class="screen" id="title">
-  <h1>KUZEY CRAFT</h1>
+  <h1>KUZEY CUBES</h1>
   <p>Dig, build, craft and survive in a blocky world with caves, biomes, animals, monsters, farms and elemental ores.</p>
   <div class="card" id="worlds"></div>
   <button class="btn" id="newWorld">CREATE NEW WORLD</button>
@@ -652,7 +652,7 @@ function startWorld(meta,isNew){
 function quit(){playing=false;$('hud').hidden=true;$('panel').hidden=true;chunks.forEach(c=>unloadChunk(c));chunks.clear();mobs.slice().forEach(killMob);W=null;$('title').hidden=false;renderTitle()}
 addEventListener('visibilitychange',()=>{if(document.hidden&&playing===true)saveWorld()});
 addEventListener('pagehide',()=>{if(playing===true)saveWorld()});
-/* ================= arcade awards for Kuzey Craft ================= */
+/* ================= arcade awards for Kuzey Cubes ================= */
 const {ach:ACH,ui:KUI,util:KU,profile:PROF}=window.KIT;const AGAME='craft';
 const CX=Object.assign({ever:{},placed:0,broken:0},KU.load('craft:awards',{}));const csv=()=>KU.save('craft:awards',CX);
 ACH.define(AGAME,[
@@ -671,9 +671,9 @@ function awardTick(){if(!W||playing!==true)return;const inv=W.data.inv;for(const
   U('deep',P.y<8);U('sky',P.y>58);U('b200',CX.placed>=200);U('m500',CX.broken>=500);U('fly',P.fly);U('day5',W.meta.mode!=='creative'&&W.data.day>=5);csv()}
 setInterval(awardTick,1500);
 $('newWorld').insertAdjacentHTML('afterend','<button class="btn" id="awardsBtn" style="background:#ffd23f">🏆 AWARDS</button>');
-$('awardsBtn').onclick=()=>KUI.achievements(AGAME,'Kuzey Craft awards');
+$('awardsBtn').onclick=()=>KUI.achievements(AGAME,'Kuzey Cubes awards');
 const _upd=()=>{const c=ACH.count(AGAME);$('awardsBtn').textContent=`🏆 AWARDS ${c.got}/${c.total}`};_upd();setInterval(_upd,3000);
-const _openPause=openPause;openPause=function(){_openPause();const card=document.querySelector('#panel .card');if(card){const b=document.createElement('button');b.className='btn';b.textContent='🏆 AWARDS';b.onclick=()=>KUI.achievements(AGAME,'Kuzey Craft awards');card.appendChild(b)}};
+const _openPause=openPause;openPause=function(){_openPause();const card=document.querySelector('#panel .card');if(card){const b=document.createElement('button');b.className='btn';b.textContent='🏆 AWARDS';b.onclick=()=>KUI.achievements(AGAME,'Kuzey Cubes awards');card.appendChild(b)}};
 renderTitle();requestAnimationFrame(frame);
 if(location.search.includes('test'))window.__k={P,get W(){return W},chunks,mobs,getB,setB,spawnMob,I,B,addItem,place:()=>place(),setMine:v=>mineHeld=v,setPlace:()=>placeTap=true,openCraft,openInv,closePanel,ray:()=>ray(5)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

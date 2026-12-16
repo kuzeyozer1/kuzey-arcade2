@@ -19,7 +19,7 @@ public class Hub {
     private final Map<String, TextDisplay> signs = new HashMap<>();
     // id, name, colour block, icon
     public static final Object[][] BOOTHS = {
-            {"skywars", "&b&lSKYWARS", Material.LIGHT_BLUE_CONCRETE},
+            {"skywars", "&b&lSKY BATTLE", Material.LIGHT_BLUE_CONCRETE},
             {"sg", "&a&lSURVIVAL GAMES", Material.LIME_CONCRETE},
             {"spleef", "&f&lSPLEEF", Material.WHITE_CONCRETE},
             {"tntrun", "&c&lTNT RUN", Material.RED_CONCRETE},
@@ -129,7 +129,7 @@ public class Hub {
 
     public void giveItems(Player p) {
         p.getInventory().setItem(0, U.item(Material.COMPASS, "&a&lGame Menu &7(right-click)", "&7Pick a game to play!"));
-        p.getInventory().setItem(1, U.item(Material.CHEST, "&e&lKits &7(right-click)", "&7Buy kits for SkyWars", "&7and Survival Games with coins."));
+        p.getInventory().setItem(1, U.item(Material.CHEST, "&e&lKits &7(right-click)", "&7Buy kits for Sky Battle", "&7and Survival Games with coins."));
         p.getInventory().setItem(2, U.item(Material.SUNFLOWER, "&6&lDaily Wheel &7(right-click)", "&7One free spin every day!"));
         p.getInventory().setItem(4, U.item(Material.NETHER_STAR, "&b&lMy Profile &7(right-click)", "&7Coins, wins and kills"));
         p.getInventory().setItem(8, U.item(Material.FEATHER, "&f&lDouble jump", "&7Press jump twice in the air!"));

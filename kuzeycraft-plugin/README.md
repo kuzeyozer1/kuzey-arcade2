@@ -1,9 +1,11 @@
 # KuzeyCraft
 
-A Lifeboat-style plugin for a **Minecraft Java (Paper) server**. It builds everything by itself:
+> Unofficial, fan-made. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
+A multi-minigame plugin for a **Minecraft Java (Paper) server**. It builds everything by itself:
 
 - **Hub:** a floating plaza with a fountain and a booth for every game. Step on a **gold plate** to play, or use the **compass**. Double jump, coins, a scoreboard and kits.
-- **SkyWars:** start on your own island, loot chests, bridge over, be the last one standing.
+- **Sky Battle:** start on your own island, loot chests, bridge over, be the last one standing.
 - **Survival Games:** loot the middle and the field, and stay inside the shrinking border.
 - **Spleef:** dig the snow out from under the others. Snowballs break snow too.
 - **TNT Run:** the floor vanishes where you walk. You get 2 double jumps.

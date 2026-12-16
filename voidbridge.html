@@ -488,7 +488,7 @@ a.back:hover, a.back:focus-visible { color: var(--gold); outline: none; }
 	const MODE_HINTS = {
 		solo: "Every player for themselves.",
 		teams: "You and a bot teammate against teams of two. No friendly fire.",
-		lucky: "Every chest is a Lucky Block: amazing loot, or a nasty trap.",
+		lucky: "Every chest is a Mystery Block: amazing loot, or a nasty trap.",
 	};
 	const BOT_NAMES = ["Blaze", "Comet", "Echo", "Flint", "Jinx", "Nova", "Onyx", "Pixel", "Quinn", "Rex", "Vex", "Wren", "Zed"];
 	const BOT_COLORS = ["#ff7a59", "#5bc0ff", "#b98bff", "#ffd166", "#06d6a0", "#ff6fb5", "#9be15d"];
@@ -713,7 +713,7 @@ a.back:hover, a.back:focus-visible { color: var(--gold); outline: none; }
 			sound("lucky", chest.x, chest.y);
 		} else if (r < 0.8) {
 			const got = applyLoot(e, [pick([{ blocks: 16 }, { apples: 1 }, { arrows: 6 }, { pearls: 1 }])]);
-			text = "Lucky Block: " + got.join(", ");
+			text = "Mystery Block: " + got.join(", ");
 			sound("chest", chest.x, chest.y);
 		} else {
 			sound("trap", chest.x, chest.y);
@@ -1307,7 +1307,7 @@ a.back:hover, a.back:focus-visible { color: var(--gold); outline: none; }
 		$("app").classList.remove("in-menu");
 		audio.startMusic();
 		const mate = teams ? ents.find((e) => e.team === 0 && !e.isPlayer) : null;
-		toast(`${mapDef.name}` + (mate ? `: your teammate is ${mate.name}` : settings.mode === "lucky" ? ": Lucky Blocks!" : ": loot your chests, then bridge to the middle"));
+		toast(`${mapDef.name}` + (mate ? `: your teammate is ${mate.name}` : settings.mode === "lucky" ? ": Mystery Blocks!" : ": loot your chests, then bridge to the middle"));
 	}
 
 	function checkEnd(now) {
@@ -1806,7 +1806,7 @@ a.back:hover, a.back:focus-visible { color: var(--gold); outline: none; }
 		{ id: "k3", icon: "⚔️", name: "Triple Knockout", desc: "Get 3 kills in one round" },
 		{ id: "k5", icon: "💥", name: "Rampage", desc: "Get 5 kills in one round" },
 		{ id: "teams", icon: "🤝", name: "Team Player", desc: "Win a Teams round" },
-		{ id: "lucky", icon: "🍀", name: "Feeling Lucky", desc: "Win a Lucky Blocks round" },
+		{ id: "lucky", icon: "🍀", name: "Feeling Lucky", desc: "Win a Mystery Blocks round" },
 		{ id: "maps", icon: "🗺️", name: "World Tour", desc: "Win on every map" },
 		{ id: "w10", icon: "🎖️", name: "Veteran", desc: "Win 10 rounds" },
 		{ id: "pearl", icon: "🟣", name: "Blink", desc: "Throw an ender pearl" },

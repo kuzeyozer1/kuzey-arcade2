@@ -8,12 +8,12 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 
-/** SkyWars: everyone starts on their own floating island. Loot the chests, bridge over and be the last one standing. */
+/** Sky Battle: everyone starts on their own floating island. Loot the chests, bridge over and be the last one standing. */
 public class SkyWars extends Game {
     private static final int Y = 64, ISLANDS = 8, R = 30;
     private final List<int[]> chests = new ArrayList<>();
 
-    public SkyWars(org.bukkit.World w) { super("skywars", "SkyWars", Material.GRASS_BLOCK, 8); world = w; }
+    public SkyWars(org.bukkit.World w) { super("skywars", "Sky Battle", Material.GRASS_BLOCK, 8); world = w; }
 
     @Override public String help() { return "Loot chests, bridge over, be the last one standing!"; }
     @Override public boolean pvp() { return true; }
