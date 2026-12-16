@@ -56,7 +56,7 @@ Folders with their own `sw.js` and `manifest.webmanifest` can be added to the ho
 
 | Folder | App |
 |---|---|
-| `reader/` | **Kuzey Reader**: a Kindle-style reader with 90+ books (`reader/books/*.json`, listed in `catalog.json`), highlights, notes and fonts. |
+| `reader/` | **Kuzey Reader**: a Kindle-style reader with 90+ books (`reader/books/*.json`, listed in `catalog.json`), highlights, notes and fonts. Only books that are free to share worldwide go in: the author must have died more than 70 years ago, because Turkey and Europe protect books for 70 years after the author's death (the USA is shorter). *Winnie-the-Pooh* (A. A. Milne) can come back from 1 January 2027 and *The Book of Wonder* (Lord Dunsany) from 1 January 2028; both are in git history. Leave out Project Gutenberg's licence text and name. |
 | `bookclub/` | **Kuzey Book Club**: search books (Open Library), read summaries (Wikipedia), share a club shelf, pick, meeting date, ratings and notes. Clubs are stored in Supabase. |
 | `fll/` | **FLL Pit Crew**: a FIRST LEGO League BIOGLOW (2026–2027) team app: match timer, live scorer, practice-run log, run planner, Innovation Project notes, checklist and judge questions. Teams share through Supabase; `fll/kurulum.html` is a Turkish setup guide for the teacher. |
 | `yazili/` | **Yazılı Planı**: a study plan for the 5th grade 1st term written exams, with quizzes, flashcards and listening practice. The questions and plan are the `SETS` and `DAYS` lists at the top of `yazili/index.html`. |
