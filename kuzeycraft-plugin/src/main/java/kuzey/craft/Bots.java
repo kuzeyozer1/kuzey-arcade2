@@ -301,7 +301,7 @@ public class Bots {
         if (g.pvp()) {
             if (target != null) {
                 safe(() -> m.setTarget(target));
-                // SkyWars: build a bridge towards the target when there is a gap
+                // Sky Battle: build a bridge towards the target when there is a gap
                 if (g instanceof SkyWars && target.getLocation().distanceSquared(m.getLocation()) > 9) {
                     Location l = m.getLocation();
                     org.bukkit.util.Vector dir = target.getLocation().toVector().subtract(l.toVector()).setY(0).normalize();

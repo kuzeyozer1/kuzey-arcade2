@@ -37,7 +37,7 @@ const pinHash=(a,pin)=>sha('kuzey-arcade:'+a.id+':'+pin);
 async function checkPin(a,pin){return !a.pin||await pinHash(a,pin)===a.pin}
 
 // ---------- switching ----------
-function packAway(){const a=cur(),d=snapshot();try{set(P+'data:'+a.id,d)}catch(e){throw new Error('This device is full. Delete an old account or a big Kuzey Craft world first.')}for(const k of Object.keys(d))localStorage.removeItem(k)}
+function packAway(){const a=cur(),d=snapshot();try{set(P+'data:'+a.id,d)}catch(e){throw new Error('This device is full. Delete an old account or a big Kuzey Cubes world first.')}for(const k of Object.keys(d))localStorage.removeItem(k)}
 function unpack(id){const d=get(P+'data:'+id,{});for(const k in d)localStorage.setItem(k,d[k]);localStorage.removeItem(P+'data:'+id)}
 function switchTo(id,fresh){if(id===A.current)return;packAway();A.current=id;if(!fresh)unpack(id);const a=cur();writeProfile(a);saveA();location.reload()}
 
@@ -69,7 +69,7 @@ const CLOUD_URL='https://ahdidgzraaisooduipkt.supabase.co',CLOUD_KEY='sb_publish
 function cloudCfg(){const t=get(P+'cloudtest',null);return t||{url:CLOUD_URL,key:CLOUD_KEY}}
 const cloudOn=()=>!!cloudCfg().url&&!!cloudCfg().key;
 const ERR={kz_taken:'That username is already taken. Try another one.',kz_bad_name:'Usernames are 3 to 20 letters, numbers or _ (no spaces).',kz_short_pass:'The password must be at least 6 characters.',
-  kz_wrong:'Wrong username or password.',kz_slow_down:'Too many wrong tries. Wait 10 minutes and try again.',kz_logged_out:'You were logged out on this device. Log in again.',kz_conflict:'kz_conflict',kz_need_setup:'This needs the new database setup. Open supabase-setup.html, tap COPY and run it in Supabase again.',kz_too_big:'Your saves are too big to put online (over 8 MB). Delete a big Kuzey Craft world and try again.',
+  kz_wrong:'Wrong username or password.',kz_slow_down:'Too many wrong tries. Wait 10 minutes and try again.',kz_logged_out:'You were logged out on this device. Log in again.',kz_conflict:'kz_conflict',kz_need_setup:'This needs the new database setup. Open supabase-setup.html, tap COPY and run it in Supabase again.',kz_too_big:'Your saves are too big to put online (over 8 MB). Delete a big Kuzey Cubes world and try again.',
   kz_no_reset:'No reset is waiting. Tap "Ask the owner" first, then ask Kuzey to approve it.',kz_reset_expired:'That code has expired or had too many wrong tries. Ask for a new one.',kz_reset_bad_code:'That code is not right. Check it with the owner (letters and numbers, no spaces).',kz_wrong_user:'No account has that username. Check the spelling.',kz_banned:'This account has been paused by the arcade owner. Ask Kuzey about it.'};
 async function rpc(fn,args){const c=cloudCfg(),h={'Content-Type':'application/json',apikey:c.key};if(c.key.startsWith('eyJ'))h.Authorization='Bearer '+c.key;
   let r;try{r=await fetch(c.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)})}catch(e){const x=new Error('No internet right now. Your progress is safe on this device.');x.offline=true;throw x}
@@ -227,11 +227,11 @@ ERR.kz_no_user='That player does not exist any more.';ERR.kz_too_many='You have 
 
 // ================= MULTIPLAYER: invite a friend, then meet in a live room =================
 // Games say they can be played together with KuzeyAccount.registerGame(id,{start(room)}). Until a game does, the lobby says it is coming soon.
-const MPG=[['starsiege','Star Siege','🚀'],['skyraiders','Sky Raiders','✈️'],['galaxyguardian','Galaxy Guardian','👾'],['neonswarm','Neon Swarm','🔷'],['monstersurvivors','Monster Survivors','🧟'],
- ['tankcommander','Tank Commander','🛡️'],['dodger','Space Dodger','☄️'],['temples','Five Temples','🏛️'],['voidbridge','Void Bridge','🌉'],['bastion','Bastion Defense','🏰'],['roborampart','Robo Rampart','🤖'],
+const MPG=[['starsiege','Orbital Siege','🚀'],['skyraiders','Sky Raiders','✈️'],['galaxyguardian','Galaxy Guardian','👾'],['neonswarm','Neon Swarm','🔷'],['monstersurvivors','Horde Night','🧟'],
+ ['tankcommander','Tank Commander','🛡️'],['dodger','Space Dodger','☄️'],['temples','Five Temples','🏛️'],['voidbridge','Void Bridge','🌉'],['bastion','Ironhold','🏰'],['roborampart','Mech Maze','🤖'],
  ['castlesiege','Castle Siege','🏯'],['cardquest','Card Quest','🃏'],['crypt','Crypt Crawler','💀'],['turbotrails','Turbo Trails','🏎️'],['ninjarun','Ninja Run','🥷'],['pixelpeaks','Pixel Peaks','⛰️'],
  ['minigolf','Mini Golf World','⛳'],['goalrush','Goal Rush','⚽'],['pinballplanet','Pinball Planet','🪐'],['gemcascade','Gem Cascade','💎'],['stack','Tower Stack','🧱'],['laser','Laser Labyrinth','🔦'],
- ['words','Word Detective','🔎'],['beatblaster','Beat Blaster','🎵'],['bonjourparis','Bonjour Paris','🗼'],['snake','Neon Snake Rush','🐍'],['farm','Little Farmstead','🌾'],['gearworks','Gear Works','⚙️'],['craft','Kuzey Craft','⛏️'],['giftrush','Gift Rush','🎁']];
+ ['words','Word Detective','🔎'],['beatblaster','Beat Blaster','🎵'],['bonjourparis','Bonjour Paris','🗼'],['snake','Neon Snake Rush','🐍'],['farm','Little Farmstead','🌾'],['gearworks','Gear Works','⚙️'],['craft','Kuzey Cubes','⛏️'],['giftrush','Gift Rush','🎁']];
 const MODES={coop:['🤝','Fight together'],race:['🏁','Race']};
 const gameInfo=id=>MPG.find(g=>g[0]===id)||[id,id,'🎮'];
 const READY={giftrush:'giftrush.html',starsiege:'starsiege.html',stack:'stack.html',gemcascade:'gemcascade.html',ninjarun:'ninjarun.html',galaxyguardian:'galaxyguardian.html',neonswarm:'neonswarm.html',words:'words.html',laser:'laser.html',bonjourparis:'bonjourparis.html',beatblaster:'beatblaster.html',pinballplanet:'pinballplanet.html',turbotrails:'turbotrails.html',pixelpeaks:'pixelpeaks.html',dodger:'dodger.html',snake:'snake.html',minigolf:'minigolf.html'};// games that can really be played together: id -> page

@@ -1,0 +1,4 @@
+# Internal working files — NOT part of the public site.
+# Deep-research notes and generated reports stay local; never publish to the live site.
+research_notes/
+reports/

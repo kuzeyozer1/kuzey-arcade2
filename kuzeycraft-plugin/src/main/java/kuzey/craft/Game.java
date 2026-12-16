@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.*;
 
 /**
- * A round-based game (SkyWars, Survival Games, Spleef, TNT Run).
+ * A round-based game (Sky Battle, Survival Games, Spleef, TNT Run).
  * WAITING -> COUNTDOWN -> PLAYING -> ENDING -> RESETTING -> WAITING ...
  * Real players and bots can both play. alive holds both; bots holds only the bots.
  */

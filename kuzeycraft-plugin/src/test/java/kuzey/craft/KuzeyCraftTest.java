@@ -242,7 +242,7 @@ class KuzeyCraftTest {
         kc.hub.gameMenu(a);
         assertTrue(a.getOpenInventory().getTopInventory().getHolder() instanceof Gui);
         ((Gui) a.getOpenInventory().getTopInventory().getHolder()).click(a, 10);
-        assertTrue(kc.games.get("skywars").has(a), "first button in the menu is SkyWars");
+        assertTrue(kc.games.get("skywars").has(a), "first button in the menu is Sky Battle");
         kc.data.of(a).coins = 500;
         kc.hub.kits(a);
         ((Gui) a.getOpenInventory().getTopInventory().getHolder()).click(a, 10);

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#05030f">
-<title>Star Siege</title>
+<title>Orbital Siege</title>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap">
 <style>
-/* Star Siege: a vertical space shooter. The play area is a tall 480x800 field scaled to fit the screen.
+/* Orbital Siege: a vertical space shooter. The play area is a tall 480x800 field scaled to fit the screen.
    Menus are HTML panels laid over the canvas. */
 :root{--night:#05030f;--panel:#151036;--line:#2c2468;--ink:#ecebff;--mute:#9a94c9;--cyan:#3ef0ff;--pink:#ff3d9a;--gold:#ffd23f;--green:#5cf2b4;
   --display:'Orbitron',ui-monospace,monospace;--body:'Chakra Petch',system-ui,sans-serif;color-scheme:dark}
@@ -92,13 +92,13 @@ h2{font-family:var(--display);font-size:22px;margin:0;color:var(--gold);letter-s
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="cv" width="480" height="800" aria-label="Star Siege play area"></canvas></div>
+<div id="stage"><canvas id="cv" width="480" height="800" aria-label="Orbital Siege play area"></canvas></div>
 <div id="hudBtns" hidden><button id="bPause" aria-label="Pause">⏸</button></div>
 
 <div class="screen" id="sMenu">
   <div class="box">
     <a href="index.html" class="back">← ARCADE</a>
-    <h1>STAR SIEGE</h1>
+    <h1>ORBITAL SIEGE</h1>
     <p class="tag">Eight sectors. Eight bosses. One ship. Yours.</p>
     <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Pilot <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
     <div class="credits">🪙 <span id="mCredits">0</span></div>
@@ -968,7 +968,7 @@ $('mEndless').onclick=()=>{G=null;newRun('endless')};
 $('mDaily').onclick=()=>{G=null;newRun('daily')};
 $('mHangar').onclick=()=>{SFX.click();show('sHangar')};
 $('mShop').onclick=()=>{SFX.click();show('sShop')};
-$('mAch').onclick=()=>UI.achievements(GAME,'Star Siege awards');
+$('mAch').onclick=()=>UI.achievements(GAME,'Orbital Siege awards');
 $('mHelp').onclick=()=>show('sHelp');
 $('mStats').onclick=()=>show('sStats');
 $('mCodex').onclick=()=>{show('sCodex');drawCodex()};

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b1020">
-<title>Robo Rampart</title>
+<title>Mech Maze</title>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;600&display=swap">
 <style>
-/* Robo Rampart: tower defense where you build the maze. The field is a 960x576 canvas scaled to fit,
+/* Mech Maze: tower defense where you build the maze. The field is a 960x576 canvas scaled to fit,
    with the build bar underneath and menus laid over the top. */
 :root{--night:#0b1020;--panel:#151c34;--line:#2a3660;--ink:#eef2ff;--mute:#9aa6c8;--cyan:#3ef0ff;--pink:#ff3d9a;--gold:#ffd23f;--green:#5cf2b4;--orange:#ff8a3d;
   --display:'Orbitron',ui-monospace,monospace;--body:'Chakra Petch',system-ui,sans-serif;color-scheme:dark}
@@ -116,14 +116,14 @@ h2{font-family:var(--display);font-size:22px;margin:0;color:var(--gold);letter-s
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="cv" width="960" height="576" aria-label="Robo Rampart battlefield"></canvas><div id="bar" hidden></div></div>
+<div id="stage"><canvas id="cv" width="960" height="576" aria-label="Mech Maze battlefield"></canvas><div id="bar" hidden></div></div>
 <div id="hudBtns" hidden><button id="bSpeed" aria-label="Speed">▶</button><button id="bPause" aria-label="Pause">⏸</button></div>
 <div id="info" hidden></div>
 
 <div class="screen" id="sMenu">
   <div class="box">
     <a href="index.html" class="back">← ARCADE</a>
-    <h1>ROBO RAMPART</h1>
+    <h1>MECH MAZE</h1>
     <p class="tag">Build the maze. Zap the robots. Guard the core.</p>
     <div class="who"><span id="whoAv" style="font-size:26px">🦊</span><span>Commander <b id="whoName">Player</b></span><button id="whoEdit">edit</button></div>
     <div class="credits">⚙️ <span id="mGears">0</span> gears</div>
@@ -628,7 +628,7 @@ $('whoEdit').onclick=()=>UI.profileEditor(refreshMenu);
 let mapsMode='campaign';
 $('mCampaign').onclick=()=>{mapsMode='campaign';show('sMaps')};$('mEndless').onclick=()=>{mapsMode='endless';show('sMaps')};$('mDaily').onclick=()=>start('daily',0);
 $('mCmd').onclick=()=>show('sCmd');$('mLab').onclick=()=>show('sLab');$('mHelp').onclick=()=>show('sHelp');$('mStats').onclick=()=>show('sStats');
-$('mAch').onclick=()=>UI.achievements(GAME,'Robo Rampart awards');$('mSound').onclick=()=>{SFX.toggle();refreshMenu()};
+$('mAch').onclick=()=>UI.achievements(GAME,'Mech Maze awards');$('mSound').onclick=()=>{SFX.toggle();refreshMenu()};
 function mapThumb(c,M){const T=THEMES[M.theme],s=c.canvas.width/COLS;M.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{c.fillStyle=ch==='#'?T.rock:ch==='~'?T.water:ch==='S'?'#ff3d5d':ch==='C'?'#3ef0ff':(x+y)%2?T.a:T.b;c.fillRect(x*s,y*s,s,s)}))}
 function drawDiff(){const N=[['🙂 Easy','fewer robot health, ×0.7 gears'],['😐 Normal',''],['😤 Hard','tougher robots, ×1.4 gears']];
   $('diffRow').innerHTML='Difficulty: '+N.map(([n,t],i)=>`<button data-d="${i}" title="${t}" style="${(D.diff??1)===i?'border-color:var(--gold);color:var(--gold)':''}">${n}</button>`).join(' ');

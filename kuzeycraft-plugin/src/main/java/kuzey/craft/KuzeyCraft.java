@@ -13,7 +13,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.*;
 
 /**
- * KuzeyCraft: a Lifeboat-style hub with mini-games.
+ * KuzeyCraft: a multi-minigame hub with mini-games.
  * Every game has its own empty sky world that the plugin builds by itself:
  * kc_hub, kc_skywars, kc_sg, kc_spleef, kc_tntrun, kc_parkour, kc_prison
  */

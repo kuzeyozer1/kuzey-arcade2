@@ -17,12 +17,12 @@ const PATH = location.pathname.replace(/\/index\.html$/, '/');
 const IS_HOME = !!document.getElementById('acct');
 
 /* ---------------- games ---------------- */
-const GAMES = {bandit:'Pine Lake Bandit',bastion:'Bastion Defense',beatblaster:'Beat Blaster',bonjourparis:'Bonjour Paris',cardquest:'Card Quest',
+const GAMES = {bandit:'Pine Lake Bandit',bastion:'Ironhold',beatblaster:'Beat Blaster',bonjourparis:'Bonjour Paris',cardquest:'Card Quest',
   castlesiege:'Castle Siege',crypt:'Crypt Crawler',dodger:'Space Dodger',farm:'Little Farmstead',galaxyguardian:'Galaxy Guardian',gearworks:'Gear Works',
-  gemcascade:'Gem Cascade',goalrush:'Goal Rush',kuzeytown:'Kuzey World',laser:'Laser Labyrinth',minigolf:'Mini Golf World',monstersurvivors:'Monster Survivors',
-  neonswarm:'Neon Swarm',ninjarun:'Ninja Run',pinballplanet:'Pinball Planet',pixelpeaks:'Pixel Peaks',roborampart:'Robo Rampart',skyraiders:'Sky Raiders',
-  'snake-arena':'Snake Arena Live',snake:'Neon Snake Rush',stack:'Tower Stack',starsiege:'Star Siege',tankcommander:'Tank Commander',temples:'Five Temples',
-  turbotrails:'Turbo Trails',words:'Word Detective',craft:'Kuzey Craft',voidbridge:'Void Bridge',blockbreakout:'Block Breakout',giftrush:'Gift Rush'};
+  gemcascade:'Gem Cascade',goalrush:'Goal Rush',kuzeytown:'Kuzey World',laser:'Laser Labyrinth',minigolf:'Mini Golf World',monstersurvivors:'Horde Night',
+  neonswarm:'Neon Swarm',ninjarun:'Ninja Run',pinballplanet:'Pinball Planet',pixelpeaks:'Pixel Peaks',roborampart:'Mech Maze',skyraiders:'Sky Raiders',
+  'snake-arena':'Snake Arena Live',snake:'Neon Snake Rush',stack:'Tower Stack',starsiege:'Orbital Siege',tankcommander:'Tank Commander',temples:'Five Temples',
+  turbotrails:'Turbo Trails',words:'Word Detective',craft:'Kuzey Cubes',voidbridge:'Void Bridge',blockbreakout:'Block Breakout',giftrush:'Gift Rush'};
 const gameOfPath = p => { const m = p.match(/\/([a-z0-9-]+)\.html$/); return m && GAMES[m[1]] ? m[1] : null; };
 const GAME_HERE = gameOfPath(PATH);
 const areaOf = p => /\/reader\//.test(p) ? 'reader' : /\/learn\//.test(p) ? 'learn' : /\/fun\//.test(p) ? 'fun' : gameOfPath(p) ? 'game' : 'other';

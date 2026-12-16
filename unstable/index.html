@@ -138,7 +138,7 @@ function render(){
 
   // member links + note
   $('#memberLinks').innerHTML = data.members.map(m => `<a class="member" href="https://www.youtube.com/@${esc(CH[m.name]||'')}" target="_blank" rel="noopener"><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)} ↗</a>`).join('');
-  $('#note').innerHTML = `This is a fan page made on Kuzey Arcade. It is <b>not</b> made by the Unstable SMP creators. All videos belong to them — tap a channel above to subscribe. Episodes update automatically. ${data.updated ? 'Last checked ' + ago(data.updated) + '.' : ''}`;
+  $('#note').innerHTML = `This is a fan page made on Kuzey Arcade. It is <b>not</b> affiliated with, endorsed by, or made by the Unstable SMP creators or YouTube. All videos belong to them — tap a channel above to subscribe. Episodes update automatically. ${data.updated ? 'Last checked ' + ago(data.updated) + '.' : ''}`;
 }
 
 async function load(force){

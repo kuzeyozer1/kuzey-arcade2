@@ -14,9 +14,9 @@ uses your own avatar, and the site works offline once you've opened it.
 | Platform Peril | `peril.html` | Endless platformer with your avatar: double-jump, dash, stomp enemies. |
 | Boss Rush | `bossrush.html` | A gauntlet of 6 giant bullet-storm bosses with upgrades between fights. |
 | Dungeon Depths | `depths.html` | Roguelike dungeon crawler with blessings, bosses every 5 floors and permanent Powers. |
-| Star Siege | `starsiege.html` | Space shooter: 8 sectors, 8 bosses, 8 ships to buy and paint. |
+| Orbital Siege | `starsiege.html` | Space shooter: 8 sectors, 8 bosses, 8 ships to buy and paint. |
 | Turbo Trails | `turbotrails.html` | Top-down racing: 15 tracks, 5 cups, 12 cars, ghosts. |
-| Bastion Defense | `bastion.html` | Tower defense with 8 towers, a hero in your avatar and 16 battlefields. |
+| Ironhold | `bastion.html` | Tower defense with 8 towers, a hero in your avatar and 16 battlefields. |
 | Laser Labyrinth | `laser.html` | Light puzzles with mirrors and colours, plus a level maker. |
 | Mini Golf World | `minigolf.html` | 54 holes in 6 courses, up to 4 players, hole builder. |
 | Goal Rush | `goalrush.html` | Arcade 4-a-side football: cup, league, 2 players, penalties. |
@@ -25,12 +25,12 @@ uses your own avatar, and the site works offline once you've opened it.
 | Little Farmstead | `farm.html` | Farming: crops, seasons, animals, cooking, fishing, festivals. |
 | Gear Works | `gearworks.html` | Factory builder: belts, smelting, robots, 20 missions. |
 | Sky Raiders | `skyraiders.html` | Side-scrolling plane shooter with 6 bosses. |
-| Robo Rampart | `roborampart.html` | Tower defense where you build the maze. |
+| Mech Maze | `roborampart.html` | Tower defense where you build the maze. |
 | Neon Swarm | `neonswarm.html` | Twin-stick arena shooter: 30 waves, upgrade cards. |
 | Tank Commander | `tankcommander.html` | Top-down tank battles: 15 missions, boss tanks. |
 | Castle Siege | `castlesiege.html` | Lane defense against goblin armies. |
 | Galaxy Guardian | `galaxyguardian.html` | Arcade space shooter: 40 stages in 4 galaxies. |
-| Monster Survivors | `monstersurvivors.html` | Your weapons fire by themselves: survive 10 minutes. |
+| Horde Night | `monstersurvivors.html` | Your weapons fire by themselves: survive 10 minutes. |
 | Gem Cascade | `gemcascade.html` | Match-3 puzzle: 60 levels, special gems, Zen mode. |
 | Ninja Run | `ninjarun.html` | Endless runner through 4 worlds. |
 | Beat Blaster | `beatblaster.html` | Rhythm game with 12 songs the game composes itself. |
@@ -41,8 +41,8 @@ Most games have a shop where you buy and sell ships, cars or outfits, plus a Dai
 
 ## More games and worlds
 - `kuzeytown.html`: **Kuzey World**, a whole town with 15 places, decorating, hidden gifts and a secret space station.
-- `craft.html`: **Kuzey Craft**, a 3D block world (survival or creative, monsters, farming, Elemental ores). Uses three.js 0.160.0 from jsDelivr.
-- `voidbridge.html`: **Void Bridge**, SkyWars seen from above: loot, bridge across the void, knock bots off.
+- `craft.html`: **Kuzey Cubes**, a 3D block world (survival or creative, monsters, farming, Elemental ores). Uses three.js 0.160.0 from jsDelivr.
+- `voidbridge.html`: **Void Bridge**, Sky Battle seen from above: loot, bridge across the void, knock bots off.
 - `blockbreakout.html`: **Block Breakout**, escape Rock Bottom Prison by mining and ranking up A to Z. Has a Bedrock version (`blockbreakout-prison.mcworld` / `.mcaddon`).
 - `bandit.html`: **Pine Lake Bandit**, an open-world raccoon adventure.
 - `snake.html`: **Neon Snake Rush**, 20 mazes, time trial, skins.
@@ -145,7 +145,7 @@ public: the database only lets it call the `kz_*` functions. Never put the secre
 ## Minecraft projects
 These are built by GitHub Actions; each push to their folder puts the newest jar on the Releases page.
 
-- `kuzeycraft-plugin/`: **KuzeyCraft**, a Paper 1.21.1 plugin with SkyWars, Survival Games, Spleef, TNT Run, Parkour,
+- `kuzeycraft-plugin/`: **KuzeyCraft**, a Paper 1.21.1 plugin with Sky Battle, Survival Games, Spleef, TNT Run, Parkour,
   Prison and a daily prize wheel. Needs Java 21. Workflow: `.github/workflows/kuzeycraft.yml`.
 - `unstable-freeplay/`: **Unstable SMP: Free Play**, a fan-made Fabric mod for Minecraft 1.21.11 with factions, jail,
   coins and shops, bosses and quests. See its own README. Workflow: `.github/workflows/unstable-freeplay.yml`.
