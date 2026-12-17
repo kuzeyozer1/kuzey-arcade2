@@ -339,8 +339,10 @@ function coins(){
   const spent = owned().reduce((n, id) => { const it = SHOP.find(s => s.id === id) || {}; return n + (paid[id] ?? it.was ?? it.price ?? 0); }, 0);
   return { earned, spent, coins: Math.max(0, earned - spent) };
 }
+// Avatar Designer parts bought with coins ('look:<part>:<id>', catalogue in look.js)
+const lookItem = id => (window.KZLOOK && KZLOOK.coinItem) ? KZLOOK.coinItem(id) : null;
 function buy(id){
-  const it = SHOP.find(s => s.id === id); if (!it) throw new Error('No such item.');
+  const it = SHOP.find(s => s.id === id) || lookItem(id); if (!it) throw new Error('No such item.');
   if (owned().includes(id)) return;
   if (it.season) throw new Error('This one is a season pass reward. Reach its tier to get it.');
   const s = season(); if (it.event && (!s || s.kind !== it.event)) throw new Error('This item is only in the shop during its event.');
