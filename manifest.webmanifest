@@ -1,7 +1,7 @@
 {
   "name": "Kuzey Arcade",
-  "short_name": "Arcade",
-  "description": "Neon Snake Rush and Five Temples, playable offline.",
+  "short_name": "Kuzey Arcade",
+  "description": "Free browser arcade: dozens of games, playable offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +9,11 @@
   "background_color": "#0b0820",
   "theme_color": "#0b0820",
   "icons": [
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
