@@ -1,0 +1,121 @@
+package fun.kuzeyarcade.fracture;
+
+import fun.kuzeyarcade.fracture.bot.BotEntity;
+import fun.kuzeyarcade.fracture.bot.BotManager;
+import fun.kuzeyarcade.fracture.cmd.BotCommands;
+import fun.kuzeyarcade.fracture.cmd.OrbitalCommands;
+import fun.kuzeyarcade.fracture.cmd.SmpCommands;
+import fun.kuzeyarcade.fracture.net.Net;
+import fun.kuzeyarcade.fracture.orbital.OrbitalManager;
+import fun.kuzeyarcade.fracture.orbital.Summons;
+import fun.kuzeyarcade.fracture.smp.*;
+import fun.kuzeyarcade.fracture.world.OutpostFeature;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Identifier;
+import net.minecraft.world.gen.GenerationStep;
+import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class FractureSMP implements ModInitializer {
+    public static final String MOD_ID = "fracture-smp";
+    public static final Logger LOG = LoggerFactory.getLogger("Fracture SMP");
+
+    public static final OutpostFeature OUTPOST = Registry.register(Registries.FEATURE, Identifier.of(MOD_ID, "orbital_outpost"), new OutpostFeature(DefaultFeatureConfig.CODEC));
+
+    @Override
+    public void onInitialize() {
+        Config.load();
+        Net.register();
+        ModEntities.init();
+        ModItems.init();
+
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Feature.SURFACE_STRUCTURES,
+            RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(MOD_ID, "orbital_outpost")));
+
+        CommandRegistrationCallback.EVENT.register((d, access, env) -> {
+            BotCommands.register(d);
+            OrbitalCommands.register(d);
+            SmpCommands.register(d);
+        });
+
+        ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
+        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { Data.save(); Events.stop(null); });
+        ServerLifecycleEvents.AFTER_SAVE.register((s, flush, force) -> Data.save());
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            OrbitalManager.tick(server);
+            Summons.tick();
+            BotManager.tick(server);
+            Teleports.tick(server);
+            CombatTag.tick(server);
+            Rules.tick(server);
+            Events.tick(server);
+            Duels.tick(server);
+            MenuService.tick(server);
+        });
+
+        ServerEntityEvents.ENTITY_LOAD.register((e, w) -> BotManager.onLoad(e));
+        ServerEntityEvents.ENTITY_UNLOAD.register((e, w) -> BotManager.onUnload(e));
+
+        // combat tag: players hitting players (or getting hit by bots)
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> {
+            if (entity instanceof ServerPlayerEntity victim) {
+                if (source.getAttacker() instanceof ServerPlayerEntity attacker && attacker != victim) { CombatTag.tag(victim); CombatTag.tag(attacker); }
+                else if (source.getAttacker() instanceof BotEntity) CombatTag.tag(victim);
+            }
+        });
+
+        // death chest + stats + events
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            if (entity instanceof ServerPlayerEntity p) {
+                Data.I.backs.put(p.getUuidAsString(), Data.Loc.of(p));
+                Rules.deathChest(p);
+            }
+            return true;
+        });
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            Events.onDeath(entity);
+            if (entity instanceof ServerPlayerEntity p) {
+                Data.I.stats(p.getUuid(), p.getName().getString()).deaths++;
+                CombatTag.clear(p);
+                if (source.getAttacker() instanceof ServerPlayerEntity k && k != p) Data.I.stats(k.getUuid(), k.getName().getString()).kills++;
+            }
+        });
+
+        // banned items can't be used
+        UseItemCallback.EVENT.register((player, world, hand) -> {
+            if (!world.isClient() && player instanceof ServerPlayerEntity sp && Rules.isBanned(player.getStackInHand(hand)) && !(Msg.isOp(sp) && sp.isCreative())) {
+                Msg.bar(sp, Msg.bad("That item is banned here."));
+                return ActionResult.FAIL;
+            }
+            return ActionResult.PASS;
+        });
+
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            CombatTag.onLeave(handler.player);
+            MenuService.closed(handler.player);
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(Net.MenuRequestC2S.ID, (payload, ctx) -> MenuService.send(ctx.player(), payload.tab(), true));
+        ServerPlayNetworking.registerGlobalReceiver(Net.ActionC2S.ID, (payload, ctx) -> MenuService.action(ctx.player(), payload.command()));
+
+        LOG.info("Fracture SMP loaded: orbitals, bots, events and the control menu are ready.");
+    }
+}

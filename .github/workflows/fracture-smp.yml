@@ -1,0 +1,54 @@
+# Builds the Fracture SMP mod (Fabric, Minecraft 1.21.11) every time its code changes,
+# and puts the newest jar on the Releases page.
+name: Build Fracture SMP mod
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fracture-smp/**'
+      - '.github/workflows/fracture-smp.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fracture-smp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Keep the jar with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: fracture-smp
+          path: fracture-smp/build/libs/fracture-smp-*[0-9].jar
+
+      - name: Put the newest jar on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fracture-smp-latest
+          name: Fracture SMP mod (newest)
+          body: |
+            The newest Fracture SMP mod, built automatically from the code in fracture-smp/.
+            Orbital cannons, named PvP bots, events, homes/TPA and a control menu (press M).
+            Needs Fabric Loader and Fabric API for Minecraft 1.21.11, and Java 21.
+            Put the jar in the mods folder of the server AND every player's game.
+          files: fracture-smp/build/libs/fracture-smp-*[0-9].jar
+          make_latest: false

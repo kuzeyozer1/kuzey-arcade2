@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:fishing_rod", "fracture-smp:orbital_core", "minecraft:ender_pearl", "minecraft:crying_obsidian"],
+  "result": { "id": "fracture-smp:stasis_hook", "count": 1 }
+}

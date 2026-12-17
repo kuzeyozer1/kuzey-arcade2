@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["DTD", "TET", "DTD"],
+  "key": { "D": "minecraft:diamond", "T": "minecraft:tnt", "E": "minecraft:ender_eye" },
+  "result": { "id": "fracture-smp:orbital_core", "count": 1 }
+}
