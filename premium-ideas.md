@@ -45,12 +45,33 @@ and are listed in the **💎 Members** tab of the profile shop. Today anyone can
 - ✨ Pro: Hologram frame, "Arcade Royalty" title, 🤴 and 👸 avatars, Aurora sky home, 🛸 UFO pet
 - 💎 Premium: Phoenix, Black hole and Prism frames, "Legend of Kuzey" title, Black & gold and Galaxy core homes, 🐲 Dragon king pet
 
-When tiers go live: set `KZLOOK.FREE_FOR_NOW = false` (look.js) and save the member's tier as
-`tier: 'pro' | 'premium'` in `kuzey:profile`. Others then see "Pro only" / "Premium only";
-anything already bought stays theirs. The shop ranks Free < Pro < Premium.
+When tiers go live these items need the membership (see the checklist below). Anything already bought stays theirs.
 
-⚠️ `look.js` still has `TIER_RANK = { free:0, premium:1, pro:2 }` (Pro above Premium), which is the
-old order. The Avatar Designer uses it, so its items tagged PRO are treated as the top tier there.
+## ✅ What's built (2026-12-17)
+The membership system works today; it's just free for everyone while `KZLOOK.FREE_FOR_NOW = true`.
+- **Server** (`supabase-membership.sql`, applied): table `kz_memberships` holds each member's tier, end date and
+  Founding number. The tier lives **only** on the server: the browser can't set it, and `kuzey:profile.tier` is ignored
+  (players can edit their own profile). The first 100 **paid** Premium members get a 👑 Founding Member number automatically.
+- **Admin**: Admin page → Moderation → **💎 Members**: give anyone Pro/Premium (with or without an end date), or take it away.
+  Use it to test the perks on your own account.
+- **Site** (`hub.js`): `KZ.tier()`, `KZ.member()`, and one list of every perk, `KZ.PERKS`, checked with `KZ.has('perk')`.
+  *Status* perks (badge, glowing name, sparkle, Founding number) only ever show for real members.
+  *Content* perks (member items, and later mega games, double coins…) are free for everyone while `FREE_FOR_NOW` is true.
+- **Badges**: ✨ PRO / 💎 PREMIUM (+ 👑 #number) on the home account bar, profile, friends' cards, leaderboards and the admin page.
+- **Membership page**: `/membership/` compares the three plans, shows your plan and says "Coming soon". Linked from the profile's
+  "My plan" card. No prices are shown yet.
+
+## 🚀 To launch (in order)
+1. Set up Polar.sh (in Dad's name) with two products, Pro and Premium (monthly + yearly). Decide the final prices.
+2. Build a small Edge Function `membership-webhook`: Polar calls it when someone pays, renews or cancels. It checks Polar's
+   signature, then calls `kz_member_grant(username, tier, until, 'paid')` with the service role. (The username goes into
+   the checkout as metadata.) Never trust a tier sent from the browser.
+3. On `/membership/`, swap "Coming soon" for a "Ask a grown-up" checkout link and show the prices.
+4. Flip `KZLOOK.FREE_FOR_NOW = false` in look.js.
+5. Build the perks still marked `todo:true` in `KZ.PERKS`: full mega games, double-coin weekends, more AI questions,
+   Smart AI (Claude) for Premium (check the tier **on the server** inside the ai-chat function, never in the browser),
+   monthly drop, secret room, birthday bonus.
+6. Update the AI helper's prompt so it explains how to join.
 
 ## What makes it sell (the thinking)
 1. **Visible status** — badge, glowing name, join sparkle (others see it → kids want it).

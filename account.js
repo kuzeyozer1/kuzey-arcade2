@@ -10,7 +10,8 @@ const ACCT_BASE=(document.currentScript&&document.currentScript.src||'').replace
 // SKIP: things that belong to this device only. Login sessions (Book Club 'bookclub-auth', FLL 'sb-...-auth-token') must never be
 // copied to another device: Supabase sees one session used in two places as stolen and logs both out. 'kr.dl' = Reader books downloaded here.
 // 'kz:hub:days' / 'kz:hub:time' = minutes played, counted every 15 seconds: kept per device so the account isn't re-uploaded every minute.
-const P='kuzeyacct:',SKIP=['kuzeyacct:','bookClubCache','bookclub-auth','sb-','kr.dl','kz:hub:days','kz:hub:time'];
+// 'kz:member' = this player's Pro/Premium tier, a cache of what the server says (hub.js). Never uploaded.
+const P='kuzeyacct:',SKIP=['kuzeyacct:','bookClubCache','bookclub-auth','sb-','kr.dl','kz:hub:days','kz:hub:time','kz:member'];
 const AV=['🦊','🐼','🐯','🐸','🦁','🐨','🐵','🦄','🐲','🤖','👽','🐧','🦉','🐙','🦖','🐱','🐶','🐰','🦝','🐺'];
 const COL=['#3ef0ff','#ff3d9a','#ffd23f','#5cf2b4','#b98bff','#ff8a3d','#4f8bff','#ff5d5d','#c6ff3e','#ffffff'];
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -409,8 +410,10 @@ function modal(html,bind){const m=document.createElement('div');m.className='acm
 const av=(a,cls='')=>`<span class="acav ${cls}" style="border-color:${a.color};background:${a.color}22">${a.avatar}</span>`;
 // the player in use shows their drawn character (Avatar Designer) when look.js is on the page
 const avMe=a=>(a&&cur()&&a.id===cur().id&&window.KZLOOK&&KZLOOK.has())?`<span class="acav aclook" style="border-color:${a.color}">${KZLOOK.draw(KZLOOK.get())}</span>`:av(a);
-function bar(){const el=document.getElementById('acct');if(!el)return;const a=cur(),t=trophies();
-  el.innerHTML=`<div class="acrow"><button class="acbar" id="acOpen">${avMe(a)}<span><b>${esc(a.name)}</b><small>${a.fresh?'Tap to create your account':`🏆 ${t.n} trophies · ${A.accounts.length>1?A.accounts.length+' players on this device':'Your account'}`}<br><span id="acSync">${a.cloud?(syncMsg||(a.cloud.token?'☁️ Online: '+esc(a.cloud.user):'☁️ Logged out · tap to log in')):cloudOn()&&!a.fresh?'☁️ Not online yet · tap to save online':''}</span></small></span><span class="go">${a.fresh?'CREATE':'ACCOUNT'}</span></button>${cloudOn()?'<button class="frbtn mpbtn" id="mpOpen" aria-label="Multiplayer"><span>🎮</span>MULTIPLAYER</button><button class="frbtn" id="frOpen" aria-label="Friends"><span>👥</span>FRIENDS<b id="frN" hidden>0</b></button><button class="frbtn" id="inOpen" style="flex:1 1 100%;border-color:var(--gold,#ffd23f)" aria-label="Invite friends"><span>🎁</span>INVITE FRIENDS · +50 🪙</button>':''}</div>`;const fo=document.getElementById('frOpen');if(fo)fo.onclick=friendsUI;const mo=document.getElementById('mpOpen');if(mo)mo.onclick=()=>mpUI();const io=document.getElementById('inOpen');if(io)io.onclick=inviteUI;frBadge();
+function memberOf(a){try{const m=JSON.parse(localStorage.getItem('kz:member'));return a&&a.cloud&&m&&m.user===a.cloud.user&&(m.tier==='pro'||m.tier==='premium')?m:null}catch(e){return null}}
+const tierTag=m=>m?`<span class="kz-tier kz-tier-${m.tier}">${m.tier==='premium'?'💎 PREMIUM':'✨ PRO'}</span>`:'';
+function bar(){const el=document.getElementById('acct');if(!el)return;const a=cur(),t=trophies();const M=memberOf(a);
+  el.innerHTML=`<div class="acrow"><button class="acbar" id="acOpen">${avMe(a)}<span>${M?`<span style="display:flex;align-items:center;flex-wrap:wrap;gap:0 2px"><b class="kz-glow-${M.tier}">${esc(a.name)}</b>${tierTag(M)}</span>`:`<b>${esc(a.name)}</b>`}<small>${a.fresh?'Tap to create your account':`🏆 ${t.n} trophies · ${A.accounts.length>1?A.accounts.length+' players on this device':'Your account'}`}<br><span id="acSync">${a.cloud?(syncMsg||(a.cloud.token?'☁️ Online: '+esc(a.cloud.user):'☁️ Logged out · tap to log in')):cloudOn()&&!a.fresh?'☁️ Not online yet · tap to save online':''}</span></small></span><span class="go">${a.fresh?'CREATE':'ACCOUNT'}</span></button>${cloudOn()?'<button class="frbtn mpbtn" id="mpOpen" aria-label="Multiplayer"><span>🎮</span>MULTIPLAYER</button><button class="frbtn" id="frOpen" aria-label="Friends"><span>👥</span>FRIENDS<b id="frN" hidden>0</b></button><button class="frbtn" id="inOpen" style="flex:1 1 100%;border-color:var(--gold,#ffd23f)" aria-label="Invite friends"><span>🎁</span>INVITE FRIENDS · +50 🪙</button>':''}</div>`;const fo=document.getElementById('frOpen');if(fo)fo.onclick=friendsUI;const mo=document.getElementById('mpOpen');if(mo)mo.onclick=()=>mpUI();const io=document.getElementById('inOpen');if(io)io.onclick=inviteUI;frBadge();
   document.getElementById('acOpen').onclick=()=>{const c=cur();c.fresh?editor(c,true):c.cloud&&!c.cloud.token?cloudForm('login',c.cloud.user):menu()}}
 
 function menu(){const a=cur(),t=trophies(),kb=Math.ceil(bytes()/1024);
@@ -482,7 +485,7 @@ function toast(html){const t=document.createElement('div');t.className='acm';t.s
   t.innerHTML=`<div class="bx" style="width:auto;max-width:90%;border-color:#ffd23f;padding:12px 16px;font-weight:600">${html}</div>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
 // setLook: the shop changes your avatar/colour this way
 function setLook(o){reloadA();const a=cur();if(!a)return;if(o.avatar)a.avatar=o.avatar;if(o.color)a.color=o.color;saveA();writeProfile(a);bar()}
-window.KuzeyAccount={current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,invite:inviteUI,net,session,setLook};
+window.KuzeyAccount={redraw:()=>bar(),current:cur,menu,send,login:loginUI,switcher,cloud:cloudUI,sync,friends:friendsUI,multiplayer:mpUI,invite:inviteUI,net,session,setLook};
 // the hub: coins, shop, daily challenge, leaderboards, notifications, gallery, parents, events
 if(!window.KZ&&!document.querySelector('script[src$="hub.js"]')){const h=document.createElement('script');h.src=ACCT_BASE+'hub.js';(document.head||document.documentElement).appendChild(h)}
 const hub=()=>!!document.getElementById('acct');

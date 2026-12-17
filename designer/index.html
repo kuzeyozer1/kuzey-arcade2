@@ -93,7 +93,8 @@
 var K=window.KZLOOK, $=function(id){return document.getElementById(id);};
 var state=K.get();
 var activeCat='bg';
-var myTier=function(){try{return (JSON.parse(localStorage.getItem('kuzey:profile'))||{}).tier||'free';}catch(e){return 'free';}};
+// the tier comes from the server via hub.js (KZ.tier), never from the profile, which players can edit
+var myTier=function(){return (window.KZ&&KZ.tier)?KZ.tier():'free';};
 
 function needsCoins(cat,o){ return o.tier==='coin' && !K.ownsCoin(cat,o.id); }
 function tierLocked(o){ if(o.tier==='free'||o.tier==='coin'||K.FREE_FOR_NOW) return false; return K.TIER_RANK[o.tier] > (K.TIER_RANK[myTier()]||0); }
