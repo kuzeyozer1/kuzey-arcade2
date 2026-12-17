@@ -56,7 +56,7 @@ whenReady(async () => {
       if (!r.top.length) { B.innerHTML = `<p class="mute">No scores yet this week. Play <a href="../${esc(game)}.html">${esc(K.GAMES[game])}</a> and be the first! 🥇</p>`; return; }
       B.innerHTML = `<table><tr><th>#</th><th>Player</th><th style="text-align:right">Score</th></tr>${r.top.map((t, i) => `<tr class="${t.username === me ? 'me' : ''}">
         <td class="rank r${i + 1}">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td>
-        <td><div class="who"><div class="av sm" style="box-shadow:${K.frameCss(t.who.frame) || 'none'};overflow:hidden">${t.who.look && window.KZLOOK ? KZLOOK.draw(KZLOOK.normalize(t.who.look)).replace('<svg', '<svg style="width:100%;height:100%;display:block"') : esc(t.who.avatar)}</div><div><b style="color:${esc(t.who.color)}">${esc(t.who.name)}</b><small>${esc(t.who.title || '')}</small></div></div></td>
+        <td><div class="who"><div class="av sm" style="box-shadow:${K.frameCss(t.who.frame) || 'none'};overflow:hidden">${t.who.look && window.KZLOOK ? KZLOOK.draw(KZLOOK.normalize(t.who.look)).replace('<svg', '<svg style="width:100%;height:100%;display:block"') : esc(t.who.avatar)}</div><div><b style="color:${esc(t.who.color)}" class="${K.nameClass ? K.nameClass(t.who.tier) : ''}">${esc(t.who.name)}</b>${K.tierBadge ? K.tierBadge(t.who.tier, t.who.founder) : ''}<small>${esc(t.who.title || '')}</small></div></div></td>
         <td class="score">${t.score}</td></tr>`).join('')}</table>
         ${r.me ? `<p>Your place: <b>#${r.me.rank}</b> with <b>${r.me.score}</b></p>` : `<p class="mute">You're not on this board yet. <a href="../${esc(game)}.html">Play ${esc(K.GAMES[game])}</a> this week!</p>`}`;
     } catch(e){ B.innerHTML = `<p class="err">${esc(e.message)}</p>`; }

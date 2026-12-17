@@ -95,7 +95,7 @@ Other pages: `space.html` (Planet Lab), `sosyal.html` (Sosyal Bilgiler quiz), `e
 Elementals mod), `minecraft/` (Food Vending Machine `.litematic` schematics for Java 1.21.1).
 
 ## Your profile and the arcade hub
-- `profile/`: your profile. `designer/`: Avatar Designer. `leaderboards/`: weekly boards. `gallery/`: shared art.
+- `profile/`: your profile. `membership/`: the Free / Pro / Premium plans. `designer/`: Avatar Designer. `leaderboards/`: weekly boards. `gallery/`: shared art.
 - `parents/`: For Parents page with time limits. `stats/`: admin page (only for accounts in `kz_admins`):
   announcements, password resets, moderation, shared-level approval and score limits.
 
@@ -138,6 +138,7 @@ public: the database only lets it call the `kz_*` functions. Never put the secre
 - `supabase-setup.sql`: accounts, sessions, friends and game invites.
 - `supabase-systems.sql`: scores and leaderboards, player cards, messages, gallery and stars, admins and stats.
 - `supabase-social.sql`: who's playing now, the Community Boss, rewards, challenges, shared levels and score limits
+- `supabase-membership.sql`: Pro/Premium memberships (`kz_memberships`), Founding Member numbers and the admin tools. Plan and launch checklist: `premium-ideas.md`
   (anti-cheat: a per-game highest score set on the admin page, and at most one new best per game every 5 seconds).
 - `fll/supabase-setup.sql`: FLL teams (`groups`, `members`, `items`) and book clubs (`bc_*`).
 - `supabase-setup.html`: a page with the SQL and a COPY button. Run it in the Supabase SQL editor after the SQL changes.

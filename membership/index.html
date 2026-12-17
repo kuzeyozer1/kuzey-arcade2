@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>Memberships · Kuzey Arcade</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+.intro{text-align:center;max-width:640px;margin:0 auto 18px}
+.intro .soon{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:8px;position:relative;padding-top:22px}
+.plan h2{margin:0;font-size:22px}
+.plan .tag{font-size:13px;color:var(--mute,#9a94c9);font-weight:700}
+.plan ul{list-style:none;padding:0;margin:6px 0 10px;display:flex;flex-direction:column;gap:7px;flex:1}
+.plan li{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.plan li i{font-style:normal;width:22px;flex:none;text-align:center}
+.plan li small{display:block;color:var(--mute,#9a94c9);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.plan.pro{border-color:#b98bff88;box-shadow:0 0 24px #b98bff22 inset}
+.plan.premium{border-color:#ffd23faa;box-shadow:0 0 30px #ffd23f2a inset}
+.plan .ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#ffd23f,#ff9a3d);color:#1a1000}
+.plan.mine{outline:3px solid var(--cyan,#3ef0ff);outline-offset:3px}
+.plan .you{position:absolute;top:8px;right:10px;font-size:11px;font-weight:900;color:var(--cyan,#3ef0ff)}
+.plan .btn[disabled]{opacity:.7;cursor:default}
+.faq details{margin:8px 0}.faq summary{cursor:pointer;font-weight:800}
+.faq p{margin:6px 0 0;color:var(--mute,#9a94c9)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../profile/">← Profile</a><span id="langSw" class="langsw"></span><h1>MEMBERSHIPS</h1></div>
+
+  <div class="intro">
+    <p>Kuzey Arcade is free, and it always will be. One day you'll be able to support it with a membership and get some extra-special perks.</p>
+    <span class="soon">🚧 Memberships are coming soon. You can't buy them yet.</span>
+  </div>
+
+  <div class="plans" id="plans"></div>
+
+  <h2>❓ Questions</h2>
+  <div class="card faq">
+    <details><summary>Will the games stop being free?</summary><p>No. Every game stays free to play. Memberships add extras like badges, special items and bonus coins, but they never make you better at a game than other players.</p></details>
+    <details><summary>Who can buy a membership?</summary><p>A parent or another grown-up will buy it for you. You will never be asked to pay inside a game.</p></details>
+    <details><summary>What happens to things I already have?</summary><p>Anything you already bought with coins stays yours, even the ✨ Pro and 💎 Premium items in the shop.</p></details>
+    <details><summary>What is a Founding Member?</summary><p>The first 100 people who get 💎 Premium get a numbered 👑 Founding Member badge. Nobody can ever get one after that.</p></details>
+  </div>
+</div>
+
+<script>window.KUZEY_SYNC_ONLY=true</script>
+<script src="../look.js"></script>
+<script src="../account.js"></script>
+<script src="../lang.js"></script>
+<script>
+'use strict';
+// The plans, as decided in premium-ideas.md (2026-12-15). 'ok' = already working on the site today.
+const PLANS = [
+  { id:'free', em:'🆓', name:'Free', tag:'For every player', perks:[
+    ['🎮', '75+ games on phone and computer', true], ['🧑‍🎨', 'Your avatar, coins and badges', true],
+    ['🏆', 'Leaderboards, friends and safe chat', true], ['🤖', 'The Kuzey AI helper', true], ['⚔️', 'Try the 4 mega games', true]] },
+  { id:'pro', em:'✨', name:'Pro', tag:'Level up and stand out', perks:[
+    ['➕', 'Everything in Free', true], ['🥇', '✨ PRO badge next to your name', true], ['🌟', 'Glowing name and a sparkle when you arrive', true],
+    ['🛍️', '✨ Pro items in the shop and avatar designer', true], ['🎯', 'Full mega games: endless mode and powers', false],
+    ['💬', 'More AI helper questions every day', false], ['💰', 'Welcome coins and double-coin weekends', false], ['🌈', '2 special home themes', false]] },
+  { id:'premium', em:'💎', name:'Premium', tag:'The ultimate pass', ribbon:'⭐ TOP PLAN', perks:[
+    ['➕', 'Everything in Pro', true], ['💎', 'Shiny animated 💎 PREMIUM badge', true], ['👑', 'Founding Member number (first 100 only)', true],
+    ['🛍️', '💎 Premium items in the shop and avatar designer', true], ['🧠', 'Smart AI helper (Claude) for homework', false],
+    ['📦', 'A new exclusive game or skin every month', false], ['🚪', 'A secret arcade room', false], ['🎂', 'Birthday bonus and loyalty rewards', false]] },
+];
+function whenReady(fn){ if (window.KZ) fn(); else addEventListener('kz-ready', fn, { once:true }); }
+function draw(){
+  const K = window.KZ, mine = K && K.tier ? K.tier() : 'free', M = K && K.member ? K.member() : {}, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  document.getElementById('plans').innerHTML = PLANS.map(p => `
+    <div class="card plan ${p.id} ${p.id === mine ? 'mine' : ''}">
+      ${p.ribbon ? `<span class="ribbon">${p.ribbon}</span>` : ''}${p.id === mine ? '<span class="you">YOUR PLAN</span>' : ''}
+      <h2>${p.em} ${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div>
+      <ul>${p.perks.map(([e, t, ok]) => `<li><i>${e}</i><span>${esc(t)}${ok || p.id === 'free' ? '' : '<small>coming later</small>'}</span></li>`).join('')}</ul>
+      ${p.id === 'free' ? `<button class="btn ghost" disabled>${mine === 'free' ? 'You have this' : 'Always free'}</button>`
+        : p.id === mine ? `<button class="btn gold" disabled>${M.founder ? '👑 Founding Member #' + M.founder : 'You have this 🎉'}</button>`
+        : '<button class="btn" disabled>Coming soon</button>'}
+    </div>`).join('');
+}
+draw();
+whenReady(() => { draw(); addEventListener('kz-member', draw); });
+</script>
+</body>
+</html>
