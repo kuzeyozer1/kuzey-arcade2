@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "fracture-smp",
+  "version": "${version}",
+  "name": "Fracture SMP",
+  "description": "An all-in-one SMP mod: orbital cannons, PvP bots with any name, bot builders, events, homes, server rules and a full control menu (press M).",
+  "authors": ["Kuzey"],
+  "license": "MIT",
+  "icon": "assets/fracture-smp/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fun.kuzeyarcade.fracture.FractureSMP"],
+    "client": ["fun.kuzeyarcade.fracture.client.FractureClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "item.fracture-smp.orbital_rod": "Yörünge Oltası",
+  "item.fracture-smp.stasis_hook": "Durağanlık Kancası",
+  "item.fracture-smp.control_tablet": "Kontrol Tableti",
+  "item.fracture-smp.orbital_core": "Yörünge Çekirdeği",
+  "item.fracture-smp.bot_spawn_egg": "Bot Çağırma Yumurtası",
+  "item.fracture-smp.void_stalker_spawn_egg": "Boşluk Avcısı Çağırma Yumurtası",
+  "entity.fracture-smp.bot": "Bot",
+  "entity.fracture-smp.void_stalker": "Boşluk Avcısı",
+  "itemGroup.fracture-smp.main": "Fracture SMP",
+  "key.fracture-smp.menu": "Fracture menüsünü aç",
+  "key.category.fracture-smp.main": "Fracture SMP"
+}

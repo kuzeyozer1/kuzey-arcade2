@@ -1,0 +1,13 @@
+{
+  "item.fracture-smp.orbital_rod": "Orbital Rod",
+  "item.fracture-smp.stasis_hook": "Stasis Hook",
+  "item.fracture-smp.control_tablet": "Control Tablet",
+  "item.fracture-smp.orbital_core": "Orbital Core",
+  "item.fracture-smp.bot_spawn_egg": "Bot Spawn Egg",
+  "item.fracture-smp.void_stalker_spawn_egg": "Void Stalker Spawn Egg",
+  "entity.fracture-smp.bot": "Bot",
+  "entity.fracture-smp.void_stalker": "Void Stalker",
+  "itemGroup.fracture-smp.main": "Fracture SMP",
+  "key.fracture-smp.menu": "Open Fracture menu",
+  "key.category.fracture-smp.main": "Fracture SMP"
+}

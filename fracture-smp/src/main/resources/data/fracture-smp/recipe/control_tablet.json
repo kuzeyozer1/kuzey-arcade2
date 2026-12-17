@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["III", "IGI", "IRI"],
+  "key": { "I": "minecraft:iron_ingot", "G": "minecraft:glass_pane", "R": "minecraft:redstone" },
+  "result": { "id": "fracture-smp:control_tablet", "count": 1 }
+}

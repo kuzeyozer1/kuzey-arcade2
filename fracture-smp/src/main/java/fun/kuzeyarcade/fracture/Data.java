@@ -1,0 +1,100 @@
+package fun.kuzeyarcade.fracture;
+
+import fun.kuzeyarcade.fracture.orbital.OrbitalSettings;
+import net.minecraft.entity.Entity;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.WorldSavePath;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+/** Everything the mod remembers about a world. Saved as fracture-smp-data.json inside the world folder. */
+public class Data {
+    public static Data I = new Data();
+    private static Path path;
+
+    public static class Loc {
+        public String dim = "minecraft:overworld";
+        public double x, y, z;
+        public float yaw, pitch;
+        public Loc() {}
+        public Loc(String dim, double x, double y, double z, float yaw, float pitch) {
+            this.dim = dim; this.x = x; this.y = y; this.z = z; this.yaw = yaw; this.pitch = pitch;
+        }
+        public static Loc of(Entity e) {
+            return new Loc(e.getEntityWorld().getRegistryKey().getValue().toString(), e.getX(), e.getY(), e.getZ(), e.getYaw(), e.getPitch());
+        }
+        public ServerWorld world(MinecraftServer server) {
+            Identifier id = Identifier.tryParse(dim);
+            if (id == null) return server.getOverworld();
+            ServerWorld w = server.getWorld(RegistryKey.of(RegistryKeys.WORLD, id));
+            return w == null ? server.getOverworld() : w;
+        }
+        public String pretty() { return (int) Math.floor(x) + ", " + (int) Math.floor(y) + ", " + (int) Math.floor(z); }
+    }
+
+    public static class Stats {
+        public String name = "";
+        public int kills, deaths, botKills, strikes, eventsWon, botsSummoned;
+    }
+
+    public Map<String, Map<String, Loc>> homes = new HashMap<>();
+    public Map<String, Loc> backs = new HashMap<>();
+    public Map<String, Stats> stats = new HashMap<>();
+    public Loc spawn = null;
+    public Set<String> bannedItems = new TreeSet<>();
+    public Map<String, Integer> enchantLimits = new TreeMap<>();
+    public List<Loc> outposts = Collections.synchronizedList(new ArrayList<>());
+    public Map<String, Set<Integer>> discovered = new HashMap<>();
+    public Map<String, OrbitalSettings> orbital = new HashMap<>();
+    public Map<String, Long> lastStrike = new ConcurrentHashMap<>();
+
+    public Stats stats(UUID id, String name) {
+        Stats s = stats.computeIfAbsent(id.toString(), k -> new Stats());
+        if (name != null) s.name = name;
+        return s;
+    }
+
+    public OrbitalSettings orbital(UUID id) {
+        return orbital.computeIfAbsent(id.toString(), k -> new OrbitalSettings());
+    }
+
+    public Map<String, Loc> homes(UUID id) {
+        return homes.computeIfAbsent(id.toString(), k -> new TreeMap<>());
+    }
+
+    public static void load(MinecraftServer server) {
+        path = server.getSavePath(WorldSavePath.ROOT).resolve("fracture-smp-data.json");
+        I = new Data();
+        try {
+            if (Files.exists(path)) {
+                Data d = Config.gson().fromJson(Files.readString(path), Data.class);
+                if (d != null) I = d;
+                if (I.outposts == null) I.outposts = new ArrayList<>();
+                I.outposts = Collections.synchronizedList(new ArrayList<>(I.outposts));
+                if (I.lastStrike == null) I.lastStrike = new ConcurrentHashMap<>();
+            }
+        } catch (Exception e) {
+            FractureSMP.LOG.error("Could not read Fracture SMP world data", e);
+        }
+        if (I.bannedItems == null) I.bannedItems = new TreeSet<>();
+        if (I.enchantLimits == null) I.enchantLimits = new TreeMap<>();
+    }
+
+    public static void save() {
+        if (path == null) return;
+        try {
+            String json;
+            synchronized (I.outposts) { json = Config.gson().toJson(I); }
+            Files.writeString(path, json);
+        } catch (Exception e) {
+            FractureSMP.LOG.error("Could not save Fracture SMP world data", e);
+        }
+    }
+}
