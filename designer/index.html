@@ -43,7 +43,20 @@
 .opt.locked{opacity:.86}.opt.locked .thumb{filter:saturate(.5) brightness(.7)}
 .lock{position:absolute;top:4px;right:4px;font-size:11px;line-height:1;background:rgba(10,7,30,.85);border-radius:6px;padding:2px 4px}
 .tag{position:absolute;top:4px;left:4px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:8px;letter-spacing:.3px;border-radius:5px;padding:2px 4px;text-transform:uppercase}
-.tag.premium{background:var(--pink);color:#fff}.tag.pro{background:var(--gold);color:#2a1f00}
+.tag.premium{background:linear-gradient(135deg,#fff3a6,#ffd23f 45%,#ff9a3d);color:#2a1f00;box-shadow:0 0 8px rgba(255,210,63,.6)}.tag.pro{background:var(--pink);color:#fff}
+.tag.coin{background:#2a1f00;color:var(--gold);border:1px solid var(--gold)}.tag.own{background:var(--good);color:#063}
+.opt.prem{border-color:rgba(255,210,63,.45)}.opt.prem.on{border-color:var(--gold);box-shadow:0 0 14px rgba(255,210,63,.55)}
+.cat .ci{margin-right:4px}
+.etop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.wallet{font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;background:#2a1f00;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 12px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)}.legend .tag{position:static;display:inline-block;margin-right:4px}
+.buy{position:fixed;inset:0;background:rgba(5,3,18,.72);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.buy.show{display:flex}
+.buybox{background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:18px;max-width:300px;width:100%;text-align:center}
+.buybox .thumb{width:120px;height:120px;margin:0 auto 10px;border-radius:14px;overflow:hidden}.buybox .thumb svg{display:block;width:100%;height:100%}
+.buybox h3{margin:0 0 6px;font-family:'Orbitron',sans-serif;font-size:16px}.buybox p{margin:0 0 14px;color:var(--mute);font-size:13px}
+.buybox .row{display:flex;gap:8px}.buybox button{flex:1;cursor:pointer;border:0;border-radius:12px;padding:11px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px}
+#bYes{background:var(--gold);color:#2a1f00}#bYes:disabled{opacity:.45;cursor:not-allowed}#bNo{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;transition:.25s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast b{color:var(--gold)}
@@ -52,7 +65,7 @@
 <body>
 <div class="wrap">
   <div class="top"><a class="back" href="../">← Arcade</a><h1>🎨 Avatar Designer</h1><span id="langSw" class="langsw"></span></div>
-  <p class="note" id="note">Build your character — tap a part to put it on. It saves to your profile automatically. <b>Premium ✦ and Pro ⭐ items are free during preview.</b></p>
+  <p class="note" id="note">Build your character — tap a part to put it on. It saves to your profile automatically. <b>Premium ✦ (our best tier) and Pro ⭐ items are free during preview.</b> 🪙 items are bought once with the coins you earn by playing.</p>
 
   <div class="dmain">
     <div class="preview">
@@ -64,12 +77,14 @@
       <p class="psave" id="psave">Saved to your profile ✓</p>
     </div>
     <div class="editor">
+      <div class="etop"><span class="legend"><span><span class="tag premium">✦ Premium</span>best</span><span><span class="tag pro">⭐ Pro</span></span><span><span class="tag coin">🪙</span>coins</span></span><span class="wallet" id="wallet">🪙 …</span></div>
       <div class="catbar" id="catbar"></div>
       <div class="opts" id="opts"></div>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="buy" id="buy" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="buybox"><div class="thumb" id="bTh"></div><h3 id="bT"></h3><p id="bP"></p><div class="row"><button id="bNo" type="button">Not now</button><button id="bYes" type="button">Buy</button></div></div></div>
 
 <script src="../look.js"></script>
 <script>
@@ -78,9 +93,12 @@
 var K=window.KZLOOK, $=function(id){return document.getElementById(id);};
 var state=K.get();
 var activeCat='bg';
-var myTier='free'; // real tier later; while FREE_FOR_NOW nothing is locked
+var myTier=function(){try{return (JSON.parse(localStorage.getItem('kuzey:profile'))||{}).tier||'free';}catch(e){return 'free';}};
 
-function locked(o){ if(K.FREE_FOR_NOW) return false; return K.TIER_RANK[o.tier] > K.TIER_RANK[myTier]; }
+function needsCoins(cat,o){ return o.tier==='coin' && !K.ownsCoin(cat,o.id); }
+function tierLocked(o){ if(o.tier==='free'||o.tier==='coin'||K.FREE_FOR_NOW) return false; return K.TIER_RANK[o.tier] > (K.TIER_RANK[myTier()]||0); }
+function wallet(){ return (window.KZ&&KZ.coins)?KZ.coins().coins:null; }
+function renderWallet(){ var c=wallet(); $('wallet').textContent='🪙 '+(c==null?'…':c.toLocaleString()); }
 
 function renderPreview(){ $('stage').innerHTML=K.draw(state); }
 
@@ -88,45 +106,80 @@ function renderCats(){
   var bar=$('catbar'); bar.innerHTML='';
   K.CAT.forEach(function(c){
     var b=document.createElement('button');
-    b.className='cat'; b.textContent=c.label; b.setAttribute('aria-pressed',c.id===activeCat);
+    b.className='cat'; b.type='button'; b.innerHTML='<span class="ci">'+c.icon+'</span>'+c.label; b.setAttribute('aria-pressed',c.id===activeCat);
     b.onclick=function(){activeCat=c.id; renderCats(); renderOpts();};
     bar.appendChild(b);
   });
 }
+function thumbOf(cat,o){
+  return K.COLOR_CATS[cat] ? '<div class="thumb sw" style="background:'+o.id+'"></div>'
+    : '<div class="thumb">'+K.draw(Object.assign({},state,{[cat]:o.id}))+'</div>';
+}
 function renderOpts(){
   var box=$('opts'); box.innerHTML='';
-  var cat=activeCat, isColor=K.COLOR_CATS[cat];
+  var cat=activeCat;
   K.C[cat].forEach(function(o){
-    var lk=locked(o), sel=state[cat]===o.id;
+    var lk=tierLocked(o), buyMe=needsCoins(cat,o), sel=state[cat]===o.id;
     var el=document.createElement('button');
-    el.className='opt'+(sel?' on':'')+(lk?' locked':''); el.type='button';
-    var thumb= isColor ? '<div class="thumb sw" style="background:'+o.id+'"></div>'
-      : '<div class="thumb">'+K.draw(Object.assign({},state,{[cat]:o.id}))+'</div>';
-    var tag= o.tier!=='free' ? '<span class="tag '+o.tier+'">'+(o.tier==='pro'?'PRO':'PREM')+'</span>' : '';
+    el.className='opt'+(sel?' on':'')+(lk?' locked':'')+(o.tier==='premium'?' prem':''); el.type='button';
+    var tag='';
+    if(o.tier==='premium') tag='<span class="tag premium">✦ PREM</span>';
+    else if(o.tier==='pro') tag='<span class="tag pro">⭐ PRO</span>';
+    else if(o.tier==='coin') tag=buyMe?'<span class="tag coin">🪙 '+o.price+'</span>':'<span class="tag own">✓ OWNED</span>';
     var lock= lk ? '<span class="lock">🔒</span>' : '';
     var nm=K.labelOf(cat,o.id);
-    el.innerHTML=thumb+tag+lock+(nm?'<span class="nm">'+nm+'</span>':'');
+    el.innerHTML=thumbOf(cat,o)+tag+lock+(nm?'<span class="nm">'+nm+'</span>':'');
+    el.setAttribute('aria-label',(nm||o.id)+(o.tier!=='free'?' ('+o.tier+(buyMe?', '+o.price+' coins':'')+')':''));
     el.onclick=function(){
-      if(lk){ toast('That item needs a membership.'); return; }
-      state[cat]=o.id; K.set(state); renderPreview(); renderOpts(); flashSaved();
+      if(lk){ toast(o.tier==='premium'?'That item needs <b>Premium</b>.':'That item needs <b>Pro</b> or Premium.'); return; }
+      if(buyMe){ askBuy(cat,o); return; }
+      wearIt(cat,o.id);
     };
     box.appendChild(el);
   });
 }
-function flashSaved(){ var p=$('psave'); p.style.opacity='1'; }
-function toast(html){ var t=$('toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2400); }
+function wearIt(cat,id){ state[cat]=id; K.set(state); renderPreview(); renderOpts(); }
+
+var pending=null;
+function askBuy(cat,o){
+  pending={cat:cat,o:o};
+  var c=wallet(), nm=K.labelOf(cat,o.id)||o.id;
+  $('bTh').innerHTML=K.draw(Object.assign({},state,{[cat]:o.id}));
+  $('bT').textContent=nm;
+  if(c==null){ $('bP').textContent='Coins are still loading — try again in a second.'; $('bYes').disabled=true; }
+  else if(c<o.price){ $('bP').innerHTML='Costs <b>🪙 '+o.price+'</b>. You have 🪙 '+c+'. Play some games to earn '+(o.price-c)+' more!'; $('bYes').disabled=true; }
+  else { $('bP').innerHTML='Buy it for <b>🪙 '+o.price+'</b>? You have 🪙 '+c+'. It stays yours forever.'; $('bYes').disabled=false; }
+  $('bYes').textContent='Buy · 🪙 '+o.price;
+  $('buy').classList.add('show'); $('bNo').focus();
+}
+function closeBuy(){ $('buy').classList.remove('show'); pending=null; }
+$('bNo').onclick=closeBuy;
+$('buy').onclick=function(e){ if(e.target===this) closeBuy(); };
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeBuy(); });
+$('bYes').onclick=function(){
+  if(!pending) return; var p=pending;
+  try{ KZ.buy(K.coinId(p.cat,p.o.id)); closeBuy(); wearIt(p.cat,p.o.id); renderWallet(); toast('🎉 You got <b>'+(K.labelOf(p.cat,p.o.id)||'it')+'</b>!'); }
+  catch(err){ closeBuy(); toast(String(err&&err.message||err)); }
+};
+
+function toast(html){ var t=$('toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2600); }
 function randomize(){
   K.CAT.forEach(function(c){
-    var pool=K.C[c.id].filter(function(o){return !locked(o);});
+    var pool=K.C[c.id].filter(function(o){return !tierLocked(o) && !needsCoins(c.id,o);});
     state[c.id]=pool[Math.floor(Math.random()*pool.length)].id;
   });
   K.set(state); renderPreview(); renderOpts(); toast('🎲 New random look!');
 }
 $('rnd').onclick=randomize;
+// a coin item you don't own (e.g. on a new device before sync) falls back to the default part
+K.CAT.forEach(function(c){ var o=K.itemOf(c.id,state[c.id]); if(o&&needsCoins(c.id,o)) state[c.id]=K.DEFAULT[c.id]; });
 K.set(state); // persist the normalized default so the profile has a look immediately
-renderCats(); renderPreview(); renderOpts();
+renderCats(); renderPreview(); renderOpts(); renderWallet();
+// the hub (coins) loads after account.js; refresh the wallet when it is ready
+var tries=0, iv=setInterval(function(){ renderWallet(); if(window.KZ||++tries>40){ clearInterval(iv); renderOpts(); } },250);
+addEventListener('storage',function(){ renderWallet(); renderOpts(); });
 })();
 </script>
-<script>window.KUZEY_SYNC_ONLY=true</script><script src="../lang.js" defer></script>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../account.js" defer></script><script src="../lang.js" defer></script>
 </body>
 </html>
