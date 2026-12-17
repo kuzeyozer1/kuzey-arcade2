@@ -4,11 +4,12 @@
    - Upgrades are permanent and bought once per level with arcade coins (🪙). Purchases go through
      KZ.buy() in hub.js (items are registered in window.KZ_GAME_ITEMS), so they come out of the
      same wallet as the shop and sync with the account.
-   - Some upgrades, skins and modes need Pro ⭐ or Premium ✦. Premium is the TOP tier.
+   - Some upgrades, skins and modes need Pro ✨ or Premium 💎. Premium is the TOP tier.
    - Membership perks (automatic): Pro = +1 life and 1 revive per run.
                                    Premium = +2 lives, 2 revives and a starting power-up.
-   - While memberships are in preview (PREVIEW true), players can try any tier for free with the
-     "Try as" switch. Flip PREVIEW to false together with KZLOOK.FREE_FOR_NOW in look.js.
+   - The real tier comes ONLY from the server, via KZ.tier() in hub.js (never kuzey:profile.tier,
+     which players can edit). While memberships are free for now (KZ.freeForNow(), i.e.
+     KZLOOK.FREE_FOR_NOW in look.js), players can try any tier with the "try one free" switch.
 
    const P = PERKS.init({game, title, upgrades:[{id,ic,name,desc,max,price:[...],tier}], modes:[{id,ic,name,desc,tier}]})
    P.lv(id)  P.tier()  P.has('pro')  P.extraLives()  P.revives()  P.premiumStart()
@@ -17,7 +18,8 @@
 (function(){
 'use strict';
 if(window.PERKS)return;
-var PREVIEW=true;
+// preview = memberships not switched on yet (the same switch as the shop and Avatar Designer)
+function preview(){return window.KZ&&KZ.freeForNow?!!KZ.freeForNow():true}
 var RANK={free:0,pro:1,premium:2};
 var SKINS=[
   {id:'classic',ic:'🙂',name:'Classic',tier:'free',desc:'Your profile colour'},
@@ -48,7 +50,7 @@ var css=''
 +'.pk-it.premium{border-color:rgba(255,210,63,.55);box-shadow:0 0 10px rgba(255,210,63,.15) inset}.pk-it.pro{border-color:rgba(255,79,163,.5)}.pk-it.sel{border-color:#3ef0ff}'
 +'.pk-it .ic{font-size:24px;text-align:center}.pk-it b{font:900 13px Orbitron,monospace}.pk-it small{display:block;color:#bda0dc;font-size:12px}'
 +'.pk-tag{display:inline-block;font:900 9px Orbitron,monospace;border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:2px}'
-+'.pk-tag.premium{background:linear-gradient(135deg,#fff3a6,#ffd23f 45%,#ff9a3d);color:#2a1f00}.pk-tag.pro{background:#ff4fa3;color:#fff}'
++'.pk-tag.premium{background:linear-gradient(135deg,#fff3a6,#ffd23f 45%,#ff9a3d);color:#2a1f00}.pk-tag.pro{background:linear-gradient(90deg,#7ad8ff,#b98bff);color:#0a0620}'
 +'.pk-pips{display:flex;gap:3px;margin-top:4px}.pk-pips i{width:16px;height:6px;border-radius:3px;background:#2a1a50}.pk-pips i.on{background:#ffd23f}'
 +'.pk-it button{font:900 12px Orbitron,monospace;border:0;border-radius:9px;padding:9px 10px;background:#ffd23f;color:#2a1a00;cursor:pointer;min-width:78px}'
 +'.pk-it button[disabled]{background:#2a1a50;color:#bda0dc;cursor:default}.pk-it button.lock{background:#2a1a50;color:#ff9ad0}'
@@ -60,11 +62,11 @@ var css=''
 +'.pk-sec{font:900 11px Orbitron,monospace;color:#bda0dc;letter-spacing:.08em;margin:4px 0 -2px}';
 function addCss(){if(document.getElementById('pk-css'))return;var s=document.createElement('style');s.id='pk-css';s.textContent=css;document.head.appendChild(s)}
 
-function realTier(){var t=(get('kuzey:profile',{})||{}).tier;return RANK[t]!=null?t:'free'}
+function realTier(){var t=(window.KZ&&KZ.tier)?KZ.tier():'free';return RANK[t]!=null?t:'free'}
 function tryTier(){var t=get('kuzey:perks:try','free');return RANK[t]!=null?t:'free'}
-function effTier(){var r=realTier(),t=PREVIEW?tryTier():'free';return RANK[t]>RANK[r]?t:r}
+function effTier(){var r=realTier(),t=preview()?tryTier():'free';return RANK[t]>RANK[r]?t:r}
 function hasTier(t){return RANK[effTier()]>=RANK[t||'free']}
-function tagOf(t){return t==='premium'?'<span class="pk-tag premium">✦ PREMIUM</span>':t==='pro'?'<span class="pk-tag pro">⭐ PRO</span>':''}
+function tagOf(t){return t==='premium'?'<span class="pk-tag premium">💎 PREMIUM</span>':t==='pro'?'<span class="pk-tag pro">✨ PRO</span>':''}
 function owned(){return get('kz:hub:owned',[])||[]}
 function wallet(){return(window.KZ&&KZ.coins)?KZ.coins().coins:null}
 
@@ -84,7 +86,7 @@ function init(cfg){
   function skin(){var s=SKINS.filter(function(x){return x.id===st.skin})[0];return(s&&hasTier(s.tier))?s:SKINS[0]}
   var revLeft=0, trail=[];
   var api={
-    PREVIEW:PREVIEW, SKINS:SKINS, MODES:MODES, UP:UP,
+    SKINS:SKINS, MODES:MODES, UP:UP,
     lv:lv, tier:effTier, has:hasTier, mode:mode, skin:skin,
     extraLives:function(){return hasTier('premium')?2:hasTier('pro')?1:0},
     revives:function(){return hasTier('premium')?2:hasTier('pro')?1:0},
@@ -101,7 +103,7 @@ function init(cfg){
       if(revLeft<=0){onNo();return}
       var ov=document.createElement('div');ov.className='pk-ov';var n=5;
       ov.innerHTML='<div class="pk-box pk-rv"><p class="big">💖 REVIVE?</p><div class="ring" id="pkN">5</div>'
-        +'<p style="margin:0;color:#bda0dc">'+(hasTier('premium')?'Premium ✦':'Pro ⭐')+' revive · <b style="color:#fff">'+revLeft+'</b> left this run</p>'
+        +'<p style="margin:0;color:#bda0dc">'+(hasTier('premium')?'Premium 💎':'Pro ✨')+' revive · <b style="color:#fff">'+revLeft+'</b> left this run</p>'
         +'<div class="row"><button class="pk-close" id="pkNo" style="background:#2a1a50;color:#f6ecff">No thanks</button><button class="pk-close" id="pkYes">▶ REVIVE</button></div></div>';
       document.body.appendChild(ov);
       var done=false,iv=setInterval(function(){n--;var e=ov.querySelector('#pkN');if(e)e.textContent=n;if(n<=0)finish(false)},1000);
@@ -113,7 +115,7 @@ function init(cfg){
     menuButton:function(before,onChange){
       var b=document.createElement('button');b.className='pk-btn';b.type='button';
       function label(){var m=mode(),t=effTier();b.innerHTML='<span class="ic">⭐</span><span>UPGRADES &amp; PERKS<small>Mode: '+m.ic+' '+esc(m.name)
-        +' · '+(t==='premium'?'✦ Premium':t==='pro'?'⭐ Pro':'Free')+(PREVIEW&&t!=='free'?' (trying)':'')+'</small></span>'}
+        +' · '+(t==='premium'?'💎 Premium':t==='pro'?'✨ Pro':'Free')+(preview()&&t!=='free'&&realTier()!==t?' (trying)':'')+'</small></span>'}
       label();b.onclick=function(){api.openShop(function(){label();if(onChange)onChange()})};
       before.parentNode.insertBefore(b,before);api.refreshButton=label;return b;
     }
@@ -127,11 +129,11 @@ function openShop(api,cfg,st,save,tab,onClose){
   function draw(){
     var w=wallet(),t=effTier();
     var h='<div class="pk-box"><div class="pk-h"><h2>⭐ '+esc(cfg.title||'')+' PERKS</h2><span class="pk-wal">🪙 '+(w==null?'…':w.toLocaleString())+'</span></div>';
-    if(PREVIEW)h+='<div class="pk-try"><span>🧪 Memberships are in preview — try one free:</span>'
-      +['free','pro','premium'].map(function(x){return '<button data-try="'+x+'" class="'+(tryTier()===x?'on':'')+'">'+(x==='premium'?'✦ Premium':x==='pro'?'⭐ Pro':'Free')+'</button>'}).join('')+'</div>';
-    h+='<div class="pk-perks">Your perks: '+(t==='premium'?'<b>✦ Premium</b> — +2 lives, 2 revives per run, a starting power-up, all skins, modes and upgrades.'
-      :t==='pro'?'<b>⭐ Pro</b> — +1 life, 1 revive per run, Pro skins, modes and upgrades. <b>Premium</b> gets even more!'
-      :'<b>Free</b> — buy upgrades with coins. <b>⭐ Pro</b>: +1 life &amp; 1 revive. <b>✦ Premium</b> (best): +2 lives, 2 revives &amp; a starting power-up.')+(cfg.premiumNote&&t!=='premium'?'<br>✦ Premium start: '+esc(cfg.premiumNote):'')+'</div>';
+    if(preview())h+='<div class="pk-try"><span>🧪 Memberships are in preview — try one free:</span>'
+      +['free','pro','premium'].map(function(x){return '<button data-try="'+x+'" class="'+(tryTier()===x?'on':'')+'">'+(x==='premium'?'💎 Premium':x==='pro'?'✨ Pro':'Free')+'</button>'}).join('')+'</div>';
+    h+='<div class="pk-perks">Your perks: '+(t==='premium'?'<b>💎 Premium</b> — +2 lives, 2 revives per run, a starting power-up, all skins, modes and upgrades.'
+      :t==='pro'?'<b>✨ Pro</b> — +1 life, 1 revive per run, Pro skins, modes and upgrades. <b>Premium</b> gets even more!'
+      :'<b>Free</b> — buy upgrades with coins. <b>✨ Pro</b>: +1 life &amp; 1 revive. <b>💎 Premium</b> (best): +2 lives, 2 revives &amp; a starting power-up.')+(cfg.premiumNote&&t!=='premium'?'<br>💎 Premium start: '+esc(cfg.premiumNote):'')+'</div>';
     h+='<div class="pk-tabs">'+[['up','🪙 Upgrades'],['skin','🎨 Skins'],['mode','🎮 Modes']].map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="pk-list">';
     if(tab==='up'){
       api.UP.forEach(function(u){var lk=!hasTier(u.tier),own=owned(),l=0;for(var i=1;i<=u.max;i++){if(own.indexOf('perk:'+cfg.game+':'+u.id+':'+i)>=0)l=i;else break}
@@ -155,8 +157,8 @@ function openShop(api,cfg,st,save,tab,onClose){
     h+='</div><div class="pk-msg" role="status">'+msg+'</div><button class="pk-close" data-close>DONE</button></div>';
     ov.innerHTML=h;msg='';
     ov.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;draw()}});
-    ov.querySelectorAll('[data-try]').forEach(function(b){b.onclick=function(){put('kuzey:perks:try',b.dataset.try);msg=b.dataset.try==='free'?'Back to Free.':'Trying '+(b.dataset.try==='premium'?'✦ Premium':'⭐ Pro')+' for free!';draw()}});
-    ov.querySelectorAll('[data-lock]').forEach(function(b){b.onclick=function(){msg=b.dataset.lock==='premium'?'This needs ✦ Premium.':'This needs ⭐ Pro (or Premium).';if(PREVIEW)msg+=' Use the preview switch above to try it!';draw()}});
+    ov.querySelectorAll('[data-try]').forEach(function(b){b.onclick=function(){put('kuzey:perks:try',b.dataset.try);msg=b.dataset.try==='free'?'Back to Free.':'Trying '+(b.dataset.try==='premium'?'💎 Premium':'✨ Pro')+' for free!';draw()}});
+    ov.querySelectorAll('[data-lock]').forEach(function(b){b.onclick=function(){msg=b.dataset.lock==='premium'?'This needs 💎 Premium.':'This needs ✨ Pro (or Premium).';if(preview())msg+=' Use the preview switch above to try it!';draw()}});
     ov.querySelectorAll('[data-skin]').forEach(function(b){b.onclick=function(){st.skin=b.dataset.skin;save();draw()}});
     ov.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){st.mode=b.dataset.mode;save();draw()}});
     ov.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){
@@ -173,5 +175,5 @@ function openShop(api,cfg,st,save,tab,onClose){
   if(wallet()==null){var n=0,iv=setInterval(function(){if(wallet()!=null||++n>30){clearInterval(iv);if(document.body.contains(ov))draw()}},300)}
 }
 
-window.PERKS={init:init,tier:effTier,has:hasTier,PREVIEW:PREVIEW};
+window.PERKS={init:init,tier:effTier,has:hasTier,preview:preview};
 })();

@@ -623,7 +623,7 @@ function hide(id){$(id).hidden=true}
 function setPad(on){if(on)makePad();if(pad)pad.show(on)}
 function startRun(){
   floor=1;run={kills:0,gold:0};hero=null;MODE=P.mode().id;P.startRun();spawnFloor();
-  if(P.premiumStart()){const b=U.pick(BLESS.filter(x=>x.name!=='Guard'));b.f();setTimeout(()=>fx.text(hero.x,hero.y-34,'✦ '+b.name+'!','#ffd23f',18),300)}
+  if(P.premiumStart()){const b=U.pick(BLESS.filter(x=>x.name!=='Guard'));b.f();setTimeout(()=>fx.text(hero.x,hero.y-34,'💎 '+b.name+'!','#ffd23f',18),300)}
   state='play';paused=false;['sMenu','sHow','sPerks','sUp','sDead','sPause'].forEach(s=>$(s).hidden=true);
   setPad(true);$('pauseBtn').hidden=false;
 }

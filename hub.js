@@ -319,13 +319,57 @@ for (const it of seasonItems()) if (!SHOP.some(x => x.id === it.id)) SHOP.push(i
 const owned = () => get(H+'owned', []);
 const equip = () => get(H+'equip', { frame:'', title:'', theme:'', pet:'' });
 const petOf = id => (SHOP.find(s => s.id === id) || {}).em || '';
-// Premium / Pro shop items: anyone can buy them with coins while KZLOOK.FREE_FOR_NOW is true (as today).
-// When memberships launch, flip that switch in look.js and set the member's tier in kuzey:profile.tier.
-const myTier = () => ((get('kuzey:profile', {}) || {}).tier) || 'free';
+/* ---------------- memberships: Free / ✨ Pro / 💎 Premium (Premium is the top tier, see premium-ideas.md) ----------------
+   The tier comes ONLY from the server (kz_member_get, table kz_memberships). It's cached per player in 'kz:member',
+   a device-only key that is never uploaded. kuzey:profile.tier is NOT used: players can edit their own profile.
+   While KZLOOK.FREE_FOR_NOW is true (look.js), every 'content' perk is free for everyone; 'status' perks
+   (badges, glowing name) only ever show for real members, so they keep meaning something. */
+const TIER_RANK = { free:0, pro:1, premium:2 };
+const freeForNow = () => !window.KZLOOK || KZLOOK.FREE_FOR_NOW !== false;
+function member(){ const o = online(), m = get('kz:member', null); return o && m && m.user === o.user ? m : { tier:'free' }; }
+const myTier = () => member().tier || 'free';
+// One list of every perk, so turning tiers on later is one switch. Add new perks here and check them with KZ.has('name').
+const PERKS = {
+  badge:        { tier:'pro',     kind:'status',  name:'✨ PRO / 💎 PREMIUM badge next to your name' },
+  glowName:     { tier:'pro',     kind:'status',  name:'Glowing name' },
+  joinSparkle:  { tier:'pro',     kind:'status',  name:'A sparkle when you arrive' },
+  proItems:     { tier:'pro',     kind:'content', name:'✨ Pro shop and avatar items' },
+  premiumItems: { tier:'premium', kind:'content', name:'💎 Premium shop and avatar items' },
+  megaFull:     { tier:'pro',     kind:'content', name:'Extra modes, skins and upgrades in Dungeon Depths, Boss Rush, Platform Peril and Last Stand (perks.js)' },
+  gameLives:    { tier:'pro',     kind:'content', name:'Extra lives and revives in the new games (Pro +1/1, Premium +2/2 and a starting power-up)' },
+  doubleCoins:  { tier:'pro',     kind:'content', name:'Double-coin weekends', todo:true },
+  moreAI:       { tier:'pro',     kind:'content', name:'More AI helper questions', todo:true },
+  animatedBadge:{ tier:'premium', kind:'status',  name:'Animated Premium badge' },
+  founder:      { tier:'premium', kind:'status',  name:'👑 Founding Member number (first 100)' },
+  smartAI:      { tier:'premium', kind:'content', name:'Smart AI helper (Claude)', todo:true },
+  monthlyDrop:  { tier:'premium', kind:'content', name:'Monthly drop', todo:true },
+  secretRoom:   { tier:'premium', kind:'content', name:'Secret arcade room', todo:true },
+};
+function has(perk){
+  const p = PERKS[perk]; if (!p) return false;
+  if (p.kind === 'content' && freeForNow()) return true;
+  return TIER_RANK[myTier()] >= TIER_RANK[p.tier];
+}
+async function fetchMember(){
+  const o = online(); if (!o) return;
+  try {
+    const r = await rpc('kz_member_get'), was = JSON.stringify(member());
+    const m = { user:o.user, tier:r.tier || 'free', founder:r.founder_no || null, until:r.until || null, expired:!!r.expired };
+    set('kz:member', m);
+    if (JSON.stringify(m) !== was) { if (window.KuzeyAccount && KuzeyAccount.redraw) KuzeyAccount.redraw(); dispatchEvent(new Event('kz-member')); }
+    if (IS_HOME && has('joinSparkle') && get(H+'sparkle', '') !== today()) { set(H+'sparkle', today()); confetti(); toast(m.tier === 'premium' ? '💎 Welcome back, Premium member!' : '✨ Welcome back, Pro member!'); }
+  } catch(e){}
+}
+// the little badge shown next to a member's name (pass a person from the server, or nothing for yourself)
+function tierBadge(tier, founder){
+  if (tier !== 'pro' && tier !== 'premium') return '';
+  return `<span class="kz-tier kz-tier-${tier}">${tier === 'premium' ? '💎 PREMIUM' : '✨ PRO'}</span>` + (founder ? `<span class="kz-tier kz-founder" title="Founding Member">👑 #${founder}</span>` : '');
+}
+const nameClass = tier => tier === 'pro' || tier === 'premium' ? 'kz-glow-' + tier : '';
+// Pro / Premium shop items: anyone can buy them with coins while FREE_FOR_NOW is true.
 function tierLocked(it){
-  if (!it.tier || !window.KZLOOK || KZLOOK.FREE_FOR_NOW !== false) return false;
-  const R = { free:0, pro:1, premium:2 };   // Premium is the top tier (premium-ideas.md)
-  return (R[myTier()] || 0) < (R[it.tier] || 0);
+  if (!it.tier || freeForNow()) return false;
+  return (TIER_RANK[myTier()] || 0) < (TIER_RANK[it.tier] || 0);
 }
 // rarity comes from the price: common, rare, epic, legendary, mythic
 const rarity = it => it.season ? ['Season','#7ad8ff'] : it.event ? ['Event','#ff8ad8'] : it.price >= 1500 ? ['Mythic','#ff3d9a'] : it.price >= 600 ? ['Legendary','#ffd23f'] : it.price >= 300 ? ['Epic','#b98bff'] : it.price >= 150 ? ['Rare','#3ef0ff'] : ['Common','#9aa0b8'];
@@ -584,6 +628,13 @@ const css = `
 .kz-toast{position:fixed;z-index:99999;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;transition:.35s;background:#1c1550;color:#fff;border:2px solid #ffd23f;border-radius:16px;padding:10px 16px;font:700 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;max-width:calc(100% - 24px)}
 .kz-toast.on{opacity:1;transform:translate(-50%,0)}.kz-toast small{display:block;opacity:.8;font-weight:600}
 .kz-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:stretch;margin:10px auto 0;max-width:980px}
+.kz-tier{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap;line-height:1.5;font-family:system-ui,sans-serif;text-shadow:none}
+.kz-tier-pro{background:linear-gradient(90deg,#7ad8ff,#b98bff);color:#0a0620}
+.kz-tier-premium{background:linear-gradient(90deg,#ffd23f,#ff9a3d,#fff3b0,#ffd23f);background-size:300% 100%;color:#1a1000;animation:kzShine 4s linear infinite}
+.kz-founder{background:#1a1030;color:#ffd23f;border:1px solid #ffd23f}
+.kz-glow-pro{text-shadow:0 0 8px #b98bffcc}.kz-glow-premium{text-shadow:0 0 10px #ffd23fdd,0 0 2px #fff}
+@keyframes kzShine{to{background-position:-300% 0}}
+@media (prefers-reduced-motion: reduce){.kz-tier-premium{animation:none}}
 .kz-chip{display:flex;align-items:center;gap:6px;background:#151036;border:1px solid #2c2468;border-radius:12px;padding:6px 12px;color:#ecebff;text-decoration:none;font-weight:700;font-size:14px;cursor:pointer}
 .kz-pet{font-size:18px;padding:3px 10px;animation:kzPetIdle 2.4s ease-in-out infinite}.kz-pet.hop{animation:kzPetHop .6s ease}
 @keyframes kzPetIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes kzPetHop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14px) rotate(-12deg)}70%{transform:translateY(0) rotate(8deg)}}
@@ -680,7 +731,7 @@ function decor(){
 function refresh(){ strip(); }
 
 /* ---------------- start ---------------- */
-window.KZ = { BASE, GAMES, SHOP, MSGS, petOf, rarity, tierLocked, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
+window.KZ = { BASE, GAMES, SHOP, MSGS, petOf, rarity, tierLocked, TIER_RANK, PERKS, has, member, tier:myTier, tierBadge, nameClass, freeForNow, fetchMember, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
   days, bank, time, season, badgesEvents, share, sendMsg, friends, parent, pinHash, usedToday, limitToday, toast, esc, today, pushCard, noteText, notes:() => notes,
   seasonState, seasonNow, claimTier, rewards, boss, friendsNow, sendChallenge, challenges, challengeable, confetti, coinFly, openBell,
   levels:{ attach:levelsAttach, browse:levelBrowser } };
@@ -694,8 +745,8 @@ function startHub(){
   // the three level makers get "Share online" and "Friends' levels" buttons next to their share-code box
   const LV = { laser:['#edCode','#edLoad'], pixelpeaks:['#mkCode','#mkLoad'], minigolf:['#edCodeTx','#edLoadB'] }[GAME_HERE];
   if (LV) levelsAttach({ game:GAME_HERE, code:LV[0], load:LV[1] });
-  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); fetchBonus(); fetchRewards(); heartbeat(); if (online()) friends().catch(() => {}); }, 2500);
-  setInterval(() => { pushScores(); pushCard(false); fetchBonus(); fetchRewards(); }, 120000);
+  setTimeout(() => { pushScores(); pushCard(false); pollNotes(); checkAdmin(); fetchMember(); fetchBonus(); fetchRewards(); heartbeat(); if (online()) friends().catch(() => {}); }, 2500);
+  setInterval(() => { pushScores(); pushCard(false); fetchBonus(); fetchRewards(); fetchMember(); }, 120000);
   setInterval(heartbeat, 60000);
   if (IS_HOME) setInterval(announce, 120000);
   if (IS_HOME) setInterval(pollNotes, 30000);

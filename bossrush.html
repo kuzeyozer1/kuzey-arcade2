@@ -74,7 +74,7 @@ h2{font-family:var(--display);font-size:20px;margin:0;color:var(--gold);letter-s
   🎯 Only the small <b>white dot</b> in the middle of your ship can be hit — bullets can brush past the rest!<br>
   💥 <b>Dodge</b> the glowing bullets — bosses change attack <b>every phase</b> as their health drops (the screen clears when they do).<br>
   🛡️ Between bosses, pick an <b>upgrade</b>.<br>
-  👑 Beat all 6 bosses to win! Buy permanent upgrades with coins in <b>⭐ Upgrades &amp; Perks</b>. Pro ⭐ and Premium ✦ get extra lives, revives, skins and modes (Endless and Nightmare).
+  👑 Beat all 6 bosses to win! Buy permanent upgrades with coins in <b>⭐ Upgrades &amp; Perks</b>. ✨ Pro and 💎 Premium get extra lives, revives, skins and modes (Endless and Nightmare).
   </p>
   <button class="btn main" data-back>GOT IT</button>
 </div></div>
@@ -198,7 +198,7 @@ function clearAll(){for(const s of eb)fx.burst(s.x,s.y,{n:1,color:s.col,speed:40
 function die(win){state='dead';win?SFX.win():SFX.lose();
   if(run.beaten>META.best)META.best=run.beaten;SCORES.submit(GAME,run.beaten,'best');saveMeta();
   $('dTitle').textContent=win?'👑 VICTORY!':'💀 DEFEATED';$('dBoss').textContent=run.beaten;$('dLoop').textContent=loop;
-  $('dNote').textContent=win?(P.has('pro')?'You beat all 6! Try ♾️ Endless or 😱 Nightmare in Upgrades & Perks.':'You beat all 6 bosses! Pro ⭐ unlocks Endless mode.'):run.beaten>=META.best&&run.beaten>0?'🏆 New record!':'Tip: buy upgrades with your coins in ⭐ Upgrades & Perks.';
+  $('dNote').textContent=win?(P.has('pro')?'You beat all 6! Try ♾️ Endless or 😱 Nightmare in Upgrades & Perks.':'You beat all 6 bosses! ✨ Pro unlocks Endless mode.'):run.beaten>=META.best&&run.beaten>0?'🏆 New record!':'Tip: buy upgrades with your coins in ⭐ Upgrades & Perks.';
   $('dAgain').textContent=win?'🔁 PLAY AGAIN':'🔁 TRY AGAIN';
   show('sDead');$('pauseBtn').hidden=true;
   if(run.beaten>=3)ACH.unlock(GAME,'b3');if(run.beaten>=9)ACH.unlock(GAME,'b9');

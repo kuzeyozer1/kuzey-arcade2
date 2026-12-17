@@ -65,7 +65,7 @@
 <body>
 <div class="wrap">
   <div class="top"><a class="back" href="../">← Arcade</a><h1>🎨 Avatar Designer</h1><span id="langSw" class="langsw"></span></div>
-  <p class="note" id="note">Build your character — tap a part to put it on. It saves to your profile automatically. <b>Premium ✦ (our best tier) and Pro ⭐ items are free during preview.</b> 🪙 items are bought once with the coins you earn by playing.</p>
+  <p class="note" id="note">Build your character — tap a part to put it on. It saves to your profile automatically. <b>💎 Premium (our best tier) and ✨ Pro items are free during preview.</b> 🪙 items are bought once with the coins you earn by playing.</p>
 
   <div class="dmain">
     <div class="preview">
@@ -77,7 +77,7 @@
       <p class="psave" id="psave">Saved to your profile ✓</p>
     </div>
     <div class="editor">
-      <div class="etop"><span class="legend"><span><span class="tag premium">✦ Premium</span>best</span><span><span class="tag pro">⭐ Pro</span></span><span><span class="tag coin">🪙</span>coins</span></span><span class="wallet" id="wallet">🪙 …</span></div>
+      <div class="etop"><span class="legend"><span><span class="tag premium">💎 Premium</span>best</span><span><span class="tag pro">✨ Pro</span></span><span><span class="tag coin">🪙</span>coins</span></span><span class="wallet" id="wallet">🪙 …</span></div>
       <div class="catbar" id="catbar"></div>
       <div class="opts" id="opts"></div>
     </div>
@@ -93,7 +93,8 @@
 var K=window.KZLOOK, $=function(id){return document.getElementById(id);};
 var state=K.get();
 var activeCat='bg';
-var myTier=function(){try{return (JSON.parse(localStorage.getItem('kuzey:profile'))||{}).tier||'free';}catch(e){return 'free';}};
+// the tier comes from the server via hub.js (KZ.tier), never from the profile, which players can edit
+var myTier=function(){return (window.KZ&&KZ.tier)?KZ.tier():'free';};
 
 function needsCoins(cat,o){ return o.tier==='coin' && !K.ownsCoin(cat,o.id); }
 function tierLocked(o){ if(o.tier==='free'||o.tier==='coin'||K.FREE_FOR_NOW) return false; return K.TIER_RANK[o.tier] > (K.TIER_RANK[myTier()]||0); }
@@ -123,8 +124,8 @@ function renderOpts(){
     var el=document.createElement('button');
     el.className='opt'+(sel?' on':'')+(lk?' locked':'')+(o.tier==='premium'?' prem':''); el.type='button';
     var tag='';
-    if(o.tier==='premium') tag='<span class="tag premium">✦ PREM</span>';
-    else if(o.tier==='pro') tag='<span class="tag pro">⭐ PRO</span>';
+    if(o.tier==='premium') tag='<span class="tag premium">💎 PREM</span>';
+    else if(o.tier==='pro') tag='<span class="tag pro">✨ PRO</span>';
     else if(o.tier==='coin') tag=buyMe?'<span class="tag coin">🪙 '+o.price+'</span>':'<span class="tag own">✓ OWNED</span>';
     var lock= lk ? '<span class="lock">🔒</span>' : '';
     var nm=K.labelOf(cat,o.id);

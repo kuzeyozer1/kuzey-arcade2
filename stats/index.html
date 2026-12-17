@@ -32,7 +32,7 @@ input.in,select.in{background:var(--panel2);border:1px solid var(--line);border-
   <div class="card" id="resets">Loading…</div>
 
   <h2>🛡️ Moderation</h2>
-  <div class="tabs" id="modTabs"><button data-t="gallery" class="on">🎨 Gallery</button><button data-t="messages">💬 Messages</button><button data-t="scores">🏆 Scores</button><button data-t="levels">🧩 Levels</button><button data-t="caps">🛑 Score limits</button></div>
+  <div class="tabs" id="modTabs"><button data-t="gallery" class="on">🎨 Gallery</button><button data-t="messages">💬 Messages</button><button data-t="scores">🏆 Scores</button><button data-t="levels">🧩 Levels</button><button data-t="caps">🛑 Score limits</button><button data-t="members">💎 Members</button></div>
   <div class="card" id="mod">Loading…</div>
 
   <h2>📊 Stats &amp; players</h2>
@@ -52,7 +52,7 @@ whenReady(() => {
     if (m < 2) return '<b style="color:var(--good)">now</b>'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago';
     const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago'; }
   // a player chip you can tap to manage
-  const who = w => `<button class="who" data-u="${esc(w.username)}"><span class="av sm" style="box-shadow:${K.frameCss(w.frame) || 'none'}">${esc(w.avatar)}</span><span><b style="color:${esc(w.color)}">${esc(w.name)}</b> <span class="mute">@${esc(w.username)}</span>${w.title ? `<br><small style="color:var(--pink)">${esc(w.title)}</small>` : ''}</span></button>`;
+  const who = w => `<button class="who" data-u="${esc(w.username)}"><span class="av sm" style="box-shadow:${K.frameCss(w.frame) || 'none'}">${esc(w.avatar)}</span><span><b style="color:${esc(w.color)}">${esc(w.name)}</b>${K.tierBadge ? K.tierBadge(w.tier, w.founder) : ''} <span class="mute">@${esc(w.username)}</span>${w.title ? `<br><small style="color:var(--pink)">${esc(w.title)}</small>` : ''}</span></button>`;
   document.addEventListener('click', e => { const b = e.target.closest('.who'); if (b) openAccount(b.dataset.u); });
 
   /* ---------- manage one player ---------- */
@@ -176,6 +176,15 @@ whenReady(() => {
         D.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => { await K.rpc('kz_admin_level_ok', { p_id:b.dataset.ok, p_ok:true }).catch(e => alert(e.message)); loadMod(); });
         D.querySelectorAll('[data-hide]').forEach(b => b.onclick = async () => { await K.rpc('kz_admin_level_ok', { p_id:b.dataset.hide, p_ok:false }).catch(e => alert(e.message)); loadMod(); });
         D.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete this level?')) return; await K.rpc('kz_level_delete', { p_id:b.dataset.del }).catch(e => alert(e.message)); loadMod(); });
+      } else if (modTab === 'members') {
+        const L = await K.rpc('kz_admin_members');
+        const st = m => m.active ? (m.until ? 'until ' + new Date(m.until).toLocaleDateString() : 'no end date') : 'ended';
+        D.innerHTML = `<p class="mute" style="margin-top:0">Give a player ✨ Pro or 💎 Premium to test the perks, or as a gift. Paid memberships will be added here automatically once payments are connected. ${K.freeForNow && K.freeForNow() ? 'Everything is still free for everyone (FREE_FOR_NOW in look.js), so only the badges and glowing name change.' : ''}</p>
+          <div class="row"><input class="in" id="mbU" placeholder="username" autocapitalize="off" style="width:160px"><select class="in" id="mbT"><option value="pro">✨ Pro</option><option value="premium">💎 Premium</option><option value="free">Free (take away)</option></select><input class="in" id="mbD" inputmode="numeric" placeholder="days (optional)" style="width:150px"><button class="btn sm" id="mbGo">Save</button></div><p id="mbMsg" class="mute"></p>`
+          + (L.length ? '<table><tr><th>Player</th><th>Tier</th><th>How</th><th>Status</th><th></th></tr>' + L.map(m => `<tr><td>${who(m.who)}</td><td>${m.tier === 'premium' ? '💎 Premium' : '✨ Pro'}${m.founder_no ? ' · 👑 #' + m.founder_no : ''}</td><td>${esc(m.source)}</td><td>${st(m)}</td><td style="text-align:right">${m.active ? `<button class="btn sm ghost" data-off="${esc(m.who.username)}">Take away</button>` : ''}</td></tr>`).join('') + '</table>' : '<p class="mute">Nobody has a membership yet.</p>');
+        const save = async (u, t, d) => { try { await K.rpc('kz_admin_member_set', { p_user:u, p_tier:t, p_days:d }); if (K.fetchMember) K.fetchMember(); loadMod(); } catch(e){ $('#mbMsg').textContent = /no_user/.test(e.message) ? 'No player with that username.' : e.message; } };
+        $('#mbGo').onclick = () => { const u = $('#mbU').value.trim().toLowerCase(), d = $('#mbD').value.replace(/\D/g, ''); if (u) save(u, $('#mbT').value, d ? +d : null); };
+        D.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { if (confirm('Take away this membership?')) save(b.dataset.off, 'free', null); });
       } else if (modTab === 'caps') {
         const C = await K.rpc('kz_admin_caps');
         D.innerHTML = '<p class="mute" style="margin-top:0">The highest score each game accepts on the leaderboards. A score above it is refused as not real. Leave empty for no limit (100 million).</p>'
