@@ -49,7 +49,7 @@ end $$;
 
 -- my own membership
 create or replace function public.kz_member_get(p_token text) returns jsonb
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $$  -- volatile: kz_user_for updates the session time
 declare u text := kz_user_for(p_token); m kz_memberships;
 begin
   select * into m from kz_memberships where username = u;
@@ -74,7 +74,7 @@ end $$;
 
 -- admin: everyone with a membership
 create or replace function public.kz_admin_members(p_token text) returns json
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $$
 begin
   perform kz_admin(p_token);
   return coalesce((select json_agg(json_build_object('who', kz_person(m.username), 'tier', m.tier, 'active', kz_tier_of(m.username) <> 'free',
