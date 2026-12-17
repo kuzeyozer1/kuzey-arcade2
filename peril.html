@@ -94,6 +94,7 @@ h2{font-family:var(--display);font-size:20px;margin:0;color:var(--gold);letter-s
 </div></div>
 
 <script src="kit.js"></script>
+<script src="perks.js"></script>
 <script>
 (function(){
 'use strict';
@@ -116,15 +117,33 @@ ACH.define(GAME,[
   {id:'nohit',icon:'🛡️',name:'No Scratch',desc:'Clear a level without losing a life'},
 ]);
 
+/* coin upgrades, skins, modes and membership perks (perks.js) */
+const P=PERKS.init({game:GAME,title:'Platform Peril',premiumNote:'every level starts with a bubble shield that blocks one hit.',
+  upgrades:[
+    {id:'life',ic:'❤️',name:'Extra Heart',desc:'+1 life per level',max:2,price:[150,350],tier:'free'},
+    {id:'dash',ic:'✨',name:'Quick Dash',desc:'Dash recharges 20% faster per level',max:2,price:[100,250],tier:'free'},
+    {id:'magnet',ic:'🧲',name:'Coin Magnet',desc:'Pull in coins from further away',max:2,price:[100,250],tier:'free'},
+    {id:'triple',ic:'🦘',name:'Triple Jump',desc:'Jump a third time in the air',max:1,price:[500],tier:'pro'},
+    {id:'glide',ic:'🪂',name:'Glide',desc:'Hold jump while falling to float down slowly',max:1,price:[800],tier:'premium'},
+  ],
+  modes:[
+    {id:'coinrush',ic:'💰',name:'Coin Rush',desc:'Way more coins on every level, and each one counts double.',tier:'pro'},
+    {id:'nightmare',ic:'😱',name:'Nightmare',desc:'Faster enemies and more spikes — coins count triple.',tier:'premium'},
+  ]});
+P.menuButton($('mHow').parentNode,()=>toMenu());
+let MODE='normal';
+
 let VW=0,VH=0;
 function resize(){const d=U.fit(cv,2);VW=d.w;VH=d.h}
 addEventListener('resize',resize);resize();
 
 const keys=U.keys();
 let pad=null;
-function makePad(){if(pad)return;pad=KIT.pad.create({joystick:true,buttons:[{id:'jump',label:'⬆️',name:'jump'},{id:'dash',label:'✨',name:'dash'}],onButton(id,d){if(!d)return;if(id==='jump')jump();if(id==='dash')dash()}})}
+function makePad(){if(pad)return;pad=KIT.pad.create({joystick:true,buttons:[{id:'dash',label:'✨',name:'dash'},{id:'jump',label:'⬆️',name:'jump'}],onButton(id,d){if(id==='jump'){jumpHeld=d;if(d)jump();else cutJump()}else if(id==='dash'&&d)dash()}})}
+let jumpHeld=false;
 function moveX(){let x=0;if(keys['a']||keys['arrowleft'])x-=1;if(keys['d']||keys['arrowright'])x+=1;if(pad)x+=pad.x;return U.clamp(x,-1,1)}
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k===' '||k==='arrowup'||k==='w')&&!e.repeat)jump();if(k==='shift')dash();if(k==='p'||k==='escape')togglePause()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '||k==='arrowup'||k==='w'){e.preventDefault();jumpHeld=true;if(!e.repeat)jump()}if((k==='shift'||k==='x'||k==='k')&&!e.repeat)dash();if(k==='p'||k==='escape')togglePause()});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k===' '||k==='arrowup'||k==='w'){jumpHeld=false;cutJump()}});
 
 const GRAV=2100,JUMP=780,SPEED=270,TILE=44;
 let hero,plats,spikes,coins,foes,goal,camX,camY,levelW,level,run,state='menu',paused=false,lvlHitless,lvlCoinTotal;
@@ -145,14 +164,15 @@ function genLevel(n){
     const w=rnd(90,180-diff*40);
     plats.push({x,y,w,h:VH});
     // spikes on some platforms (not first few)
-    if(i>2&&Math.random()<0.25+diff*0.35){const sx=x+rnd(14,w-34);spikes.push({x:sx,y:y-14,w:26})}
+    if(i>2&&Math.random()<0.25+diff*0.35+(MODE==='nightmare'?.15:0)){const sx=x+rnd(14,w-34);spikes.push({x:sx,y:y-14,w:26})}
     // floating platform with coins above
     if(Math.random()<0.5){const fx2=x+rnd(-10,w-60),fy=y-rnd(90,150),fw=rnd(60,100);plats.push({x:fx2,y:fy,w:fw,h:18,float:1});
       for(let c=0;c<3;c++)coins.push({x:fx2+16+c*24,y:fy-24,got:0})}
+    if(MODE==='coinrush')for(let c=0;c<4;c++)coins.push({x:x+w/2-36+c*24,y:y-90,got:0});
     // coins along ground
     for(let c=0;c<U.irand(1,3);c++)coins.push({x:x+rnd(10,w-10),y:y-26,got:0});
     // enemy
-    if(i>1&&Math.random()<0.4+diff*0.3){foes.push({x:x+w/2,y:y-18,x0:x+12,x1:x+w-12,r:15,dir:Math.random()<.5?-1:1,spd:50+diff*70,ic:U.pick(['🦀','🐛','👾','🦎']),alive:1})}
+    if(i>1&&Math.random()<0.4+diff*0.3){foes.push({x:x+w/2,y:y-18,x0:x+12,x1:x+w-12,r:15,dir:Math.random()<.5?-1:1,spd:(50+diff*70)*(MODE==='nightmare'?1.4:1),ic:U.pick(['🦀','🐛','👾','🦎']),alive:1})}
     x+=w;
   }
   // goal
@@ -160,29 +180,35 @@ function genLevel(n){
   goal={x:x+70,y:y-64};
   levelW=x+220;
   lvlCoinTotal=coins.length;lvlHitless=true;
-  hero={x:60,y:VH*0.5,w:26,h:30,vx:0,vy:0,onGround:0,jumps:0,dashCd:0,dashT:0,face:1,inv:0};
+  hero={x:60,y:VH*0.72-30,w:26,h:30,vx:0,vy:0,onGround:0,jumps:0,dashCd:0,dashT:0,face:1,inv:0,buf:0,shield:P.premiumStart()?1:0};
+  safe={x:60,y:VH*0.72-30};
   camX=0;camY=0;
 }
-function startRun(){level=1;run={coins:0,lives:3,stomps:0};genLevel(level);state='play';paused=false;
+let safe={x:60,y:0};
+const maxLives=()=>3+P.lv('life')+P.extraLives();
+const coinVal=()=>MODE==='nightmare'?3:MODE==='coinrush'?2:1;
+function startRun(){MODE=P.mode().id;P.startRun();level=1;run={coins:0,lives:maxLives(),stomps:0};genLevel(level);state='play';paused=false;
   ['sMenu','sHow','sWin','sDead','sPause'].forEach(s=>$(s).hidden=true);setPad(true);$('pauseBtn').hidden=false}
 function setPad(on){if(on)makePad();if(pad)pad.show(on)}
 
 function jump(){if(state!=='play'||paused)return;
-  if(hero.onGround>0){hero.vy=-JUMP;hero.onGround=0;hero.jumps=1;SFX.jump();fx.burst(hero.x+hero.w/2,hero.y+hero.h,{n:6,color:'#fff',speed:80,life:.3,dir:Math.PI/2,spread:1})}
-  else if(hero.jumps<2){hero.vy=-JUMP*0.92;hero.jumps++;SFX.jump();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:8,color:'#3ef0ff',speed:110,life:.3})}
+  hero.buf=.14; // remember the press for a moment, so a jump just before landing still works
+  if(hero.onGround>0){hero.buf=0;hero.vy=-JUMP;hero.onGround=0;hero.jumps=1;SFX.jump();fx.burst(hero.x+hero.w/2,hero.y+hero.h,{n:6,color:'#fff',speed:80,life:.3,dir:Math.PI/2,spread:1})}
+  else if(hero.jumps<(P.lv('triple')?3:2)){hero.buf=0;hero.vy=-JUMP*0.92;hero.jumps=Math.max(1,hero.jumps)+1;SFX.jump();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:8,color:'#3ef0ff',speed:110,life:.3})}
 }
-function dash(){if(state!=='play'||paused)return;if(hero.dashCd>0)return;hero.dashT=.18;hero.dashCd=.9;hero.inv=Math.max(hero.inv,.2);SFX.whoosh();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:10,color:PROF.color,speed:150,life:.3})}
+function cutJump(){if(hero&&hero.vy<-260)hero.vy*=.55} // short tap = small hop
+function dash(){if(state!=='play'||paused)return;if(hero.dashCd>0)return;hero.dashT=.18;hero.dashCd=.9*(1-.2*P.lv('dash'));hero.inv=Math.max(hero.inv,.25);SFX.whoosh();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:10,color:P.heroColor(PROF.color),speed:150,life:.3})}
 
-function hurt(){
-  if(hero.inv>0)return;
+function hurt(fell){
+  if(state!=='play')return;
+  if(hero.inv>0&&!fell)return;
+  if(hero.shield>0&&!fell){hero.shield=0;hero.inv=1;SFX.hit();fx.burst(hero.x+hero.w/2,hero.y+hero.h/2,{n:14,color:'#3ef0ff',speed:160,life:.4});hero.vy=-JUMP*.5;return}
   run.lives--;lvlHitless=false;SFX.hurt();fx.shake(8);
-  if(run.lives<=0){die()}else{hero.inv=1.4;respawn()}
+  if(run.lives<=0){state='revive';P.tryRevive(()=>{run.lives=2;state='play';respawn();SFX.power()},()=>{state='play';die()})}
+  else respawn();
 }
-function respawn(){hero.x=Math.max(20,camX+40);
-  // place on nearest ground
-  let by=VH*0.4;for(const p of plats){if(hero.x+hero.w>p.x&&hero.x<p.x+p.w){by=Math.min(by,p.y)}}
-  hero.y=by-hero.h-40;hero.vx=hero.vy=0;hero.inv=1.4;
-}
+// back to the last solid ground you stood on (never above a pit)
+function respawn(){hero.x=safe.x;hero.y=safe.y-6;hero.vx=hero.vy=0;hero.inv=1.6;hero.dashT=0;hero.jumps=0}
 function die(){state='dead';SFX.lose();if(level>META.best)META.best=level;SCORES.submit(GAME,level,'best');saveMeta();
   $('dLevel').textContent=level;$('dCoins').textContent=run.coins;$('dNote').textContent=level>=META.best&&level>1?'🏆 New best level!':'The peaks claim another.';
   show('sDead');setPad(false);$('pauseBtn').hidden=true;checkAch()}
@@ -207,6 +233,10 @@ function update(dt){
   h.dashCd=Math.max(0,h.dashCd-dt);h.inv=Math.max(0,h.inv-dt);
   // gravity
   if(h.dashT<=0)h.vy+=GRAV*dt;h.vy=Math.min(h.vy,1200);
+  if(P.lv('glide')&&jumpHeld&&h.vy>120&&h.dashT<=0)h.vy=120; // glide
+  h.buf=Math.max(0,h.buf-dt);
+  const prevBottom=h.y+h.h;
+  if(h.dashT>0||Math.abs(h.vx)>10)P.trail(h.x+h.w/2,h.y+h.h/2);
   // move X + collide
   h.x+=h.vx*dt;
   for(const p of plats){if(rectHit(h.x,h.y,h.w,h.h,p.x,p.y,p.w,p.h)){
@@ -216,21 +246,26 @@ function update(dt){
   h.onGround=Math.max(0,h.onGround-dt);
   h.y+=h.vy*dt;
   for(const p of plats){if(rectHit(h.x,h.y,h.w,h.h,p.x,p.y,p.w,p.h)){
-    if(h.vy>0){h.y=p.y-h.h;h.vy=0;h.onGround=.12;h.jumps=0}
+    if(h.vy>0){h.y=p.y-h.h;h.vy=0;h.onGround=.12;h.jumps=0;
+      if(!p.float&&!spikes.some(s=>s.x<h.x+h.w+30&&s.x+s.w>h.x-30&&Math.abs(s.y+14-p.y)<4))safe={x:U.clamp(h.x,p.x+10,Math.max(p.x+10,p.x+p.w-h.w-10)),y:h.y};
+      if(h.buf>0)jump()}
     else if(h.vy<0){h.y=p.y+p.h;h.vy=0}}}
   // fall in pit
-  if(h.y>VH+200)hurt();
-  // spikes
-  for(const s of spikes){if(rectHit(h.x,h.y,h.w,h.h,s.x,s.y,s.w,14))hurt()}
+  if(h.y>VH+200){hurt(true);return}
+  // spikes (hitbox a bit smaller than the drawing, so near-misses are misses)
+  for(const s of spikes){if(rectHit(h.x+3,h.y,h.w-6,h.h,s.x+4,s.y+5,s.w-8,9)){hurt();if(state!=='play')return}}
   // coins
-  for(const c of coins){if(!c.got&&U.dist(c.x,c.y,h.x+h.w/2,h.y+h.h/2)<24){c.got=1;run.coins++;META.coins++;SFX.coin();fx.text(c.x,c.y-6,'+1','#ffd23f',13)}}
+  const cr=24+P.lv('magnet')*28;
+  for(const c of coins){if(c.got)continue;const cd=U.dist(c.x,c.y,h.x+h.w/2,h.y+h.h/2);
+    if(cd<cr&&cd>=24){c.x+=(h.x+h.w/2-c.x)/cd*420*dt;c.y+=(h.y+h.h/2-c.y)/cd*420*dt}
+    else if(cd<24){c.got=1;const v=coinVal();run.coins+=v;META.coins+=v;SFX.coin();fx.text(c.x,c.y-6,'+'+v,'#ffd23f',13)}}
   if(META.coins>=500)ACH.unlock(GAME,'coin');
   // foes
   for(const f of foes){if(!f.alive)continue;
     f.x+=f.dir*f.spd*dt;if(f.x<f.x0){f.x=f.x0;f.dir=1}if(f.x>f.x1){f.x=f.x1;f.dir=-1}
-    if(rectHit(h.x,h.y,h.w,h.h,f.x-f.r,f.y-f.r,f.r*2,f.r*2)){
-      if(h.vy>0&&h.y+h.h<f.y+8){f.alive=0;h.vy=-JUMP*0.7;run.stomps++;META.stomps=(META.stomps||0)+1;SFX.kick();fx.burst(f.x,f.y,{n:12,color:'#ffd23f',speed:150,life:.4});if((META.stomps||0)>=50)ACH.unlock(GAME,'stomp')}
-      else hurt();
+    if(rectHit(h.x+2,h.y+2,h.w-4,h.h-2,f.x-f.r+3,f.y-f.r+3,f.r*2-6,f.r*2-6)){
+      if(h.vy>0&&prevBottom<=f.y+4){f.alive=0;h.vy=-JUMP*0.7;run.stomps++;META.stomps=(META.stomps||0)+1;SFX.kick();fx.burst(f.x,f.y,{n:12,color:'#ffd23f',speed:150,life:.4});if((META.stomps||0)>=50)ACH.unlock(GAME,'stomp')}
+      else{hurt();if(state!=='play')return}
     }}
   // goal
   if(rectHit(h.x,h.y,h.w,h.h,goal.x-16,goal.y-10,46,74))winLevel();
@@ -266,20 +301,25 @@ function render(){
   ctx.textAlign='center';ctx.textBaseline='middle';
   for(const f of foes){if(!f.alive)continue;ctx.font=(f.r*1.6|0)+'px sans-serif';ctx.fillText(f.ic,f.x,f.y)}
   // hero
+  P.drawTrail(ctx);
   const h=hero;ctx.save();ctx.translate(h.x+h.w/2,h.y+h.h/2);if(h.inv>0&&Math.floor(last/60)%2)ctx.globalAlpha=.5;
   ctx.scale(h.face,1);
-  ctx.fillStyle=PROF.color;ctx.shadowColor=PROF.color;ctx.shadowBlur=10;ctx.beginPath();ctx.roundRect(-h.w/2,-h.h/2,h.w,h.h,7);ctx.fill();ctx.shadowBlur=0;
+  const hc=P.heroColor(PROF.color);ctx.fillStyle=hc;ctx.shadowColor=hc;ctx.shadowBlur=10;ctx.beginPath();ctx.roundRect(-h.w/2,-h.h/2,h.w,h.h,7);ctx.fill();ctx.shadowBlur=0;
   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-3,h.w/2-3,0,7);ctx.fill();ctx.font=(h.w*0.9|0)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(PROF.avatar,0,-2);
-  ctx.globalAlpha=1;ctx.restore();
+  ctx.globalAlpha=1;
+  if(h.shield>0){ctx.strokeStyle='#3ef0ff';ctx.lineWidth=2;ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(0,0,h.h*.75,0,7);ctx.stroke();ctx.globalAlpha=1}
+  ctx.restore();
   fx.draw(ctx);
   ctx.restore();
   drawHUD();
 }
 function drawHUD(){
   ctx.textAlign='left';ctx.textBaseline='top';ctx.font='18px sans-serif';
-  let s='';for(let i=0;i<3;i++)s+=i<run.lives?'❤️':'🤍';ctx.fillText(s,14,52);
+  let s='';for(let i=0;i<Math.max(run.lives,maxLives());i++)s+=i<run.lives?'❤️':'🤍';ctx.fillText(s,14,52);
   ctx.fillStyle='#ffd23f';ctx.font='900 14px Orbitron';ctx.fillText('💰 '+run.coins,14,80);
   ctx.textAlign='right';ctx.fillStyle='#3ef0ff';ctx.font='900 16px Orbitron';ctx.fillText('LEVEL '+level,VW-58,54);
+  if(MODE!=='normal'){ctx.fillStyle=MODE==='nightmare'?'#ff4fa3':'#ffd23f';ctx.font='900 11px Orbitron';ctx.fillText(MODE==='nightmare'?'😱 NIGHTMARE':'💰 COIN RUSH',VW-58,74)}
+  if(P.revivesLeft()>0){ctx.textAlign='left';ctx.fillStyle='#ff7aa8';ctx.font='900 11px Orbitron';ctx.fillText('💖 revive x'+P.revivesLeft(),14,102)}
   // progress bar
   const w=Math.min(300,VW-120),px=(VW-w)/2,prog=U.clamp(hero.x/(levelW-200),0,1);
   ctx.fillStyle='rgba(10,16,32,.7)';ctx.fillRect(px-3,14,w+6,10);ctx.fillStyle='#2c3e68';ctx.fillRect(px,16,w,6);ctx.fillStyle='#7ae05a';ctx.fillRect(px,16,w*prog,6);
@@ -290,7 +330,7 @@ function drawHUD(){
 function show(id){['sMenu','sHow','sWin','sDead','sPause'].forEach(s=>$(s).hidden=s!==id)}
 function toMenu(){state='menu';setPad(false);$('pauseBtn').hidden=true;
   $('whoAv').textContent=PROF.avatar;$('whoName').textContent=PROF.name;$('mBest').textContent=META.best;$('mCoins').textContent=META.coins;
-  const c=ACH.count(GAME);$('mAchInfo').textContent=c.got+'/'+c.total;$('sndIc').textContent=SFX.muted?'🔇':'🔊';show('sMenu')}
+  const c=ACH.count(GAME);$('mAchInfo').textContent=c.got+'/'+c.total;$('sndIc').textContent=SFX.muted?'🔇':'🔊';if(P.refreshButton)P.refreshButton();show('sMenu')}
 function togglePause(){if(state==='play'){paused=true;state='pause';show('sPause');setPad(false)}else if(state==='pause'){paused=false;state='play';$('sPause').hidden=true;setPad(true)}}
 function checkAch(){if(level>=1&&(state==='win'||level>1))ACH.unlock(GAME,'l1');if(level>=5)ACH.unlock(GAME,'l5');if(level>=10)ACH.unlock(GAME,'l10');if(level>=20)ACH.unlock(GAME,'l20')}
 

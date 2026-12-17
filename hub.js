@@ -335,7 +335,8 @@ const PERKS = {
   joinSparkle:  { tier:'pro',     kind:'status',  name:'A sparkle when you arrive' },
   proItems:     { tier:'pro',     kind:'content', name:'✨ Pro shop and avatar items' },
   premiumItems: { tier:'premium', kind:'content', name:'💎 Premium shop and avatar items' },
-  megaFull:     { tier:'pro',     kind:'content', name:'Full mega games (endless + powers)', todo:true },
+  megaFull:     { tier:'pro',     kind:'content', name:'Extra modes, skins and upgrades in Dungeon Depths, Boss Rush, Platform Peril and Last Stand (perks.js)' },
+  gameLives:    { tier:'pro',     kind:'content', name:'Extra lives and revives in the new games (Pro +1/1, Premium +2/2 and a starting power-up)' },
   doubleCoins:  { tier:'pro',     kind:'content', name:'Double-coin weekends', todo:true },
   moreAI:       { tier:'pro',     kind:'content', name:'More AI helper questions', todo:true },
   animatedBadge:{ tier:'premium', kind:'status',  name:'Animated Premium badge' },
@@ -382,10 +383,11 @@ function coins(){
   const spent = owned().reduce((n, id) => { const it = SHOP.find(s => s.id === id) || {}; return n + (paid[id] ?? it.was ?? it.price ?? 0); }, 0);
   return { earned, spent, coins: Math.max(0, earned - spent) };
 }
-// Avatar Designer parts bought with coins ('look:<part>:<id>', catalogue in look.js)
+// Avatar Designer parts bought with coins ('look:<part>:<id>', catalogue in look.js),
+// and game upgrades from perks.js ('perk:<game>:<upgrade>:<level>', listed in window.KZ_GAME_ITEMS)
 const lookItem = id => (window.KZLOOK && KZLOOK.coinItem) ? KZLOOK.coinItem(id) : null;
 function buy(id){
-  const it = SHOP.find(s => s.id === id) || lookItem(id); if (!it) throw new Error('No such item.');
+  const it = SHOP.find(s => s.id === id) || lookItem(id) || (window.KZ_GAME_ITEMS || []).find(s => s.id === id); if (!it) throw new Error('No such item.');
   if (owned().includes(id)) return;
   if (it.season) throw new Error('This one is a season pass reward. Reach its tier to get it.');
   const s = season(); if (it.event && (!s || s.kind !== it.event)) throw new Error('This item is only in the shop during its event.');
