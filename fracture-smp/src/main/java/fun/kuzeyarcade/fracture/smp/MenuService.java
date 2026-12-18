@@ -51,7 +51,8 @@ public final class MenuService {
         Set<String> allowed = Set.of("bot", "orbital", "event", "home", "sethome", "delhome", "homes", "spawn", "setspawn", "back",
             "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
             "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
-            "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile");
+            "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile",
+            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal");
         if (!allowed.contains(root)) return;
         if (root.equals("menuclose")) { closed(p); return; }
         MinecraftServer server = p.getEntityWorld().getServer();
@@ -317,12 +318,58 @@ public final class MenuService {
         }
         m.put("profiles", profiles);
 
+        // presets
+        List<Map<String, Object>> presets = new ArrayList<>();
+        for (Modes.Preset pr2 : Modes.PRESETS) {
+            List<String> ms = new ArrayList<>();
+            for (Modes.Mode md : pr2.modes()) ms.add(md.title);
+            boolean active = true;
+            for (Modes.Mode md : Modes.Mode.values()) if (Modes.on(md) != pr2.modes().contains(md)) active = false;
+            presets.add(Map.of("id", pr2.id(), "title", pr2.title(), "icon", pr2.icon(), "desc", pr2.desc(), "modes", ms, "active", active));
+        }
+        m.put("presets", presets);
+
+        // server plugins
+        List<Map<String, Object>> plugins = new ArrayList<>();
+        for (Plugins.Plugin pl : Plugins.Plugin.values())
+            plugins.add(Map.of("id", pl.name(), "title", pl.title, "category", pl.category, "icon", pl.icon, "desc", pl.desc, "how", pl.how, "on", Plugins.on(pl)));
+        m.put("plugins", plugins);
+        m.put("claims", Claims.describe(p));
+        Clans.Clan myClan = Clans.of(p.getUuidAsString());
+        Map<String, Object> clans = new LinkedHashMap<>();
+        clans.put("mine", myClan == null ? null : Clans.describe(myClan, true));
+        clans.put("leader", myClan != null && myClan.leader.equals(p.getUuidAsString()));
+        List<String> invites = new ArrayList<>();
+        List<Map<String, Object>> allClans = new ArrayList<>();
+        for (Clans.Clan cl : Data.I.clans.values()) {
+            if (cl.invites.contains(p.getUuidAsString())) invites.add(cl.name);
+            allClans.add(Clans.describe(cl, false));
+        }
+        allClans.sort((a, b) -> Integer.compare((Integer) b.get("kills"), (Integer) a.get("kills")));
+        clans.put("invites", invites);
+        clans.put("all", allClans);
+        clans.put("cost", Config.I.clanCreateCost);
+        clans.put("max", Config.I.clanMaxMembers);
+        clans.put("colors", Clans.COLORS);
+        m.put("clans", clans);
+        Map<String, Object> ah = new LinkedHashMap<>();
+        ah.put("listings", Auction.describe(p));
+        ah.put("tax", Config.I.auctionTaxPercent);
+        ah.put("max", Config.I.auctionMaxListings);
+        net.minecraft.item.ItemStack hand = p.getMainHandStack();
+        ah.put("hand", hand.isEmpty() ? "" : net.minecraft.registry.Registries.ITEM.getId(hand.getItem()).toString());
+        ah.put("handName", hand.isEmpty() ? "" : hand.getCount() + "x " + hand.getName().getString());
+        m.put("auction", ah);
+        m.put("crates", Crates.describe(p));
+        m.put("recipes", Recipes.all());
+        m.put("legendary", Legendary.describe(p));
+
         // info
         Map<String, Object> info = new LinkedHashMap<>();
         info.put("serverName", Config.I.serverName);
         info.put("rules", Config.I.rules);
         info.put("motd", server.getServerMotd());
-        info.put("version", "Fracture SMP 2.0");
+        info.put("version", "Fracture SMP 2.1");
         m.put("info", info);
     }
 

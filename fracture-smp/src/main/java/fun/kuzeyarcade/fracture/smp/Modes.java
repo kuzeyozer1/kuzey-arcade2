@@ -64,6 +64,27 @@ public final class Modes {
 
     public static boolean on(Mode m) { return Config.I.modes.contains(m.name()); }
 
+    /** One-click mode mixes. */
+    public record Preset(String id, String title, String icon, String desc, List<Mode> modes) {}
+    public static final List<Preset> PRESETS = List.of(
+        new Preset("lifesteal", "Classic Lifesteal", "fracture-smp:heart_crystal", "Lifesteal + Bounty Hunters. The classic heart-stealing SMP.", List.of(Mode.LIFESTEAL, Mode.BOUNTY_HUNTERS)),
+        new Preset("gems", "Gem SMP", "fracture-smp:ember_gem", "Gem Powers + Lifesteal + Trust Teams. Powers, hearts and alliances.", List.of(Mode.GEM_POWERS, Mode.LIFESTEAL, Mode.TRUST_TEAMS)),
+        new Preset("chaos", "Chaos SMP", "minecraft:tnt", "Glitch Powers + Orbital Wars + Mace Wars + Random Items. Pure chaos.", List.of(Mode.GLITCH_POWERS, Mode.ORBITAL_WARS, Mode.MACE_WARS, Mode.RANDOM_ITEMS)),
+        new Preset("elements", "Elemental Wars", "minecraft:blaze_powder", "Elemental SMP + Last Life + Bounty Hunters.", List.of(Mode.ELEMENTAL, Mode.LAST_LIFE, Mode.BOUNTY_HUNTERS)),
+        new Preset("hardcore", "Hardcore", "minecraft:red_dye", "One Heart + Trust Teams. One hit and you're out.", List.of(Mode.ONE_HEART, Mode.TRUST_TEAMS)),
+        new Preset("off", "Plain Survival", "minecraft:grass_block", "Every mode off. Just the plugins and you.", List.of()));
+
+    public static String preset(MinecraftServer server, String id) {
+        Preset pr = null;
+        for (Preset p : PRESETS) if (p.id.equalsIgnoreCase(id)) pr = p;
+        if (pr == null) return "Presets: lifesteal, gems, chaos, elements, hardcore, off.";
+        for (Mode m : Mode.values()) if (on(m) && !pr.modes.contains(m)) toggle(server, m, false);
+        for (Mode m : pr.modes) if (!on(m)) toggle(server, m, true);
+        for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList())
+            Msg.toast(p, "★ Preset: " + pr.title, pr.desc, pr.icon);
+        return null;
+    }
+
     public static String toggle(MinecraftServer server, Mode m, boolean enable) {
         if (enable == on(m)) return m.title + " is already " + (enable ? "on" : "off") + ".";
         if (enable) Config.I.modes.add(m.name()); else Config.I.modes.remove(m.name());
@@ -276,6 +297,7 @@ public final class Modes {
             Profile vp = Data.I.profile(v), ap = Data.I.profile(a);
             if (vp.trusts.contains(a.getUuidAsString()) && ap.trusts.contains(v.getUuidAsString())) return false;
         }
+        if (Clans.same(a, v)) return false; // clan friendly fire is off
         return true;
     }
 

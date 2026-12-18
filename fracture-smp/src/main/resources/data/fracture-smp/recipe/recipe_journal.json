@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:amethyst_shard",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "fracture-smp:recipe_journal",
+    "count": 1
+  }
+}

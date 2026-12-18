@@ -1,6 +1,6 @@
 # Fracture SMP
 
-An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more), 18 kits, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, and a 16-tab control menu that opens with **M**.
+An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more) with one-click presets, **11 server plugins** (land claims, clans, auction house, crates, legendary weapons, vein miner, timber, player heads, dragon egg power, /sit, /ec), a **Recipe Journal** with 17 special crafting recipes, 18 kits, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, and an 18-tab control menu that opens with **M**.
 
 Website and download: https://kuzeyarcade.fun/fracture/
 
@@ -11,11 +11,15 @@ Everything here is original: names, textures, structures and code.
 ![Kits tab](docs/menu-kits.png)
 ![SMP Modes tab](docs/menu-modes.png)
 ![Daily & Quests tab](docs/menu-quests.png)
+![Land Claims](docs/claims.webp)
+![Crates](docs/crate-spin.webp)
+![Legendary Forge](docs/forge.webp)
+![Recipe Journal](docs/recipes.webp)
 
 ## Install
 
 1. Install **Fabric Loader 0.18+** for 1.21.11 and **Fabric API**.
-2. Put `fracture-smp-2.0.0.jar` in the `mods` folder of the **server and every player's game**. The mod adds new items and mobs, so players without it can't join.
+2. Put `fracture-smp-2.1.0.jar` in the `mods` folder of the **server and every player's game**. The mod adds new items and mobs, so players without it can't join.
 3. Start the game and press **M** in a world. You can change the key in Controls → Fracture SMP.
 
 ## The menu (M)
@@ -25,12 +29,14 @@ Everything here is original: names, textures, structures and code.
 | Home | Your stats (kills, K/D, bot kills, strikes, events won, coins), quick buttons, who's online, Far Lands outposts |
 | Profiles | Every player's stats, title, hearts/lives and power. Trust / untrust, ask to TP, put a bounty, revive |
 | Kits | 18 kits in PvP, Ranged, Survival and Fun, with item previews and cooldowns. Ops: lock, delete, change cooldown, save your inventory as a new kit |
-| SMP Modes | Turn the 12 modes on or off (ops). Hearts, withdraw, revive list, gem/glitch/element info, element picker, manhunt runners and hunter bots |
+| SMP Modes | Quick presets (Classic Lifesteal, Gem SMP, Chaos SMP, Elemental Wars, Hardcore, Plain Survival). Turn the 12 modes on or off (ops). Hearts, withdraw, revive list, gem/glitch/element info, element picker, manhunt runners and hunter bots |
+| Plugins | Switch the 11 server plugins (ops). Land Claims map (click to claim), Clans (create, invite, colour, bank, top clans), Auction House (sell what you hold, buy, cancel), Crates (open with a spinning prize reel, buy keys, free daily key) |
+| Recipes | The Recipe Journal: every recipe in a 3×3 grid, and the Legendary Forge with your ingredients and who holds each weapon |
 | Bots | 3D preview, name ("?" for a random one), difficulty, weapon, armor, skin, team. Summon, squad, duel, bot builders. Live list with health and Here / Follow / Guard / Freeze / ✖ |
 | Orbitals | 7 cannons with their own settings, a radar preview of where the TNT lands, cooldown bar, "Link rod" |
 | Events | Free-for-all (shrinking storm ring), King of the Hill, Bot Boss Rush (10 waves). Join / leave; ops can open, start and stop |
 | Shop | 22 items in Combat, Orbital, Lifesteal and Resources, bought with coins ◆ |
-| Daily & Quests | 7-day daily reward, 3 daily quests with progress bars, 10 achievements |
+| Daily & Quests | 7-day daily reward, 3 daily quests with progress bars, 15 achievements |
 | Bounties | Most wanted list, put coins on a player, your bounty and hunt target |
 | Cosmetics | Trails, kill effects, titles and chat colours (coins or achievements), with a chat preview |
 | Leaderboards | Kills, bot kills, strikes, events won, deaths |
@@ -74,6 +80,30 @@ Ops turn each one on with the SMP Modes tab or `/mode on <MODE>`. Many can be on
 
 Power abilities use **R** and **V** (change them in Controls). If several power modes are on, `/power gem|element|glitch` picks which one R and V use.
 
+## Server plugins
+
+Ops switch each one with the Plugins tab or `/plugin on|off <PLUGIN>`. All are on by default.
+
+| Plugin | What it does |
+|---|---|
+| `LAND_CLAIMS` | `/claim` the chunk you stand in. Others can't break, build, open containers, use buckets or hurt animals there. Trusted players and clanmates can. 9 free chunks, `/claim buy` for more. `/claim show` draws the borders |
+| `CLANS` | `/clan create <name> <TAG>`: coloured tag in chat, no friendly fire, shared land, clan bank, top-clans list |
+| `AUCTION_HOUSE` | `/ah sell <price>` lists what you hold. Buyers pay even while you're offline (5% tax). Listings return after 3 days |
+| `CRATES` | Common (250), Rare (700) and Legendary (2000) keys with weighted loot. A free Common key every 20 hours |
+| `LEGENDARY_WEAPONS` | Stormcaller, Frostbite Edge, Voidreaver, Sunforge Hammer, Tidecaller, Shadowfang. Each can be forged **once per server** with `/forge <weapon>`. Right-click power, on-hit effect and a held bonus. Unbreakable, but drops on death |
+| `VEIN_MINER` | Sneak + mine an ore with a pickaxe: the whole vein breaks (Fortune and Silk Touch work) |
+| `TIMBER` | Chop a log with an axe and the whole tree falls (only trees with natural leaves). Sneak to chop normally |
+| `PLAYER_HEADS` | PvP kills drop the victim's head |
+| `DRAGON_EGG` | Carrying the Dragon Egg gives Strength, Regeneration and +4 hearts, but you glow and everyone is told |
+| `SIT` | `/sit`, or right-click a stair or bottom slab with an empty hand |
+| `ENDER_CHEST` | `/ec` opens your ender chest anywhere |
+
+## Recipe Journal
+
+Every player gets a **Recipe Journal** on first join (craft another with a book, an amethyst shard and a feather, or use `/journal`). It lists all the mod's recipes, read straight from the jar:
+
+Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottle o' Enchanting, Elytra (phantom membranes + Nether Star), Totem of Undying, Cobweb, Budding Amethyst, all 4 Chainmail pieces, Heart of the Sea, Leather from rotten flesh, Wither Skeleton Skull and Dragon's Breath, plus every Fracture item and the new **Reroll Token** (rerolls your gem, element or glitch).
+
 ## Commands
 
 ```
@@ -97,6 +127,11 @@ Power abilities use **R** and **V** (change them in Controls). If several power 
 /ability 1|2  /power <source>  /element <element>  /gem give|energy (op)  /glitch reroll <player> (op)
 /trust <player>  /untrust <player>  /manhunt runner|remove <player> (op)  /manhunt bots <n>
 /setting <toasts|trail|killEffect|bountyAlerts|privateProfile> on|off
+/plugin [list]  /plugin on|off <PLUGIN> (op)  /preset <lifesteal|gems|chaos|elements|hardcore|off> (op)
+/claim [chunk <cx> <cz>|show|buy|list|map]  /unclaim [all|chunk <cx> <cz>]
+/clan create|invite|join|leave|kick|disband|color|deposit|withdraw|info|list
+/ah [sell <price>|buy <id>|cancel <id>]  /crate [open|buy <crate>|free]  /crate give <player> <crate> [n] (op)
+/forge [weapon]  /legendary  /legendary reset|give <weapon> (op)  /journal  /sit  /ec
 ```
 
 Kits are saved in `config/fracture-smp/kits.json` (edit it, or use `/kit create`). The 18 built-in kits: Starter (once), Sword, Axe & Shield, Mace, Crystal, Netherite Pot, Potion PvP, UHC, Archer, Trident, Crossbow, Builder, Miner, Farmer, Orbital (daily), Bot Commander, Sky and Chaos (random items).
@@ -113,6 +148,7 @@ All settings are in `config/fracture-smp.json` and can be changed live from the 
 - Orbitals: enabled but op-only; 60 s cooldown; max 160 TNT per strike; 48-block spawn protection.
 - Bots: 3 per player, 60 in total.
 - Rules: combat log (15 s tag), death chests, 5 homes, 3 s teleport delay.
+- Plugins: all on (`pluginsOff` lists the ones switched off); 9 free claim chunks, 300 coins per extra chunk; clans of up to 10 for 250 coins; 6 auction listings each, 5% tax; vein miner up to 64 blocks, timber up to 160 logs.
 
 ## Build from source
 

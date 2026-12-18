@@ -21,5 +21,13 @@
   "item.fracture-smp.fortune_gem": "Fortune Gem",
   "item.fracture-smp.shadow_gem": "Shadow Gem",
   "key.fracture-smp.ability1": "Power ability 1",
-  "key.fracture-smp.ability2": "Power ability 2"
+  "key.fracture-smp.ability2": "Power ability 2",
+  "item.fracture-smp.recipe_journal": "Recipe Journal",
+  "item.fracture-smp.reroll_token": "Reroll Token",
+  "item.fracture-smp.stormcaller": "Stormcaller",
+  "item.fracture-smp.frostbite_edge": "Frostbite Edge",
+  "item.fracture-smp.voidreaver": "Voidreaver",
+  "item.fracture-smp.sunforge_hammer": "Sunforge Hammer",
+  "item.fracture-smp.tidecaller": "Tidecaller",
+  "item.fracture-smp.shadowfang": "Shadowfang"
 }

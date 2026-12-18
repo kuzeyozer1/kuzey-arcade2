@@ -54,6 +54,7 @@ public class FractureSMP implements ModInitializer {
             OrbitalCommands.register(d);
             SmpCommands.register(d);
             fun.kuzeyarcade.fracture.cmd.PlayCommands.register(d);
+            fun.kuzeyarcade.fracture.cmd.PluginCommands.register(d);
         });
 
         ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
@@ -74,9 +75,13 @@ public class FractureSMP implements ModInitializer {
             fun.kuzeyarcade.fracture.smp.Modes.tick(server);
             fun.kuzeyarcade.fracture.smp.Economy.tickTrails(server);
             fun.kuzeyarcade.fracture.smp.Hud.tick(server);
+            Claims.tick(server);
+            Auction.tick(server);
+            Legendary.tick(server);
+            Gameplay.tick(server);
         });
 
-        ServerEntityEvents.ENTITY_LOAD.register((e, w) -> BotManager.onLoad(e));
+        ServerEntityEvents.ENTITY_LOAD.register((e, w) -> { BotManager.onLoad(e); Gameplay.onLoad(e); });
         ServerEntityEvents.ENTITY_UNLOAD.register((e, w) -> BotManager.onUnload(e));
 
         // trust teams: allies can't hurt each other
@@ -107,6 +112,7 @@ public class FractureSMP implements ModInitializer {
                 if (source.getAttacker() instanceof ServerPlayerEntity k && k != p) {
                     Data.I.stats(k.getUuid(), k.getName().getString()).kills++;
                     fun.kuzeyarcade.fracture.smp.Economy.onPlayerKill(k, p);
+                    Gameplay.dropHead(p, k);
                     fun.kuzeyarcade.fracture.smp.Economy.checkAchievements(k);
                 } else Data.I.profile(p).streak = 0;
                 fun.kuzeyarcade.fracture.smp.Modes.onDeath(p, source);
@@ -120,12 +126,23 @@ public class FractureSMP implements ModInitializer {
         });
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, be) -> {
             if (player instanceof ServerPlayerEntity p) { Data.I.profile(p).blocksMined++; fun.kuzeyarcade.fracture.smp.Economy.progress(p, "mine", 1); }
+            Gameplay.afterBreak(world, player, pos, state);
         });
+
+        // land claims: protect blocks, containers, animals, frames and armor stands
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, be) -> Claims.guard(player, world, pos));
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register(Gameplay::useBlock);
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) ->
+            !world.isClient() && !Claims.guardEntity(player, entity) ? ActionResult.FAIL : ActionResult.PASS);
+        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, world, hand, entity, hit) ->
+            !world.isClient() && !(entity instanceof net.minecraft.entity.mob.Monster) && !(entity instanceof net.minecraft.entity.player.PlayerEntity)
+                && !(entity instanceof net.minecraft.entity.passive.MerchantEntity) && !Claims.guard(player, world, entity.getBlockPos()) ? ActionResult.FAIL : ActionResult.PASS);
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldP, newP, alive) -> fun.kuzeyarcade.fracture.smp.Modes.afterRespawn(newP));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             fun.kuzeyarcade.fracture.smp.Modes.setup(handler.player);
             fun.kuzeyarcade.fracture.smp.Economy.ensureQuests(handler.player);
             fun.kuzeyarcade.fracture.smp.Economy.checkAchievements(handler.player);
+            Recipes.onJoin(handler.player);
         });
         net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent.EVENT.register(net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent.STYLING_PHASE,
             fun.kuzeyarcade.fracture.smp.Economy::decorateChat);
@@ -135,6 +152,12 @@ public class FractureSMP implements ModInitializer {
             if (!world.isClient() && player instanceof ServerPlayerEntity sp && Rules.isBanned(player.getStackInHand(hand)) && !(Msg.isOp(sp) && sp.isCreative())) {
                 Msg.bar(sp, Msg.bad("That item is banned here."));
                 return ActionResult.FAIL;
+            }
+            // buckets inside someone's land
+            if (!world.isClient() && player.getStackInHand(hand).getItem() instanceof net.minecraft.item.BucketItem) {
+                var hit = player.raycast(5, 1f, true);
+                if (hit instanceof net.minecraft.util.hit.BlockHitResult bh && hit.getType() == net.minecraft.util.hit.HitResult.Type.BLOCK
+                    && (!Claims.guard(player, world, bh.getBlockPos()) || !Claims.guard(player, world, bh.getBlockPos().offset(bh.getSide())))) return ActionResult.FAIL;
             }
             return ActionResult.PASS;
         });

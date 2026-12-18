@@ -83,7 +83,7 @@ public final class Kits {
 
     // ------------------------------------------------------------ item <-> json
 
-    static JsonElement enc(ItemStack s) {
+    public static JsonElement enc(ItemStack s) {
         return ItemStack.CODEC.encodeStart(RegistryOps.of(JsonOps.INSTANCE, reg), s).result().orElse(JsonNull.INSTANCE);
     }
 
@@ -199,7 +199,7 @@ public final class Kits {
     static RegistryEntry<Enchantment> ench(RegistryKey<Enchantment> k) { return reg.getOrThrow(RegistryKeys.ENCHANTMENT).getOrThrow(k); }
 
     @SafeVarargs
-    static ItemStack it(Item item, int count, Object... enchants) {
+    public static ItemStack it(Item item, int count, Object... enchants) {
         ItemStack s = new ItemStack(item, count);
         for (int i = 0; i + 1 < enchants.length; i += 2) {
             @SuppressWarnings("unchecked") RegistryKey<Enchantment> key = (RegistryKey<Enchantment>) enchants[i];

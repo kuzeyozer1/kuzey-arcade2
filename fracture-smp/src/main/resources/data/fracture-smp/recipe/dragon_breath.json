@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:popped_chorus_fruit",
+    "B": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "minecraft:dragon_breath",
+    "count": 1
+  }
+}

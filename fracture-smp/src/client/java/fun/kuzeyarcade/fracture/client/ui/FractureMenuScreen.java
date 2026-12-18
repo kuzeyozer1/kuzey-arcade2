@@ -39,7 +39,7 @@ import static fun.kuzeyarcade.fracture.client.MenuState.*;
 public class FractureMenuScreen extends Screen {
     enum Tab {
         HOME("Home", Items.NETHER_STAR), PROFILES("Profiles", Items.PLAYER_HEAD), KITS("Kits", Items.CHEST),
-        MODES("SMP Modes", Items.END_CRYSTAL), BOTS("Bots", Items.ARMOR_STAND), ORBITALS("Orbitals", Items.FIREWORK_ROCKET),
+        MODES("SMP Modes", Items.END_CRYSTAL), PLUGINS("Plugins", Items.BEACON), RECIPES("Recipes", Items.KNOWLEDGE_BOOK), BOTS("Bots", Items.ARMOR_STAND), ORBITALS("Orbitals", Items.FIREWORK_ROCKET),
         EVENTS("Events", Items.GOLDEN_SWORD), SHOP("Shop", Items.EMERALD), QUESTS("Daily & Quests", Items.CLOCK),
         BOUNTIES("Bounties", Items.TARGET), COSMETICS("Cosmetics", Items.FIREWORK_STAR), BOARDS("Leaderboards", Items.GOLD_INGOT),
         HOMES("Homes & TP", Items.RED_BED), INFO("Info & Rules", Items.BOOK), SETTINGS("Settings", Items.COMPARATOR),
@@ -68,7 +68,8 @@ public class FractureMenuScreen extends Screen {
     final List<Area> areas = new ArrayList<>();
     static final Map<String, Integer> scrolls = new HashMap<>();
     final ExtraTabs extra = new ExtraTabs(this);
-    TextFieldWidget kitField;
+    final PluginTabs plug = new PluginTabs(this);
+    TextFieldWidget kitField, clanField, tagField, priceField;
     /** Client option: animate the menu. */
     public static boolean animations = true;
 
@@ -108,6 +109,8 @@ public class FractureMenuScreen extends Screen {
     }
 
     public void switchTo(String name) {
+        String[] parts = name.split(":", 2);
+        if (parts.length > 1) { openTab(name); name = parts[0]; }
         for (Tab t : Tab.values()) if (t.name().equalsIgnoreCase(name) && (t != Tab.ADMIN || bool(data, "op"))) {
             if (tab != t) { tab = t; lastTab = t; tabChanged = System.currentTimeMillis(); }
         }
@@ -127,6 +130,12 @@ public class FractureMenuScreen extends Screen {
     public static void loadClientSettings() { ExtraTabs.init(); }
 
     public static void openTab(String name) {
+        String[] parts = name.split(":", 2);
+        name = parts[0];
+        if (parts.length > 1) {
+            if (name.equalsIgnoreCase("plugins")) PluginTabs.sub = parts[1];
+            if (name.equalsIgnoreCase("recipes") && parts[1].equals("forge")) PluginTabs.recipeCat = "Legendary Forge";
+        }
         for (Tab t : Tab.values()) if (t.name().equalsIgnoreCase(name)) lastTab = t;
     }
 
@@ -142,6 +151,9 @@ public class FractureMenuScreen extends Screen {
         homeField = field("home name", 16);
         banField = field("minecraft:item_id", 60);
         kitField = field("new kit name", 24);
+        clanField = field("clan name", 16);
+        tagField = field("TAG", 5);
+        priceField = field("price", 8);
         if (client != null && client.world != null) {
             preview = ModEntities.BOT.create(client.world, SpawnReason.LOAD);
         }
@@ -221,6 +233,7 @@ public class FractureMenuScreen extends Screen {
         m.pushMatrix();
         m.translate(0, (1 - tIn) * 6);
         hideFields();
+        plug.watchCrates(tab == Tab.PLUGINS && PluginTabs.sub.equals("crates"));
         switch (tab) {
             case HOME -> home(c, now);
             case BOTS -> bots(c, now);
@@ -238,6 +251,8 @@ public class FractureMenuScreen extends Screen {
             case COSMETICS -> extra.cosmetics(c, now);
             case INFO -> extra.info(c, now);
             case SETTINGS -> extra.settings(c, now);
+            case PLUGINS -> plug.plugins(c, now);
+            case RECIPES -> plug.recipes(c, now);
         }
         if (clip != null) { c.disableScissor(); clip = null; }
         m.popMatrix();
@@ -247,7 +262,7 @@ public class FractureMenuScreen extends Screen {
         if (MenuState.updatedAt == 0) c.drawCenteredTextWithShadow(textRenderer, "Waiting for the server...", width / 2, py + ph - 14, Ui.DIM);
     }
 
-    void hideFields() { nameField.setVisible(false); homeField.setVisible(false); banField.setVisible(false); kitField.setVisible(false); }
+    void hideFields() { nameField.setVisible(false); homeField.setVisible(false); banField.setVisible(false); kitField.setVisible(false); clanField.setVisible(false); tagField.setVisible(false); priceField.setVisible(false); }
 
     void header(DrawContext c, long now) {
         c.fillGradient(px + 1, py + 1, px + pw - 1, py + 26, 0x40B04CFF, 0x00000000);
@@ -1041,12 +1056,14 @@ public class FractureMenuScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyInput input) {
-        boolean typing = nameField.isFocused() || homeField.isFocused() || banField.isFocused() || kitField.isFocused();
+        boolean typing = nameField.isFocused() || homeField.isFocused() || banField.isFocused() || kitField.isFocused() || clanField.isFocused() || tagField.isFocused() || priceField.isFocused();
         if (!typing && FractureClient.MENU_KEY.matchesKey(input)) { close(); return true; }
         if (typing && input.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER) {
             if (homeField.isFocused() && !homeField.getText().isEmpty()) { send("sethome " + homeField.getText().toLowerCase()); homeField.setText(""); return true; }
             if (banField.isFocused() && !banField.getText().isEmpty()) { send("smp ban " + banField.getText().trim()); banField.setText(""); return true; }
             if (kitField.isFocused()) { extra.saveKit(); return true; }
+            if (clanField.isFocused() || tagField.isFocused()) { plug.createClan(); return true; }
+            if (priceField.isFocused()) { plug.sell(); return true; }
         }
         return super.keyPressed(input);
     }

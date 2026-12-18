@@ -70,6 +70,17 @@ public class Config {
     public int glitchRerollMinutes = 30;
     public int maceWindChargeSeconds = 45;
 
+    // ---- Server plugins (every plugin is on unless it is listed here) ----
+    public java.util.Set<String> pluginsOff = new java.util.TreeSet<>();
+    public int claimFreeChunks = 9;
+    public int claimChunkPrice = 300;
+    public int clanMaxMembers = 10;
+    public int clanCreateCost = 250;
+    public int auctionMaxListings = 6;
+    public int auctionTaxPercent = 5;
+    public int veinMinerMax = 64;
+    public int timberMax = 160;
+
     // ---- Info tab ----
     public String serverName = "Fracture SMP";
     public java.util.List<String> rules = new java.util.ArrayList<>(java.util.List.of(

@@ -40,6 +40,15 @@ public class Profile {
     public int streak = 0;
     public int bestStreak = 0;
 
+    // server plugins
+    public int extraClaims = 0;
+    public Map<String, Integer> crateKeys = new HashMap<>();
+    public long lastFreeKey = 0;
+    public int crateSeq = 0;
+    public String lastCrate = "";
+    public int lastCrateIndex = 0;
+    public boolean gotJournal = false;
+
     // progress counters for quests and achievements
     public long blocksMined = 0, mobKills = 0;
     public double walked = 0;
