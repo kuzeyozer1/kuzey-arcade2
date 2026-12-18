@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AEA",
+    "EDE",
+    "AEA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "E": "minecraft:emerald",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "fracture-smp:energy_shard",
+    "count": 1
+  }
+}

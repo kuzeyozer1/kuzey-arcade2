@@ -1,28 +1,42 @@
 # Fracture SMP
 
-An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, server events, homes and teleports, and a full control menu that opens with **M**.
+An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more), 18 kits, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, and a 16-tab control menu that opens with **M**.
+
+Website and download: https://kuzeyarcade.fun/fracture/
 
 Everything here is original: names, textures, structures and code.
 
 ![Orbitals tab](docs/menu-orbitals.png)
 ![Bots tab](docs/menu-bots.png)
+![Kits tab](docs/menu-kits.png)
+![SMP Modes tab](docs/menu-modes.png)
+![Daily & Quests tab](docs/menu-quests.png)
 
 ## Install
 
 1. Install **Fabric Loader 0.18+** for 1.21.11 and **Fabric API**.
-2. Put `fracture-smp-1.0.0.jar` in the `mods` folder of the **server and every player's game**. The mod adds new items and mobs, so players without it can't join.
+2. Put `fracture-smp-2.0.0.jar` in the `mods` folder of the **server and every player's game**. The mod adds new items and mobs, so players without it can't join.
 3. Start the game and press **M** in a world. You can change the key in Controls → Fracture SMP.
 
 ## The menu (M)
 
 | Tab | What you can do |
 |---|---|
-| Home | Your stats (kills, K/D, bot kills, strikes, events won), quick buttons, who's online, Far Lands outposts |
+| Home | Your stats (kills, K/D, bot kills, strikes, events won, coins), quick buttons, who's online, Far Lands outposts |
+| Profiles | Every player's stats, title, hearts/lives and power. Trust / untrust, ask to TP, put a bounty, revive |
+| Kits | 18 kits in PvP, Ranged, Survival and Fun, with item previews and cooldowns. Ops: lock, delete, change cooldown, save your inventory as a new kit |
+| SMP Modes | Turn the 12 modes on or off (ops). Hearts, withdraw, revive list, gem/glitch/element info, element picker, manhunt runners and hunter bots |
 | Bots | 3D preview, name ("?" for a random one), difficulty, weapon, armor, skin, team. Summon, squad, duel, bot builders. Live list with health and Here / Follow / Guard / Freeze / ✖ |
 | Orbitals | 7 cannons with their own settings, a radar preview of where the TNT lands, cooldown bar, "Link rod" |
 | Events | Free-for-all (shrinking storm ring), King of the Hill, Bot Boss Rush (10 waves). Join / leave; ops can open, start and stop |
+| Shop | 22 items in Combat, Orbital, Lifesteal and Resources, bought with coins ◆ |
+| Daily & Quests | 7-day daily reward, 3 daily quests with progress bars, 10 achievements |
+| Bounties | Most wanted list, put coins on a player, your bounty and hunt target |
+| Cosmetics | Trails, kill effects, titles and chat colours (coins or achievements), with a chat preview |
 | Leaderboards | Kills, bot kills, strikes, events won, deaths |
 | Homes & TP | Set / go / delete homes, spawn, back, TPA and TPA-here to any player, accept / deny |
+| Info & Rules | Server name, rules, active modes, how to earn coins, keys |
+| Settings | Your server settings (pop-ups, trail, kill effects, bounty alerts, private profile) and game settings (sounds, animations, power HUD) |
 | Admin (ops) | Every server switch and number, item bans (click an icon to unban), remove bots, place structures |
 
 ## Orbital cannons
@@ -38,6 +52,27 @@ Run `/orbital link [cannon]` (or use the Link button) to get a **1-use fishing r
 - **Portal Stasis** (Stasis Hook) – hooks a player or mob, pulls them through a portal to you, and can bring guard bots.
 
 Ops get rods for free. Other players pay 1 Fishing Rod + 1 **Orbital Core**: craft it (diamond, TNT, eye of ender) or find it in **Far Lands outposts** 1500+ blocks from spawn.
+
+## SMP modes
+
+Ops turn each one on with the SMP Modes tab or `/mode on <MODE>`. Many can be on at once.
+
+| Group | Mode | What it does |
+|---|---|---|
+| Hearts & lives | `LIFESTEAL` | Kills steal a heart (max 20). At 0 hearts you spectate until a **Revive Beacon** brings you back. `/withdraw` turns a heart into a **Heart Crystal** |
+| | `LAST_LIFE` | 3 lives; name goes green → yellow → red. Red players may attack anyone and win a life back with a kill |
+| | `ONE_HEART` | Everyone has 1 heart |
+| Powers | `GEM_POWERS` | 7 gems (Ember, Gale, Vital, Stone, Tide, Fortune, Shadow): a passive plus 2 abilities. Energy goes down when you die, up when you kill. **Energy Shards** add energy |
+| | `GLITCH_POWERS` | 6 random glitches (Blink, Lag Spike, Clone, Gravity Bug, Packet Loss, Corrupt), rerolled every 30 minutes |
+| | `ELEMENTAL` | Pick Fire, Water, Earth, Air, Lightning or Ice with `/element` |
+| PvP chaos | `ORBITAL_WARS` | Everyone can use orbital cannons, at half the cooldown |
+| | `MACE_WARS` | Everyone gets a mace and wind charges; mace kills pay double coins |
+| | `BOUNTY_HUNTERS` | Everyone gets a secret target every 15 minutes |
+| Party games | `RANDOM_ITEMS` | A random item every 60 seconds |
+| | `MANHUNT` | Runners race to the dragon; hunters chase. `/manhunt bots <n>` sends hunter bots (good for single player) |
+| | `TRUST_TEAMS` | Players who trust each other can't hurt each other |
+
+Power abilities use **R** and **V** (change them in Controls). If several power modes are on, `/power gem|element|glitch` picks which one R and V use.
 
 ## Commands
 
@@ -55,7 +90,16 @@ Ops get rods for free. Other players pay 1 Fishing Rod + 1 **Orbital Core**: cra
 /event ffa|koth|bossrush|start|stop|addbots (op)   /event join|leave
 /smp ban|unban <item>  /smp bans  /smp enchantlimit <enchant> <level>  /smp config <key> <value>
 /smp structure list|place <name>  /smp reload  /smp save
+/kit [list|<kit>]   /kit create <name> [minutes] (op)   /kit lock|unlock|delete|cooldown|give|reset (op)
+/coins  /pay <player> <amount>  /coins give|take <player> <amount> (op)
+/shop [buy <item>]  /daily  /quests  /bounty <player> <amount>  /cosmetic <id>  /profile
+/mode list   /mode on|off <MODE> (op)   /hearts  /lives  /withdraw  /revive <player>
+/ability 1|2  /power <source>  /element <element>  /gem give|energy (op)  /glitch reroll <player> (op)
+/trust <player>  /untrust <player>  /manhunt runner|remove <player> (op)  /manhunt bots <n>
+/setting <toasts|trail|killEffect|bountyAlerts|privateProfile> on|off
 ```
+
+Kits are saved in `config/fracture-smp/kits.json` (edit it, or use `/kit create`). The 18 built-in kits: Starter (once), Sword, Axe & Shield, Mace, Crystal, Netherite Pot, Potion PvP, UHC, Archer, Trident, Crossbow, Builder, Miner, Farmer, Orbital (daily), Bot Commander, Sky and Chaos (random items).
 
 ## Your own structures
 

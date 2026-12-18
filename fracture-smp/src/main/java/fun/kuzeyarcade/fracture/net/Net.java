@@ -22,7 +22,7 @@ public final class Net {
     /** Server sends everything the menu shows, as JSON. open=true also opens the menu. */
     public record MenuDataS2C(String json, boolean open) implements CustomPayload {
         public static final Id<MenuDataS2C> ID = new Id<>(Identifier.of(FractureSMP.MOD_ID, "menu_data"));
-        public static final PacketCodec<RegistryByteBuf, MenuDataS2C> CODEC = PacketCodec.tuple(PacketCodecs.STRING, MenuDataS2C::json, PacketCodecs.BOOLEAN, MenuDataS2C::open, MenuDataS2C::new);
+        public static final PacketCodec<RegistryByteBuf, MenuDataS2C> CODEC = PacketCodec.tuple(PacketCodecs.string(262144), MenuDataS2C::json, PacketCodecs.BOOLEAN, MenuDataS2C::open, MenuDataS2C::new);
         @Override public Id<? extends CustomPayload> getId() { return ID; }
     }
 
@@ -40,7 +40,23 @@ public final class Net {
         @Override public Id<? extends CustomPayload> getId() { return ID; }
     }
 
+    /** Ability key pressed: slot 1 = R (main power), 2 = V (second power). */
+    public record AbilityC2S(int slot) implements CustomPayload {
+        public static final Id<AbilityC2S> ID = new Id<>(Identifier.of(FractureSMP.MOD_ID, "ability"));
+        public static final PacketCodec<RegistryByteBuf, AbilityC2S> CODEC = PacketCodec.tuple(PacketCodecs.VAR_INT, AbilityC2S::slot, AbilityC2S::new);
+        @Override public Id<? extends CustomPayload> getId() { return ID; }
+    }
+
+    /** Small HUD info every second: coins, hearts/lives, powers and their cooldowns (JSON). */
+    public record HudS2C(String json) implements CustomPayload {
+        public static final Id<HudS2C> ID = new Id<>(Identifier.of(FractureSMP.MOD_ID, "hud"));
+        public static final PacketCodec<RegistryByteBuf, HudS2C> CODEC = PacketCodec.tuple(PacketCodecs.string(32767), HudS2C::json, HudS2C::new);
+        @Override public Id<? extends CustomPayload> getId() { return ID; }
+    }
+
     public static void register() {
+        PayloadTypeRegistry.playC2S().register(AbilityC2S.ID, AbilityC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(HudS2C.ID, HudS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(MenuRequestC2S.ID, MenuRequestC2S.CODEC);
         PayloadTypeRegistry.playC2S().register(ActionC2S.ID, ActionC2S.CODEC);
         PayloadTypeRegistry.playS2C().register(MenuDataS2C.ID, MenuDataS2C.CODEC);

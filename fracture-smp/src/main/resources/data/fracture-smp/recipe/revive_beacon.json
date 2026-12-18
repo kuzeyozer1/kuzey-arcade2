@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HTH",
+    "TBT",
+    "HTH"
+  ],
+  "key": {
+    "H": "fracture-smp:heart_crystal",
+    "T": "minecraft:totem_of_undying",
+    "B": "minecraft:beacon"
+  },
+  "result": {
+    "id": "fracture-smp:revive_beacon",
+    "count": 1
+  }
+}

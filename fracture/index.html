@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120d1c">
+<title>Fracture SMP mod · Kuzey Arcade</title>
+<meta name="description" content="Fracture SMP: a free Fabric mod for Minecraft Java 1.21.11 with orbital cannons, PvP bots, 12 SMP modes, kits, coins and a big control menu.">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+:root{--bg:#120d1c;--card:#1e1630;--card2:#2a1f44;--line:#3a2d55;--ink:#f3eeff;--dim:#b9aecf;--mute:#7d7299;--purple:#b04cff;--red:#ff3b6b;--cyan:#57e8ff;--gold:#ffd23f;--green:#5cf2b4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a1460 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top,0) 0 calc(48px + env(safe-area-inset-bottom,0))}
+main{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0))}
+a{color:var(--cyan)}
+.back{display:inline-block;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--card);text-decoration:none;font-weight:700}
+h1{font-size:clamp(34px,8vw,60px);line-height:1;margin:22px 0 4px;letter-spacing:.02em;font-weight:900;
+  background:linear-gradient(90deg,var(--purple),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--dim);margin:0 0 6px;font-size:1.08rem}
+.ver{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--dim);margin:4px 6px 0 0}
+.ver b{color:var(--green)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.main{background:linear-gradient(135deg,#7a2bc8,#c0306a);border-color:var(--purple);box-shadow:0 6px 24px #b04cff55}
+.btn:hover{filter:brightness(1.15)}
+.small{color:var(--mute);font-size:.88rem}
+h2{font-size:1.35rem;margin:38px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:1.02rem}
+.card p{margin:0;color:var(--dim);font-size:.93rem}
+.card .k{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1080/620;object-fit:cover;background:#000}
+.shots figcaption{padding:8px 12px;color:var(--dim);font-size:.9rem}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.group h3{margin:0 0 6px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.group li{margin:.3em 0;color:var(--dim)}
+.group li b{color:var(--ink)}
+ol li,ul li{margin:.35em 0}
+code{background:#0003;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+.cmds{columns:2 260px;column-gap:20px;padding-left:18px;color:var(--dim)}
+.cmds code{color:var(--ink)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;color:var(--dim)}
+.fan{font-size:11px;opacity:.65;margin:30px 0 0;text-align:center;line-height:1.4}
+kbd{background:var(--card2);border:1px solid var(--purple);border-radius:6px;padding:1px 7px;font-weight:800;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Kuzey Arcade</a>
+
+<h1>⚡ FRACTURE SMP</h1>
+<p class="tag">A free Minecraft mod that turns any world into a wild SMP: orbital cannons, PvP bots, 12 SMP modes, kits, coins and a giant control menu.</p>
+<span class="ver">Minecraft Java <b>1.21.11</b></span><span class="ver">Fabric</span><span class="ver">Version <b>2.0</b></span><span class="ver">Single player + servers</span>
+
+<div class="cta">
+  <a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-smp-latest/fracture-smp-2.0.0.jar">⬇ Download the mod (.jar)</a>
+  <a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/tag/fracture-smp-latest">All downloads</a>
+  <a class="btn" href="https://fabricmc.net/use/installer/">Get Fabric</a>
+  <a class="btn" href="https://modrinth.com/mod/fabric-api">Get Fabric API</a>
+</div>
+<p class="small">The jar is built automatically from the code in this site's GitHub, so it is always the newest version.</p>
+
+<h2>Screenshots</h2>
+<div class="shots">
+  <figure><img src="kits.webp" alt="Kits tab with 18 kits" loading="lazy" width="1080" height="620"><figcaption>Kits: 18 ready-made kits, plus your own</figcaption></figure>
+  <figure><img src="modes.webp" alt="SMP modes tab" loading="lazy" width="1080" height="620"><figcaption>SMP Modes: turn on as many as you like</figcaption></figure>
+  <figure><img src="shop.webp" alt="Coin shop" loading="lazy" width="1080" height="620"><figcaption>Coin shop</figcaption></figure>
+  <figure><img src="quests.webp" alt="Daily rewards and quests" loading="lazy" width="1080" height="620"><figcaption>Daily rewards, quests and achievements</figcaption></figure>
+  <figure><img src="cosmetics.webp" alt="Cosmetics" loading="lazy" width="1080" height="620"><figcaption>Cosmetics: trails, kill effects, titles, chat colours</figcaption></figure>
+  <figure><img src="profiles.webp" alt="Player profiles" loading="lazy" width="1080" height="620"><figcaption>Player profiles with trust, TP and bounties</figcaption></figure>
+</div>
+
+<h2>How to install</h2>
+<ol>
+  <li>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> for Minecraft <b>1.21.11</b> (Java 21).</li>
+  <li>Download <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for 1.21.11.</li>
+  <li>Put <b>Fabric API</b> and the <b>Fracture SMP jar</b> in your <code>mods</code> folder.</li>
+  <li>On a server: put both jars in the server's <code>mods</code> folder <b>and</b> in every player's game.</li>
+  <li>Start the game and press <kbd>M</kbd> to open the menu.</li>
+</ol>
+
+<h2>The 12 SMP modes</h2>
+<p class="small" style="margin-top:-4px">Admins switch each one on or off in the menu. Mix them: Lifesteal + Gem Powers + Bounty Hunters is a great start.</p>
+<div class="modes">
+  <div class="group"><h3>♥ Hearts &amp; lives</h3><ul>
+    <li><b>Lifesteal</b>: kill to steal a heart, die to lose one. At 0 you are out until a Revive Beacon brings you back. Turn hearts into items with /withdraw.</li>
+    <li><b>Last Life</b>: 3 lives. Your name goes green, yellow, then red.</li>
+    <li><b>One Heart</b>: everyone has a single heart.</li></ul></div>
+  <div class="group"><h3>✦ Powers</h3><ul>
+    <li><b>Gem Powers</b>: 7 gems (Ember, Gale, Vital, Stone, Tide, Fortune, Shadow). Lose energy when you die.</li>
+    <li><b>Glitch Powers</b>: a random glitch like Blink, Lag Spike or Clone, rerolled over time.</li>
+    <li><b>Elemental SMP</b>: pick Fire, Water, Earth, Air, Lightning or Ice.</li>
+    <li>Use powers with <kbd>R</kbd> and <kbd>V</kbd>.</li></ul></div>
+  <div class="group"><h3>⚔ PvP chaos</h3><ul>
+    <li><b>Orbital Wars</b>: everyone can fire orbital cannons, at half the cooldown.</li>
+    <li><b>Mace Wars</b>: maces and wind charges for all. Mace kills pay double.</li>
+    <li><b>Bounty Hunters</b>: you get a secret target. Hunt them for big coins.</li></ul></div>
+  <div class="group"><h3>🎉 Party games</h3><ul>
+    <li><b>Random Items</b>: a random item drops into everyone's inventory on a timer.</li>
+    <li><b>Manhunt</b>: runners race to the dragon while hunters (or hunter bots) chase them.</li>
+    <li><b>Trust Teams</b>: players who trust each other can't hurt each other.</li></ul></div>
+</div>
+
+<h2>Everything inside</h2>
+<div class="grid">
+  <div class="card"><span class="k">7 cannons</span><h3>Orbital cannons</h3><p>Orbital (Stab and Nuke shots), Radar with 5 formations, Mob drop, Void Pearl hunters, 360 Pearl, Portal Barrage and Portal Stasis.</p></div>
+  <div class="card"><span class="k">Bots</span><h3>PvP bots with any name</h3><p>4 difficulties, any weapon and armour, skins, teams, squads, duels and bots that build structures.</p></div>
+  <div class="card"><span class="k">18 kits</span><h3>Kits</h3><p>PvP, Ranged, Survival and Fun kits, each with its own cooldown. Admins save new kits straight from their inventory.</p></div>
+  <div class="card"><span class="k">Coins ◆</span><h3>Coins and shop</h3><p>Earn coins from kills, events, duels, quests and the 7-day daily reward. Spend them in a 22-item shop.</p></div>
+  <div class="card"><span class="k">Quests</span><h3>Quests and achievements</h3><p>3 new quests every day and 10 achievements that unlock secret cosmetics.</p></div>
+  <div class="card"><span class="k">Bounties</span><h3>Bounties</h3><p>Put coins on someone's head. Kill streaks of 3+ get a bounty on their own.</p></div>
+  <div class="card"><span class="k">33 cosmetics</span><h3>Cosmetics</h3><p>Particle trails, kill effects, chat titles and chat colours, including rainbow.</p></div>
+  <div class="card"><span class="k">Menu</span><h3>16-tab control menu</h3><p>Home, Profiles, Kits, SMP Modes, Bots, Orbitals, Events, Shop, Daily &amp; Quests, Bounties, Cosmetics, Leaderboards, Homes, Info, Settings and Admin.</p></div>
+  <div class="card"><span class="k">Server</span><h3>Events, homes and rules</h3><p>Server events, homes, TPA, spawn, combat logging rules, leaderboards and a full admin panel.</p></div>
+</div>
+
+<h2>New items</h2>
+<div class="grid">
+  <div class="card"><h3>Heart Crystal</h3><p>Right-click for +1 max heart in Lifesteal. Craft: gold blocks, diamonds and a Totem of Undying.</p></div>
+  <div class="card"><h3>Revive Beacon</h3><p>Brings an eliminated player back. Craft: Heart Crystals, Totems and a Beacon.</p></div>
+  <div class="card"><h3>Energy Shard</h3><p>Gives your gem +1 energy. Craft: amethyst, emeralds and a diamond.</p></div>
+  <div class="card"><h3>7 Gems</h3><p>Carry your gem to use its powers. Kills give your gem energy, deaths take it away.</p></div>
+</div>
+
+<h2>Useful commands</h2>
+<ul class="cmds">
+  <li><code>/kit</code> · <code>/kit &lt;name&gt;</code></li>
+  <li><code>/shop</code> · <code>/daily</code> · <code>/quests</code></li>
+  <li><code>/coins</code> · <code>/pay &lt;player&gt; &lt;amount&gt;</code></li>
+  <li><code>/bounty &lt;player&gt; &lt;amount&gt;</code></li>
+  <li><code>/withdraw</code> · <code>/revive &lt;player&gt;</code></li>
+  <li><code>/trust &lt;player&gt;</code> · <code>/untrust</code></li>
+  <li><code>/element &lt;fire|water|…&gt;</code> · <code>/power</code></li>
+  <li><code>/manhunt bots 2</code> (solo practice)</li>
+  <li><code>/bot summon &lt;name&gt; hard</code> · <code>/bot duel</code></li>
+  <li><code>/orbital link</code> (then use a fishing rod)</li>
+  <li>Admins: <code>/mode on LIFESTEAL</code> · <code>/kit create &lt;name&gt; &lt;minutes&gt;</code></li>
+  <li><code>/fracture help</code> for everything else</li>
+</ul>
+
+<p class="note">Playing alone? Most modes still work in single player: bots fight you, the hunter bots chase you in Manhunt, and you still earn coins, quests and achievements.</p>
+
+<p class="fan">Fracture SMP is an original fan-made mod. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p>
+</main>
+</body>
+</html>

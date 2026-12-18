@@ -161,6 +161,7 @@ public final class Events {
 
     static void begin() {
         phase = Phase.RUNNING; t = 0;
+        for (UUID id : players) { ServerPlayerEntity ep = player(id); if (ep != null) Economy.progress(ep, "event", 1); }
         int i = 0;
         List<UUID> list = new ArrayList<>(players);
         for (UUID id : list) { ServerPlayerEntity p = player(id); if (p != null) { alive.add(id); sendIn(p, i++, list.size()); } }
@@ -260,6 +261,7 @@ public final class Events {
         ServerPlayerEntity p = player(id);
         if (p != null) {
             Data.I.stats(p.getUuid(), p.getName().getString()).eventsWon++;
+            Economy.add(p, fun.kuzeyarcade.fracture.Config.I.coinsPerEventWin, "won " + title());
             title(p, "VICTORY!", title(), Formatting.GOLD);
             Msg.sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1f, 1f);
         }

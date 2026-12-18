@@ -76,7 +76,7 @@ public final class BotManager {
         LOADED.put(name.toLowerCase(), b);
         world.spawnParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y + 1, at.z, 40, 0.3, 0.8, 0.3, 0.1);
         world.playSound(null, at.x, at.y, at.z, SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.NEUTRAL, 1f, 1.6f);
-        if (by != null) Data.I.stats(by.getUuid(), by.getName().getString()).botsSummoned++;
+        if (by != null) { Data.I.stats(by.getUuid(), by.getName().getString()).botsSummoned++; fun.kuzeyarcade.fracture.smp.Economy.progress(by, "summon", 1); }
         return b;
     }
 

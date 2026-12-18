@@ -78,7 +78,7 @@ public final class OrbitalCommands {
         if (t == null) { Msg.bad(c.getSource(), "Unknown cannon"); return 0; }
         boolean free = Msg.isOp(p) || p.isCreative();
         if (!free) {
-            if (!Config.I.orbitalsForEveryone || !Config.I.orbitalsEnabled) { Msg.bad(c.getSource(), "Orbitals are op-only here."); return 0; }
+            if ((!Config.I.orbitalsForEveryone && !fun.kuzeyarcade.fracture.smp.Modes.on(fun.kuzeyarcade.fracture.smp.Modes.Mode.ORBITAL_WARS)) || !Config.I.orbitalsEnabled) { Msg.bad(c.getSource(), "Orbitals are op-only here."); return 0; }
             PlayerInventory inv = p.getInventory();
             int rod = find(inv, Items.FISHING_ROD), core = findItem(inv, ModItems.ORBITAL_CORE);
             if (rod < 0 || core < 0) { Msg.bad(c.getSource(), "Linking needs 1 Fishing Rod + 1 Orbital Core (found in Far Lands outposts or crafted)."); return 0; }

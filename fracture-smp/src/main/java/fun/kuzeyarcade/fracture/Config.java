@@ -48,6 +48,37 @@ public class Config {
     /** 1 in N chunks (far enough out) tries to spawn an outpost. */
     public int outpostRarity = 160;
 
+    // ---- Coins ----
+    public boolean coinsEnabled = true;
+    public int startingCoins = 100;
+    public int coinsPerPlayerKill = 25;
+    public int coinsPerBotKill = 8;
+    public int coinsPerEventWin = 100;
+
+    // ---- Kits ----
+    public boolean kitsEnabled = true;
+
+    // ---- SMP modes (any mix can be on) ----
+    public java.util.Set<String> modes = new java.util.TreeSet<>();
+    public int lifestealStartHearts = 10;
+    public int lifestealMaxHearts = 20;
+    /** Lose a heart when you die to anything, not only to players. */
+    public boolean lifestealNaturalDeath = false;
+    public int lastLifeLives = 3;
+    public int randomItemSeconds = 60;
+    public int bountyTargetMinutes = 15;
+    public int glitchRerollMinutes = 30;
+    public int maceWindChargeSeconds = 45;
+
+    // ---- Info tab ----
+    public String serverName = "Fracture SMP";
+    public java.util.List<String> rules = new java.util.ArrayList<>(java.util.List.of(
+        "Be kind in chat. No slurs or bullying.",
+        "No cheats, x-ray or hacked clients.",
+        "Combat logging kills you. Finish your fights.",
+        "Don't grief spawn. Orbitals can't hit it anyway.",
+        "Have fun and make history!"));
+
     private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("fracture-smp.json"); }
 
     public static void load() {

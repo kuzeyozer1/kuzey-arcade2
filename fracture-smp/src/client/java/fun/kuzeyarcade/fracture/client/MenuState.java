@@ -22,5 +22,7 @@ public final class MenuState {
     public static String str(JsonObject o, String k, String d) { JsonElement e = o.get(k); return e != null && e.isJsonPrimitive() ? e.getAsString() : d; }
     public static int num(JsonObject o, String k, int d) { JsonElement e = o.get(k); try { return e != null && e.isJsonPrimitive() ? (int) Math.round(e.getAsDouble()) : d; } catch (Exception x) { return d; } }
     public static double dbl(JsonObject o, String k, double d) { JsonElement e = o.get(k); try { return e != null && e.isJsonPrimitive() ? e.getAsDouble() : d; } catch (Exception x) { return d; } }
+    public static long lng(JsonObject o, String k, long d) { JsonElement e = o.get(k); try { return e != null && e.isJsonPrimitive() ? e.getAsLong() : d; } catch (Exception x) { return d; } }
+    public static JsonObject obj(JsonObject o, String k) { JsonElement e = o.get(k); return e != null && e.isJsonObject() ? e.getAsJsonObject() : new JsonObject(); }
     public static boolean bool(JsonObject o, String k) { JsonElement e = o.get(k); return e != null && e.isJsonPrimitive() && e.getAsBoolean(); }
 }
