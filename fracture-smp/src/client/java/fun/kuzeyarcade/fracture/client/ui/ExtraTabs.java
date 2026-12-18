@@ -87,7 +87,7 @@ final class ExtraTabs {
         for (String l : tip) w = Math.max(w, tr().getWidth(l));
         w += 10;
         int h = tip.size() * 10 + 6;
-        int x = Math.min(tipX + 10, s.width - w - 4), y = Math.max(4, Math.min(tipY - 4, s.height - h - 4));
+        int x = Math.min(tipX + 10, s.vw - w - 4), y = Math.max(4, Math.min(tipY - 4, s.vh - h - 4));
         c.getMatrices().pushMatrix();
         Ui.panel(c, x, y, w, h, 0xF0140C22, Ui.PURPLE);
         int yy = y + 4;
@@ -861,26 +861,28 @@ final class ExtraTabs {
         s.title(c, "In this game", x1 + 6, s.cy + 6);
         text(c, "Saved on your computer", x1 + 6, s.cy + 18, Ui.DIM);
         y = s.cy + 34;
+        boolean tight = s.ch < 250; // small window or big GUI scale: pack the rows closer
         Object[][] client = {{"Menu sounds", Ui.sounds, (Runnable) () -> Ui.sounds = !Ui.sounds},
             {"Menu animations", FractureMenuScreen.animations, (Runnable) () -> FractureMenuScreen.animations = !FractureMenuScreen.animations},
             {"Power HUD", PowerHud.enabled, (Runnable) () -> PowerHud.enabled = !PowerHud.enabled}};
         for (Object[] r : client) {
             text(c, (String) r[0], x1 + 8, y + 2, Ui.TEXT);
             s.toggle(c, "cl" + r[0], x1 + half - 34, y, (Boolean) r[1], () -> { ((Runnable) r[2]).run(); saveClient(); });
-            y += 20;
+            y += tight ? 17 : 20;
         }
-        y += 6;
+        y += tight ? 2 : 6;
         s.title(c, "Keys", x1 + 6, y);
-        y += 16;
+        y += tight ? 13 : 16;
         String[][] keys = {{"Open menu", FractureClient.MENU_KEY.getBoundKeyLocalizedText().getString()}, {"Ability 1", FractureClient.keyName(1)}, {"Ability 2", FractureClient.keyName(2)}};
         for (String[] k : keys) {
             text(c, k[0], x1 + 8, y + 3, Ui.MUTED);
             int w = tr().getWidth(k[1]) + 10;
             Ui.panel(c, x1 + half - 8 - w, y, w, 14, Ui.CARD_HI, Ui.PURPLE);
             text(c, k[1], x1 + half - 3 - w, y + 3, Ui.TEXT);
-            y += 18;
+            y += tight ? 16 : 18;
         }
-        wrap(c, "Change keys in Options > Controls > Key Binds > Fracture SMP.", x1 + 8, y + 2, half - 16, Ui.DIM, 3);
+        int lines = (s.cy + s.ch - 3 - (y + 2)) / 10; // only as many lines as fit in the card
+        if (lines >= 1) wrap(c, lines >= 2 ? "Change keys in Options > Controls > Key Binds > Fracture SMP." : "Options > Controls > Key Binds", x1 + 8, y + 2, half - 16, Ui.DIM, Math.min(3, lines));
     }
 
     // ================================================================== client settings file

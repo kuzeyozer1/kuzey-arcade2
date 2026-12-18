@@ -369,7 +369,7 @@ public final class MenuService {
         info.put("serverName", Config.I.serverName);
         info.put("rules", Config.I.rules);
         info.put("motd", server.getServerMotd());
-        info.put("version", "Fracture SMP 2.1");
+        info.put("version", "Fracture SMP 2.1.1");
         m.put("info", info);
     }
 

@@ -176,11 +176,20 @@ public class FractureMenuScreen extends Screen {
         return a[r.nextInt(a.length)] + b[r.nextInt(b.length)] + (r.nextInt(90) + 10);
     }
 
+    /** Full menu size. On smaller screens the whole menu is drawn at this size and shrunk to fit. */
+    static final int FULL_W = 540 + 20, FULL_H = 310 + 16;
+    /** Shrink factor (1 = no shrink) and the virtual screen size the menu is laid out in. */
+    float k = 1;
+    int vw, vh;
+
     void layout() {
-        pw = Math.min(width - 20, 540);
-        ph = Math.min(height - 16, 310);
-        px = (width - pw) / 2;
-        py = (height - ph) / 2;
+        k = Math.min(1f, Math.min(width / (float) FULL_W, height / (float) FULL_H));
+        vw = Math.round(width / k);
+        vh = Math.round(height / k);
+        pw = Math.min(vw - 20, 540);
+        ph = Math.min(vh - 16, 310);
+        px = (vw - pw) / 2;
+        py = (vh - ph) / 2;
         cx = px + 104; cy = py + 32; cw = pw - 110; ch = ph - 38;
     }
 
@@ -207,6 +216,7 @@ public class FractureMenuScreen extends Screen {
     @Override
     public void render(DrawContext c, int mx, int my, float delta) {
         layout();
+        mx = (int) (mx / k); my = (int) (my / k);
         mouseX = mx; mouseY = my;
         hot.clear();
         areas.clear();
@@ -218,10 +228,12 @@ public class FractureMenuScreen extends Screen {
 
         var m = c.getMatrices();
         m.pushMatrix();
+        m.scale(k, k); // small screens: shrink the whole menu so everything fits
+        m.pushMatrix();
         float s = 0.92f + 0.08f * e;
-        m.translate(width / 2f, height / 2f);
+        m.translate(vw / 2f, vh / 2f);
         m.scale(s, s);
-        m.translate(-width / 2f, -height / 2f);
+        m.translate(-vw / 2f, -vh / 2f);
 
         Ui.panel(c, px, py, pw, ph, Ui.BG, 0);
         Ui.energyBorder(c, px, py, pw, ph, now);
@@ -259,7 +271,8 @@ public class FractureMenuScreen extends Screen {
         m.popMatrix();
         super.render(c, mx, my, delta); // text fields
         extra.drawTip(c);
-        if (MenuState.updatedAt == 0) c.drawCenteredTextWithShadow(textRenderer, "Waiting for the server...", width / 2, py + ph - 14, Ui.DIM);
+        if (MenuState.updatedAt == 0) c.drawCenteredTextWithShadow(textRenderer, "Waiting for the server...", vw / 2, py + ph - 14, Ui.DIM);
+        m.popMatrix();
     }
 
     void hideFields() { nameField.setVisible(false); homeField.setVisible(false); banField.setVisible(false); kitField.setVisible(false); clanField.setVisible(false); tagField.setVisible(false); priceField.setVisible(false); }
@@ -293,15 +306,40 @@ public class FractureMenuScreen extends Screen {
         c.fill(px + 8, py + 26, px + pw - 8, py + 27, Ui.LINE);
     }
 
+    /** True on the first frame, so the selected tab can be scrolled into view. */
+    boolean sidebarFirst = true;
+
     void sidebar(DrawContext c, long now) {
-        int y = py + 32;
         boolean op = bool(data, "op");
-        int n = op ? Tab.values().length : Tab.values().length - 1;
-        int step = Math.max(12, Math.min(25, (ph - 32 - 18) / n));
-        int gap = step >= 20 ? 3 : step >= 15 ? 2 : 1;
-        for (Tab t : Tab.values()) {
-            if (t == Tab.ADMIN && !op) continue;
+        List<Tab> tabs = new ArrayList<>();
+        for (Tab t : Tab.values()) if (t != Tab.ADMIN || op) tabs.add(t);
+        int n = tabs.size();
+        int top = py + 32, bottom = py + ph - 18; // leave room for "Press M to close"
+        int avail = bottom - top;
+        // Everything fits: share the space (same look as before). Otherwise keep rows readable and scroll.
+        int step = Math.min(25, avail / n);
+        boolean scrolling = step < 16;
+        if (scrolling) step = 16;
+        int gap = step >= 20 ? 3 : 2;
+        int total = n * step;
+        int maxScroll = Math.max(0, total - avail);
+        int sc = 0;
+        if (scrolling) {
+            if (sidebarFirst) { // show the open tab
+                int idx = Math.max(0, tabs.indexOf(tab));
+                scrolls.put("sidebar", Math.max(0, Math.min(maxScroll, idx * step - avail / 2 + step / 2)));
+            }
+            sc = Math.max(0, Math.min(maxScroll, scrolls.getOrDefault("sidebar", 0)));
+            scrolls.put("sidebar", sc);
+            areas.add(new Area("sidebar", px + 4, top, 98, avail, maxScroll));
+            c.enableScissor(px + 4, top, px + 101, bottom);
+            clip = new int[]{px + 4, top, px + 101, bottom};
+        }
+        sidebarFirst = false;
+        int y = top - sc;
+        for (Tab t : tabs) {
             int x = px + 6, w = 92, h = step - gap;
+            if (y + h < top || y > bottom) { y += step; continue; }
             String id = "tab" + t;
             float hv = hov(id, x, y, w, h);
             boolean sel = t == tab;
@@ -310,17 +348,43 @@ public class FractureMenuScreen extends Screen {
             if (sel) c.fill(x, y + 3, x + 2, y + h - 3, Ui.pulse(now, Ui.PURPLE, Ui.RED));
             if (h >= 18) c.drawItem(new ItemStack(t.icon), x + 4 + (int) (hv * 2), y + (h - 16) / 2);
             else {
-                float sc = Math.max(0.5f, (h - 2) / 16f);
+                float isc = Math.max(0.5f, (h - 2) / 16f);
                 c.getMatrices().pushMatrix();
-                c.getMatrices().translate(x + 6 + hv * 2, y + (h - 16 * sc) / 2f);
-                c.getMatrices().scale(sc, sc);
+                c.getMatrices().translate(x + 6 + hv * 2, y + (h - 16 * isc) / 2f);
+                c.getMatrices().scale(isc, isc);
                 c.drawItem(new ItemStack(t.icon), 0, 0);
                 c.getMatrices().popMatrix();
             }
-            c.drawText(textRenderer, t.label, x + 24 + (int) (hv * 2), y + (h - 7) / 2, sel ? Ui.TEXT : Ui.lerp(Ui.MUTED, Ui.TEXT, hv), false);
+            int col = sel ? Ui.TEXT : Ui.lerp(Ui.MUTED, Ui.TEXT, hv);
+            int room = w - 26 - (scrolling ? 4 : 0), tw = textRenderer.getWidth(t.label);
+            if (tw <= room) c.drawText(textRenderer, t.label, x + 24 + (int) (hv * 2), y + (h - 7) / 2, col, false);
+            else { // long names shrink to fit instead of running into the scrollbar
+                float ts = room / (float) tw;
+                c.getMatrices().pushMatrix();
+                c.getMatrices().translate(x + 24 + hv * 2, y + (h - 8 * ts) / 2f);
+                c.getMatrices().scale(ts, ts);
+                c.drawText(textRenderer, t.label, 0, 0, col, false);
+                c.getMatrices().popMatrix();
+            }
             Tab tt = t;
             addHot(x, y, w, h, () -> { if (tab != tt) { tab = tt; lastTab = tt; tabChanged = System.currentTimeMillis(); } });
-            y += h + gap;
+            y += step;
+        }
+        if (scrolling) {
+            c.disableScissor();
+            clip = null;
+            // fades + arrows show there is more above / below
+            if (sc > 0) {
+                c.fillGradient(px + 4, top, px + 101, top + 10, 0xF0120D1C, 0x00120D1C);
+                c.drawText(textRenderer, "\u25B2", px + 89, top + 1, Ui.alpha(Ui.PURPLE, 0.9f), false);
+            }
+            if (sc < maxScroll) {
+                c.fillGradient(px + 4, bottom - 10, px + 101, bottom, 0x00120D1C, 0xF0120D1C);
+                c.drawText(textRenderer, "\u25BC", px + 89, bottom - 9, Ui.alpha(Ui.PURPLE, 0.9f), false);
+            }
+            int bh = Math.max(12, avail * avail / total);
+            int by = top + (int) ((avail - bh) * (sc / (float) Math.max(1, maxScroll)));
+            c.fill(px + 99, by, px + 101, by + bh, Ui.alpha(Ui.PURPLE, 0.8f));
         }
         String keyName = FractureClient.MENU_KEY.getBoundKeyLocalizedText().getString();
         c.drawText(textRenderer, "Press " + keyName + " to close", px + 10, py + ph - 14, Ui.DIM, false);
@@ -501,7 +565,9 @@ public class FractureMenuScreen extends Screen {
             preview.setCustomName(Text.literal(nameField.getText()));
             int bx = cx + 6, by = cy + 20;
             c.fillGradient(bx, by, bx + 56, by + 88, 0x40B04CFF, 0x10000000);
-            InventoryScreen.drawEntity(c, bx, by, bx + 56, by + 88, 34, 0.0625f, mouseX, mouseY, preview);
+            // entity previews are placed in real screen pixels, so apply the menu's shrink by hand
+            InventoryScreen.drawEntity(c, Math.round(bx * k), Math.round(by * k), Math.round((bx + 56) * k), Math.round((by + 88) * k),
+                Math.max(1, Math.round(34 * k)), 0.0625f, mouseX * k, mouseY * k, preview);
         }
 
         int fx = cx + 66, y = cy + 20;
@@ -1025,8 +1091,18 @@ public class FractureMenuScreen extends Screen {
 
     // ================================================================== input
 
+    /** Screen coordinates to the menu's own (possibly shrunk) coordinates. */
+    Click scaled(Click click) { return k == 1 ? click : new Click(click.x() / k, click.y() / k, click.buttonInfo()); }
+
+    @Override
+    public boolean mouseReleased(Click click) { return super.mouseReleased(scaled(click)); }
+
+    @Override
+    public boolean mouseDragged(Click click, double dx, double dy) { return super.mouseDragged(scaled(click), dx / k, dy / k); }
+
     @Override
     public boolean mouseClicked(Click click, boolean doubled) {
+        click = scaled(click);
         if (super.mouseClicked(click, doubled)) return true;
         double x = click.x(), y = click.y();
         // undo the open-animation scale (it is 1.0 after 220ms, so this is just for safety)
@@ -1043,6 +1119,7 @@ public class FractureMenuScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double h, double v) {
+        mx /= k; my /= k;
         for (int i = areas.size() - 1; i >= 0; i--) {
             Area a = areas.get(i);
             if (mx >= a.x && mx < a.x + a.w && my >= a.y && my < a.y + a.h) {
