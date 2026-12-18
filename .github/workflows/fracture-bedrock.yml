@@ -1,0 +1,50 @@
+# Builds the Fracture SMP Bedrock add-on every time its files change,
+# and puts the newest server zip and .mcaddon on the Releases page.
+name: Build Fracture SMP for Bedrock
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fracture-bedrock/**'
+      - '.github/workflows/fracture-bedrock.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: sh fracture-bedrock/build.sh
+
+      - name: Keep the files with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: fracture-bedrock
+          path: fracture-bedrock/dist/*
+
+      - name: Put the newest files on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fracture-bedrock-latest
+          name: Fracture SMP for Bedrock (newest)
+          body: |
+            Fracture SMP as a Bedrock add-on, built automatically from fracture-bedrock/.
+            Works on iPad, iPhone, Android and Windows (consoles can join a server on the same Wi-Fi as a LAN game).
+
+            Fracture-Bedrock-Server.zip: a ready-to-run Bedrock server with the add-on installed.
+            Unzip it on a Windows PC (or Ubuntu), double-click start.bat, and read "README - HOW TO USE.txt".
+
+            Fracture-SMP.mcaddon: the add-on alone, for a single-player or hosted world.
+            Open it to import it, then turn on both packs in the world's settings.
+
+            12 SMP modes, gem/glitch/element powers, 18 kits, coins, shop, quests, bounties, land claims,
+            clans, auction house, crates, 6 legendary weapons, orbital strikes and a full menu.
+            Website: https://kuzeyarcade.fun/fracture/
+          files: fracture-bedrock/dist/*
+          make_latest: false

@@ -1,0 +1,25 @@
+## Fracture SMP
+item.fracture:menu.name=§dFracture Menu
+item.fracture:gem_ember.name=§cEmber Gem
+item.fracture:gem_gale.name=§fGale Gem
+item.fracture:gem_vital.name=§aVital Gem
+item.fracture:gem_stone.name=§7Stone Gem
+item.fracture:gem_tide.name=§9Tide Gem
+item.fracture:gem_fortune.name=§6Fortune Gem
+item.fracture:gem_shadow.name=§5Shadow Gem
+item.fracture:glitch_shard.name=§dGlitch Shard
+item.fracture:element_orb.name=§bElement Orb
+item.fracture:heart_crystal.name=§cHeart Crystal
+item.fracture:revive_beacon.name=§bRevive Beacon
+item.fracture:energy_shard.name=§dEnergy Shard
+item.fracture:reroll_token.name=§eReroll Token
+item.fracture:orbital_core.name=§6Orbital Core
+item.fracture:crate_key.name=§eCrate Key
+item.fracture:stormcaller.name=§eStormcaller
+item.fracture:frostbite.name=§bFrostbite
+item.fracture:voidreaver.name=§5Voidreaver
+item.fracture:sunforge.name=§6Sunforge
+item.fracture:tidecaller.name=§3Tidecaller
+item.fracture:shadowfang.name=§8Shadowfang
+pack.name=Fracture SMP
+pack.description=Fracture SMP for Bedrock

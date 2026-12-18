@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "fracture:reroll_token_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SES",
+      "EGE",
+      "SES"
+    ],
+    "key": {
+      "S": {
+        "item": "fracture:energy_shard"
+      },
+      "E": {
+        "item": "minecraft:emerald_block"
+      },
+      "G": {
+        "item": "minecraft:gold_block"
+      }
+    },
+    "unlock": [
+      {
+        "item": "fracture:energy_shard"
+      }
+    ],
+    "result": {
+      "item": "fracture:reroll_token",
+      "count": 1
+    }
+  }
+}
