@@ -1,0 +1,99 @@
+name: FractureSMP
+version: "${version}"
+main: fun.kuzeyarcade.fracturepaper.FracturePlugin
+api-version: "1.21"
+description: "SMP modes (Lifesteal, Gem Powers, Glitch, Orbital Wars and more), powers and 13 server plugins with chest menus. No client mod needed."
+author: kuzeyarcade.fun
+website: https://kuzeyarcade.fun/fracture/
+commands:
+  fracture:
+    description: "Open the Fracture SMP menu"
+    aliases: [fsmp, menu, smp]
+  mode:
+    description: "Turn an SMP mode on or off (op)"
+  preset:
+    description: "Use a mode preset (op)"
+  plugin:
+    description: "Show or switch server plugins"
+    aliases: [plugins]
+  kit:
+    description: "Claim a kit"
+    aliases: [kits]
+  shop:
+    description: "Open the coin shop"
+  daily:
+    description: "Claim your daily reward"
+  quests:
+    description: "Your daily quests"
+  coins:
+    description: "Your coins"
+    aliases: [bal, balance]
+  pay:
+    description: "Send coins to a player"
+  bounty:
+    description: "Put a bounty on a player"
+    aliases: [bounties]
+  ability:
+    description: "Use a power: /ability 1 or 2"
+    aliases: [ab]
+  powers:
+    description: "Your powers"
+    aliases: [power]
+  withdraw:
+    description: "Turn hearts into Heart Crystals"
+  revive:
+    description: "Revive a player with a Revive Beacon"
+  trust:
+    description: "Trust a player"
+  untrust:
+    description: "Stop trusting a player"
+  claim:
+    description: "Claim the chunk you're in"
+  unclaim:
+    description: "Unclaim a chunk"
+  clan:
+    description: "Clans"
+    aliases: [clans]
+  cc:
+    description: "Clan chat"
+  ah:
+    description: "Auction house"
+    aliases: [auction]
+  crate:
+    description: "Crates"
+    aliases: [crates]
+  forge:
+    description: "Legendary forge"
+  legendary:
+    description: "Legendary weapons"
+    aliases: [legendaries]
+  journal:
+    description: "Recipe journal"
+    aliases: [recipes]
+  ec:
+    description: "Open your ender chest"
+    aliases: [enderchest]
+  sit:
+    description: "Sit down"
+  sethome:
+    description: "Set a home"
+  home:
+    description: "Go home"
+  delhome:
+    description: "Delete a home"
+  homes:
+    description: "Your homes"
+  spawn:
+    description: "Go to spawn"
+  setspawn:
+    description: "Set spawn (op)"
+  tpa:
+    description: "Ask to teleport to a player"
+  tpaccept:
+    description: "Accept a teleport request"
+  tpdeny:
+    description: "Deny a teleport request"
+  manhunt:
+    description: "Manhunt runners (op)"
+  fgive:
+    description: "Give a Fracture item (op)"

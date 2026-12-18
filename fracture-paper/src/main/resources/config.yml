@@ -1,0 +1,51 @@
+# Fracture SMP for Paper. Modes and plugins are switched on and off in game: /fracture (ops).
+server-name: "Fracture SMP"
+
+coins:
+  start: 100
+  player-kill: 25
+  hostile-mob: 1
+
+lifesteal:
+  start-hearts: 10
+  max-hearts: 20
+  # true: dying to mobs, lava or falls also costs a heart
+  natural-death-costs-heart: false
+
+last-life:
+  lives: 3
+
+modes:
+  random-item-seconds: 60
+  bounty-target-minutes: 15
+  glitch-reroll-minutes: 30
+  mace-wind-charge-seconds: 45
+  orbital-core-minutes: 10
+
+claims:
+  free-chunks: 9
+  chunk-price: 300
+  # chunks around world spawn (in each direction) that only ops can claim
+  spawn-protect-chunks: 1
+
+clans:
+  max-members: 10
+  create-cost: 250
+
+auction:
+  max-listings: 6
+  tax-percent: 5
+
+vein-miner:
+  max-blocks: 64
+timber:
+  max-logs: 160
+
+homes:
+  max: 3
+
+rules:
+  - "Be kind. No hate speech."
+  - "No cheats, x-ray or duping."
+  - "Claims are protected: don't grief around them."
+  - "Have fun and fight fair!"

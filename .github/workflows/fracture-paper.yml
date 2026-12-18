@@ -1,0 +1,56 @@
+# Builds the Fracture SMP Paper plugin (Minecraft 1.21.11) every time its code changes,
+# and puts the newest jar on the Releases page.
+name: Build Fracture SMP Paper plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fracture-paper/**'
+      - '.github/workflows/fracture-paper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fracture-paper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Keep the jar with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: fracture-paper
+          path: fracture-paper/build/libs/fracture-paper-*.jar
+
+      - name: Put the newest jar on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fracture-paper-latest
+          name: Fracture SMP Paper plugin (newest)
+          body: |
+            The newest Fracture SMP server plugin, built automatically from the code in fracture-paper/.
+            For Paper 1.21.11 servers (Java 21). Players join with normal Minecraft: no mods needed.
+            12 SMP modes, gem/glitch/element powers (F and Sneak+F), 18 kits, coins, shop, quests, bounties,
+            land claims, clans, auction house, crates, 6 legendary weapons, a recipe journal and orbital strikes.
+            Open the menu with /fracture. Website: https://kuzeyarcade.fun/fracture/
+            Put the jar in the server's plugins folder and restart.
+          files: fracture-paper/build/libs/fracture-paper-*.jar
+          make_latest: false
