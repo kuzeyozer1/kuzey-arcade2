@@ -1,0 +1,4 @@
+name: FractureSMP
+version: ${version}
+main: fun.kuzeyarcade.fracturepaper.FracturePlugin
+api-version: "1.21"
