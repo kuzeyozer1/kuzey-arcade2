@@ -53,9 +53,11 @@ public class FractureSMP implements ModInitializer {
             BotCommands.register(d);
             OrbitalCommands.register(d);
             SmpCommands.register(d);
+            fun.kuzeyarcade.fracture.cmd.PlayCommands.register(d);
         });
 
         ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
+        ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.smp.Kits::load);
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> { Data.save(); Events.stop(null); });
         ServerLifecycleEvents.AFTER_SAVE.register((s, flush, force) -> Data.save());
 
@@ -69,10 +71,16 @@ public class FractureSMP implements ModInitializer {
             Events.tick(server);
             Duels.tick(server);
             MenuService.tick(server);
+            fun.kuzeyarcade.fracture.smp.Modes.tick(server);
+            fun.kuzeyarcade.fracture.smp.Economy.tickTrails(server);
+            fun.kuzeyarcade.fracture.smp.Hud.tick(server);
         });
 
         ServerEntityEvents.ENTITY_LOAD.register((e, w) -> BotManager.onLoad(e));
         ServerEntityEvents.ENTITY_UNLOAD.register((e, w) -> BotManager.onUnload(e));
+
+        // trust teams: allies can't hurt each other
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> fun.kuzeyarcade.fracture.smp.Modes.allowDamage(entity, source));
 
         // combat tag: players hitting players (or getting hit by bots)
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> {
@@ -86,6 +94,7 @@ public class FractureSMP implements ModInitializer {
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
             if (entity instanceof ServerPlayerEntity p) {
                 Data.I.backs.put(p.getUuidAsString(), Data.Loc.of(p));
+                fun.kuzeyarcade.fracture.smp.Modes.beforeDeath(p);
                 Rules.deathChest(p);
             }
             return true;
@@ -95,9 +104,31 @@ public class FractureSMP implements ModInitializer {
             if (entity instanceof ServerPlayerEntity p) {
                 Data.I.stats(p.getUuid(), p.getName().getString()).deaths++;
                 CombatTag.clear(p);
-                if (source.getAttacker() instanceof ServerPlayerEntity k && k != p) Data.I.stats(k.getUuid(), k.getName().getString()).kills++;
+                if (source.getAttacker() instanceof ServerPlayerEntity k && k != p) {
+                    Data.I.stats(k.getUuid(), k.getName().getString()).kills++;
+                    fun.kuzeyarcade.fracture.smp.Economy.onPlayerKill(k, p);
+                    fun.kuzeyarcade.fracture.smp.Economy.checkAchievements(k);
+                } else Data.I.profile(p).streak = 0;
+                fun.kuzeyarcade.fracture.smp.Modes.onDeath(p, source);
             }
         });
+
+        net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((world, killer, killed, src) -> {
+            if (!(killer instanceof ServerPlayerEntity p)) return;
+            if (killed instanceof net.minecraft.entity.mob.Monster) { Data.I.profile(p).mobKills++; fun.kuzeyarcade.fracture.smp.Economy.progress(p, "kill_mob", 1); }
+            fun.kuzeyarcade.fracture.smp.Modes.onKilledOther(p, killed);
+        });
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, be) -> {
+            if (player instanceof ServerPlayerEntity p) { Data.I.profile(p).blocksMined++; fun.kuzeyarcade.fracture.smp.Economy.progress(p, "mine", 1); }
+        });
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldP, newP, alive) -> fun.kuzeyarcade.fracture.smp.Modes.afterRespawn(newP));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            fun.kuzeyarcade.fracture.smp.Modes.setup(handler.player);
+            fun.kuzeyarcade.fracture.smp.Economy.ensureQuests(handler.player);
+            fun.kuzeyarcade.fracture.smp.Economy.checkAchievements(handler.player);
+        });
+        net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent.EVENT.register(net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent.STYLING_PHASE,
+            fun.kuzeyarcade.fracture.smp.Economy::decorateChat);
 
         // banned items can't be used
         UseItemCallback.EVENT.register((player, world, hand) -> {
@@ -114,8 +145,9 @@ public class FractureSMP implements ModInitializer {
         });
 
         ServerPlayNetworking.registerGlobalReceiver(Net.MenuRequestC2S.ID, (payload, ctx) -> MenuService.send(ctx.player(), payload.tab(), true));
+        ServerPlayNetworking.registerGlobalReceiver(Net.AbilityC2S.ID, (payload, ctx) -> fun.kuzeyarcade.fracture.smp.Powers.use(ctx.player(), payload.slot()));
         ServerPlayNetworking.registerGlobalReceiver(Net.ActionC2S.ID, (payload, ctx) -> MenuService.action(ctx.player(), payload.command()));
 
-        LOG.info("Fracture SMP loaded: orbitals, bots, events and the control menu are ready.");
+        LOG.info("Fracture SMP loaded: orbitals, bots, events, kits, modes and the control menu are ready.");
     }
 }

@@ -47,7 +47,8 @@ jobs:
           name: Fracture SMP mod (newest)
           body: |
             The newest Fracture SMP mod, built automatically from the code in fracture-smp/.
-            Orbital cannons, named PvP bots, events, homes/TPA and a control menu (press M).
+            Orbital cannons, named PvP bots, 12 SMP modes, 18 kits, coins, quests, bounties, cosmetics, events, homes/TPA and a control menu (press M).
+            Website: https://kuzeyarcade.fun/fracture/
             Needs Fabric Loader and Fabric API for Minecraft 1.21.11, and Java 21.
             Put the jar in the mods folder of the server AND every player's game.
           files: fracture-smp/build/libs/fracture-smp-*[0-9].jar

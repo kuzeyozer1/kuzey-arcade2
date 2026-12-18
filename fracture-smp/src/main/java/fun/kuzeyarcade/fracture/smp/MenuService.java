@@ -27,7 +27,9 @@ public final class MenuService {
             return;
         }
         if (open) WATCHING.add(p.getUuid());
-        ServerPlayNetworking.send(p, new Net.MenuDataS2C(Config.gson().toJson(build(p)), open));
+        Map<String, Object> data = build(p);
+        if (open && tab != null && !tab.isEmpty()) data.put("openTab", tab);
+        ServerPlayNetworking.send(p, new Net.MenuDataS2C(Config.gson().toJson(data), open));
     }
 
     public static void closed(ServerPlayerEntity p) { WATCHING.remove(p.getUuid()); }
@@ -47,7 +49,9 @@ public final class MenuService {
         String c = command.startsWith("/") ? command.substring(1) : command;
         String root = c.split(" ")[0].toLowerCase();
         Set<String> allowed = Set.of("bot", "orbital", "event", "home", "sethome", "delhome", "homes", "spawn", "setspawn", "back",
-            "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose");
+            "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
+            "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
+            "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile");
         if (!allowed.contains(root)) return;
         if (root.equals("menuclose")) { closed(p); return; }
         MinecraftServer server = p.getEntityWorld().getServer();
@@ -121,7 +125,7 @@ public final class MenuService {
         long cd = op || last == null ? 0 : Math.max(0, Config.I.orbitalCooldownSeconds * 1000L - (System.currentTimeMillis() - last)) / 1000;
         m.put("cooldown", cd);
         m.put("cooldownMax", Config.I.orbitalCooldownSeconds);
-        m.put("orbitalsAllowed", Config.I.orbitalsEnabled && (op || Config.I.orbitalsForEveryone));
+        m.put("orbitalsAllowed", Config.I.orbitalsEnabled && (op || Config.I.orbitalsForEveryone || Modes.on(Modes.Mode.ORBITAL_WARS)));
 
         // Far Lands
         List<String> found = new ArrayList<>();
@@ -144,6 +148,8 @@ public final class MenuService {
         boards.put("deaths", top(st -> st.deaths));
         m.put("boards", boards);
 
+        extra(p, m, server, op);
+
         if (op) {
             m.put("config", Config.I);
             m.put("banned", Data.I.bannedItems);
@@ -151,6 +157,173 @@ public final class MenuService {
             m.put("activeStrikes", OrbitalManager.activeStrikes());
         }
         return m;
+    }
+
+    static void extra(ServerPlayerEntity p, Map<String, Object> m, MinecraftServer server, boolean op) {
+        Profile pr = Data.I.profile(p);
+        Economy.ensureQuests(p);
+        long now = System.currentTimeMillis();
+
+        Map<String, Object> me = new LinkedHashMap<>();
+        me.put("coins", pr.coins);
+        me.put("hearts", pr.hearts);
+        me.put("maxHearts", Config.I.lifestealMaxHearts);
+        me.put("lives", pr.lives);
+        me.put("out", pr.eliminated);
+        me.put("gem", pr.gem);
+        me.put("carriedGem", Objects.requireNonNullElse(Powers.carriedGem(p), ""));
+        me.put("gemEnergy", pr.gemEnergy);
+        me.put("element", pr.element);
+        me.put("glitch", pr.glitch);
+        me.put("powerSource", pr.powerSource);
+        me.put("sources", Powers.sources(p));
+        me.put("streak", pr.streak);
+        me.put("bestStreak", pr.bestStreak);
+        me.put("bounty", Data.I.bounties.getOrDefault(p.getUuidAsString(), 0L));
+        me.put("title", pr.title);
+        me.put("trail", pr.trail);
+        me.put("killEffect", pr.killEffect);
+        me.put("chatColor", pr.chatColor);
+        me.put("questsDone", pr.questsDone);
+        me.put("walked", (long) pr.walked);
+        me.put("mined", pr.blocksMined);
+        me.put("mobKills", pr.mobKills);
+        Map<String, Boolean> set = new LinkedHashMap<>();
+        for (String k : List.of("toasts", "trail", "killEffect", "bountyAlerts", "privateProfile")) set.put(k, pr.setting(k));
+        me.put("settings", set);
+        m.put("profile", me);
+        m.put("coinsOn", Config.I.coinsEnabled);
+
+        // kits
+        List<Map<String, Object>> kits = new ArrayList<>();
+        for (Kits.Kit k : Kits.KITS) {
+            Map<String, Object> km = new LinkedHashMap<>();
+            km.put("id", k.id); km.put("name", k.name); km.put("icon", k.icon); km.put("desc", k.desc); km.put("category", k.category);
+            km.put("cooldown", k.cooldownMinutes); km.put("locked", k.locked); km.put("random", k.random);
+            long w = Kits.waitMs(p, k);
+            km.put("wait", w == Long.MAX_VALUE ? -1 : w);
+            List<Map<String, Object>> items = new ArrayList<>();
+            for (var st : Kits.items(k)) {
+                if (items.size() >= 12) break;
+                items.add(Map.of("id", net.minecraft.registry.Registries.ITEM.getId(st.getItem()).toString(), "n", st.getCount(), "glint", st.hasGlint()));
+            }
+            km.put("items", items);
+            km.put("count", k.items.size());
+            kits.add(km);
+        }
+        m.put("kits", kits);
+        m.put("kitsOn", Config.I.kitsEnabled);
+
+        // modes + powers
+        List<Map<String, Object>> modes = new ArrayList<>();
+        for (Modes.Mode md : Modes.Mode.values())
+            modes.add(Map.of("id", md.name(), "title", md.title, "category", md.category, "icon", md.icon, "desc", md.desc, "on", Modes.on(md)));
+        m.put("modes", modes);
+        m.put("gems", Powers.describe(Powers.GEMS));
+        m.put("glitches", Powers.describe(Powers.GLITCHES));
+        m.put("elements", Powers.describe(Powers.ELEMENTS));
+        List<String> out = new ArrayList<>(), runners = new ArrayList<>();
+        for (ServerPlayerEntity o : server.getPlayerManager().getPlayerList()) {
+            if (Data.I.profile(o).eliminated) out.add(o.getName().getString());
+            if (Data.I.runners.contains(o.getUuidAsString())) runners.add(o.getName().getString());
+        }
+        m.put("eliminated", out);
+        m.put("runners", runners);
+
+        // shop + cosmetics
+        List<Map<String, Object>> shop = new ArrayList<>();
+        for (Economy.ShopItem it : Economy.SHOP) shop.add(Map.of("id", it.id(), "name", it.name(), "category", it.category(), "icon", it.icon(), "price", it.price()));
+        m.put("shop", shop);
+        List<Map<String, Object>> cos = new ArrayList<>();
+        for (Economy.Cosmetic c : Economy.COSMETICS) {
+            boolean eq = switch (c.kind()) { case "trail" -> c.value().equals(pr.trail); case "kill" -> c.value().equals(pr.killEffect); case "title" -> c.value().equals(pr.title); default -> c.value().equals(pr.chatColor); };
+            cos.add(Map.of("id", c.id(), "kind", c.kind(), "name", c.name(), "price", c.price(), "icon", c.icon(), "owned", pr.owned.contains(c.id()) || op, "equipped", eq));
+        }
+        m.put("cosmetics", cos);
+
+        // daily + quests + achievements
+        Map<String, Object> daily = new LinkedHashMap<>();
+        daily.put("streak", pr.dailyStreak);
+        daily.put("wait", Economy.dailyWait(pr));
+        boolean broken = now - pr.lastDaily > 48L * 3600_000 && pr.lastDaily > 0;
+        daily.put("day", broken ? 0 : pr.dailyStreak % 7);
+        daily.put("table", Economy.dailyTable());
+        m.put("daily", daily);
+        List<Map<String, Object>> qs = new ArrayList<>();
+        for (Profile.Quest q : pr.quests) {
+            Economy.QuestType t = Economy.questType(q.id);
+            qs.add(Map.of("text", t == null ? q.id : String.format(t.text(), q.goal), "progress", q.progress, "goal", q.goal, "reward", q.reward, "done", q.claimed));
+        }
+        m.put("quests", qs);
+        long msToMidnight = java.time.Duration.between(java.time.LocalDateTime.now(), java.time.LocalDate.now().plusDays(1).atStartOfDay()).toMillis();
+        m.put("questReset", msToMidnight);
+        List<Map<String, Object>> ach = new ArrayList<>();
+        for (Economy.Achievement a : Economy.ACHIEVEMENTS) {
+            Economy.Cosmetic c = Economy.cosmetic(a.unlocks());
+            ach.add(Map.of("id", a.id(), "name", a.name(), "desc", a.desc(), "icon", a.icon(), "done", pr.achievements.contains(a.id()), "coins", a.coins(), "reward", c == null ? "" : c.name()));
+        }
+        m.put("achievements", ach);
+
+        // bounties + profiles
+        List<Map<String, Object>> bounties = new ArrayList<>();
+        Data.I.bounties.entrySet().stream().filter(e -> e.getValue() > 0).sorted((a, b) -> Long.compare(b.getValue(), a.getValue())).limit(20).forEach(e -> {
+            Profile bp = Data.I.profiles.get(e.getKey());
+            ServerPlayerEntity on = server.getPlayerManager().getPlayer(UUID.fromString(e.getKey()));
+            bounties.add(Map.of("name", bp == null ? "?" : bp.name, "amount", e.getValue(), "online", on != null));
+        });
+        m.put("bounties", bounties);
+        String target = "";
+        if (!pr.bountyTarget.isEmpty()) { Profile tp = Data.I.profiles.get(pr.bountyTarget); if (tp != null) target = tp.name; }
+        m.put("myTarget", target);
+
+        List<Map<String, Object>> profiles = new ArrayList<>();
+        List<Map.Entry<String, Profile>> entries = new ArrayList<>(Data.I.profiles.entrySet());
+        entries.sort((a, b) -> {
+            boolean ao = server.getPlayerManager().getPlayer(UUID.fromString(a.getKey())) != null, bo = server.getPlayerManager().getPlayer(UUID.fromString(b.getKey())) != null;
+            if (ao != bo) return ao ? -1 : 1;
+            return a.getValue().name.compareToIgnoreCase(b.getValue().name);
+        });
+        for (var e : entries) {
+            if (profiles.size() >= 40) break;
+            Profile o = e.getValue();
+            if (o.name.isEmpty()) continue;
+            Data.Stats st = Data.I.stats.get(e.getKey());
+            boolean priv = o.setting("privateProfile") && !op && !e.getKey().equals(p.getUuidAsString());
+            Map<String, Object> pm = new LinkedHashMap<>();
+            pm.put("name", o.name);
+            pm.put("me", e.getKey().equals(p.getUuidAsString()));
+            pm.put("online", server.getPlayerManager().getPlayer(UUID.fromString(e.getKey())) != null);
+            pm.put("private", priv);
+            pm.put("title", o.title);
+            pm.put("coins", priv ? -1 : o.coins);
+            pm.put("kills", st == null ? 0 : st.kills);
+            pm.put("deaths", st == null ? 0 : st.deaths);
+            pm.put("botKills", st == null ? 0 : st.botKills);
+            pm.put("strikes", st == null ? 0 : st.strikes);
+            pm.put("eventsWon", st == null ? 0 : st.eventsWon);
+            pm.put("hearts", o.hearts);
+            pm.put("lives", o.lives);
+            pm.put("out", o.eliminated);
+            pm.put("gem", o.gem);
+            pm.put("element", o.element);
+            pm.put("glitch", o.glitch);
+            pm.put("streak", o.streak);
+            pm.put("bestStreak", o.bestStreak);
+            pm.put("achievements", o.achievements.size());
+            pm.put("bounty", Data.I.bounties.getOrDefault(e.getKey(), 0L));
+            pm.put("iTrust", pr.trusts.contains(e.getKey()));
+            pm.put("trustsMe", o.trusts.contains(p.getUuidAsString()));
+            profiles.add(pm);
+        }
+        m.put("profiles", profiles);
+
+        // info
+        Map<String, Object> info = new LinkedHashMap<>();
+        info.put("serverName", Config.I.serverName);
+        info.put("rules", Config.I.rules);
+        info.put("motd", server.getServerMotd());
+        info.put("version", "Fracture SMP 2.0");
+        m.put("info", info);
     }
 
     static List<Map<String, Object>> top(java.util.function.ToIntFunction<Data.Stats> f) {

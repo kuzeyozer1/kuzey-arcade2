@@ -57,6 +57,8 @@ public final class Duels {
                 continue;
             }
             if (!d.b.isAlive() || d.b.isRemoved()) {
+                Economy.progress(d.p, "duel", 1);
+                Economy.add(d.p, 30, "duel won");
                 Msg.toast(d.p, "♛ Duel won!", "You beat " + d.b.botName + " (" + d.b.difficulty.name().toLowerCase() + ")", "minecraft:golden_sword");
                 Data.I.stats(d.p.getUuid(), d.p.getName().getString()).eventsWon++;
                 it.remove();

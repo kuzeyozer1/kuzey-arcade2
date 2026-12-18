@@ -79,11 +79,16 @@ public final class Ui {
         c.fill(x, y, x + fw, y + 1, 0x55FFFFFF);
     }
 
+    /** Client option: play menu sounds. */
+    public static boolean sounds = true;
+
     public static void click() {
+        if (!sounds) return;
         MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, 1.0f));
     }
 
     public static void ping(float pitch) {
+        if (!sounds) return;
         MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.BLOCK_NOTE_BLOCK_PLING, pitch));
     }
 

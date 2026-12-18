@@ -3,6 +3,7 @@ package fun.kuzeyarcade.fracture;
 import fun.kuzeyarcade.fracture.item.ControlTabletItem;
 import fun.kuzeyarcade.fracture.item.OrbitalRodItem;
 import fun.kuzeyarcade.fracture.item.StasisHookItem;
+import fun.kuzeyarcade.fracture.item.PowerItem;
 import fun.kuzeyarcade.fracture.orbital.OrbitalSettings;
 import fun.kuzeyarcade.fracture.orbital.OrbitalType;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -29,6 +30,19 @@ public final class ModItems {
     public static final Item BOT_SPAWN_EGG = register("bot_spawn_egg", net.minecraft.item.SpawnEggItem::new, new Item.Settings().spawnEgg(ModEntities.BOT));
     public static final Item VOID_STALKER_SPAWN_EGG = register("void_stalker_spawn_egg", net.minecraft.item.SpawnEggItem::new, new Item.Settings().spawnEgg(ModEntities.VOID_STALKER));
 
+    public static final Item HEART_CRYSTAL = register("heart_crystal", st -> new PowerItem(st, PowerItem.Kind.HEART, ""), new Item.Settings().maxCount(16).rarity(Rarity.RARE));
+    public static final Item REVIVE_BEACON = register("revive_beacon", st -> new PowerItem(st, PowerItem.Kind.REVIVE, ""), new Item.Settings().maxCount(1).rarity(Rarity.EPIC));
+    public static final Item ENERGY_SHARD = register("energy_shard", st -> new PowerItem(st, PowerItem.Kind.SHARD, ""), new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON));
+    public static final Item EMBER_GEM = gem("ember");
+    public static final Item GALE_GEM = gem("gale");
+    public static final Item VITAL_GEM = gem("vital");
+    public static final Item STONE_GEM = gem("stone");
+    public static final Item TIDE_GEM = gem("tide");
+    public static final Item FORTUNE_GEM = gem("fortune");
+    public static final Item SHADOW_GEM = gem("shadow");
+
+    private static Item gem(String id) { return register(id + "_gem", st -> new PowerItem(st, PowerItem.Kind.GEM, id), new Item.Settings().maxCount(1).rarity(Rarity.EPIC)); }
+
     private static Item register(String id, Function<Item.Settings, Item> f, Item.Settings s) {
         RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FractureSMP.MOD_ID, id));
         return Registry.register(Registries.ITEM, key, f.apply(s.registryKey(key)));
@@ -46,6 +60,10 @@ public final class ModItems {
                 entries.add(ORBITAL_CORE);
                 entries.add(BOT_SPAWN_EGG);
                 entries.add(VOID_STALKER_SPAWN_EGG);
+                entries.add(HEART_CRYSTAL);
+                entries.add(REVIVE_BEACON);
+                entries.add(ENERGY_SHARD);
+                for (Item g : new Item[]{EMBER_GEM, GALE_GEM, VITAL_GEM, STONE_GEM, TIDE_GEM, FORTUNE_GEM, SHADOW_GEM}) entries.add(g);
             }).build());
     }
 }

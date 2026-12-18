@@ -38,8 +38,11 @@ import static fun.kuzeyarcade.fracture.client.MenuState.*;
  */
 public class FractureMenuScreen extends Screen {
     enum Tab {
-        HOME("Home", Items.NETHER_STAR), BOTS("Bots", Items.ARMOR_STAND), ORBITALS("Orbitals", Items.FIREWORK_ROCKET),
-        EVENTS("Events", Items.GOLDEN_SWORD), BOARDS("Leaderboards", Items.GOLD_INGOT), HOMES("Homes & TP", Items.RED_BED),
+        HOME("Home", Items.NETHER_STAR), PROFILES("Profiles", Items.PLAYER_HEAD), KITS("Kits", Items.CHEST),
+        MODES("SMP Modes", Items.END_CRYSTAL), BOTS("Bots", Items.ARMOR_STAND), ORBITALS("Orbitals", Items.FIREWORK_ROCKET),
+        EVENTS("Events", Items.GOLDEN_SWORD), SHOP("Shop", Items.EMERALD), QUESTS("Daily & Quests", Items.CLOCK),
+        BOUNTIES("Bounties", Items.TARGET), COSMETICS("Cosmetics", Items.FIREWORK_STAR), BOARDS("Leaderboards", Items.GOLD_INGOT),
+        HOMES("Homes & TP", Items.RED_BED), INFO("Info & Rules", Items.BOOK), SETTINGS("Settings", Items.COMPARATOR),
         ADMIN("Admin", Items.COMMAND_BLOCK);
         final String label; final Item icon;
         Tab(String label, Item icon) { this.label = label; this.icon = icon; }
@@ -59,6 +62,56 @@ public class FractureMenuScreen extends Screen {
     final Map<String, Float> hover = new HashMap<>();
     int mouseX, mouseY;
     final Map<Tab, Integer> scroll = new EnumMap<>(Tab.class);
+    /** While set, new click regions and hovers are cut to this rectangle (x1, y1, x2, y2). */
+    int[] clip = null;
+    record Area(String key, int x, int y, int w, int h, int max) {}
+    final List<Area> areas = new ArrayList<>();
+    static final Map<String, Integer> scrolls = new HashMap<>();
+    final ExtraTabs extra = new ExtraTabs(this);
+    TextFieldWidget kitField;
+    /** Client option: animate the menu. */
+    public static boolean animations = true;
+
+    net.minecraft.client.font.TextRenderer tr() { return textRenderer; }
+
+    void addHot(int x, int y, int w, int h, Runnable run) {
+        if (clip != null) {
+            int x1 = Math.max(x, clip[0]), y1 = Math.max(y, clip[1]), x2 = Math.min(x + w, clip[2]), y2 = Math.min(y + h, clip[3]);
+            if (x2 <= x1 || y2 <= y1) return;
+            x = x1; y = y1; w = x2 - x1; h = y2 - y1;
+        }
+        hot.add(new Hot(x, y, w, h, run));
+    }
+
+    /** Starts a scrolling region; returns the scroll offset to subtract from y. */
+    int scrollBegin(DrawContext c, String key, int x, int y, int w, int h, int contentH) {
+        int max = Math.max(0, contentH - h);
+        int sc = Math.min(scrolls.getOrDefault(key, 0), max);
+        scrolls.put(key, sc);
+        areas.add(new Area(key, x, y, w, h, max));
+        c.enableScissor(x, y, x + w, y + h);
+        clip = new int[]{x, y, x + w, y + h};
+        return sc;
+    }
+
+    void scrollEnd(DrawContext c) {
+        c.disableScissor();
+        clip = null;
+        if (areas.isEmpty()) return;
+        Area a = areas.get(areas.size() - 1);
+        if (a.max > 0) {
+            int total = a.h + a.max;
+            int bh = Math.max(12, a.h * a.h / total);
+            int by = a.y + (int) ((a.h - bh) * (scrolls.getOrDefault(a.key, 0) / (float) a.max));
+            c.fill(a.x + a.w - 3, by, a.x + a.w - 1, by + bh, Ui.alpha(Ui.PURPLE, 0.8f));
+        }
+    }
+
+    public void switchTo(String name) {
+        for (Tab t : Tab.values()) if (t.name().equalsIgnoreCase(name) && (t != Tab.ADMIN || bool(data, "op"))) {
+            if (tab != t) { tab = t; lastTab = t; tabChanged = System.currentTimeMillis(); }
+        }
+    }
 
     // bot form
     TextFieldWidget nameField, homeField, banField;
@@ -70,6 +123,8 @@ public class FractureMenuScreen extends Screen {
     String board = "kills";
     String selectedCannon = null; // null = follow the server's choice
     static final int BOT_ROW = 48;
+
+    public static void loadClientSettings() { ExtraTabs.init(); }
 
     public static void openTab(String name) {
         for (Tab t : Tab.values()) if (t.name().equalsIgnoreCase(name)) lastTab = t;
@@ -86,6 +141,7 @@ public class FractureMenuScreen extends Screen {
         nameField.setText(randomName());
         homeField = field("home name", 16);
         banField = field("minecraft:item_id", 60);
+        kitField = field("new kit name", 24);
         if (client != null && client.world != null) {
             preview = ModEntities.BOT.create(client.world, SpawnReason.LOAD);
         }
@@ -141,8 +197,11 @@ public class FractureMenuScreen extends Screen {
         layout();
         mouseX = mx; mouseY = my;
         hot.clear();
+        areas.clear();
+        clip = null;
+        extra.tip = null;
         long now = System.currentTimeMillis();
-        float open = Math.min(1f, (now - opened) / 220f);
+        float open = animations ? Math.min(1f, (now - opened) / 220f) : 1f;
         float e = 1 - (1 - open) * (1 - open) * (1 - open);
 
         var m = c.getMatrices();
@@ -158,7 +217,7 @@ public class FractureMenuScreen extends Screen {
         sidebar(c, now);
 
         // content with a quick fade/slide when switching tabs
-        float tIn = Math.min(1f, (now - tabChanged) / 160f);
+        float tIn = animations ? Math.min(1f, (now - tabChanged) / 160f) : 1f;
         m.pushMatrix();
         m.translate(0, (1 - tIn) * 6);
         hideFields();
@@ -170,14 +229,25 @@ public class FractureMenuScreen extends Screen {
             case BOARDS -> boards(c, now);
             case HOMES -> homes(c, now);
             case ADMIN -> admin(c, now);
+            case PROFILES -> extra.profiles(c, now);
+            case KITS -> extra.kits(c, now);
+            case MODES -> extra.modes(c, now);
+            case SHOP -> extra.shop(c, now);
+            case QUESTS -> extra.quests(c, now);
+            case BOUNTIES -> extra.bounties(c, now);
+            case COSMETICS -> extra.cosmetics(c, now);
+            case INFO -> extra.info(c, now);
+            case SETTINGS -> extra.settings(c, now);
         }
+        if (clip != null) { c.disableScissor(); clip = null; }
         m.popMatrix();
         m.popMatrix();
         super.render(c, mx, my, delta); // text fields
+        extra.drawTip(c);
         if (MenuState.updatedAt == 0) c.drawCenteredTextWithShadow(textRenderer, "Waiting for the server...", width / 2, py + ph - 14, Ui.DIM);
     }
 
-    void hideFields() { nameField.setVisible(false); homeField.setVisible(false); banField.setVisible(false); }
+    void hideFields() { nameField.setVisible(false); homeField.setVisible(false); banField.setVisible(false); kitField.setVisible(false); }
 
     void header(DrawContext c, long now) {
         c.fillGradient(px + 1, py + 1, px + pw - 1, py + 26, 0x40B04CFF, 0x00000000);
@@ -187,11 +257,21 @@ public class FractureMenuScreen extends Screen {
         String right = me + "  ·  " + num(data, "online", 1) + "/" + num(data, "maxPlayers", 20) + " online  ·  " + dbl(data, "mspt", 0) + " ms";
         int rw = textRenderer.getWidth(right);
         c.drawText(textRenderer, right, px + pw - rw - 10, py + 9, Ui.MUTED, false);
+        int left = px + pw - rw - 10;
+        if (bool(data, "coinsOn")) {
+            String cs = "◆ " + String.format("%,d", MenuState.lng(MenuState.obj(data, "profile"), "coins", 0));
+            int w = textRenderer.getWidth(cs) + 10, x = left - 8 - w;
+            float hv = hov("hdrCoins", x, py + 5, w, 15);
+            Ui.panel(c, x, py + 5, w, 15, Ui.lerp(0xC0302008, 0xE0503010, hv), Ui.alpha(Ui.GOLD, 0.6f + 0.4f * hv));
+            c.drawText(textRenderer, cs, x + 5, py + 9, Ui.GOLD, false);
+            addHot(x, py + 5, w, 15, () -> switchTo("SHOP"));
+            left = x;
+        }
         int combat = num(data, "combat", 0);
         if (combat > 0) {
             String t = "⚔ COMBAT " + combat + "s";
             int w = textRenderer.getWidth(t) + 10;
-            int x = px + pw - rw - 18 - w;
+            int x = left - 8 - w;
             Ui.panel(c, x, py + 5, w, 15, Ui.pulse(now, 0xC0601020, 0xC0A01030), Ui.RED);
             c.drawText(textRenderer, t, x + 5, py + 9, Ui.TEXT, false);
         }
@@ -199,22 +279,33 @@ public class FractureMenuScreen extends Screen {
     }
 
     void sidebar(DrawContext c, long now) {
-        int y = py + 34;
+        int y = py + 32;
         boolean op = bool(data, "op");
+        int n = op ? Tab.values().length : Tab.values().length - 1;
+        int step = Math.max(12, Math.min(25, (ph - 32 - 18) / n));
+        int gap = step >= 20 ? 3 : step >= 15 ? 2 : 1;
         for (Tab t : Tab.values()) {
             if (t == Tab.ADMIN && !op) continue;
-            int x = px + 6, w = 92, h = 22;
+            int x = px + 6, w = 92, h = step - gap;
             String id = "tab" + t;
             float hv = hov(id, x, y, w, h);
             boolean sel = t == tab;
             int fill = sel ? Ui.CARD_HI : Ui.lerp(0x00000000, Ui.CARD, hv);
             Ui.panel(c, x, y, w, h, fill, sel ? Ui.alpha(Ui.PURPLE, 0.9f) : 0);
             if (sel) c.fill(x, y + 3, x + 2, y + h - 3, Ui.pulse(now, Ui.PURPLE, Ui.RED));
-            c.drawItem(new ItemStack(t.icon), x + 4 + (int) (hv * 2), y + 3);
-            c.drawText(textRenderer, t.label, x + 24 + (int) (hv * 2), y + 7, sel ? Ui.TEXT : Ui.lerp(Ui.MUTED, Ui.TEXT, hv), false);
+            if (h >= 18) c.drawItem(new ItemStack(t.icon), x + 4 + (int) (hv * 2), y + (h - 16) / 2);
+            else {
+                float sc = Math.max(0.5f, (h - 2) / 16f);
+                c.getMatrices().pushMatrix();
+                c.getMatrices().translate(x + 6 + hv * 2, y + (h - 16 * sc) / 2f);
+                c.getMatrices().scale(sc, sc);
+                c.drawItem(new ItemStack(t.icon), 0, 0);
+                c.getMatrices().popMatrix();
+            }
+            c.drawText(textRenderer, t.label, x + 24 + (int) (hv * 2), y + (h - 7) / 2, sel ? Ui.TEXT : Ui.lerp(Ui.MUTED, Ui.TEXT, hv), false);
             Tab tt = t;
-            hot.add(new Hot(x, y, w, h, () -> { if (tab != tt) { tab = tt; lastTab = tt; tabChanged = System.currentTimeMillis(); } }));
-            y += h + 3;
+            addHot(x, y, w, h, () -> { if (tab != tt) { tab = tt; lastTab = tt; tabChanged = System.currentTimeMillis(); } });
+            y += h + gap;
         }
         String keyName = FractureClient.MENU_KEY.getBoundKeyLocalizedText().getString();
         c.drawText(textRenderer, "Press " + keyName + " to close", px + 10, py + ph - 14, Ui.DIM, false);
@@ -225,6 +316,7 @@ public class FractureMenuScreen extends Screen {
 
     float hov(String id, int x, int y, int w, int h) {
         boolean in = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
+        if (clip != null && (mouseX < clip[0] || mouseX >= clip[2] || mouseY < clip[1] || mouseY >= clip[3])) in = false;
         float v = hover.getOrDefault(id, 0f);
         v += (in ? 1 : -1) * 0.2f;
         v = Math.max(0, Math.min(1, v));
@@ -248,7 +340,7 @@ public class FractureMenuScreen extends Screen {
         if (style == 1 && enabled) c.fillGradient(x + 1, y + 1, x + w - 1, y + h / 2, 0x30FFFFFF, 0x00FFFFFF);
         String l = Ui.trim(textRenderer, label, w - 6);
         c.drawText(textRenderer, l, x + (w - textRenderer.getWidth(l)) / 2, y + (h - 8) / 2, enabled ? Ui.TEXT : Ui.DIM, style == 1);
-        if (enabled) hot.add(new Hot(x, y, w, h, run));
+        if (enabled) addHot(x, y, w, h, run);
     }
 
     int pill(DrawContext c, String id, int x, int y, String label, boolean sel, int color, Runnable run) {
@@ -256,7 +348,7 @@ public class FractureMenuScreen extends Screen {
         float hv = hov(id, x, y, w, h);
         Ui.panel(c, x, y, w, h, sel ? Ui.alpha(color, 0.35f) : Ui.lerp(0x80181226, Ui.CARD_HI, hv), sel ? color : Ui.lerp(Ui.LINE, color, hv));
         c.drawText(textRenderer, label, x + 5, y + 3, sel ? Ui.TEXT : Ui.MUTED, false);
-        hot.add(new Hot(x, y, w, h, run));
+        addHot(x, y, w, h, run);
         return w;
     }
 
@@ -266,7 +358,7 @@ public class FractureMenuScreen extends Screen {
         Ui.panel(c, x, y, 26, 12, Ui.lerp(0xFF2A2238, 0xFF1F8F6A, k), Ui.lerp(Ui.LINE, Ui.GREEN, Math.max(k, hv * 0.5f)));
         int kx = x + 2 + (int) (k * 12);
         c.fill(kx, y + 2, kx + 10, y + 10, Ui.TEXT);
-        hot.add(new Hot(x, y, 26, 12, run));
+        addHot(x, y, 26, 12, run);
     }
 
     void stepper(DrawContext c, String id, int x, int y, String label, String value, Runnable minus, Runnable plus) {
@@ -308,9 +400,10 @@ public class FractureMenuScreen extends Screen {
         int kills = num(st, "kills", 0), deaths = num(st, "deaths", 0);
         String kd = deaths == 0 ? String.valueOf(kills) : String.format("%.2f", kills / (double) deaths);
         String[][] tiles = {{"Kills", "" + kills}, {"Deaths", "" + deaths}, {"K/D", kd}, {"Bot kills", "" + num(st, "botKills", 0)},
-            {"Strikes", "" + num(st, "strikes", 0)}, {"Events won", "" + num(st, "eventsWon", 0)}};
-        int[] cols = {Ui.RED, Ui.DIM, Ui.GOLD, Ui.CYAN, Ui.PURPLE, Ui.GREEN};
-        int tw = (cw - 8 - 5 * 4) / 6;
+            {"Strikes", "" + num(st, "strikes", 0)}, {"Events won", "" + num(st, "eventsWon", 0)},
+            {"Coins ◆", "" + MenuState.lng(MenuState.obj(data, "profile"), "coins", 0)}};
+        int[] cols = {Ui.RED, Ui.DIM, Ui.GOLD, Ui.CYAN, Ui.PURPLE, Ui.GREEN, 0xFFFFB020};
+        int tw = (cw - 8 - (tiles.length - 1) * 4) / tiles.length;
         for (int i = 0; i < tiles.length; i++) {
             int x = cx + 4 + i * (tw + 4), y = cy + 18;
             float hv = hov("tile" + i, x, y, tw, 34);
@@ -522,7 +615,7 @@ public class FractureMenuScreen extends Screen {
         }
         c.drawText(textRenderer, Ui.trim(textRenderer, value, x + w - vx - 10), vx, y + 4, Ui.TEXT, false);
         c.drawText(textRenderer, "›", x + w - 8, y + 4, Ui.lerp(Ui.DIM, Ui.PURPLE, hv), false);
-        hot.add(new Hot(x, y, w, 16, next));
+        addHot(x, y, w, 16, next);
     }
 
     static String pretty(String id) {
@@ -555,7 +648,7 @@ public class FractureMenuScreen extends Screen {
             Ui.panel(c, cx + 6, y, gw - 8, 22, sel ? Ui.CARD_HI : Ui.lerp(0x80181226, Ui.CARD_HI, hv), sel ? Ui.pulse(now, Ui.PURPLE, Ui.RED) : Ui.lerp(Ui.LINE, Ui.PURPLE, hv));
             c.drawItem(new ItemStack(icons[Math.min(i, icons.length - 1)]), cx + 9, y + 3);
             c.drawText(textRenderer, str(k, "title", id), cx + 29, y + 7, sel ? Ui.TEXT : Ui.MUTED, false);
-            hot.add(new Hot(cx + 6, y, gw - 8, 22, () -> { selectedCannon = id; s.addProperty("selected", id); send("orbital set selected " + id); }));
+            addHot(cx + 6, y, gw - 8, 22, () -> { selectedCannon = id; s.addProperty("selected", id); send("orbital set selected " + id); });
             y += 25; i++;
         }
 
@@ -891,7 +984,7 @@ public class FractureMenuScreen extends Screen {
             float hv = hov("bn" + id, bx, by, 18, 18);
             Ui.panel(c, bx, by, 18, 18, Ui.lerp(0x80181226, 0xC0501020, hv), Ui.RED);
             if (!st.isEmpty()) c.drawItem(st, bx + 1, by + 1);
-            hot.add(new Hot(bx, by, 18, 18, () -> send("smp unban " + id)));
+            addHot(bx, by, 18, 18, () -> send("smp unban " + id));
             bx += 20;
             if (bx > rx + half - 24) { bx = rx + 6; by += 20; }
         }
@@ -935,17 +1028,25 @@ public class FractureMenuScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double h, double v) {
+        for (int i = areas.size() - 1; i >= 0; i--) {
+            Area a = areas.get(i);
+            if (mx >= a.x && mx < a.x + a.w && my >= a.y && my < a.y + a.h) {
+                scrolls.merge(a.key, (int) (-v * 18), (x, y) -> Math.max(0, Math.min(a.max, x + y)));
+                return true;
+            }
+        }
         scroll.merge(tab, (int) (-v * 18), (a, b) -> Math.max(0, a + b));
         return true;
     }
 
     @Override
     public boolean keyPressed(KeyInput input) {
-        boolean typing = nameField.isFocused() || homeField.isFocused() || banField.isFocused();
+        boolean typing = nameField.isFocused() || homeField.isFocused() || banField.isFocused() || kitField.isFocused();
         if (!typing && FractureClient.MENU_KEY.matchesKey(input)) { close(); return true; }
         if (typing && input.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER) {
             if (homeField.isFocused() && !homeField.getText().isEmpty()) { send("sethome " + homeField.getText().toLowerCase()); homeField.setText(""); return true; }
             if (banField.isFocused() && !banField.getText().isEmpty()) { send("smp ban " + banField.getText().trim()); banField.setText(""); return true; }
+            if (kitField.isFocused()) { extra.saveKit(); return true; }
         }
         return super.keyPressed(input);
     }

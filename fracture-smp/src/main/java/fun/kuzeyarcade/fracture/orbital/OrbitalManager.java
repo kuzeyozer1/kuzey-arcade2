@@ -99,11 +99,13 @@ public final class OrbitalManager {
         boolean op = shooter == null || Msg.isOp(shooter);
         if (!force) {
             if (!c.orbitalsEnabled) return "Orbitals are turned off on this server.";
-            if (!c.orbitalsForEveryone && !op) return "Only operators can fire orbitals here.";
+            boolean wars = fun.kuzeyarcade.fracture.smp.Modes.on(fun.kuzeyarcade.fracture.smp.Modes.Mode.ORBITAL_WARS);
+            if (!c.orbitalsForEveryone && !op && !wars) return "Only operators can fire orbitals here.";
             long now = System.currentTimeMillis();
             Long last = Data.I.lastStrike.get(shooter.getUuidAsString());
-            if (!op && last != null && now - last < c.orbitalCooldownSeconds * 1000L) {
-                return "Cannon recharging: " + ((c.orbitalCooldownSeconds * 1000L - (now - last)) / 1000 + 1) + "s left.";
+            long cdMs = c.orbitalCooldownSeconds * (wars ? 500L : 1000L);
+            if (!op && last != null && now - last < cdMs) {
+                return "Cannon recharging: " + ((cdMs - (now - last)) / 1000 + 1) + "s left.";
             }
             if (!op && c.spawnProtectionRadius > 0 && world.getRegistryKey() == World.OVERWORLD) {
                 BlockPos sp = world.getSpawnPoint().getPos();
@@ -113,7 +115,7 @@ public final class OrbitalManager {
             if (type == OrbitalType.MOB && s.mob.equals("warden") && c.wardenNeedsOp && !op) return "Only operators can drop wardens.";
             Data.I.lastStrike.put(shooter.getUuidAsString(), now);
         }
-        if (shooter != null) Data.I.stats(shooter.getUuid(), shooter.getName().getString()).strikes++;
+        if (shooter != null) { Data.I.stats(shooter.getUuid(), shooter.getName().getString()).strikes++; fun.kuzeyarcade.fracture.smp.Economy.progress(shooter, "strike", 1); fun.kuzeyarcade.fracture.smp.Economy.checkAchievements(shooter); }
 
         // targets for cannons that hunt someone
         if (targetEntity == null && (type == OrbitalType.VOID_PEARL || type == OrbitalType.MOB || type == OrbitalType.STASIS)) {
@@ -142,6 +144,15 @@ public final class OrbitalManager {
             if (p == shooter || p.isSpectator() || p.isCreative() || !p.isAlive()) continue;
             double d = p.squaredDistanceTo(at);
             if (d < bestD) { bestD = d; best = p; }
+        }
+        if (best != null) return best;
+        // no player close by: take the nearest mob or bot that isn't the shooter's own
+        for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, new net.minecraft.util.math.Box(at, at).expand(r),
+                e -> e.isAlive() && e != shooter && !(e instanceof PlayerEntity) && !(e instanceof net.minecraft.entity.decoration.ArmorStandEntity)
+                    && !(e instanceof fun.kuzeyarcade.fracture.bot.VoidStalkerEntity)
+                    && !(e instanceof fun.kuzeyarcade.fracture.bot.BotEntity b && shooter != null && shooter.getUuid().equals(b.owner)))) {
+            double d = e.squaredDistanceTo(at);
+            if (d < bestD) { bestD = d; best = e; }
         }
         return best;
     }
@@ -355,6 +366,8 @@ public final class OrbitalManager {
             Vec3d spot = surface(w, new Vec3d(center.x + Math.cos(a) * r, center.y + 3, center.z + Math.sin(a) * r));
             v.refreshPositionAndAngles(spot.x, spot.y, spot.z, (float) Math.toDegrees(a) + 90, 0);
             v.setHunted(target, owner);
+            v.setHome(g);
+            v.setPersistent();
             w.spawnEntity(v);
             Summons.track(v, 20 * 45);
             w.spawnParticles(ParticleTypes.REVERSE_PORTAL, spot.x, spot.y + 1, spot.z, 40, 0.4, 1, 0.4, 0.2);
@@ -457,6 +470,7 @@ public final class OrbitalManager {
                     TntMinecartEntity cart = new TntMinecartEntity(EntityType.TNT_MINECART, w);
                     cart.refreshPositionAndAngles(m.getX() + 0.5, m.getY(), m.getZ() + 0.5, 0, 0);
                     cart.setVelocity((w.random.nextDouble() - 0.5) * 0.6, -0.4, (w.random.nextDouble() - 0.5) * 0.6);
+                    cart.setPortalCooldown(400);
                     w.spawnEntity(cart);
                     bombs.add(new Bomb(cart, 3.5f, s.portalBlockDamage && Config.I.orbitalBlockDamage, 240, 3));
                     w.spawnParticles(ParticleTypes.PORTAL, m.getX() + 0.5, m.getY(), m.getZ() + 0.5, 20, 0.5, 0.5, 0.5, 0.5);
@@ -476,11 +490,17 @@ public final class OrbitalManager {
     // ---- Portal stasis: hook a target and come out of a portal in front of them
     static final class StasisTask implements Task {
         final ServerPlayerEntity p; final LivingEntity target; final OrbitalSettings s;
-        List<PlacedBlock> portal; BlockPos base; int t = 0;
-        StasisTask(ServerPlayerEntity p, LivingEntity target, OrbitalSettings s) { this.p = p; this.target = target; this.s = s; }
+        List<PlacedBlock> portal; BlockPos base, exit; Direction face = Direction.NORTH; int t = 0;
+        final List<BotEntity> guards = new ArrayList<>();
+        final ServerWorld w;
+        StasisTask(ServerPlayerEntity p, LivingEntity target, OrbitalSettings s) { this.p = p; this.target = target; this.s = s; this.w = p.getEntityWorld(); }
         @Override public boolean tick() {
-            ServerWorld w = p.getEntityWorld();
-            if (target.getEntityWorld() != w || !target.isAlive()) return cleanup(w);
+            // the portal is always cleaned up in the world it was built in
+            if (target.getEntityWorld() != w || p.getEntityWorld() != w || !target.isAlive() || p.isRemoved()) return cleanup(w);
+            // nobody gets pulled into the Nether by the stasis portal
+            p.setPortalCooldown(40);
+            target.setPortalCooldown(40);
+            for (BotEntity g : guards) g.setPortalCooldown(40);
             if (t == 0) {
                 // a hook line of particles from you to them
                 Vec3d a = p.getEyePos(), b = target.getEyePos();
@@ -491,15 +511,16 @@ public final class OrbitalManager {
                 sound(w, p.getEntityPos(), SoundEvents.ENTITY_FISHING_BOBBER_THROW, 1.5f, 0.6f);
                 target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 3, false, true));
                 target.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 100, 0, false, false));
-                Direction face = target.getHorizontalFacing();
+                face = target.getHorizontalFacing();
                 base = target.getBlockPos().offset(face, 3);
+                exit = target.getBlockPos().offset(face, 2); // step out between the portal and the target
                 Direction.Axis axis = face.getAxis() == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
                 portal = buildPortal(w, base.down(), axis);
                 sound(w, Vec3d.ofCenter(base), SoundEvents.BLOCK_PORTAL_TRIGGER, 2f, 1.5f);
                 if (target instanceof ServerPlayerEntity tp) Msg.toast(tp, "◎ Portal Stasis", p.getName().getString() + " hooked you!", "minecraft:fishing_rod");
             }
             if (t == 25) {
-                Vec3d out = Vec3d.ofBottomCenter(base);
+                Vec3d out = Vec3d.ofBottomCenter(exit);
                 double dx = target.getX() - out.x, dz = target.getZ() - out.z;
                 float yaw = (float) (MathHelper.atan2(dz, dx) * 180 / Math.PI) - 90;
                 p.teleport(w, out.x, out.y, out.z, Set.of(), yaw, 0, false);
@@ -508,13 +529,23 @@ public final class OrbitalManager {
                 sound(w, out, SoundEvents.BLOCK_PORTAL_TRAVEL, 0.5f, 2f);
                 if (s.stasisGuards) {
                     for (int i = 0; i < s.guardCount; i++) {
-                        BotEntity g = BotManager.spawnGuard(w, p, target, out.add((i - (s.guardCount - 1) / 2.0) * 1.5, 0, 0), i);
-                        if (g != null) Summons.track(g, 20 * 30);
+                        BotEntity g = BotManager.spawnGuard(w, p, target, open(w, out.add(Vec3d.of(face.rotateYClockwise().getVector()).multiply((i - (s.guardCount - 1) / 2.0) * 1.5))), i);
+                        if (g != null) { Summons.track(g, 20 * 30); guards.add(g); g.setPortalCooldown(40); }
                     }
                 }
             }
             if (++t < 110) return false;
             return cleanup(w);
+        }
+        /** Moves a spawn spot up until there is room for a body (max 4 blocks). */
+        static Vec3d open(ServerWorld w, Vec3d at) {
+            BlockPos bp = BlockPos.ofFloored(at);
+            for (int i = 0; i < 4; i++) {
+                if (w.getBlockState(bp).getCollisionShape(w, bp).isEmpty() && w.getBlockState(bp.up()).getCollisionShape(w, bp.up()).isEmpty())
+                    return new Vec3d(at.x, bp.getY(), at.z);
+                bp = bp.up();
+            }
+            return at;
         }
         boolean cleanup(ServerWorld w) {
             if (portal != null) breakPortal(w, portal, true);

@@ -55,6 +55,18 @@ public class Data {
     public Map<String, OrbitalSettings> orbital = new HashMap<>();
     public Map<String, Long> lastStrike = new ConcurrentHashMap<>();
 
+    public Map<String, fun.kuzeyarcade.fracture.smp.Profile> profiles = new HashMap<>();
+    public Map<String, Long> bounties = new HashMap<>();
+    public Set<String> runners = new TreeSet<>();
+
+    public fun.kuzeyarcade.fracture.smp.Profile profile(UUID id, String name) {
+        var p = profiles.computeIfAbsent(id.toString(), k -> { var n = new fun.kuzeyarcade.fracture.smp.Profile(); n.coins = Config.I.startingCoins; return n; });
+        if (name != null && !name.isEmpty()) p.name = name;
+        return p;
+    }
+
+    public fun.kuzeyarcade.fracture.smp.Profile profile(net.minecraft.entity.player.PlayerEntity pl) { return profile(pl.getUuid(), pl.getName().getString()); }
+
     public Stats stats(UUID id, String name) {
         Stats s = stats.computeIfAbsent(id.toString(), k -> new Stats());
         if (name != null) s.name = name;

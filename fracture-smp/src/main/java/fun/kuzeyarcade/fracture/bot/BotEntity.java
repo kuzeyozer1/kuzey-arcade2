@@ -448,6 +448,12 @@ public class BotEntity extends PathAwareEntity {
         super.onDeath(source);
         if (this.getEntityWorld() instanceof ServerWorld && source.getAttacker() instanceof ServerPlayerEntity p) {
             Data.I.stats(p.getUuid(), p.getName().getString()).botKills++;
+            if (!p.getUuid().equals(this.owner) && !this.botName.contains("_clone")) {
+                long coins = switch (difficulty) { case EASY -> 4; case NORMAL -> 8; case HARD -> 15; default -> 25; };
+                fun.kuzeyarcade.fracture.smp.Economy.add(p, coins * fun.kuzeyarcade.fracture.Config.I.coinsPerBotKill / 8, "beat " + botName);
+                fun.kuzeyarcade.fracture.smp.Economy.progress(p, "kill_bot", 1);
+                fun.kuzeyarcade.fracture.smp.Economy.killEffect(p, this);
+            }
         }
     }
 

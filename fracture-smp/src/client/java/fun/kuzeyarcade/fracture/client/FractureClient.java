@@ -17,11 +17,18 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class FractureClient implements ClientModInitializer {
-    public static KeyBinding MENU_KEY;
+    public static KeyBinding MENU_KEY, ABILITY_1, ABILITY_2;
+
+    public static String keyName(int slot) {
+        KeyBinding k = slot == 1 ? ABILITY_1 : ABILITY_2;
+        String s = k == null ? (slot == 1 ? "R" : "V") : k.getBoundKeyLocalizedText().getString();
+        return s.length() > 2 ? s.substring(0, 1) : s;
+    }
 
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(ModEntities.BOT, BotEntityRenderer::new);
+        FractureMenuScreen.loadClientSettings();
         EntityRendererRegistry.register(ModEntities.VOID_STALKER, VoidStalkerRenderer::new);
 
         KeyBinding.Category cat = KeyBinding.Category.create(Identifier.of(FractureSMP.MOD_ID, "main"));
@@ -44,7 +51,12 @@ public class FractureClient implements ClientModInitializer {
             });
         }
 
+        ABILITY_1 = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.fracture-smp.ability1", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, cat));
+        ABILITY_2 = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.fracture-smp.ability2", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, cat));
+
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            while (ABILITY_1.wasPressed()) if (mc.player != null && ClientPlayNetworking.canSend(Net.AbilityC2S.ID)) ClientPlayNetworking.send(new Net.AbilityC2S(1));
+            while (ABILITY_2.wasPressed()) if (mc.player != null && ClientPlayNetworking.canSend(Net.AbilityC2S.ID)) ClientPlayNetworking.send(new Net.AbilityC2S(2));
             while (MENU_KEY.wasPressed()) {
                 if (mc.player != null && mc.currentScreen == null) {
                     if (ClientPlayNetworking.canSend(Net.MenuRequestC2S.ID)) ClientPlayNetworking.send(new Net.MenuRequestC2S("home"));
@@ -56,10 +68,15 @@ public class FractureClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Net.MenuDataS2C.ID, (payload, ctx) -> {
             MenuState.update(payload.json());
             MinecraftClient mc = ctx.client();
+            String tab = MenuState.str(MenuState.data, "openTab", "");
+            if (payload.open() && !tab.isEmpty()) FractureMenuScreen.openTab(tab);
             if (payload.open() && !(mc.currentScreen instanceof FractureMenuScreen)) mc.setScreen(new FractureMenuScreen());
+            else if (payload.open() && !tab.isEmpty() && mc.currentScreen instanceof FractureMenuScreen fs) fs.switchTo(tab);
         });
+        ClientPlayNetworking.registerGlobalReceiver(Net.HudS2C.ID, (payload, ctx) -> PowerHud.update(payload.json()));
         ClientPlayNetworking.registerGlobalReceiver(Net.ToastS2C.ID, (payload, ctx) -> ToastHud.push(payload.title(), payload.body(), payload.icon()));
 
         HudElementRegistry.addLast(Identifier.of(FractureSMP.MOD_ID, "toasts"), ToastHud::render);
+        HudElementRegistry.addLast(Identifier.of(FractureSMP.MOD_ID, "powers"), PowerHud::render);
     }
 }

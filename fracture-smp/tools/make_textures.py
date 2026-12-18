@@ -192,6 +192,45 @@ def icon():
     d.ellipse((44, 100, 84, 120), outline=hexc("ff3b6b"), width=3)
     im.save(path("..", "icon.png"))
 
+def heart_crystal():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    rows = ["..XXX...XXX..", ".XRRRX.XRRRX.", "XRWRRRXRRRRRX", "XRRRRRRRRRRRX", "XRRRRRRRRRRDX",
+            ".XRRRRRRRRDX.", "..XRRRRRRDX..", "...XRRRRDX...", "....XRRDX....", ".....XDX.....", "......X......"]
+    col = {"X": "3a0614", "R": "ff3b6b", "W": "ffd6e0", "D": "a3162f"}
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch in col: im.putpixel((x + 1, y + 3), hexc(col[ch]))
+    px(im, [(3, 1), (13, 2), (14, 13)], "ffd6e0")
+    im.save(path("item", "heart_crystal.png"))
+
+def revive_beacon():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    box(d, 3, 11, 10, 4, hexc("3a2d55")); box(d, 4, 11, 8, 1, hexc("6b4f8f"))
+    box(d, 5, 5, 6, 6, hexc("57e8ff", 160)); d.rectangle((5, 5, 10, 10), outline=hexc("e8fbff"))
+    box(d, 7, 7, 2, 2, hexc("ff3b6b"))
+    for y in range(0, 5): im.putpixel((7, y), hexc("e8fbff", 120 + y * 25)); im.putpixel((8, y), hexc("57e8ff", 120 + y * 25))
+    px(im, [(2, 3), (13, 2), (12, 6)], "ffd23f")
+    im.save(path("item", "revive_beacon.png"))
+
+def energy_shard():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(8, 1), (12, 7), (9, 15), (5, 9)], fill=hexc("2fa8c8"), outline=hexc("0f3d4a"))
+    d.line([(8, 2), (7, 9), (9, 14)], fill=hexc("bff6ff"))
+    px(im, [(3, 3), (13, 11), (2, 12)], "e8fbff")
+    im.save(path("item", "energy_shard.png"))
+
+def gem_tex(name, light, mid, dark):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(4, 3), (11, 3), (14, 6), (8, 14), (1, 6)], fill=hexc(mid), outline=hexc(dark))
+    d.polygon([(4, 3), (11, 3), (9, 6), (6, 6)], fill=hexc(light))
+    d.line([(1, 6), (14, 6)], fill=hexc(dark))
+    d.line([(6, 6), (8, 13)], fill=hexc(light, 160))
+    px(im, [(5, 4), (13, 1), (2, 12)], "ffffff")
+    im.save(path("item", name + "_gem.png"))
+
 orbital_rod(); stasis_hook(); control_tablet(); orbital_core()
 egg("bot_spawn_egg", "8f98a6", "57e8ff", 3)
 egg("void_stalker_spawn_egg", "17111f", "b04cff", 9)
@@ -200,4 +239,9 @@ skin("fracture_void", "b58f7a", "1c1428", "120d1c", "0a0710", face_eyes("b04cff"
 skin("fracture_neon", "e0b796", "0f3d4a", "1b2733", "0d1418", face_visor("57e8ff"), trim="57e8ff", seed=13)
 skin("fracture_knight", "c59a7a", "8f98a6", "5e6670", "3a3f46", face_helmet, trim="e8c25a", hood="9aa3ad", seed=14)
 void_stalker(); icon()
+heart_crystal(); revive_beacon(); energy_shard()
+for n, l, m, dk in [("ember", "ffb08a", "ff6a2b", "8a2a08"), ("gale", "e8fbff", "a8e8f0", "4a8a96"), ("vital", "c8ffd8", "5cf2b4", "1f6a4a"),
+                    ("stone", "c8c0b8", "8a8078", "3e3832"), ("tide", "a8d8ff", "2b7bff", "0c2e6a"), ("fortune", "fff0a0", "ffd23f", "8a6a08"),
+                    ("shadow", "c8a0ff", "5a2a8f", "1e0f30")]:
+    gem_tex(n, l, m, dk)
 print("textures written to", os.path.abspath(ROOT))

@@ -23,6 +23,7 @@ import java.util.UUID;
 public class VoidStalkerEntity extends HostileEntity {
     @Nullable private UUID hunted, owner;
     private int blinkIn = 60;
+    @Nullable private Vec3d home;
 
     public VoidStalkerEntity(EntityType<? extends HostileEntity> type, World world) {
         super(type, world);
@@ -44,6 +45,33 @@ public class VoidStalkerEntity extends HostileEntity {
         if (target != null) this.setTarget(target);
     }
 
+    /** Where the strike landed: stalkers without a target guard this spot until their time runs out. */
+    public void setHome(Vec3d home) { this.home = home; }
+
+    private boolean huntable(LivingEntity e) {
+        if (e == this || !e.isAlive() || e instanceof VoidStalkerEntity) return false;
+        if (owner != null && e.getUuid().equals(owner)) return false;
+        if (e instanceof PlayerEntity p) return !p.isCreative() && !p.isSpectator();
+        if (e instanceof BotEntity b) return owner == null || !owner.equals(b.owner);
+        return e instanceof net.minecraft.entity.mob.Monster;
+    }
+
+    @Nullable private LivingEntity findPrey(ServerWorld world) {
+        LivingEntity best = null;
+        double bestD = 32 * 32;
+        for (PlayerEntity p : world.getPlayers()) {
+            if (!huntable(p)) continue;
+            double d = p.squaredDistanceTo(this);
+            if (d < bestD) { bestD = d; best = p; }
+        }
+        if (best != null) return best;
+        for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(16), this::huntable)) {
+            double d = e.squaredDistanceTo(this);
+            if (d < bestD) { bestD = d; best = e; }
+        }
+        return best;
+    }
+
     @Override
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
@@ -53,19 +81,27 @@ public class VoidStalkerEntity extends HostileEntity {
     @Override
     protected void mobTick(ServerWorld world) {
         super.mobTick(world);
+        if (home == null) home = this.getEntityPos();
         LivingEntity t = hunted != null && world.getEntity(hunted) instanceof LivingEntity le ? le : null;
-        if (t == null || !t.isAlive() || (t instanceof PlayerEntity p && (p.isCreative() || p.isSpectator()))) {
-            // nothing left to hunt: hunt the nearest non-owner player instead, or fade
-            PlayerEntity p = world.getClosestPlayer(this, 24);
-            if (p != null && !p.getUuid().equals(owner) && !p.isCreative() && !p.isSpectator()) { hunted = p.getUuid(); t = p; }
-            else { fade(world); return; }
+        if (t == null || !huntable(t)) {
+            t = findPrey(world);
+            hunted = t == null ? null : t.getUuid();
+        }
+        if (this.age % 3 == 0) world.spawnParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1, this.getZ(), 2, 0.25, 0.6, 0.25, 0.0);
+        if (t == null) {
+            // nobody to hunt yet: circle the strike spot and wait (the cannon's timer removes us)
+            if (this.getTarget() != null) this.setTarget(null);
+            if (this.age % 40 == 0 && home != null) {
+                double a = this.random.nextDouble() * Math.PI * 2;
+                this.getNavigation().startMovingTo(home.x + Math.cos(a) * 4, home.y, home.z + Math.sin(a) * 4, 0.9);
+            }
+            return;
         }
         if (this.getTarget() != t) this.setTarget(t);
         if (--blinkIn <= 0) {
             blinkIn = 50 + this.random.nextInt(50);
             if (this.distanceTo(t) > 5) blinkBehind(world, t);
         }
-        if (this.age % 3 == 0) world.spawnParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1, this.getZ(), 2, 0.25, 0.6, 0.25, 0.0);
     }
 
     void blinkBehind(ServerWorld world, LivingEntity t) {
@@ -90,5 +126,7 @@ public class VoidStalkerEntity extends HostileEntity {
 
     @Override public boolean handleFallDamage(double fallDistance, float damagePerDistance, DamageSource source) { return false; }
     @Override public boolean shouldSave() { return false; }
+    @Override public void checkDespawn() {} // the cannon's timer decides when we go (also works on peaceful)
+    @Override public boolean cannotDespawn() { return true; }
     @Override public boolean isFireImmune() { return true; }
 }

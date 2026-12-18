@@ -9,5 +9,17 @@
   "entity.fracture-smp.void_stalker": "Void Stalker",
   "itemGroup.fracture-smp.main": "Fracture SMP",
   "key.fracture-smp.menu": "Open Fracture menu",
-  "key.category.fracture-smp.main": "Fracture SMP"
+  "key.category.fracture-smp.main": "Fracture SMP",
+  "item.fracture-smp.heart_crystal": "Heart Crystal",
+  "item.fracture-smp.revive_beacon": "Revive Beacon",
+  "item.fracture-smp.energy_shard": "Energy Shard",
+  "item.fracture-smp.ember_gem": "Ember Gem",
+  "item.fracture-smp.gale_gem": "Gale Gem",
+  "item.fracture-smp.vital_gem": "Vital Gem",
+  "item.fracture-smp.stone_gem": "Stone Gem",
+  "item.fracture-smp.tide_gem": "Tide Gem",
+  "item.fracture-smp.fortune_gem": "Fortune Gem",
+  "item.fracture-smp.shadow_gem": "Shadow Gem",
+  "key.fracture-smp.ability1": "Power ability 1",
+  "key.fracture-smp.ability2": "Power ability 2"
 }

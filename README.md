@@ -151,7 +151,8 @@ These are built by GitHub Actions; each push to their folder puts the newest jar
 - `unstable-freeplay/`: **Unstable SMP: Free Play**, a fan-made Fabric mod for Minecraft 1.21.11 with factions, jail,
   coins and shops, bosses and quests. See its own README. Workflow: `.github/workflows/unstable-freeplay.yml`.
 - `fracture-smp/`: **Fracture SMP**, an original Fabric mod for Minecraft 1.21.11 with 7 orbital cannons, PvP bots
-  with any name, events, homes/TPA and a control menu (press M). See its own README. Workflow: `.github/workflows/fracture-smp.yml`.
+  with any name, 12 SMP modes, 18 kits, coins, quests, bounties, cosmetics, events, homes/TPA and a 16-tab control menu (press M).
+  Download page: `fracture/`. See its own README. Workflow: `.github/workflows/fracture-smp.yml`.
 
 ## Publishing
 - **Netlify** publishes this folder to kuzeyarcade.fun on every push to `main` (settings in `netlify.toml`).
