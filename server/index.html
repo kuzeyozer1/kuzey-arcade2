@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120d1c">
+<title>Fracture SMP Server · Kuzey Arcade</title>
+<meta name="description" content="Join the Kuzey Arcade Minecraft Java server: Fracture SMP at fracture1.mcsh.gg. No mods needed.">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+:root{--bg:#120d1c;--card:#1e1630;--card2:#2a1f44;--line:#3a2d55;--ink:#f3eeff;--dim:#b9aecf;--mute:#7d7299;--purple:#b04cff;--red:#ff3b6b;--cyan:#57e8ff;--gold:#ffd23f;--green:#5cf2b4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a1460 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top,0) 0 calc(48px + env(safe-area-inset-bottom,0))}
+main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0))}
+a{color:var(--cyan)}
+.back{display:inline-block;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--card);text-decoration:none;font-weight:700}
+h1{font-size:clamp(32px,8vw,54px);line-height:1.05;margin:22px 0 4px;font-weight:900;
+  background:linear-gradient(90deg,var(--purple),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--dim);margin:0 0 6px;font-size:1.08rem}
+.ver{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--dim);margin:4px 6px 0 0}
+.ver b{color:var(--green)}
+.ipbox{margin:22px 0 10px;background:var(--card);border:2px solid var(--purple);border-radius:18px;padding:18px;box-shadow:0 8px 34px #b04cff40;text-align:center}
+.ipbox .lbl{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--gold)}
+.ip{font:900 clamp(24px,7vw,42px)/1.2 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 14px;word-break:break-all;user-select:all}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font:800 1rem system-ui,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.btn.main{background:linear-gradient(135deg,#7a2bc8,#c0306a);border-color:var(--purple)}
+.btn:hover{filter:brightness(1.15)}
+.status{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--dim);font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--mute)}
+.on .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.off .dot{background:var(--red)}
+.motd{color:var(--mute);font-size:.9rem;margin-top:6px;white-space:pre-line}
+h2{font-size:1.3rem;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+ol li,ul li{margin:.4em 0}
+code{background:#0003;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card b{display:block}
+.card span{color:var(--dim);font-size:.92rem}
+.note{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;color:var(--dim)}
+.small{color:var(--mute);font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Kuzey Arcade</a>
+
+<h1>⛏️ Kuzey Arcade Server</h1>
+<p class="tag">Our own Minecraft server running <b>Fracture SMP</b>. Join with normal Minecraft Java Edition, no mods needed.</p>
+<span class="ver">Minecraft Java <b>1.21.11</b></span><span class="ver">No mods</span><span class="ver">Fracture SMP</span>
+
+<div class="ipbox">
+  <div class="lbl">SERVER ADDRESS</div>
+  <div class="ip" id="ip">fracture1.mcsh.gg</div>
+  <button class="btn main" id="copy">📋 Copy address</button>
+  <div class="status" id="st"><span class="dot"></span><span id="stTxt">Checking if the server is online…</span></div>
+  <div class="motd" id="motd"></div>
+</div>
+<p class="small" style="text-align:center">If it says offline, the server may be asleep. Try joining anyway, or check back later.</p>
+
+<h2>How to join</h2>
+<ol>
+  <li>Open <b>Minecraft Java Edition</b> on version <b>1.21.11</b>.</li>
+  <li>Click <b>Multiplayer</b>, then <b>Add Server</b>.</li>
+  <li>Paste <code>fracture1.mcsh.gg</code> into <b>Server Address</b> and click <b>Done</b>.</li>
+  <li>Double-click the server to join.</li>
+  <li>In the game, type <code>/fracture</code> to open the menu.</li>
+</ol>
+
+<h2>What's on it</h2>
+<div class="grid">
+  <div class="card"><b>⚔️ SMP modes</b><span>Lifesteal, Gem Powers, Glitch Powers, Elemental, Mace Wars and more</span></div>
+  <div class="card"><b>✨ Powers</b><span>Use your power with <code>F</code> and <code>Sneak + F</code></span></div>
+  <div class="card"><b>🪙 Coins & shop</b><span>Daily rewards, quests, bounties and achievements</span></div>
+  <div class="card"><b>🏠 Land claims</b><span><code>/claim</code> to protect your base</span></div>
+  <div class="card"><b>🛡️ Clans</b><span><code>/clan create</code> with a coloured tag</span></div>
+  <div class="card"><b>🎁 Crates & auction</b><span><code>/crate</code> and <code>/ah</code></span></div>
+  <div class="card"><b>🗡️ Legendary weapons</b><span>Only one of each on the server: <code>/forge</code></span></div>
+  <div class="card"><b>📖 Recipe Journal</b><span>Special recipes: <code>/journal</code></span></div>
+</div>
+
+<h2>Rules</h2>
+<ul>
+  <li>Be kind. No bullying, swearing or hate in chat.</li>
+  <li>No cheats, hacked clients or X-ray.</li>
+  <li>Don't grief or steal from claimed land.</li>
+  <li>Never share your password or personal info.</li>
+</ul>
+
+<p class="note">Want to know everything about the modes, powers and weapons? See the <a href="../fracture/">Fracture SMP page</a>.</p>
+</main>
+<script>
+const IP='fracture1.mcsh.gg';
+const st=document.getElementById('st'),txt=document.getElementById('stTxt'),motd=document.getElementById('motd');
+document.getElementById('copy').onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(IP)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('ip'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+  b.textContent='✅ Copied!';setTimeout(()=>b.textContent='📋 Copy address',1800);
+};
+function show(on,players,max,version,text){
+  st.className='status '+(on?'on':'off');
+  txt.textContent=on?`Online · ${players}/${max} players${version?' · '+version:''}`:'Offline right now';
+  motd.textContent=on&&text?text:'';
+}
+async function check(){
+  try{
+    const r=await fetch('https://api.mcstatus.io/v2/status/java/'+IP,{cache:'no-store'});
+    const d=await r.json();
+    show(!!d.online,d.players?.online??0,d.players?.max??0,d.version?.name_clean||'',d.motd?.clean||'');
+  }catch(_){
+    try{
+      const d=await (await fetch('https://api.mcsrvstat.us/3/'+IP)).json();
+      show(!!d.online,d.players?.online??0,d.players?.max??0,d.version||'',(d.motd?.clean||[]).join('\n'));
+    }catch(_){txt.textContent='Could not check the status. Try joining!'}
+  }
+}
+check();setInterval(check,60000);
+</script>
+</body>
+</html>

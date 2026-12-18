@@ -136,6 +136,10 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
 .game canvas{border-bottom:2px solid color-mix(in srgb,var(--acc) 40%,transparent)}
 /* phones: a tab bar at the bottom holds Profile, Boards and Friends, so the top stays short */
 #hmTabs{display:none}
+.srvPill{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px auto 0;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#2a1450,#3a1236);border:1px solid #b04cff;color:#f3eeff;text-decoration:none;font-size:14px;box-shadow:0 4px 18px #b04cff40}
+.srvPill:hover{filter:brightness(1.2)}
+.srvPill code{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:#5cf2b4}
+.srvDot{width:9px;height:9px;border-radius:50%;background:#b04cff;box-shadow:0 0 8px #b04cff}
 @media (max-width:600px){
   .wrap{padding-bottom:96px}
   .sub{display:none}
@@ -182,6 +186,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
     </h1>
     <p class="sub">Over 75 games, made with Claude, all with awards and your own avatar. They work offline once you've opened them.</p>
       <div id="acct"></div>
+      <a class="srvPill" href="server/" title="Join our Minecraft Java server"><span class="srvDot"></span>⛏️ <b>Minecraft Server</b> <code>fracture1.mcsh.gg</code></a>
   </header>
 
   <section id="hero" aria-label="Featured"></section>
@@ -393,7 +398,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
       <div class="info"><h2>Elementals Mod</h2><p>The website for the Elementals Fabric mod for Minecraft 1.21.1.</p><span class="play">OPEN</span></div>
     </a>
     <a class="game" href="fracture/" style="--acc:#b04cff">
-      <div class="info"><h2>Fracture SMP Mod</h2><p>NEW: now also a Paper server plugin, no mods needed! Free Minecraft 1.21.11 mod + plugin: server plugins (land claims, clans, auction house, crates), legendary weapons, a recipe journal, 12 SMP modes, bots and orbital cannons.</p><span class="play">OPEN</span></div>
+      <div class="info"><h2>Fracture SMP Mod</h2><p>NEW: play it on our server fracture1.mcsh.gg, no mods needed! Free Minecraft 1.21.11 mod + plugin: server plugins (land claims, clans, auction house, crates), legendary weapons, a recipe journal, 12 SMP modes, bots and orbital cannons.</p><span class="play">OPEN</span></div>
     </a>
     <a class="game" href="minecraft/" style="--acc:#7bd88f">
       <div class="info"><h2>Food Vending Machine</h2><p>Minecraft schematics (.litematic): a 7-button food machine with crafters and farms.</p><span class="play">OPEN</span></div>
