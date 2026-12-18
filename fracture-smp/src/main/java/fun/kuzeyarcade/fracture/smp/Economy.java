@@ -192,7 +192,12 @@ public final class Economy {
         new Achievement("quester", "Quest Master", "Complete 30 quests", "minecraft:writable_book", 400, "title_questmaster"),
         new Achievement("streak", "Unstoppable", "Get a 5 kill streak", "minecraft:netherite_sword", 300, "kill_void"),
         new Achievement("heart_thief", "Heart Thief", "Reach the max hearts in Lifesteal", "fracture-smp:heart_crystal", 400, "title_heartthief"),
-        new Achievement("collector", "Collector", "Own 10 cosmetics", "minecraft:armor_stand", 300, "trail_rainbow"));
+        new Achievement("collector", "Collector", "Own 10 cosmetics", "minecraft:armor_stand", 300, "trail_rainbow"),
+        new Achievement("clan", "Clan Founder", "Start a clan", "minecraft:shield", 150, "title_chief"),
+        new Achievement("landlord", "Landlord", "Own 9 claimed chunks", "minecraft:white_banner", 300, "title_landlord"),
+        new Achievement("lucky", "Lucky Draw", "Win a Legendary prize from a crate", "minecraft:trial_key", 300, "trail_lucky"),
+        new Achievement("legend", "Legendary", "Forge a legendary weapon", "fracture-smp:stormcaller", 500, "title_wielder"),
+        new Achievement("merchant", "Merchant", "Sell an item on the Auction House", "minecraft:emerald", 150, "title_merchant"));
 
     public static void unlock(ServerPlayerEntity p, String id) {
         Profile pr = Data.I.profile(p);
@@ -238,6 +243,7 @@ public final class Economy {
         new Cosmetic("trail_magic", "trail", "Magic Trail", 800, "magic", "minecraft:enchanting_table"),
         new Cosmetic("trail_stars", "trail", "Starfall Trail", -1, "stars", "minecraft:nether_star"),
         new Cosmetic("trail_rainbow", "trail", "Rainbow Trail", -1, "rainbow", "minecraft:prismarine_crystals"),
+        new Cosmetic("trail_lucky", "trail", "Lucky Trail", -1, "lucky", "minecraft:emerald"),
         // kill effects
         new Cosmetic("kill_lightning", "kill", "Lightning Kill", 600, "lightning", "minecraft:lightning_rod"),
         new Cosmetic("kill_firework", "kill", "Firework Kill", 500, "firework", "minecraft:firework_rocket"),
@@ -258,6 +264,10 @@ public final class Economy {
         new Cosmetic("title_champion", "title", "Champion", -1, "Champion", "minecraft:golden_helmet"),
         new Cosmetic("title_questmaster", "title", "Quest Master", -1, "Quest Master", "minecraft:writable_book"),
         new Cosmetic("title_heartthief", "title", "Heart Thief", -1, "Heart Thief", "fracture-smp:heart_crystal"),
+        new Cosmetic("title_chief", "title", "Chief", -1, "Chief", "minecraft:shield"),
+        new Cosmetic("title_landlord", "title", "Landlord", -1, "Landlord", "minecraft:white_banner"),
+        new Cosmetic("title_wielder", "title", "Wielder", -1, "Wielder", "fracture-smp:stormcaller"),
+        new Cosmetic("title_merchant", "title", "Merchant", -1, "Merchant", "minecraft:emerald"),
         // chat colours
         new Cosmetic("chat_aqua", "chat", "Aqua Chat", 300, "aqua", "minecraft:light_blue_dye"),
         new Cosmetic("chat_green", "chat", "Green Chat", 300, "green", "minecraft:lime_dye"),
@@ -325,6 +335,7 @@ public final class Economy {
                 case "cherry" -> ParticleTypes.CHERRY_LEAVES;
                 case "magic" -> ParticleTypes.ENCHANT;
                 case "stars" -> ParticleTypes.FIREWORK;
+                case "lucky" -> ParticleTypes.HAPPY_VILLAGER;
                 default -> new DustParticleEffect(java.awt.Color.HSBtoRGB((t % 60) / 60f, 1f, 1f) & 0xFFFFFF, 1.2f);
             };
             if (pr.trail.equals("hearts") || pr.trail.equals("notes")) { if (t % 6 == 0) w.spawnParticles(fx, x, y + 0.3, z, 1, 0.2, 0.1, 0.2, 0); }
@@ -378,8 +389,14 @@ public final class Economy {
             Formatting f = Formatting.byName(pr.chatColor);
             body = message.copy().formatted(f == null ? Formatting.WHITE : f);
         } else body = message.copy();
-        if (pr.title.isEmpty()) return body;
-        return Text.literal("[" + pr.title + "] ").formatted(Formatting.GOLD).append(body);
+        MutableText out = Text.empty();
+        Clans.Clan clan = Clans.of(sender.getUuidAsString());
+        if (clan != null) {
+            Formatting cf = Formatting.byName(clan.color);
+            out.append(Text.literal("[" + clan.tag + "] ").formatted(cf == null ? Formatting.AQUA : cf));
+        }
+        if (!pr.title.isEmpty()) out.append(Text.literal("[" + pr.title + "] ").formatted(Formatting.GOLD));
+        return out.append(body);
     }
 
     // ================================================================ bounties

@@ -54,6 +54,7 @@ public final class Powers {
         if (e instanceof PlayerEntity o) {
             if (o.isSpectator() || o.isCreative()) return false;
             if (Modes.on(Modes.Mode.TRUST_TEAMS) && Data.I.profile(p).trusts.contains(o.getUuidAsString()) && Data.I.profile(o).trusts.contains(p.getUuidAsString())) return false;
+            if (Clans.same(p, o)) return false;
             return true;
         }
         if (e instanceof BotEntity b) return !p.getUuid().equals(b.owner);
@@ -423,6 +424,39 @@ public final class Powers {
         pr.glitch = g.id;
         pr.glitchRolled = System.currentTimeMillis();
         if (announce) Msg.toast(p, "⚡ Glitch: " + g.name, "R: " + g.r.name + " · V: " + g.v.name, g.icon);
+    }
+
+    /** Reroll Token: a new power for the source you use now. */
+    public static boolean reroll(ServerPlayerEntity p) {
+        List<String> src = sources(p);
+        Profile pr = Data.I.profile(p);
+        if (src.isEmpty()) { Msg.bar(p, Msg.bad("You have no power to reroll. Gem, Element or Glitch mode must be on.")); return false; }
+        String s = src.contains(pr.powerSource) ? pr.powerSource : src.get(0);
+        Random r = new Random();
+        switch (s) {
+            case "gem" -> {
+                String old = carriedGem(p);
+                List<Power> pool = new ArrayList<>(GEMS);
+                pool.removeIf(g -> g.id.equals(old));
+                Power g = pool.get(r.nextInt(pool.size()));
+                var inv = p.getInventory();
+                for (int i = 0; i < inv.size(); i++) if (gemOf(inv.getStack(i)) != null) inv.setStack(i, ItemStack.EMPTY);
+                pr.gem = g.id;
+                Economy.give(p, new ItemStack(gemItem(g.id)));
+                Msg.toast(p, "🎲 New gem: " + g.name, "R: " + g.r.name + " · V: " + g.v.name, g.icon);
+            }
+            case "element" -> {
+                List<Power> pool = new ArrayList<>(ELEMENTS);
+                pool.removeIf(e -> e.id.equals(pr.element));
+                Power e = pool.get(r.nextInt(pool.size()));
+                pr.element = e.id;
+                Msg.toast(p, "🎲 New element: " + e.name, "R: " + e.r.name + " · V: " + e.v.name, e.icon);
+            }
+            default -> rollGlitch(p, true);
+        }
+        pr.cooldowns.clear();
+        Msg.sound(p, SoundEvents.BLOCK_TRIAL_SPAWNER_OMINOUS_ACTIVATE, 0.7f, 1.4f);
+        return true;
     }
 
     // ================================================================ passives (every second)

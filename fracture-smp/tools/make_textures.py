@@ -245,3 +245,75 @@ for n, l, m, dk in [("ember", "ffb08a", "ff6a2b", "8a2a08"), ("gale", "e8fbff", 
                     ("shadow", "c8a0ff", "5a2a8f", "1e0f30")]:
     gem_tex(n, l, m, dk)
 print("textures written to", os.path.abspath(ROOT))
+
+# ---------------------------------------------------------------- v2.1: legendary weapons, journal, reroll token
+def sword(name, edge, blade, dark, guard, grip, gem, extra=None):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    # blade: diagonal from (4,11) up to (14,1)
+    for i in range(11):
+        x, y = 4 + i, 11 - i
+        im.putpixel((x, y), hexc(blade))
+        if x + 1 < 16: im.putpixel((x + 1, y), hexc(edge))
+        if y + 1 < 16 and i > 0: im.putpixel((x, y + 1), hexc(dark))
+    px(im, [(14, 0), (15, 0), (15, 1)], edge)
+    # guard
+    px(im, [(2, 10), (3, 10), (3, 11), (5, 13), (6, 13), (5, 12)], guard)
+    px(im, [(4, 12)], gem)
+    # grip + pommel
+    px(im, [(3, 13), (2, 14)], grip)
+    px(im, [(1, 15), (0, 15), (1, 14)], guard)
+    if extra: extra(im)
+    im.save(path("item", name + ".png"))
+
+def hammer():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i in range(10): im.putpixel((2 + i, 14 - i), hexc("5a3a1e" if i % 3 else "8a5a2e"))
+    d.polygon([(8, 1), (14, 7), (11, 10), (5, 4)], fill=hexc("c25a12"))
+    d.line([(8, 1), (14, 7)], fill=hexc("ffd75e"))
+    d.line([(5, 4), (11, 10)], fill=hexc("6e2a08"))
+    px(im, [(9, 5), (10, 6)], "fff3b0")
+    px(im, [(8, 6), (10, 4)], "ff8a1e")
+    im.save(path("item", "sunforge_hammer.png"))
+
+def tidecaller():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for i in range(11): im.putpixel((1 + i, 14 - i), hexc("2a8a8a" if i % 2 else "3cc8c8"))
+    # three prongs
+    px(im, [(12, 3), (13, 2), (14, 1), (15, 0)], "d8fff8")
+    px(im, [(11, 1), (11, 2), (10, 0)], "9ef0e6")
+    px(im, [(13, 4), (14, 4), (15, 5)], "9ef0e6")
+    px(im, [(11, 4), (12, 5)], "1e6a7a")
+    px(im, [(5, 10), (6, 9)], "ffd75e")
+    im.save(path("item", "tidecaller.png"))
+
+def journal():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle((2, 1, 13, 14), fill=hexc("5a2d8a"), outline=hexc("2a0f45"))
+    d.rectangle((3, 2, 4, 13), fill=hexc("3a1a5a"))
+    d.rectangle((13, 2, 14, 14), fill=hexc("f0e6d0"))
+    for y in (5, 8, 11): d.line([(6, y), (11, y)], fill=hexc("b98cff"))
+    px(im, [(8, 3), (9, 3), (8, 4), (9, 4)], "ffd75e")
+    px(im, [(7, 13), (8, 13), (9, 13)], "ffd75e")
+    im.save(path("item", "recipe_journal.png"))
+
+def reroll_token():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse((1, 1, 14, 14), fill=hexc("b04cff"), outline=hexc("4a1a7a"))
+    d.ellipse((3, 3, 12, 12), fill=hexc("d7a6ff"))
+    d.rectangle((5, 5, 10, 10), fill=hexc("ffffff"), outline=hexc("4a1a7a"))
+    px(im, [(6, 6), (9, 9), (7, 8), (8, 7)], "4a1a7a")
+    px(im, [(3, 4), (4, 3)], "ffffff")
+    im.save(path("item", "reroll_token.png"))
+
+def storm_extra(im): px(im, [(10, 4), (9, 5), (10, 6), (9, 7)], "ffff7a")
+def frost_extra(im): px(im, [(12, 1), (13, 3), (8, 4), (6, 7)], "ffffff")
+def void_extra(im): px(im, [(9, 4), (11, 3), (7, 7)], "1a0030")
+def shadow_extra(im): px(im, [(10, 3), (8, 5), (6, 7)], "1a1020")
+sword("stormcaller", "e8fbff", "7fd8ff", "2a6a9a", "c87533", "4a2a1a", "ffff7a", storm_extra)
+sword("frostbite_edge", "ffffff", "b8f0ff", "5aa8c8", "8ad8ff", "2a4a6a", "3ca8ff", frost_extra)
+sword("voidreaver", "e0b8ff", "8a3cff", "3a0a6a", "2a1a3a", "1a0a2a", "ff3bff", void_extra)
+sword("shadowfang", "9a8aaa", "4a3a5a", "1a1020", "6a4c8c", "1a1020", "b04cff", shadow_extra)
+hammer(); tidecaller(); journal(); reroll_token()

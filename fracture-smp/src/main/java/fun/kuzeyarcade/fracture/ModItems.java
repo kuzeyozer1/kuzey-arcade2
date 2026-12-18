@@ -41,6 +41,23 @@ public final class ModItems {
     public static final Item FORTUNE_GEM = gem("fortune");
     public static final Item SHADOW_GEM = gem("shadow");
 
+    public static final Item RECIPE_JOURNAL = register("recipe_journal", st -> new PowerItem(st, PowerItem.Kind.JOURNAL, ""), new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON));
+    public static final Item REROLL_TOKEN = register("reroll_token", st -> new PowerItem(st, PowerItem.Kind.REROLL, ""), new Item.Settings().maxCount(16).rarity(Rarity.EPIC));
+
+    public static final Item STORMCALLER = legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon.STORMCALLER, false);
+    public static final Item FROSTBITE_EDGE = legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon.FROSTBITE, false);
+    public static final Item VOIDREAVER = legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon.VOIDREAVER, false);
+    public static final Item SUNFORGE_HAMMER = legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon.SUNFORGE, true);
+    public static final Item TIDECALLER = legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon.TIDECALLER, false);
+    public static final Item SHADOWFANG = legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon.SHADOWFANG, false);
+
+    private static Item legendary(fun.kuzeyarcade.fracture.smp.Legendary.Weapon w, boolean axe) {
+        Item.Settings s = new Item.Settings().rarity(Rarity.EPIC).fireproof()
+            .component(net.minecraft.component.DataComponentTypes.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE);
+        s = axe ? s.axe(net.minecraft.item.ToolMaterial.NETHERITE, 7f, -3.0f) : s.sword(net.minecraft.item.ToolMaterial.NETHERITE, 5f, -2.4f);
+        return register(w.id, st -> new fun.kuzeyarcade.fracture.item.LegendaryItem(st, w), s);
+    }
+
     private static Item gem(String id) { return register(id + "_gem", st -> new PowerItem(st, PowerItem.Kind.GEM, id), new Item.Settings().maxCount(1).rarity(Rarity.EPIC)); }
 
     private static Item register(String id, Function<Item.Settings, Item> f, Item.Settings s) {
@@ -63,6 +80,9 @@ public final class ModItems {
                 entries.add(HEART_CRYSTAL);
                 entries.add(REVIVE_BEACON);
                 entries.add(ENERGY_SHARD);
+                entries.add(RECIPE_JOURNAL);
+                entries.add(REROLL_TOKEN);
+                for (Item l : new Item[]{STORMCALLER, FROSTBITE_EDGE, VOIDREAVER, SUNFORGE_HAMMER, TIDECALLER, SHADOWFANG}) entries.add(l);
                 for (Item g : new Item[]{EMBER_GEM, GALE_GEM, VITAL_GEM, STONE_GEM, TIDE_GEM, FORTUNE_GEM, SHADOW_GEM}) entries.add(g);
             }).build());
     }

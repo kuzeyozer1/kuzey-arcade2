@@ -59,6 +59,14 @@ public class Data {
     public Map<String, Long> bounties = new HashMap<>();
     public Set<String> runners = new TreeSet<>();
 
+    // server plugins
+    public Map<String, fun.kuzeyarcade.fracture.smp.Claims.Claim> claims = new HashMap<>();
+    public Map<String, fun.kuzeyarcade.fracture.smp.Clans.Clan> clans = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    public List<fun.kuzeyarcade.fracture.smp.Auction.Listing> auctions = new ArrayList<>();
+    public long auctionSeq = 0;
+    public Map<String, fun.kuzeyarcade.fracture.smp.Legendary.Record> legendary = new HashMap<>();
+    public String eggHolder = "";
+
     public fun.kuzeyarcade.fracture.smp.Profile profile(UUID id, String name) {
         var p = profiles.computeIfAbsent(id.toString(), k -> { var n = new fun.kuzeyarcade.fracture.smp.Profile(); n.coins = Config.I.startingCoins; return n; });
         if (name != null && !name.isEmpty()) p.name = name;
@@ -97,6 +105,12 @@ public class Data {
         }
         if (I.bannedItems == null) I.bannedItems = new TreeSet<>();
         if (I.enchantLimits == null) I.enchantLimits = new TreeMap<>();
+        if (I.claims == null) I.claims = new HashMap<>();
+        if (I.clans == null) I.clans = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        else { var c = new TreeMap<String, fun.kuzeyarcade.fracture.smp.Clans.Clan>(String.CASE_INSENSITIVE_ORDER); c.putAll(I.clans); I.clans = c; }
+        if (I.auctions == null) I.auctions = new ArrayList<>();
+        if (I.legendary == null) I.legendary = new HashMap<>();
+        if (I.eggHolder == null) I.eggHolder = "";
     }
 
     public static void save() {

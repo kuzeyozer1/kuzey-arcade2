@@ -274,10 +274,24 @@ final class ExtraTabs {
         JsonObject p = prof();
         int lw = (int) (s.cw * 0.45), lx = s.cx + 2;
         List<JsonObject> list = objs(all);
-        int H = 0; String last = null;
+        List<JsonObject> presets = objs(arr("presets"));
+        int H = presets.isEmpty() ? 0 : 13 + presets.size() * 22; String last = null;
         for (JsonObject m : list) { if (!str(m, "category", "").equals(last)) { H += 13; last = str(m, "category", ""); } H += 22; }
         int sc = s.scrollBegin(c, "modes", lx, s.cy, lw, s.ch, H);
         int y = s.cy - sc; last = null;
+        if (!presets.isEmpty()) { text(c, "QUICK PRESETS", lx + 3, y + 3, Ui.CYAN); y += 13; }
+        for (JsonObject pr : presets) {
+            String id = "preset:" + str(pr, "id", "");
+            boolean sel = id.equals(modeSel), active = bool(pr, "active");
+            int w = lw - 6;
+            float hv = s.hov("mode" + id, lx, y, w, 20);
+            Ui.panel(c, lx, y, w, 20, sel ? Ui.CARD_HI : Ui.lerp(Ui.CARD, Ui.CARD_HI, hv), sel ? Ui.CYAN : active ? Ui.alpha(Ui.GREEN, 0.7f) : Ui.lerp(Ui.LINE, Ui.CYAN, hv));
+            c.drawItem(item(str(pr, "icon", "barrier")), lx + 2, y + 2);
+            text(c, Ui.trim(tr(), str(pr, "title", id), w - 56), lx + 21, y + 6, active ? Ui.TEXT : Ui.MUTED);
+            if (active) chip(c, lx + w - 40, y + 4, "ACTIVE", Ui.GREEN);
+            s.addHot(lx, y, w, 20, () -> modeSel = id);
+            y += 22;
+        }
         for (JsonObject m : list) {
             String cat = str(m, "category", "");
             if (!cat.equals(last)) { text(c, cat.toUpperCase(), lx + 3, y + 3, Ui.GOLD); y += 13; last = cat; }
@@ -297,6 +311,24 @@ final class ExtraTabs {
 
         int dx = lx + lw + 2, dw = s.cx + s.cw - dx - 2;
         s.card(c, dx, s.cy, dw, s.ch);
+        if (modeSel.startsWith("preset:")) {
+            JsonObject pr = find(arr("presets"), "id", modeSel.substring(7));
+            if (pr == null) { modeSel = "LIFESTEAL"; return; }
+            y = s.cy + 6;
+            c.drawItem(item(str(pr, "icon", "barrier")), dx + 6, y);
+            s.title(c, Ui.trim(tr(), str(pr, "title", ""), dw - 40), dx + 26, y + 4);
+            y += 20;
+            y = wrap(c, str(pr, "desc", ""), dx + 6, y, dw - 12, Ui.MUTED, 4) + 4;
+            text(c, "Turns on:", dx + 6, y, Ui.TEXT); y += 12;
+            List<String> ms = FractureMenuScreen.strings(arr(pr, "modes"));
+            if (ms.isEmpty()) { text(c, "Nothing. Every mode goes off.", dx + 10, y, Ui.DIM); y += 12; }
+            for (String mt : ms) { text(c, "• " + mt, dx + 10, y, Ui.GREEN); y += 11; }
+            text(c, "Every other mode is turned off.", dx + 6, y + 2, Ui.DIM); y += 16;
+            String pid = str(pr, "id", "");
+            if (op) s.button(c, "applyPreset", dx + 6, y, dw - 12, 16, bool(pr, "active") ? "This preset is active" : "Apply this preset", 1, !bool(pr, "active"), () -> { send("preset " + pid); Ui.ping(1.4f); });
+            else text(c, "Only an admin can apply presets.", dx + 6, y, Ui.DIM);
+            return;
+        }
         JsonObject m = find(all, "id", modeSel);
         if (m == null) { text(c, "Pick a mode.", dx + 6, s.cy + 6, Ui.DIM); return; }
         String id = str(m, "id", "");

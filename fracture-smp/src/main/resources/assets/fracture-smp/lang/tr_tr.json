@@ -21,5 +21,13 @@
   "item.fracture-smp.fortune_gem": "Fortune Mücevheri",
   "item.fracture-smp.shadow_gem": "Shadow Mücevheri",
   "key.fracture-smp.ability1": "Güç yeteneği 1",
-  "key.fracture-smp.ability2": "Güç yeteneği 2"
+  "key.fracture-smp.ability2": "Güç yeteneği 2",
+  "item.fracture-smp.recipe_journal": "Tarif Günlüğü",
+  "item.fracture-smp.reroll_token": "Yeniden Çekme Jetonu",
+  "item.fracture-smp.stormcaller": "Fırtınaçağıran",
+  "item.fracture-smp.frostbite_edge": "Ayaz Kılıcı",
+  "item.fracture-smp.voidreaver": "Boşluk Biçen",
+  "item.fracture-smp.sunforge_hammer": "Güneş Örsü Çekici",
+  "item.fracture-smp.tidecaller": "Dalgaçağıran",
+  "item.fracture-smp.shadowfang": "Gölge Dişi"
 }
