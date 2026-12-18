@@ -113,7 +113,7 @@ async function friendsNow(){
 function tabBar(){
   if ($('#hmTabs')) return;
   const n = document.createElement('nav'); n.id = 'hmTabs'; n.setAttribute('aria-label', 'Arcade');
-  n.innerHTML = `<a href="#top" data-t="home"><span>🏠</span>Home</a><button data-t="mp"><span>🎮</span>Play together</button><button data-t="fr"><span>👥</span>Friends</button><a href="leaderboards/"><span>🏆</span>Boards</a><a href="profile/"><span>👤</span>Me</a>`;
+  n.innerHTML = `<a href="#top" data-t="home"><span>🏠</span>Home</a><button data-t="mp"><span>🎮</span>Play together</button><button data-t="fr"><span>👥</span>Friends</button><a href="server/"><span>⛏️</span>Server</a><a href="leaderboards/"><span>🏆</span>Boards</a><a href="profile/"><span>👤</span>Me</a>`;
   document.body.appendChild(n);
   n.querySelector('[data-t=home]').onclick = e => { e.preventDefault(); scrollTo({ top:0, behavior:calm ? 'auto' : 'smooth' }); };
   n.querySelector('[data-t=mp]').onclick = () => window.KuzeyAccount && KuzeyAccount.multiplayer();
