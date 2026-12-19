@@ -410,6 +410,7 @@ async function handle(s){
 
 /* ================= REAL AI MODEL (Gemini via secure Supabase proxy) ================= */
 const AI_URL='https://ahdidgzraaisooduipkt.supabase.co/functions/v1/ai-chat';
+const AI_LIMIT=30; // free AI questions per player per day (the real limit is on the server)
 const AI_KEY='sb_publishable_PMvvVoPQYgi9Awd4kmtz-Q_is5vBUfn'; // public publishable key (safe in page)
 const history=[]; // {role:'user'|'model', text}
 // Only the OWNER (kuzey account) may use Claude; the server verifies this with the login token.
@@ -461,8 +462,10 @@ async function askAI(message){
       headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},
       body:JSON.stringify({message,history:hist,token:ownerToken(),prefer:aiPrefer})});
     clearTimeout(to);
+    if(r.status===429){let q=null;try{q=(await r.json()).quota}catch(e){}return {limit:true,quota:q};} // used all free questions today
     if(!r.ok)return null; // no_key / error -> fall back to built-in brain
     const j=await r.json();
+    if(j&&j.quota)showQuota(j.quota);
     if(j&&j.reply&&j.reply.trim())return {html:fmtAI(j.reply),label:modelLabel(j.provider,j.model),budget:j.budget};
     return null;
   }catch(e){clearTimeout(to);return null}
@@ -479,8 +482,10 @@ async function ask(){
   let ans=null,srcLabel='';
   const helperName=T('Kuzey Helper','Kuzey Helper');
   try{ans=localFast(v);if(ans!=null)srcLabel=helperName;}catch(e){}          // 1) instant exact math/units
-  if(ans==null){try{const a=await askAI(v);if(a){ans=a.html;srcLabel=a.label;if(a.budget)showBudget(a.budget);}}catch(e){}} // 2) the real AI model
+  let limitNote='';
+  if(ans==null){try{const a=await askAI(v);if(a&&a.limit){showQuota(a.quota||{left:0,limit:AI_LIMIT});limitNote=limitMsg();}else if(a){ans=a.html;srcLabel=a.label;if(a.budget)showBudget(a.budget);}}catch(e){}} // 2) the real AI model
   if(ans==null){try{ans=await handle(v);if(ans!=null)srcLabel=helperName;}catch(e){ans=T('Something went wrong. Try again.','Bir şeyler ters gitti. Tekrar dene.');srcLabel=helperName;}} // 3) built-in offline brain
+  if(limitNote)ans=limitNote+(ans!=null?'<br><br>'+ans:'');
   await minWait;
   think.remove();
   const m=botRow();
@@ -493,12 +498,25 @@ $('form').onsubmit=e=>{e.preventDefault();ask()};
 botSay(T('Hi! 👋 I\'m Kuzey AI. Ask me almost anything — <b>homework</b>, <b>math</b>, <b>science</b>, <b>tech & robotics</b>, <b>facts</b>, or anything about <b>Kuzey Arcade</b>. Try a chip below or just type!',
   'Merhaba! 👋 Ben Kuzey AI. Neredeyse her şeyi sorabilirsin — <b>ödev</b>, <b>matematik</b>, <b>fen</b>, <b>teknoloji ve robotik</b>, <b>bilgiler</b> ya da <b>Kuzey Arcade</b> hakkında. Aşağıdaki bir öneriyi dene ya da yazmaya başla!'));
 $('in').focus();
+// ---- Free daily AI questions: every player gets AI_LIMIT a day (the server counts them) ----
+function limitMsg(){return T('⏳ You used all your <b>'+AI_LIMIT+' AI questions</b> for today. They come back at <b>midnight</b> (Turkey time). Until then, the built-in helper can still do math, units and quick facts.',
+  '⏳ Bugünkü <b>'+AI_LIMIT+' yapay zekâ sorunu</b> kullandın. Gece <b>yarısı</b> (Türkiye saati) yenilenir. O zamana kadar yerleşik yardımcı matematik, birim ve kısa bilgilerde yardım edebilir.')}
+function showQuota(q){
+  let el=document.getElementById('aiquota');
+  if(!q||q.left==null){if(el)el.hidden=true;return;}
+  if(!el){const st=document.createElement('style');st.textContent='#aiquota{display:inline-block;margin:0 0 10px;padding:5px 11px;border:2px solid var(--line,#2c2468);border-radius:999px;background:var(--panel,#151036);font:700 12px "Chakra Petch",sans-serif;color:var(--mute,#9a94c9)}#aiquota b{color:var(--good,#5cf2b4)}#aiquota.low b{color:var(--gold,#ffd23f)}#aiquota.out b{color:#ff6b8b}';document.head.appendChild(st);
+    el=document.createElement('div');el.id='aiquota';const sub=document.getElementById('sub');sub.parentNode.insertBefore(el,sub.nextSibling);}
+  el.hidden=false;const left=Math.max(0,+q.left||0),lim=+q.limit||AI_LIMIT;
+  el.className=left===0?'out':left<=5?'low':'';
+  el.innerHTML='🤖 <b>'+left+'/'+lim+'</b> '+T('AI questions left today','yapay zekâ sorusu kaldı (bugün)');
+}
+const whoami=(async()=>{try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},body:JSON.stringify({whoami:true,token:ownerToken()})});
+  if(r.ok)return await r.json();}catch(e){}return null})();
+whoami.then(j=>{if(j&&!j.isOwner&&j.quota)showQuota(j.quota)});
 // ---- Owner-only model switch (shows only for the Kuzey account) ----
 (async function ownerSwitch(){
   const tok=ownerToken();if(!tok)return;
-  let owner=false,budget0=null;
-  try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},body:JSON.stringify({whoami:true,token:tok})});
-    if(r.ok){const j=await r.json();owner=!!(j&&j.isOwner);budget0=j&&j.budget;}}catch(e){}
+  const j=await whoami;const owner=!!(j&&j.isOwner),budget0=j&&j.budget;
   if(!owner)return;
   const st=document.createElement('style');
   st.textContent='.aiswitch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.aiswitch .aisl{font:700 12px "Chakra Petch",sans-serif;color:var(--mute,#9a94c9)}.aiswitch button{padding:6px 11px;border-radius:10px;border:2px solid var(--line,#2c2468);background:var(--panel,#151036);color:var(--ink,#ecebff);font:800 12px "Chakra Petch",sans-serif;cursor:pointer}.aiswitch button.on{border-color:var(--gold,#ffd23f);background:var(--panel2,#1d1648);color:var(--gold,#ffd23f)}'+
