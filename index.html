@@ -45,14 +45,14 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2
 @keyframes sweep{0%,28%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.emblem,.word .shine::after{animation:none}}
 .sub{color:var(--mute);margin:8px 0 0}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .game{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
 .game:hover,.game:focus-visible{transform:translateY(-3px);border-color:var(--acc);outline:none}
 .game canvas{width:100%;aspect-ratio:16/9;display:block;image-rendering:pixelated}
-.game .info{padding:16px;display:flex;flex-direction:column;gap:6px}
-.game h2{font-family:var(--display);font-weight:900;font-size:20px;margin:0;color:var(--acc)}
-.game p{margin:0;color:var(--mute);font-size:15px}
-.game .play{margin-top:8px;align-self:flex-start;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:.1em;background:var(--acc);color:var(--night);padding:8px 16px;border-radius:6px}
+.game .info{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.game h2{font-family:var(--display);font-weight:900;font-size:15px;margin:0;color:var(--acc);line-height:1.2}
+.game p{margin:0;color:var(--mute);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.game .play{margin-top:auto;align-self:flex-start;font-family:var(--display);font-weight:900;font-size:11px;letter-spacing:.1em;background:var(--acc);color:var(--night);padding:5px 11px;border-radius:6px}
 .sect{font-family:var(--display);font-size:18px;letter-spacing:.08em;color:var(--gold);margin:6px 0 -4px}
 .help{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .help h2{font-family:var(--display);font-size:14px;letter-spacing:.12em;margin:0;color:var(--mute)}
@@ -62,7 +62,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2
 #langSw{position:absolute;top:0;right:0;display:flex;gap:4px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:3px}
 #langSw button{border:0;border-radius:9px;padding:6px 9px;background:transparent;color:var(--mute);font:900 12px var(--display);cursor:pointer}
 #langSw button.on{background:var(--cyan);color:var(--night)}
-@media (max-width:560px){.brand{padding-right:0;margin-top:44px}}
+@media (max-width:560px){.brand{padding-right:0;margin-top:44px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media (prefers-reduced-motion:reduce){.game{transition:none}}
 /* Living arcade backdrop */
 #bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;display:block;pointer-events:none}
@@ -490,9 +490,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
 <script src="account.js"></script>
 <script src="home.js"></script>
 <script>
-// tiny animated previews
+// game card pictures: drawn once as still images (only the page background moves)
 const c1=document.getElementById('c1').getContext('2d'),c2=document.getElementById('c2').getContext('2d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=true,bgStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Living arcade backdrop: drifting neon light + soft starfield, shares the main loop
 const bgC=document.getElementById('bg'),bgx=bgC.getContext('2d');let stars=[];
 function bgSize(){const d=Math.min(window.devicePixelRatio||1,1.25),W=innerWidth,H=innerHeight;
@@ -502,12 +502,12 @@ const ORB=[['#3ef0ff',.20],['#ff3d9a',.17],['#ffd23f',.12],['#7a5cff',.16]];
 function bgP(t){const W=innerWidth,H=innerHeight;bgx.clearRect(0,0,W,H);
   bgx.globalCompositeOperation='lighter';
   const R=Math.max(W,H)*.46;
-  ORB.forEach((o,i)=>{const T=still?i*1.9:t/1000;
+  ORB.forEach((o,i)=>{const T=bgStill?i*1.9:t/1000;
     const ox=W*(.5+.4*Math.sin(T*.12+i*1.7)),oy=H*(.42+.36*Math.cos(T*.1+i*2.2));
     const g=bgx.createRadialGradient(ox,oy,0,ox,oy,R);g.addColorStop(0,o[0]);g.addColorStop(1,'transparent');
     bgx.globalAlpha=o[1];bgx.fillStyle=g;bgx.beginPath();bgx.arc(ox,oy,R,0,7);bgx.fill()});
   bgx.globalCompositeOperation='source-over';bgx.fillStyle='#dfe6ff';
-  for(const s of stars){const tw=still?.8:.5+.5*Math.sin(t/900*s.s+s.p);bgx.globalAlpha=.2+tw*.6;bgx.fillRect(s.x,s.y,s.r,s.r)}
+  for(const s of stars){const tw=bgStill?.8:.5+.5*Math.sin(t/900*s.s+s.p);bgx.globalAlpha=.2+tw*.6;bgx.fillRect(s.x,s.y,s.r,s.r)}
   bgx.globalAlpha=1}
 bgSize();let bgT;addEventListener('resize',()=>{clearTimeout(bgT);bgT=setTimeout(bgSize,150)});
 function snake(t){const x=c1;x.fillStyle='#0b0820';x.fillRect(0,0,160,90);x.strokeStyle='#1d1748';x.beginPath();for(let i=0;i<=160;i+=10){x.moveTo(i+.5,0);x.lineTo(i+.5,90)}for(let j=0;j<=90;j+=10){x.moveTo(0,j+.5);x.lineTo(160,j+.5)}x.stroke();
@@ -716,7 +716,9 @@ NP.n1=(x,t)=>{x.fillStyle='#050a1e';x.fillRect(0,0,160,90);x.fillStyle='#fff';fo
   x.fillStyle='#dfe9ff';x.beginPath();x.moveTo(sx,66);x.lineTo(sx+8,82);x.lineTo(sx-8,82);x.fill();x.fillStyle='#ff8a3d';x.fillRect(sx-2,82,4,4);
   for(let i=0;i<4;i++){const ex=24+i*38,ey=14+Math.sin((still?0:t/400)+i)*6;x.fillStyle='#ff5d8a';x.beginPath();x.moveTo(ex,ey+7);x.lineTo(ex+7,ey-4);x.lineTo(ex-7,ey-4);x.fill()}
   x.fillStyle='#ffd23f';for(let i=0;i<6;i++){const a=i+(still?0:t/700);x.beginPath();x.arc(80+Math.cos(a)*30,30+Math.sin(a)*14,2,0,7);x.fill()}};
-function loop(t){bgP(t);megaP(t);snake(t);temple(t);stackP(t);dodgeP(t);wordP(t);banditP(t);craftP(t);voidP(t);if(!still)requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function pics(){const t=1500;megaP(t);snake(t);temple(t);stackP(t);dodgeP(t);wordP(t);banditP(t);craftP(t);voidP(t)}
+pics();if(document.fonts)document.fonts.ready.then(pics);
+function loop(t){bgP(t);if(!bgStill)requestAnimationFrame(loop)}requestAnimationFrame(loop);
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.getElementById('help').innerHTML='<h2 class="installed">INSTALLED</h2><p class="sub" style="margin:0">Kuzey Arcade is on your home screen. Have fun!</p>'}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

@@ -70,11 +70,11 @@ function build(){
 }
 function restart(){ clearInterval(timer); if (!calm) timer = setInterval(() => { if (document.hidden || hoverHero) return; at = (at + 1) % slides.length; build(); }, 8000); }
 let hoverHero = false;
-// the game-of-the-week picture is the game card's own animated preview, drawn bigger
+// the game-of-the-week picture is the game card's own picture, drawn bigger
 (function mirror(){
   const cv = document.getElementById('hmCv'), g = cv && gameOfWeek();
   if (cv && g && g.canvas) { const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(g.canvas, 0, 0, cv.width, cv.height); }
-  requestAnimationFrame(mirror);
+  setTimeout(mirror, 600);
 })();
 async function loadBoss(){ if (!window.KZ) return; const b = await KZ.boss(); if (b && b.name) { const first = !bossData; bossData = b; if (first || at === 0) build(); } }
 
