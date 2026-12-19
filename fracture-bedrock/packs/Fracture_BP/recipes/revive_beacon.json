@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "fracture:revive_beacon_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "HTH",
+      "TBT",
+      "HTH"
+    ],
+    "key": {
+      "H": {
+        "item": "fracture:heart_crystal"
+      },
+      "T": {
+        "item": "minecraft:totem_of_undying"
+      },
+      "B": {
+        "item": "minecraft:beacon"
+      }
+    },
+    "unlock": [
+      {
+        "item": "fracture:heart_crystal"
+      }
+    ],
+    "result": {
+      "item": "fracture:revive_beacon",
+      "count": 1
+    }
+  }
+}

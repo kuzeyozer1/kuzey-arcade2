@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "fracture:orbital_core_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TNT",
+      "NHN",
+      "TNT"
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:tnt"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      },
+      "H": {
+        "item": "minecraft:heavy_core"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:tnt"
+      }
+    ],
+    "result": {
+      "item": "fracture:orbital_core",
+      "count": 1
+    }
+  }
+}

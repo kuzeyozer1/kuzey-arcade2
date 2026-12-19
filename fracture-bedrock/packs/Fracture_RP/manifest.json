@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fracture SMP Resources",
+    "description": "Textures and names for Fracture SMP.",
+    "uuid": "3858b865-784c-40c5-ac60-c0bb3e95582c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8a8e22e3-2667-4ffc-8351-eceb9ea9d389",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d46ae3eb-9079-477d-8b51-7bfbc1aa1a18",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

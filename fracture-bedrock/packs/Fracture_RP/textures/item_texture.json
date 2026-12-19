@@ -1,0 +1,72 @@
+{
+  "resource_pack_name": "fracture",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "fracture_menu": {
+      "textures": "textures/fracture/menu"
+    },
+    "fracture_gem_ember": {
+      "textures": "textures/fracture/gem_ember"
+    },
+    "fracture_gem_gale": {
+      "textures": "textures/fracture/gem_gale"
+    },
+    "fracture_gem_vital": {
+      "textures": "textures/fracture/gem_vital"
+    },
+    "fracture_gem_stone": {
+      "textures": "textures/fracture/gem_stone"
+    },
+    "fracture_gem_tide": {
+      "textures": "textures/fracture/gem_tide"
+    },
+    "fracture_gem_fortune": {
+      "textures": "textures/fracture/gem_fortune"
+    },
+    "fracture_gem_shadow": {
+      "textures": "textures/fracture/gem_shadow"
+    },
+    "fracture_glitch_shard": {
+      "textures": "textures/fracture/glitch_shard"
+    },
+    "fracture_element_orb": {
+      "textures": "textures/fracture/element_orb"
+    },
+    "fracture_heart_crystal": {
+      "textures": "textures/fracture/heart_crystal"
+    },
+    "fracture_revive_beacon": {
+      "textures": "textures/fracture/revive_beacon"
+    },
+    "fracture_energy_shard": {
+      "textures": "textures/fracture/energy_shard"
+    },
+    "fracture_reroll_token": {
+      "textures": "textures/fracture/reroll_token"
+    },
+    "fracture_orbital_core": {
+      "textures": "textures/fracture/orbital_core"
+    },
+    "fracture_crate_key": {
+      "textures": "textures/fracture/crate_key"
+    },
+    "fracture_stormcaller": {
+      "textures": "textures/fracture/stormcaller"
+    },
+    "fracture_frostbite": {
+      "textures": "textures/fracture/frostbite"
+    },
+    "fracture_voidreaver": {
+      "textures": "textures/fracture/voidreaver"
+    },
+    "fracture_sunforge": {
+      "textures": "textures/fracture/sunforge"
+    },
+    "fracture_tidecaller": {
+      "textures": "textures/fracture/tidecaller"
+    },
+    "fracture_shadowfang": {
+      "textures": "textures/fracture/shadowfang"
+    }
+  }
+}
