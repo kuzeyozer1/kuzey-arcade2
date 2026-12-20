@@ -32,6 +32,9 @@ public final class Guide {
 		"&2&lPlaces\n\n&0Free Town &8(safe)\n&9LAW HQ &0+ jail\n&4Mafia Hideout &0(find the secret basement!)\n&6Cindercrest Citadel\n&5Boss Colosseum\n\n/freeplay warp <place>",
 		"&b&lKits & Bots\n\n&0700 kits from the Unstable Story: /kits to look, preview and buy.\n\n/duel [kit] fights a kit fighter in the Colosseum.\n\nWith &5VexBot&0 installed, fighters, LAW hunters and hitmen are real PvP bots.",
 		"&c&lOrbitals\n\n&0The Orbital Strike Cannon calls TNT from the sky.\n\nShift+right-click: Stab, Nuke or Chain.\nUses 8/32/20 TNT.\n\nCan't hit towns, bases or another faction's land unless you are at war.",
+		"&e&lJobs\n\n&0/jobs: pick &8Miner&0, &6Lumberjack&0, &2Farmer&0 or &cHunter&0.\n\nGet coins for ores, logs, grown crops or monsters. 10 levels, +20% pay each.\n\nGold Rush = double pay!",
+		"&d&lDaily & Homes\n\n&0/daily every day: day 7 gives 250 coins and a Coin Bag.\n\n/sethome [name]\n/home [name]\n/homes\n\nYou get 2 homes, +1 for each rank.",
+		"&b&lEvents\n\n&0Every 20-30 minutes:\n\n&bSupply Drop&0: a loot chest with a light beam. Race to it!\n\n&eGold Rush&0: jobs pay double for 5 minutes.\n\n/top shows the leaderboards. Press &1U&0 for the menu.",
 		"&8&lFor admins\n\n&0/freeplay build all\n/freeplay setspot <name>\n/freeplay npc <role>\n/freeplay boss <type>\n/freeplay bots guards\n/freeplay kit give\n\nUsing a downloaded recreation map? Stand in each place and use setspot."
 	};
 

@@ -18,7 +18,16 @@ public final class Icon {
 
 	private Icon(ItemStack stack) { this.stack = stack; }
 
-	public static Icon of(Item item) { return new Icon(new ItemStack(item)); }
+	/** Plain menu icons hide vanilla extras like "Attack Damage" so only our text shows. */
+	public static Icon of(Item item) {
+		ItemStack st = new ItemStack(item);
+		java.util.LinkedHashSet<net.minecraft.core.component.DataComponentType<?>> hide = new java.util.LinkedHashSet<>();
+		hide.add(DataComponents.ATTRIBUTE_MODIFIERS);
+		hide.add(DataComponents.FIREWORKS);
+		hide.add(DataComponents.JUKEBOX_PLAYABLE);
+		st.set(DataComponents.TOOLTIP_DISPLAY, new net.minecraft.world.item.component.TooltipDisplay(false, hide));
+		return new Icon(st);
+	}
 
 	public static Icon of(ItemStack stack) { return new Icon(stack.copy()); }
 

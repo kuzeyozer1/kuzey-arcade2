@@ -24,3 +24,15 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_21
 	targetCompatibility = JavaVersion.VERSION_21
 }
+
+// Testing only: ./gradlew runClient -PquickJoin=localhost
+loom {
+    runs {
+        client {
+            if (project.hasProperty('quickJoin')) {
+                programArgs "--quickPlayMultiplayer", project.property('quickJoin').toString()
+                programArgs "--username", "Tester", "--width", "1280", "--height", "720"
+            }
+        }
+    }
+}

@@ -15,5 +15,7 @@
   "item.unstablefreeplay.enforcer_sigil": "Enforcer Sigil",
   "item.unstablefreeplay.don_sigil": "Don Sigil",
   "item.unstablefreeplay.unstable_sigil": "Unstable Sigil",
-  "item.unstablefreeplay.orbital_cannon": "Orbital Strike Cannon"
+  "item.unstablefreeplay.orbital_cannon": "Orbital Strike Cannon",
+  "key.unstablefreeplay.menu": "Open Free Play menu",
+  "key.category.unstablefreeplay.main": "Unstable SMP: Free Play"
 }

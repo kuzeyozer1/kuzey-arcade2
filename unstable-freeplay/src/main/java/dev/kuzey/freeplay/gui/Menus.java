@@ -62,7 +62,17 @@ public final class Menus {
 			b.set(33, Icon.of(Items.NETHERITE_SWORD).name("&5&lBot Duel").lore("Fight a fighter wearing a random", "kit in the Colosseum.", "&6" + dev.kuzey.freeplay.compat.BotDirector.DUEL_COST + " coins &7· win &6" + dev.kuzey.freeplay.compat.BotDirector.DUEL_REWARD,
 				dev.kuzey.freeplay.compat.VexBridge.present() ? "&aVexBot bots are on!" : "&8Install VexBot for smarter bots").build(), (pl, x, s) -> { pl.closeContainer(); FreePlay.bots().startDuel(pl, FreePlay.kits().random(null, new java.util.Random())); });
 			b.set(31, Icon.of(Items.GRASS_BLOCK).name("&2&lLand").lore(landLore(p)).build(), (pl, x, s) -> { FreePlay.claims().claim(pl); main(pl); });
-			b.set(40, Icon.of(Items.OAK_SIGN).name("&7Commands").lore("/faction · /fc · /coins · /pay", "/kits · /duel [kit] · /bounty", "/bribe · /bail · /quests", "/claim · /unclaim · /war · /peace", "/freeplay").build());
+			// ----- 1.1 -----
+			boolean daily = dev.kuzey.freeplay.life.Daily.ready(p);
+			b.set(28, Icon.of(Items.CLOCK).name("&6&lDaily Reward").lore(daily ? "&aReady! Click to claim." : "&7Come back tomorrow.",
+				"Streak: &e" + r.dailyStreak + "&7/7 days", "Day 7 gives &6250 coins&7, a Coin Bag", "and 10 faction points.").glow(daily).build(), (pl, x, s) -> { dev.kuzey.freeplay.life.Daily.claim(pl); main(pl); });
+			var job = dev.kuzey.freeplay.life.Jobs.of(r);
+			b.set(30, Icon.of(job == null ? Items.IRON_PICKAXE : job.icon).name("&e&lJobs").lore(job == null ? "&aPick a job and earn coins" : "Your job: " + job.color + job.display + " &7(Lv " + dev.kuzey.freeplay.life.Jobs.level(dev.kuzey.freeplay.life.Jobs.xp(r, job)) + ")",
+				"Miner, Lumberjack, Farmer or Hunter.", dev.kuzey.freeplay.life.Events.goldRush() ? "&e&lGold Rush: double pay now!" : "").glow(job == null).build(), (pl, x, s) -> dev.kuzey.freeplay.life.Jobs.menu(pl));
+			b.set(32, Icon.of(Items.RED_BED).name("&d&lHomes").lore("Your saved places: " + r.homes.size() + "/" + dev.kuzey.freeplay.life.Homes.max(r), "/sethome · /home · /delhome").build(), (pl, x, s) -> dev.kuzey.freeplay.life.Homes.menu(pl));
+			b.set(34, Icon.of(Items.GOLD_BLOCK).name("&6&lLeaderboards").lore("The best players and factions.").build(), (pl, x, s) -> dev.kuzey.freeplay.life.Boards.open(pl));
+			b.set(42, Icon.of(Items.BEACON).name("&b&lServer Events").lore(dev.kuzey.freeplay.life.Events.goldRush() ? "&e&lGold Rush is on now!" : "Supply Drops and Gold Rush happen", "every 20-30 minutes.", FreePlay.data().events ? "&7Next one in about " + Txt.time(dev.kuzey.freeplay.life.Events.nextInSeconds()) : "&cEvents are turned off.").build());
+			b.set(40, Icon.of(Items.OAK_SIGN).name("&7Commands").lore("/faction · /fc · /coins · /pay", "/kits · /duel [kit] · /bounty", "/bribe · /bail · /quests", "/claim · /unclaim · /war · /peace", "/jobs · /daily · /sethome · /home", "/freeplay · key U opens this menu").build());
 			b.close(44);
 			b.border();
 		});

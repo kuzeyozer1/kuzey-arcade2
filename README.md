@@ -149,7 +149,7 @@ These are built by GitHub Actions; each push to their folder puts the newest jar
 - `kuzeycraft-plugin/`: **KuzeyCraft**, a Paper 1.21.1 plugin with Sky Battle, Survival Games, Spleef, TNT Run, Parkour,
   Prison and a daily prize wheel. Needs Java 21. Workflow: `.github/workflows/kuzeycraft.yml`.
 - `unstable-freeplay/`: **Unstable SMP: Free Play**, a fan-made Fabric mod for Minecraft 1.21.11 with factions, jail,
-  coins and shops, bosses and quests. See its own README. Workflow: `.github/workflows/unstable-freeplay.yml`.
+  coins and shops, bosses and quests, and (1.1) jobs, daily rewards, homes, server events and leaderboards. See its own README. Workflow: `.github/workflows/unstable-freeplay.yml`.
 - `fracture-smp/`: **Fracture SMP**, an original Fabric mod for Minecraft 1.21.11 with 7 orbital cannons, PvP bots
   with any name, 12 SMP modes, 18 kits, coins, quests, bounties, cosmetics, events, homes/TPA and a 16-tab control menu (press M).
   Download page: `fracture/`. See its own README. Workflow: `.github/workflows/fracture-smp.yml`.

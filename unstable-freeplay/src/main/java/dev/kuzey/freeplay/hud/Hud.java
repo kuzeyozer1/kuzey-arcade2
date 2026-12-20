@@ -28,7 +28,8 @@ public final class Hud {
 				String line = r.faction.color + "⚑ " + r.faction.tag + (r.faction.real() ? " " + rank.display : "")
 					+ " &8| &6⛃ " + r.coins
 					+ (r.wanted > 0 ? " &8| " + Txt.stars(r.wanted) : "")
-					+ (r.bounty > 0 ? " &8| &6☠ " + r.bounty : "");
+					+ (r.bounty > 0 ? " &8| &6☠ " + r.bounty : "")
+					+ (dev.kuzey.freeplay.life.Events.goldRush() ? " &8| &e&lGOLD RUSH x2" : "");
 				p.displayClientMessage(Component.literal(Txt.c(line)), true);
 			}
 		}

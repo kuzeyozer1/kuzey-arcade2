@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "dev.kuzey.freeplay.FreePlay"
+    ],
+    "client": [
+      "dev.kuzey.freeplay.client.FreePlayClient"
     ]
   },
   "depends": {
