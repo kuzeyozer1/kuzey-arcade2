@@ -9,7 +9,7 @@ bosses, daily quests and a story.
 
 ## Install
 1. Install **Fabric Loader** for Minecraft 1.21.11 and **Fabric API**.
-2. Put `unstable-freeplay-1.0.0.jar` in the `mods` folder (on the server, or on your own computer for single player).
+2. Put `unstable-freeplay-1.1.0.jar` in the `mods` folder (on the server, or on your own computer for single player).
 3. Java 21 or newer.
 
 Everyone who joins needs the same mod and Fabric API on their own computer too, because the mod adds
@@ -37,7 +37,12 @@ new items. (Bedrock players joining through Geyser can't use it.)
 | **Kits** | 666 kits from the *Unstable Story VexBot Kits* pack. `/kits` to browse by category, preview and buy with coins (faction members pay 25% less for their faction's kits). Add your own in `config/unstablefreeplay/kits` or the server's `vexbot_kits` folder. |
 | **Bot fights** | `/duel [kit]`: a paid duel in the Colosseum against a fighter wearing a kit. LAW bounty hunters chase players with 4+ stars. The Don calls hitmen. Admins can put guards at the bases (`/freeplay bots guards`). |
 | **Orbitals** | The Orbital Strike Cannon calls TNT down from the sky: Stab, Nuke or Chain (shift + right-click to switch). Uses TNT from your inventory and can't hit towns, bases or another faction's land unless you're at war. |
-| **HUD** | Faction, rank, coins and stars on the action bar and in the tab list. |
+| **Jobs** *(1.1)* | `/jobs`: Miner, Lumberjack, Farmer or Hunter. Earn coins for mining ores, chopping logs, harvesting grown crops or beating hostile mobs. 10 job levels, each +20% pay. Blocks you placed yourself don't pay. First pick is free; changing costs 100 coins (1 hour wait). |
+| **Daily reward** *(1.1)* | `/daily`: 25 coins on day 1 up to 250 coins, a Coin Bag and 10 faction points on day 7. Miss a day and the streak starts again. |
+| **Homes** *(1.1)* | `/sethome [name]`, `/home [name]`, `/homes`, `/delhome <name>`. 2 homes, +1 for each rank. Stand still for 3 seconds; you can't go home while wanted or in jail. |
+| **Server events** *(1.1)* | Every 20-30 minutes: a **Supply Drop** (a loot chest 150-400 blocks out, with a light beam and its coordinates in chat) or a **Gold Rush** (all jobs pay double for 5 minutes). |
+| **Leaderboards** *(1.1)* | `/top`: richest, most knockouts, top officers, boss slayers, quest heroes, best workers, longest daily streak, and how the factions compare. |
+| **HUD** | Faction, rank, coins and stars on the action bar and in the tab list. Press **U** to open the menu (change it in Controls). |
 
 ## VexBot (optional, recommended)
 [VexBot](https://modrinth.com/mod/vexbot) is a separate PvP bot mod by other people. It is **not** included:
@@ -49,9 +54,9 @@ Without VexBot, Free Play uses its own "kit champions": mobs dressed in the kit'
 
 ## Commands
 Players: `/freeplay` (menu), `/faction`, `/fc`, `/coins`, `/pay`, `/bank`, `/bounty`, `/bribe`, `/bail`,
-`/wanted`, `/quests`, `/guide`, `/kits`, `/kit <name>`, `/duel [kit]`, `/claim`, `/unclaim`, `/land`, `/war`, `/peace`, `/freeplay warp <place>`.
+`/wanted`, `/quests`, `/guide`, `/jobs`, `/daily`, `/sethome`, `/home`, `/homes`, `/delhome`, `/top`, `/kits`, `/kit <name>`, `/duel [kit]`, `/claim`, `/unclaim`, `/land`, `/war`, `/peace`, `/freeplay warp <place>`.
 
-Admins (op): `/freeplay build|setspot|delspot|npc|boss|worldboss|kit|bots|orbital|coins|points|wanted|jail|release|setfaction|autobuild|crimes|save`.
+Admins (op): `/freeplay build|setspot|delspot|npc|boss|worldboss|kit|bots|orbital|coins|points|wanted|jail|release|setfaction|autobuild|crimes|save`, and `/freeplay event supply|goldrush|on|off` for server events.
 
 ## Build it yourself
 ```

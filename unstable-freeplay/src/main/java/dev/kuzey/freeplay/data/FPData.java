@@ -42,6 +42,14 @@ public class FPData {
 		public Map<String, Integer> storyProgress = new HashMap<>();
 		public Set<String> visited = new HashSet<>();
 		public Map<String, Long> cooldowns = new HashMap<>();
+		// ----- 1.1: daily reward, jobs, homes -----
+		public String lastDaily = "";            // the day the daily reward was last claimed
+		public int dailyStreak;                  // 1..7, then starts again
+		public String job = "";                  // MINER, LUMBERJACK, FARMER, HUNTER or "" for none
+		public long jobChangedAt;
+		public Map<String, Integer> jobXp = new HashMap<>();
+		public double jobPending;                // coins earned but not paid yet (paid in whole coins)
+		public Map<String, Spot> homes = new LinkedHashMap<>();
 	}
 
 	/** A quest the player is doing. */
@@ -86,6 +94,7 @@ public class FPData {
 	public boolean worldBossEvents = true;
 	public boolean pvpCrimes = true;
 	public boolean botHunters = true;
+	public boolean events = true;          // supply drops and gold rush every 20-30 minutes
 	public boolean installVexKits = true; // copy the built-in kits into vexbot_kits when VexBot is installed     // LAW bounty hunters (VexBot bots or kit mobs)
 	public int version = 1;
 
@@ -125,6 +134,10 @@ public class FPData {
 			if (p.visited == null) p.visited = new HashSet<>();
 			if (p.cooldowns == null) p.cooldowns = new HashMap<>();
 			if (p.dailyDay == null) p.dailyDay = "";
+			if (p.lastDaily == null) p.lastDaily = "";
+			if (p.job == null) p.job = "";
+			if (p.jobXp == null) p.jobXp = new HashMap<>();
+			if (p.homes == null) p.homes = new LinkedHashMap<>();
 		}
 		claims.values().removeIf(c -> c == null || c.faction == null);
 		wars.removeIf(w -> w == null || w.a == null || w.b == null);

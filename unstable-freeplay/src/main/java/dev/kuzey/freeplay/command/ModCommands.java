@@ -57,6 +57,11 @@ public final class ModCommands {
 		return SharedSuggestionProvider.suggest(l, b);
 	};
 
+	private static final SuggestionProvider<CommandSourceStack> HOMES = (c, b) -> {
+		ServerPlayer p = c.getSource().getPlayer();
+		return SharedSuggestionProvider.suggest(p == null ? List.<String>of() : FactionManager.rec(p).homes.keySet(), b);
+	};
+
 	interface PlayerRun { void run(ServerPlayer p) throws CommandSyntaxException; }
 
 	/** Runs a player-only command and turns mistakes into a friendly message. */
@@ -75,6 +80,17 @@ public final class ModCommands {
 	private static void reply(CommandContext<CommandSourceStack> c, String s) { c.getSource().sendSuccess(() -> Txt.lit(Txt.PREFIX + s), false); }
 
 	public static void register(CommandDispatcher<CommandSourceStack> d) {
+		// ================= 1.1: jobs, daily reward, homes, leaderboards =================
+		d.register(literal("jobs").executes(c -> as(c, dev.kuzey.freeplay.life.Jobs::menu)));
+		d.register(literal("daily").executes(c -> as(c, dev.kuzey.freeplay.life.Daily::claim)));
+		d.register(literal("top").executes(c -> as(c, dev.kuzey.freeplay.life.Boards::open)));
+		d.register(literal("homes").executes(c -> as(c, dev.kuzey.freeplay.life.Homes::menu)));
+		d.register(literal("sethome").executes(c -> as(c, p -> dev.kuzey.freeplay.life.Homes.set(p, "home")))
+			.then(argument("name", StringArgumentType.word()).executes(c -> as(c, p -> dev.kuzey.freeplay.life.Homes.set(p, StringArgumentType.getString(c, "name"))))));
+		d.register(literal("home").executes(c -> as(c, p -> dev.kuzey.freeplay.life.Homes.go(p, null)))
+			.then(argument("name", StringArgumentType.word()).suggests(HOMES).executes(c -> as(c, p -> dev.kuzey.freeplay.life.Homes.go(p, StringArgumentType.getString(c, "name"))))));
+		d.register(literal("delhome").then(argument("name", StringArgumentType.word()).suggests(HOMES).executes(c -> as(c, p -> dev.kuzey.freeplay.life.Homes.delete(p, StringArgumentType.getString(c, "name"))))));
+
 		// ================= /freeplay =================
 		d.register(literal("freeplay")
 			.executes(c -> as(c, Menus::main))
@@ -94,8 +110,13 @@ public final class ModCommands {
 			}))
 			.then(literal("warp").executes(c -> as(c, Menus::warps))
 				.then(argument("spot", StringArgumentType.word()).suggests(SPOTS).executes(c -> as(c, p -> Menus.warp(p, StringArgumentType.getString(c, "spot"))))))
-			.then(literal("top").executes(c -> { top(c); return 1; }))
+			.then(literal("top").executes(c -> as(c, dev.kuzey.freeplay.life.Boards::open)))
 			// ---------- admin ----------
+			.then(literal("event").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(literal("supply").executes(c -> { var at = dev.kuzey.freeplay.life.Events.supplyDrop(c.getSource().getServer()); reply(c, at == null ? "&cCouldn't find a spot for the drop. Try again." : "&aSupply drop at " + at.toShortString()); return 1; }))
+				.then(literal("goldrush").executes(c -> { dev.kuzey.freeplay.life.Events.startGoldRush(c.getSource().getServer()); return 1; }))
+				.then(literal("on").executes(c -> { FreePlay.data().events = true; FreePlay.data().markDirty(); reply(c, "&aServer events on."); return 1; }))
+				.then(literal("off").executes(c -> { FreePlay.data().events = false; FreePlay.data().markDirty(); reply(c, "&cServer events off."); return 1; })))
 			.then(literal("build").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(argument("what", StringArgumentType.word()).suggests(BUILDS)
 					.executes(c -> { build(c, false); return 1; })

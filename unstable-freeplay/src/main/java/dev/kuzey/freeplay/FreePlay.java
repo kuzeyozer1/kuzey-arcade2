@@ -125,7 +125,7 @@ public class FreePlay implements ModInitializer {
 			BUILDER.queue().tick(s);
 			BOSSES.tick(s);
 			if (t % 10 == 0) CLAIMS.areaMessages(s);
-			if (t % 20 == 0) { WANTED.tick(s); CLAIMS.tick(s); BOTS.tick(s); }
+			if (t % 20 == 0) { WANTED.tick(s); CLAIMS.tick(s); BOTS.tick(s); dev.kuzey.freeplay.life.Events.tick(s); }
 			if (t % 40 == 0) { FactionManager.perks(s); Hud.tick(s); }
 			if (t % 1200 == 0) data.save(false);
 		});
@@ -147,7 +147,8 @@ public class FreePlay implements ModInitializer {
 					Txt.msg(p, "&eWelcome! &7Open the menu with &e/freeplay&7. Pick a faction, earn coins, beat bosses.");
 					Txt.msg(p, "&d📖 Chapter 1: New in Town &7- talk to the Town Guide in Free Town.");
 				});
-			} else Txt.msg(p, "&7Welcome back! " + r.faction.color + r.faction.display + " &7· &6" + r.coins + " coins" + (QUESTS.hasReward(p) ? " &a· a quest reward is waiting! /quests" : ""));
+			} else if (dev.kuzey.freeplay.life.Daily.ready(p)) Txt.msg(p, "&7Welcome back! &6Your daily reward is ready: &e/daily &7(day " + dev.kuzey.freeplay.life.Daily.nextDay(r) + ")");
+			else Txt.msg(p, "&7Welcome back! " + r.faction.color + r.faction.display + " &7· &6" + r.coins + " coins" + (QUESTS.hasReward(p) ? " &a· a quest reward is waiting! /quests" : ""));
 			if (WANTED.jailed(p)) Later.run(5, () -> WANTED.sendToJail(p));
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, s) -> Txt.forget(handler.getPlayer()));
@@ -182,7 +183,7 @@ public class FreePlay implements ModInitializer {
 				data.markDirty();
 				return;
 			}
-			if (killer instanceof ServerPlayer k && entity instanceof LivingEntity) QUESTS.onKill(k, entity);
+			if (killer instanceof ServerPlayer k && entity instanceof LivingEntity) { QUESTS.onKill(k, entity); dev.kuzey.freeplay.life.Jobs.onKill(k, entity); }
 		});
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (Npcs.isNpc(entity)) return InteractionResult.FAIL;
@@ -205,7 +206,7 @@ public class FreePlay implements ModInitializer {
 			return true;
 		});
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, be) -> {
-			if (player instanceof ServerPlayer p && !p.isCreative()) QUESTS.onMine(p, state);
+			if (player instanceof ServerPlayer p && !p.isCreative()) { QUESTS.onMine(p, state); dev.kuzey.freeplay.life.Jobs.onBreak(p, level, pos, state); }
 		});
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
@@ -216,6 +217,7 @@ public class FreePlay implements ModInitializer {
 				BlockPos place = level.getBlockState(pos).canBeReplaced() ? pos : pos.relative(hit.getDirection());
 				if (WANTED.jailed(p) && !p.isCreative()) return InteractionResult.FAIL;
 				if (!CLAIMS.canBuild(p, level, place)) { CLAIMS.denied(p, level, place); return InteractionResult.FAIL; }
+				if (held.getItem() instanceof BlockItem bi) dev.kuzey.freeplay.life.Jobs.placed(place, bi.getBlock());
 			}
 			// opening chests, barrels and furnaces in someone else's land
 			BlockEntity be = level.getBlockEntity(pos);
