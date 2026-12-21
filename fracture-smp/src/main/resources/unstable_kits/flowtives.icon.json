@@ -1,0 +1,17 @@
+{
+  "id": "minecraft:shield",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:mending": 1,
+      "minecraft:unbreaking": 3
+    },
+    "minecraft:banner_patterns": [
+      {
+        "pattern": "minecraft:guster",
+        "color": "light_blue"
+      }
+    ],
+    "minecraft:base_color": "black"
+  }
+}

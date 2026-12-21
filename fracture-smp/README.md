@@ -1,6 +1,6 @@
 # Fracture SMP
 
-An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more) with one-click presets, **11 server plugins** (land claims, clans, auction house, crates, legendary weapons, vein miner, timber, player heads, dragon egg power, /sit, /ec), a **Recipe Journal** with 17 special crafting recipes, 18 kits, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, and an 18-tab control menu that opens with **M**.
+An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more) with one-click presets, **11 server plugins** (land claims, clans, auction house, crates, legendary weapons, vein miner, timber, player heads, dragon egg power, /sit, /ec), a **Recipe Journal** with 17 special crafting recipes, 18 kits plus **664 Unstable kits**, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, and an 18-tab control menu that opens with **M**.
 
 Website and download: https://kuzeyarcade.fun/fracture/
 
@@ -28,7 +28,7 @@ Everything here is original: names, textures, structures and code.
 |---|---|
 | Home | Your stats (kills, K/D, bot kills, strikes, events won, coins), quick buttons, who's online, Far Lands outposts |
 | Profiles | Every player's stats, title, hearts/lives and power. Trust / untrust, ask to TP, put a bounty, revive |
-| Kits | 18 kits in PvP, Ranged, Survival and Fun, with item previews and cooldowns. Ops: lock, delete, change cooldown, save your inventory as a new kit |
+| Kits | 18 kits in PvP, Ranged, Survival and Fun, with item previews and cooldowns. **★ Unstable**: 664 kits from the Unstable SMP: Free Play mod, in 6 groups (LAW, Cindercrest, Mafia & Null, Prison Break, PvP & SMP, Everyone else) with pages; items go back to the exact slots the kit maker used (10 min cooldown). Ops: lock, delete, change cooldown, save your inventory as a new kit |
 | SMP Modes | Quick presets (Classic Lifesteal, Gem SMP, Chaos SMP, Elemental Wars, Hardcore, Plain Survival). Turn the 12 modes on or off (ops). Hearts, withdraw, revive list, gem/glitch/element info, element picker, manhunt runners and hunter bots |
 | Plugins | Switch the 11 server plugins (ops). Land Claims map (click to claim), Clans (create, invite, colour, bank, top clans), Auction House (sell what you hold, buy, cancel), Crates (open with a spinning prize reel, buy keys, free daily key) |
 | Recipes | The Recipe Journal: every recipe in a 3×3 grid, and the Legendary Forge with your ingredients and who holds each weapon |
@@ -120,7 +120,7 @@ Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottl
 /event ffa|koth|bossrush|start|stop|addbots (op)   /event join|leave
 /smp ban|unban <item>  /smp bans  /smp enchantlimit <enchant> <level>  /smp config <key> <value>
 /smp structure list|place <name>  /smp reload  /smp save
-/kit [list|<kit>]   /kit create <name> [minutes] (op)   /kit lock|unlock|delete|cooldown|give|reset (op)
+/kit [list|<kit>]   /kit browse <law|cindercrest|mafia|prison|pvp|other> [page]   /kit create <name> [minutes] (op)   /kit lock|unlock|delete|cooldown|give|reset (op)
 /coins  /pay <player> <amount>  /coins give|take <player> <amount> (op)
 /shop [buy <item>]  /daily  /quests  /bounty <player> <amount>  /cosmetic <id>  /profile
 /mode list   /mode on|off <MODE> (op)   /hearts  /lives  /withdraw  /revive <player>

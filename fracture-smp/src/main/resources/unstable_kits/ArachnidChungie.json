@@ -1,0 +1,101 @@
+{
+  "0": {
+    "id": "minecraft:iron_sword",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:sharpness": 3
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFG1pbmVjcmFmdDppcm9uX3N3b3JkAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABNtaW5lY3JhZnQ6c2hhcnBuZXNzAAAAAwAAAA\u003d\u003d"
+  },
+  "4": {
+    "id": "minecraft:cooked_beef",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpjb29rZWRfYmVlZgMABWNvdW50AAAAEAA\u003d"
+  },
+  "5": {
+    "id": "minecraft:golden_apple",
+    "count": 4,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDpnb2xkZW5fYXBwbGUDAAVjb3VudAAAAAQA"
+  },
+  "6": {
+    "id": "minecraft:water_bucket",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDp3YXRlcl9idWNrZXQDAAVjb3VudAAAAAEA"
+  },
+  "36": {
+    "id": "minecraft:diamond_boots",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpkaWFtb25kX2Jvb3RzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAEAAAA\u003d"
+  },
+  "37": {
+    "id": "minecraft:iron_leggings",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 3
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDppcm9uX2xlZ2dpbmdzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAMAAAA\u003d"
+  },
+  "38": {
+    "id": "minecraft:diamond_chestplate",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAHG1pbmVjcmFmdDpkaWFtb25kX2NoZXN0cGxhdGUDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAFG1pbmVjcmFmdDpwcm90ZWN0aW9uAAAAAQAAAA\u003d\u003d"
+  },
+  "39": {
+    "id": "minecraft:iron_helmet",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDppcm9uX2hlbG1ldAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwAUbWluZWNyYWZ0OnByb3RlY3Rpb24AAAACAAAA"
+  },
+  "40": {
+    "id": "minecraft:shield",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:mending": 1,
+        "minecraft:unbreaking": 3
+      },
+      "minecraft:banner_patterns": [
+        {
+          "pattern": "minecraft:stripe_middle",
+          "color": "white"
+        },
+        {
+          "pattern": "minecraft:cross",
+          "color": "white"
+        },
+        {
+          "pattern": "minecraft:triangle_bottom",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:triangle_top",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:flow",
+          "color": "white"
+        }
+      ],
+      "minecraft:base_color": "black"
+    },
+    "vexbot:nbt": "CgAACAACaWQAEG1pbmVjcmFmdDpzaGllbGQDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAUbWluZWNyYWZ0OmJhc2VfY29sb3IABWJsYWNrCQAZbWluZWNyYWZ0OmJhbm5lcl9wYXR0ZXJucwoAAAAFCAAFY29sb3IABXdoaXRlCAAHcGF0dGVybgAXbWluZWNyYWZ0OnN0cmlwZV9taWRkbGUACAAFY29sb3IABXdoaXRlCAAHcGF0dGVybgAPbWluZWNyYWZ0OmNyb3NzAAgABWNvbG9yAAVibGFjawgAB3BhdHRlcm4AGW1pbmVjcmFmdDp0cmlhbmdsZV9ib3R0b20ACAAFY29sb3IABWJsYWNrCAAHcGF0dGVybgAWbWluZWNyYWZ0OnRyaWFuZ2xlX3RvcAAIAAVjb2xvcgAFd2hpdGUIAAdwYXR0ZXJuAA5taW5lY3JhZnQ6ZmxvdwAKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAAA"
+  }
+}

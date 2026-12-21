@@ -1,0 +1,10 @@
+{
+  "id": "minecraft:shield",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:mending": 1,
+      "minecraft:unbreaking": 3
+    }
+  }
+}

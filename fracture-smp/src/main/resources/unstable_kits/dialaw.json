@@ -1,0 +1,105 @@
+{
+  "0": {
+    "id": "minecraft:diamond_sword",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:sharpness": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpkaWFtb25kX3N3b3JkAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABNtaW5lY3JhZnQ6c2hhcnBuZXNzAAAAAgAAAA\u003d\u003d"
+  },
+  "1": {
+    "id": "minecraft:cobblestone",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpjb2JibGVzdG9uZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "2": {
+    "id": "minecraft:iron_axe",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAEm1pbmVjcmFmdDppcm9uX2F4ZQMABWNvdW50AAAAAQA\u003d"
+  },
+  "4": {
+    "id": "minecraft:golden_apple",
+    "count": 8,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDpnb2xkZW5fYXBwbGUDAAVjb3VudAAAAAgA"
+  },
+  "5": {
+    "id": "minecraft:cooked_beef",
+    "count": 33,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpjb29rZWRfYmVlZgMABWNvdW50AAAAIQA\u003d"
+  },
+  "6": {
+    "id": "minecraft:water_bucket",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDp3YXRlcl9idWNrZXQDAAVjb3VudAAAAAEA"
+  },
+  "28": {
+    "id": "minecraft:cobblestone",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpjb2JibGVzdG9uZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "33": {
+    "id": "minecraft:water_bucket",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDp3YXRlcl9idWNrZXQDAAVjb3VudAAAAAEA"
+  },
+  "36": {
+    "id": "minecraft:diamond_boots",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpkaWFtb25kX2Jvb3RzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAIAAAA\u003d"
+  },
+  "37": {
+    "id": "minecraft:diamond_leggings",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDpkaWFtb25kX2xlZ2dpbmdzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAIAAAA\u003d"
+  },
+  "38": {
+    "id": "minecraft:diamond_chestplate",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAHG1pbmVjcmFmdDpkaWFtb25kX2NoZXN0cGxhdGUDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAFG1pbmVjcmFmdDpwcm90ZWN0aW9uAAAAAgAAAA\u003d\u003d"
+  },
+  "39": {
+    "id": "minecraft:diamond_helmet",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAGG1pbmVjcmFmdDpkaWFtb25kX2hlbG1ldAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwAUbWluZWNyYWZ0OnByb3RlY3Rpb24AAAACAAAA"
+  },
+  "40": {
+    "id": "minecraft:shield",
+    "count": 1,
+    "components": {
+      "minecraft:banner_patterns": [
+        {
+          "pattern": "minecraft:curly_border",
+          "color": "white"
+        },
+        {
+          "pattern": "minecraft:flower",
+          "color": "yellow"
+        }
+      ],
+      "minecraft:base_color": "white"
+    },
+    "vexbot:nbt": "CgAACAACaWQAEG1pbmVjcmFmdDpzaGllbGQDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAUbWluZWNyYWZ0OmJhc2VfY29sb3IABXdoaXRlCQAZbWluZWNyYWZ0OmJhbm5lcl9wYXR0ZXJucwoAAAACCAAFY29sb3IABXdoaXRlCAAHcGF0dGVybgAWbWluZWNyYWZ0OmN1cmx5X2JvcmRlcgAIAAVjb2xvcgAGeWVsbG93CAAHcGF0dGVybgAQbWluZWNyYWZ0OmZsb3dlcgAAAA\u003d\u003d"
+  }
+}

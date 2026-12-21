@@ -1,0 +1,423 @@
+{
+  "0": {
+    "id": "minecraft:netherite_sword",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:fire_aspect": 2,
+        "minecraft:sharpness": 5,
+        "minecraft:mending": 1,
+        "minecraft:unbreaking": 3
+      },
+      "minecraft:repair_cost": 1,
+      "minecraft:custom_name": "(✿◠‿◠)"
+    },
+    "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpuZXRoZXJpdGVfc3dvcmQDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAVbWluZWNyYWZ0OmN1c3RvbV9uYW1lAA4o4py/4peg4oC/4pegKQMAFW1pbmVjcmFmdDpyZXBhaXJfY29zdAAAAAEKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAVbWluZWNyYWZ0OmZpcmVfYXNwZWN0AAAAAgMAE21pbmVjcmFmdDpzaGFycG5lc3MAAAAFAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAAA"
+  },
+  "1": {
+    "id": "minecraft:netherite_axe",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:sharpness": 5,
+        "minecraft:mending": 1,
+        "minecraft:efficiency": 5
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpuZXRoZXJpdGVfYXhlAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABRtaW5lY3JhZnQ6ZWZmaWNpZW5jeQAAAAUDABNtaW5lY3JhZnQ6c2hhcnBuZXNzAAAABQMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwAAAA\u003d\u003d"
+  },
+  "2": {
+    "id": "minecraft:wind_charge",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDp3aW5kX2NoYXJnZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "3": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Nuke shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "nuke"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACU51a2Ugc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARudWtlAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "4": {
+    "id": "minecraft:golden_apple",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDpnb2xkZW5fYXBwbGUDAAVjb3VudAAAAEAA"
+  },
+  "5": {
+    "id": "minecraft:elytra",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:mending": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAEG1pbmVjcmFmdDplbHl0cmEDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAEW1pbmVjcmFmdDptZW5kaW5nAAAAAQMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwAAAA\u003d\u003d"
+  },
+  "6": {
+    "id": "minecraft:firework_rocket",
+    "count": 64,
+    "components": {
+      "minecraft:fireworks": {
+        "flight_duration": 3
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpmaXJld29ya19yb2NrZXQDAAVjb3VudAAAAEAKAApjb21wb25lbnRzCgATbWluZWNyYWZ0OmZpcmV3b3JrcwEAD2ZsaWdodF9kdXJhdGlvbgMAAAA\u003d"
+  },
+  "7": {
+    "id": "minecraft:mace",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:wind_burst": 2,
+        "minecraft:mending": 1,
+        "minecraft:density": 5,
+        "minecraft:unbreaking": 3,
+        "minecraft:fire_aspect": 2
+      },
+      "minecraft:repair_cost": 1,
+      "minecraft:custom_name": "Gambit"
+    },
+    "vexbot:nbt": "CgAACAACaWQADm1pbmVjcmFmdDptYWNlAwAFY291bnQAAAABCgAKY29tcG9uZW50cwgAFW1pbmVjcmFmdDpjdXN0b21fbmFtZQAGR2FtYml0AwAVbWluZWNyYWZ0OnJlcGFpcl9jb3N0AAAAAQoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABVtaW5lY3JhZnQ6ZmlyZV9hc3BlY3QAAAACAwARbWluZWNyYWZ0OmRlbnNpdHkAAAAFAwAUbWluZWNyYWZ0OndpbmRfYnVyc3QAAAACAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAAA"
+  },
+  "8": {
+    "id": "minecraft:mace",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:fire_aspect": 2,
+        "minecraft:mending": 1,
+        "minecraft:breach": 4
+      },
+      "minecraft:custom_name": "Crucible"
+    },
+    "vexbot:nbt": "CgAACAACaWQADm1pbmVjcmFmdDptYWNlAwAFY291bnQAAAABCgAKY29tcG9uZW50cwgAFW1pbmVjcmFmdDpjdXN0b21fbmFtZQAIQ3J1Y2libGUKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAVbWluZWNyYWZ0OmZpcmVfYXNwZWN0AAAAAgMAEG1pbmVjcmFmdDpicmVhY2gAAAAEAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAAAA"
+  },
+  "9": {
+    "id": "minecraft:experience_bottle",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpleHBlcmllbmNlX2JvdHRsZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "10": {
+    "id": "minecraft:experience_bottle",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpleHBlcmllbmNlX2JvdHRsZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "11": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Nuke shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "nuke"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACU51a2Ugc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARudWtlAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "12": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Nuke shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "nuke"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACU51a2Ugc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARudWtlAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "13": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Nuke shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "nuke"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACU51a2Ugc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARudWtlAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "14": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Nuke shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "nuke"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACU51a2Ugc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARudWtlAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "15": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Stab shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "stab"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACVN0YWIgc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARzdGFiAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "16": {
+    "id": "minecraft:splash_potion",
+    "count": 1,
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:strong_strength"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpzcGxhc2hfcG90aW9uAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAGW1pbmVjcmFmdDpwb3Rpb25fY29udGVudHMIAAZwb3Rpb24AGW1pbmVjcmFmdDpzdHJvbmdfc3RyZW5ndGgAAAA\u003d"
+  },
+  "17": {
+    "id": "minecraft:splash_potion",
+    "count": 1,
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:long_fire_resistance"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpzcGxhc2hfcG90aW9uAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAGW1pbmVjcmFmdDpwb3Rpb25fY29udGVudHMIAAZwb3Rpb24AHm1pbmVjcmFmdDpsb25nX2ZpcmVfcmVzaXN0YW5jZQAAAA\u003d\u003d"
+  },
+  "18": {
+    "id": "minecraft:breeze_rod",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAFG1pbmVjcmFmdDpicmVlemVfcm9kAwAFY291bnQAAABAAA\u003d\u003d"
+  },
+  "19": {
+    "id": "minecraft:experience_bottle",
+    "count": 64,
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpleHBlcmllbmNlX2JvdHRsZQMABWNvdW50AAAAQAA\u003d"
+  },
+  "20": {
+    "id": "minecraft:shield",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3
+      },
+      "minecraft:banner_patterns": [
+        {
+          "pattern": "minecraft:piglin",
+          "color": "black"
+        },
+        {
+          "pattern": "minecraft:half_horizontal",
+          "color": "purple"
+        }
+      ],
+      "minecraft:base_color": "purple"
+    },
+    "vexbot:nbt": "CgAACAACaWQAEG1pbmVjcmFmdDpzaGllbGQDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCAAUbWluZWNyYWZ0OmJhc2VfY29sb3IABnB1cnBsZQkAGW1pbmVjcmFmdDpiYW5uZXJfcGF0dGVybnMKAAAAAggABWNvbG9yAAVibGFjawgAB3BhdHRlcm4AEG1pbmVjcmFmdDpwaWdsaW4ACAAFY29sb3IABnB1cnBsZQgAB3BhdHRlcm4AGW1pbmVjcmFmdDpoYWxmX2hvcml6b250YWwACgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwAAAA\u003d\u003d"
+  },
+  "21": {
+    "id": "minecraft:netherite_pickaxe",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:silk_touch": 1,
+        "minecraft:mending": 1,
+        "minecraft:efficiency": 5,
+        "minecraft:unbreaking": 3
+      },
+      "minecraft:repair_cost": 15
+    },
+    "vexbot:nbt": "CgAACAACaWQAG21pbmVjcmFmdDpuZXRoZXJpdGVfcGlja2F4ZQMABWNvdW50AAAAAQoACmNvbXBvbmVudHMDABVtaW5lY3JhZnQ6cmVwYWlyX2Nvc3QAAAAPCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAEW1pbmVjcmFmdDptZW5kaW5nAAAAAQMAFG1pbmVjcmFmdDplZmZpY2llbmN5AAAABQMAFG1pbmVjcmFmdDpzaWxrX3RvdWNoAAAAAQMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwAAAA\u003d\u003d"
+  },
+  "22": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Stab shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "stab"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACVN0YWIgc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARzdGFiAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "23": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Stab shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "stab"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACVN0YWIgc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARzdGFiAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "24": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Stab shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "stab"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACVN0YWIgc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARzdGFiAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "25": {
+    "id": "minecraft:splash_potion",
+    "count": 1,
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:strong_strength"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpzcGxhc2hfcG90aW9uAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAGW1pbmVjcmFmdDpwb3Rpb25fY29udGVudHMIAAZwb3Rpb24AGW1pbmVjcmFmdDpzdHJvbmdfc3RyZW5ndGgAAAA\u003d"
+  },
+  "26": {
+    "id": "minecraft:splash_potion",
+    "count": 1,
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:long_fire_resistance"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpzcGxhc2hfcG90aW9uAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAGW1pbmVjcmFmdDpwb3Rpb25fY29udGVudHMIAAZwb3Rpb24AHm1pbmVjcmFmdDpsb25nX2ZpcmVfcmVzaXN0YW5jZQAAAA\u003d\u003d"
+  },
+  "27": {
+    "id": "minecraft:firework_rocket",
+    "count": 55,
+    "components": {
+      "minecraft:fireworks": {
+        "flight_duration": 3
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDpmaXJld29ya19yb2NrZXQDAAVjb3VudAAAADcKAApjb21wb25lbnRzCgATbWluZWNyYWZ0OmZpcmV3b3JrcwEAD2ZsaWdodF9kdXJhdGlvbgMAAAA\u003d"
+  },
+  "28": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "29": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Stab shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "stab"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACVN0YWIgc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARzdGFiAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "30": {
+    "id": "minecraft:golden_apple",
+    "count": 61,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDpnb2xkZW5fYXBwbGUDAAVjb3VudAAAAD0A"
+  },
+  "31": {
+    "id": "minecraft:ender_chest",
+    "count": 6,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9jaGVzdAMABWNvdW50AAAABgA\u003d"
+  },
+  "32": {
+    "id": "minecraft:water_bucket",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDp3YXRlcl9idWNrZXQDAAVjb3VudAAAAAEA"
+  },
+  "33": {
+    "id": "minecraft:ender_pearl",
+    "count": 16,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAEAA\u003d"
+  },
+  "34": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Stab shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "stab"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACVN0YWIgc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARzdGFiAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "35": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "Nuke shot",
+      "minecraft:damage": 60,
+      "minecraft:custom_data": {
+        "OrbitalMode": "nuke"
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpmaXNoaW5nX3JvZAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMIABVtaW5lY3JhZnQ6Y3VzdG9tX25hbWUACU51a2Ugc2hvdAoAFW1pbmVjcmFmdDpjdXN0b21fZGF0YQgAC09yYml0YWxNb2RlAARudWtlAAMAEG1pbmVjcmFmdDpkYW1hZ2UAAAA8AAA\u003d"
+  },
+  "36": {
+    "id": "minecraft:diamond_boots",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:mending": 1
+      },
+      "minecraft:repair_cost": 7
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDpkaWFtb25kX2Jvb3RzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwMAFW1pbmVjcmFmdDpyZXBhaXJfY29zdAAAAAcKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAwAUbWluZWNyYWZ0OnByb3RlY3Rpb24AAAAEAAAA"
+  },
+  "37": {
+    "id": "minecraft:diamond_leggings",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:mending": 1
+      },
+      "minecraft:repair_cost": 7
+    },
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDpkaWFtb25kX2xlZ2dpbmdzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwMAFW1pbmVjcmFmdDpyZXBhaXJfY29zdAAAAAcKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwARbWluZWNyYWZ0Om1lbmRpbmcAAAABAwAUbWluZWNyYWZ0OnVuYnJlYWtpbmcAAAADAwAUbWluZWNyYWZ0OnByb3RlY3Rpb24AAAAEAAAA"
+  },
+  "38": {
+    "id": "minecraft:diamond_chestplate",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:mending": 1
+      },
+      "minecraft:repair_cost": 7
+    },
+    "vexbot:nbt": "CgAACAACaWQAHG1pbmVjcmFmdDpkaWFtb25kX2NoZXN0cGxhdGUDAAVjb3VudAAAAAEKAApjb21wb25lbnRzAwAVbWluZWNyYWZ0OnJlcGFpcl9jb3N0AAAABwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABFtaW5lY3JhZnQ6bWVuZGluZwAAAAEDABRtaW5lY3JhZnQ6dW5icmVha2luZwAAAAMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAQAAAA\u003d"
+  },
+  "39": {
+    "id": "minecraft:diamond_helmet",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 3,
+        "minecraft:protection": 4,
+        "minecraft:mending": 1
+      },
+      "minecraft:repair_cost": 7
+    },
+    "vexbot:nbt": "CgAACAACaWQAGG1pbmVjcmFmdDpkaWFtb25kX2hlbG1ldAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMDABVtaW5lY3JhZnQ6cmVwYWlyX2Nvc3QAAAAHCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAEW1pbmVjcmFmdDptZW5kaW5nAAAAAQMAFG1pbmVjcmFmdDp1bmJyZWFraW5nAAAAAwMAFG1pbmVjcmFmdDpwcm90ZWN0aW9uAAAABAAAAA\u003d\u003d"
+  },
+  "40": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAGm1pbmVjcmFmdDp0b3RlbV9vZl91bmR5aW5nAwAFY291bnQAAAABAA\u003d\u003d"
+  },
+  "ender": {}
+}

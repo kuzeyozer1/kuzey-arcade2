@@ -60,6 +60,24 @@ public final class MenuService {
         send(p, "", false);
     }
 
+    /** One kit as the Kits tab shows it (at most 12 items, so it stays small). */
+    static Map<String, Object> kitInfo(ServerPlayerEntity p, Kits.Kit k) {
+        Map<String, Object> km = new LinkedHashMap<>();
+        km.put("id", k.id); km.put("name", k.name); km.put("icon", k.icon); km.put("desc", k.desc); km.put("category", k.category);
+        km.put("cooldown", k.cooldownMinutes); km.put("locked", k.locked); km.put("random", k.random);
+        long w = Kits.waitMs(p, k);
+        km.put("wait", w == Long.MAX_VALUE ? -1 : w);
+        List<Map<String, Object>> items = new ArrayList<>();
+        for (var st : Kits.items(k)) {
+            if (items.size() >= 12) break;
+            items.add(Map.of("id", net.minecraft.registry.Registries.ITEM.getId(st.getItem()).toString(), "n", st.getCount(), "glint", st.hasGlint()));
+        }
+        km.put("items", items);
+        km.put("count", k.items.size());
+        if (k.pack) km.put("pack", true);
+        return km;
+    }
+
     static Map<String, Object> build(ServerPlayerEntity p) {
         MinecraftServer server = p.getEntityWorld().getServer();
         boolean op = Msg.isOp(p);
@@ -197,22 +215,9 @@ public final class MenuService {
 
         // kits
         List<Map<String, Object>> kits = new ArrayList<>();
-        for (Kits.Kit k : Kits.KITS) {
-            Map<String, Object> km = new LinkedHashMap<>();
-            km.put("id", k.id); km.put("name", k.name); km.put("icon", k.icon); km.put("desc", k.desc); km.put("category", k.category);
-            km.put("cooldown", k.cooldownMinutes); km.put("locked", k.locked); km.put("random", k.random);
-            long w = Kits.waitMs(p, k);
-            km.put("wait", w == Long.MAX_VALUE ? -1 : w);
-            List<Map<String, Object>> items = new ArrayList<>();
-            for (var st : Kits.items(k)) {
-                if (items.size() >= 12) break;
-                items.add(Map.of("id", net.minecraft.registry.Registries.ITEM.getId(st.getItem()).toString(), "n", st.getCount(), "glint", st.hasGlint()));
-            }
-            km.put("items", items);
-            km.put("count", k.items.size());
-            kits.add(km);
-        }
+        for (Kits.Kit k : Kits.KITS) kits.add(kitInfo(p, k));
         m.put("kits", kits);
+        m.put("unstableKits", UnstableKits.menu(p));
         m.put("kitsOn", Config.I.kitsEnabled);
 
         // modes + powers

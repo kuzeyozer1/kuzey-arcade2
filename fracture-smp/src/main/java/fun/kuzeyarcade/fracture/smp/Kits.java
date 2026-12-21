@@ -51,6 +51,10 @@ public final class Kits {
         /** Chaos kit: random items instead of a fixed list. */
         public boolean random = false;
         public List<JsonElement> items = new ArrayList<>();
+        /** Unstable kits (from the Free Play mod): never saved to kits.json, items go back to their exact slots. */
+        public transient boolean pack;
+        public transient Map<Integer, JsonElement> slots;
+        public transient List<JsonElement> ender;
     }
 
     public static List<Kit> KITS = new ArrayList<>();
@@ -64,11 +68,12 @@ public final class Kits {
             Path f = file();
             if (Files.exists(f)) {
                 List<Kit> l = GSON.fromJson(Files.readString(f), new TypeToken<List<Kit>>() {}.getType());
-                if (l != null) { KITS = new ArrayList<>(l); return; }
+                if (l != null) { KITS = new ArrayList<>(l); UnstableKits.load(server); return; }
             }
         } catch (Exception e) { FractureSMP.LOG.error("Could not read kits.json, using built-in kits", e); }
         KITS = builtIns();
         save();
+        UnstableKits.load(server);
     }
 
     public static void save() {
@@ -78,7 +83,7 @@ public final class Kits {
 
     public static Kit get(String id) {
         for (Kit k : KITS) if (k.id.equalsIgnoreCase(id)) return k;
-        return null;
+        return UnstableKits.get(id);
     }
 
     // ------------------------------------------------------------ item <-> json
@@ -123,6 +128,7 @@ public final class Kits {
     }
 
     public static void giveKit(ServerPlayerEntity p, Kit k) {
+        if (k.pack) { UnstableKits.give(p, k); return; }
         List<ItemStack> list = k.random ? randomItems(6) : items(k);
         for (ItemStack s : list) {
             ItemStack c = s.copy();

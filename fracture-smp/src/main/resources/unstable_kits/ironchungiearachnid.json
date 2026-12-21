@@ -1,0 +1,72 @@
+{
+  "0": {
+    "id": "minecraft:iron_sword",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:sharpness": 2
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFG1pbmVjcmFmdDppcm9uX3N3b3JkAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABNtaW5lY3JhZnQ6c2hhcnBuZXNzAAAAAgAAAA\u003d\u003d"
+  },
+  "3": {
+    "id": "minecraft:ender_pearl",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDplbmRlcl9wZWFybAMABWNvdW50AAAAAQA\u003d"
+  },
+  "4": {
+    "id": "minecraft:cooked_beef",
+    "count": 18,
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDpjb29rZWRfYmVlZgMABWNvdW50AAAAEgA\u003d"
+  },
+  "5": {
+    "id": "minecraft:golden_apple",
+    "count": 3,
+    "vexbot:nbt": "CgAACAACaWQAFm1pbmVjcmFmdDpnb2xkZW5fYXBwbGUDAAVjb3VudAAAAAMA"
+  },
+  "36": {
+    "id": "minecraft:iron_boots",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFG1pbmVjcmFmdDppcm9uX2Jvb3RzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAEAAAA\u003d"
+  },
+  "37": {
+    "id": "minecraft:iron_leggings",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAF21pbmVjcmFmdDppcm9uX2xlZ2dpbmdzAwAFY291bnQAAAABCgAKY29tcG9uZW50cwoAFm1pbmVjcmFmdDplbmNoYW50bWVudHMDABRtaW5lY3JhZnQ6cHJvdGVjdGlvbgAAAAEAAAA\u003d"
+  },
+  "38": {
+    "id": "minecraft:iron_chestplate",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAGW1pbmVjcmFmdDppcm9uX2NoZXN0cGxhdGUDAAVjb3VudAAAAAEKAApjb21wb25lbnRzCgAWbWluZWNyYWZ0OmVuY2hhbnRtZW50cwMAFG1pbmVjcmFmdDpwcm90ZWN0aW9uAAAAAQAAAA\u003d\u003d"
+  },
+  "39": {
+    "id": "minecraft:iron_helmet",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1
+      }
+    },
+    "vexbot:nbt": "CgAACAACaWQAFW1pbmVjcmFmdDppcm9uX2hlbG1ldAMABWNvdW50AAAAAQoACmNvbXBvbmVudHMKABZtaW5lY3JhZnQ6ZW5jaGFudG1lbnRzAwAUbWluZWNyYWZ0OnByb3RlY3Rpb24AAAABAAAA"
+  },
+  "40": {
+    "id": "minecraft:shield",
+    "count": 1,
+    "vexbot:nbt": "CgAACAACaWQAEG1pbmVjcmFmdDpzaGllbGQDAAVjb3VudAAAAAEA"
+  }
+}

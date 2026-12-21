@@ -44,6 +44,8 @@ public final class PlayCommands {
         // ---------------- kits
         d.register(literal("kit")
             .executes(c -> { MenuService.send(me(c), "kits", true); return 1; })
+            .then(literal("browse").then(argument("group", StringArgumentType.word()).executes(c -> browse(c, 0))
+                .then(argument("page", IntegerArgumentType.integer(0, 1000)).executes(c -> browse(c, IntegerArgumentType.getInteger(c, "page"))))))
             .then(literal("list").executes(c -> {
                 StringBuilder b = new StringBuilder("Kits: ");
                 for (Kits.Kit k : Kits.KITS) b.append(k.id).append(k.locked ? " (locked)" : "").append(", ");
@@ -225,5 +227,12 @@ public final class PlayCommands {
         Modes.Mode m = Modes.Mode.parse(Cmd.str(c, "mode"));
         if (m == null) return res(c, "Unknown mode. Try /mode list", null);
         return res(c, Modes.toggle(c.getSource().getServer(), m, on), m.title + (on ? " is ON." : " is OFF."));
+    }
+
+    static int browse(CommandContext<ServerCommandSource> c, int page) throws CommandSyntaxException {
+        var g = fun.kuzeyarcade.fracture.smp.UnstableKits.Cat.parse(Cmd.str(c, "group"));
+        if (g == null) return res(c, "Groups: law, cindercrest, mafia, prison, pvp, other", null);
+        fun.kuzeyarcade.fracture.smp.UnstableKits.browse(me(c), g, page);
+        return 1;
     }
 }
