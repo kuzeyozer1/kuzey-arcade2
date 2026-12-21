@@ -1,6 +1,6 @@
 # Fracture SMP
 
-An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more) with one-click presets, **11 server plugins** (land claims, clans, auction house, crates, legendary weapons, vein miner, timber, player heads, dragon egg power, /sit, /ec), a **Recipe Journal** with 17 special crafting recipes, 18 kits plus **664 Unstable kits**, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, and an 18-tab control menu that opens with **M**.
+An SMP toolkit mod for **Minecraft Java 1.21.11 (Fabric)**. It adds orbital cannons, PvP bots you can name anything, 12 SMP modes you can mix (Lifesteal, gems, elements, manhunt and more) with one-click presets, **11 server plugins** (land claims, clans, auction house, crates, legendary weapons, vein miner, timber, player heads, dragon egg power, /sit, /ec), a **Recipe Journal** with 17 special crafting recipes, 18 kits plus **664 Unstable kits**, coins with a shop, daily rewards, quests, bounties, cosmetics, server events, homes and teleports, **Unstable SMP structures** you can teleport to (each with its own faction bots and leader), and a 19-tab control menu that opens with **M**.
 
 Website and download: https://kuzeyarcade.fun/fracture/
 
@@ -41,6 +41,7 @@ Everything here is original: names, textures, structures and code.
 | Cosmetics | Trails, kill effects, titles and chat colours (coins or achievements), with a chat preview |
 | Leaderboards | Kills, bot kills, strikes, events won, deaths |
 | Homes & TP | Set / go / delete homes, spawn, back, TPA and TPA-here to any player, accept / deny |
+| Structures | Every Unstable SMP build the server owner added. **Visit** teleports you in (the people there leave you alone unless you hit them); **Raid** makes them all fight you. Ops: Scan files, Build |
 | Info & Rules | Server name, rules, active modes, how to earn coins, keys |
 | Settings | Your server settings (pop-ups, trail, kill effects, bounty alerts, private profile) and game settings (sounds, animations, power HUD) |
 | Admin (ops) | Every server switch and number, item bans (click an icon to unban), remove bots, place structures |
@@ -120,6 +121,7 @@ Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottl
 /event ffa|koth|bossrush|start|stop|addbots (op)   /event join|leave
 /smp ban|unban <item>  /smp bans  /smp enchantlimit <enchant> <level>  /smp config <key> <value>
 /smp structure list|place <name>  /smp reload  /smp save
+/structures [list]   /structures tp|raid <build>   /structures scan|build <build|all>|setspawn <build>|auto <true|false> (op)
 /kit [list|<kit>]   /kit browse <law|cindercrest|mafia|prison|pvp|other> [page]   /kit create <name> [minutes] (op)   /kit lock|unlock|delete|cooldown|give|reset (op)
 /coins  /pay <player> <amount>  /coins give|take <player> <amount> (op)
 /shop [buy <item>]  /daily  /quests  /bounty <player> <amount>  /cosmetic <id>  /profile
@@ -164,3 +166,37 @@ MIT licensed.
 
 GitHub Actions builds this folder on every push to `main` (workflow `.github/workflows/fracture-smp.yml`).
 The newest jar is on the repo's Releases page under **Fracture SMP mod (newest)**, and each run also keeps it as the *fracture-smp* artifact.
+
+## Unstable SMP structures
+
+The mod does **not** include any builds. If you own Unstable SMP build files (`.litematic`), put them in your
+server's `config/fracture-smp/structures/` folder and restart (or run `/structures scan`). The mod pastes them,
+a little every tick, into a separate empty world (`fracture:structures`), one next to the other. Big builds take
+a few minutes; `/structures list` shows the progress. Then everyone can open **M → Structures** and teleport in.
+
+Each known build gets its people, wearing that faction's Unstable kit:
+
+| Build | Who lives there |
+|---|---|
+| LAW HQ, New LAW HQ | LAW soldiers and LettuceK |
+| LAW Base | LAW soldiers and SargeLAW |
+| LAW End Base | LAW soldiers and MinuteTech |
+| CogCredit | LAW soldiers and the LawCommander |
+| Capital City Prison | LAW prison guards, prisoners, and SargeLAW as warden |
+| Null Base | Null soldiers and Spoke |
+| Bat Base | BAT spies and JumperWho |
+| Unstable Spawn | Cindercrest soldiers and their leader Saparata |
+| Fort Feather | Cindercrest soldiers and ShoeBilly |
+| 2v1000 | FlameFrags and Wemmbu against a LAW army |
+| Clown Pierce | Clown soldiers and ClownPierce |
+| Antagg Castle | Antagg's army and Antagg |
+| Yungi Civilization | Yungi's army and Yungi |
+| Mist Civilization | Mist people and Mistrul |
+| Pirate City | Pirates and their captain |
+| God of War | Boss arena: TheGodOfWar (120 health) |
+| Black Market | Traders |
+| Merchant City | Vanguard guards |
+| Unstable SMP City, Wheat Kingdom | Villagers |
+
+People appear when a player arrives and leave 2 minutes after the last player goes. If you arrive in a bad spot
+(for example on a roof), an op can stand somewhere better and run `/structures setspawn <build>`.

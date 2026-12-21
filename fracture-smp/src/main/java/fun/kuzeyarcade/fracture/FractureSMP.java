@@ -55,14 +55,17 @@ public class FractureSMP implements ModInitializer {
             SmpCommands.register(d);
             fun.kuzeyarcade.fracture.cmd.PlayCommands.register(d);
             fun.kuzeyarcade.fracture.cmd.PluginCommands.register(d);
+            fun.kuzeyarcade.fracture.world.UnstableBuilds.register(d);
         });
 
         ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.smp.Kits::load);
-        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { Data.save(); Events.stop(null); });
+        ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.world.UnstableBuilds::load);
+        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { fun.kuzeyarcade.fracture.world.UnstableBuilds.stop(); Data.save(); Events.stop(null); });
         ServerLifecycleEvents.AFTER_SAVE.register((s, flush, force) -> Data.save());
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            fun.kuzeyarcade.fracture.world.UnstableBuilds.tick(server);
             OrbitalManager.tick(server);
             Summons.tick();
             BotManager.tick(server);
@@ -81,7 +84,7 @@ public class FractureSMP implements ModInitializer {
             Gameplay.tick(server);
         });
 
-        ServerEntityEvents.ENTITY_LOAD.register((e, w) -> { BotManager.onLoad(e); Gameplay.onLoad(e); });
+        ServerEntityEvents.ENTITY_LOAD.register((e, w) -> { fun.kuzeyarcade.fracture.world.UnstableBuilds.onLoad(e); if (e.isRemoved()) return; BotManager.onLoad(e); Gameplay.onLoad(e); });
         ServerEntityEvents.ENTITY_UNLOAD.register((e, w) -> BotManager.onUnload(e));
 
         // trust teams: allies can't hurt each other

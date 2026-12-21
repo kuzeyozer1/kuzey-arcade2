@@ -52,7 +52,7 @@ public final class MenuService {
             "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
             "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
             "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile",
-            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal");
+            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures");
         if (!allowed.contains(root)) return;
         if (root.equals("menuclose")) { closed(p); return; }
         MinecraftServer server = p.getEntityWorld().getServer();
@@ -218,6 +218,7 @@ public final class MenuService {
         for (Kits.Kit k : Kits.KITS) kits.add(kitInfo(p, k));
         m.put("kits", kits);
         m.put("unstableKits", UnstableKits.menu(p));
+        m.put("structures", fun.kuzeyarcade.fracture.world.UnstableBuilds.menu(p));
         m.put("kitsOn", Config.I.kitsEnabled);
 
         // modes + powers
