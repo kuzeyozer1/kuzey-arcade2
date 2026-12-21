@@ -137,21 +137,62 @@ final class ExtraTabs {
 
     // ================================================================== KITS
 
+    static boolean kitPack = false;
+
     void kits(DrawContext c, long now) {
-        JsonArray all = arr("kits");
+        JsonArray own = arr("kits");
+        JsonObject pack = obj("unstableKits");
+        JsonArray packKits = arr(pack, "kits");
+        JsonArray all = new JsonArray();
+        all.addAll(own); all.addAll(packKits);
         boolean op = bool(data, "op"), on = bool(data, "kitsOn") || !data.has("kitsOn");
         int lw = (int) (s.cw * 0.57), lx = s.cx + 2;
-        List<String> cats = new ArrayList<>(List.of("All"));
-        for (JsonObject k : objs(all)) { String ct = str(k, "category", "Custom"); if (!cats.contains(ct)) cats.add(ct); }
-        if (!cats.contains(kitCat)) kitCat = "All";
-        cats(c, "kc", cats, kitCat, v -> { kitCat = v; FractureMenuScreen.scrolls.put("kits", 0); }, lx, s.cy);
         List<JsonObject> list = new ArrayList<>();
-        for (JsonObject k : objs(all)) if (kitCat.equals("All") || kitCat.equals(str(k, "category", ""))) list.add(k);
+        int top;
+        if (!kitPack) {
+            List<String> cats = new ArrayList<>(List.of("All"));
+            for (JsonObject k : objs(own)) { String ct = str(k, "category", "Custom"); if (!cats.contains(ct)) cats.add(ct); }
+            if (!cats.contains(kitCat)) kitCat = "All";
+            int x = lx, y = s.cy;
+            int total = num(pack, "total", 0);
+            if (total > 0) x += s.pill(c, "kcPack", x, y, "★ Unstable " + total, false, Ui.GOLD, () -> { kitPack = true; kitSel = null; FractureMenuScreen.scrolls.put("kits", 0); }) + 3;
+            for (String cat : cats) {
+                int w = s.tr().getWidth(cat) + 10;
+                if (x + w > lx + lw) { x = lx; y += 17; }
+                x += s.pill(c, "kc" + cat, x, y, cat, cat.equals(kitCat), Ui.PURPLE, () -> { kitCat = cat; FractureMenuScreen.scrolls.put("kits", 0); }) + 3;
+            }
+            for (JsonObject k : objs(own)) if (kitCat.equals("All") || kitCat.equals(str(k, "category", ""))) list.add(k);
+            top = y + 18;
+        } else {
+            // two rows: back + groups, then the page buttons
+            String cur = str(pack, "cat", "LAW");
+            int x = lx;
+            x += s.pill(c, "kpBack", x, s.cy, "◀ Fracture", false, Ui.PURPLE, () -> { kitPack = false; kitSel = null; FractureMenuScreen.scrolls.put("kits", 0); }) + 3;
+            int y = s.cy;
+            for (JsonObject g : objs(arr(pack, "cats"))) {
+                String gid = str(g, "id", ""), label = shortGroup(str(g, "name", gid)) + " " + num(g, "count", 0);
+                int w = s.tr().getWidth(label) + 10;
+                if (x + w > lx + lw) { x = lx; y += 17; }
+                x += s.pill(c, "kp" + gid, x, y, label, gid.equals(cur), Ui.GOLD, () -> { send("kit browse " + gid + " 0"); kitSel = null; FractureMenuScreen.scrolls.put("kits", 0); }) + 3;
+            }
+            int page = num(pack, "page", 0), pages = num(pack, "pages", 1);
+            if (pages > 1) {
+                String lab = "Page " + (page + 1) + "/" + pages;
+                int pw = s.tr().getWidth(lab) + 10;
+                int px = lx + lw - pw - 44;
+                if (x + 6 > px) { y += 17; px = lx + lw - pw - 44; }
+                s.pill(c, "kpPrev", px, y, "◀", false, Ui.PURPLE, () -> { if (page > 0) { send("kit browse " + cur + " " + (page - 1)); FractureMenuScreen.scrolls.put("kits", 0); } });
+                s.pill(c, "kpPage", px + 20, y, lab, true, Ui.GOLD, () -> {});
+                s.pill(c, "kpNext", px + 22 + pw, y, "▶", false, Ui.PURPLE, () -> { if (page < pages - 1) { send("kit browse " + cur + " " + (page + 1)); FractureMenuScreen.scrolls.put("kits", 0); } });
+            }
+            list.addAll(objs(packKits));
+            top = y + 18;
+        }
         if (find(all, "id", kitSel) == null) kitSel = list.isEmpty() ? null : str(list.get(0), "id", null);
 
-        int top = s.cy + 18, h = s.ch - 18, colW = (lw - 10) / 2, rowH = 38;
+        int h = s.cy + s.ch - top, colW = (lw - 10) / 2, rowH = 38;
         int sc = s.scrollBegin(c, "kits", lx, top, lw, h, (list.size() + 1) / 2 * rowH);
-        if (list.isEmpty()) text(c, "No kits here yet.", lx + 6, top + 6, Ui.DIM);
+        if (list.isEmpty()) text(c, kitPack ? "Loading kits..." : "No kits here yet.", lx + 6, top + 6, Ui.DIM);
         for (int i = 0; i < list.size(); i++) {
             int x = lx + (i % 2) * (colW + 4), y = top + (i / 2) * rowH - sc;
             if (y + rowH < top || y > top + h) continue;
@@ -201,7 +242,7 @@ final class ExtraTabs {
             else label = "⚡ CLAIM KIT";
             s.button(c, "kitClaim", dx + 6, y, dw - 12, 22, label, can ? 1 : 0, can, () -> { send("kit " + id); Ui.ping(1.4f); });
             y += 28;
-            if (op) {
+            if (op && !bool(k, "pack")) {
                 int bw = (dw - 16) / 2;
                 s.button(c, "kitLock", dx + 6, y, bw, 16, locked ? "Unlock" : "Lock", 0, true, () -> send("kit " + (locked ? "unlock " : "lock ") + id));
                 s.button(c, "kitDel", dx + 10 + bw, y, bw, 16, "Delete", 2, true, () -> { send("kit delete " + id); kitSel = null; });
@@ -233,6 +274,10 @@ final class ExtraTabs {
             int yy = s.cy + s.ch - 26;
             wrap(c, "Kits are free. Each kit has its own cooldown.", dx + 6, yy, dw - 12, Ui.DIM, 2);
         }
+    }
+
+    static String shortGroup(String n) {
+        return switch (n) { case "The LAW" -> "LAW"; case "Cindercrest" -> "Cinder"; case "Mafia & Null" -> "Mafia"; case "Prison Break" -> "Prison"; case "PvP & SMP" -> "PvP"; case "Everyone else" -> "Other"; default -> n; };
     }
 
     static String cdShort(int min) { return min < 0 ? "once" : min == 0 ? "none" : min % 60 == 0 ? min / 60 + "h" : min + "m"; }

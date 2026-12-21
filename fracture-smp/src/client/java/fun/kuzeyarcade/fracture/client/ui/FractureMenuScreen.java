@@ -42,7 +42,7 @@ public class FractureMenuScreen extends Screen {
         MODES("SMP Modes", Items.END_CRYSTAL), PLUGINS("Plugins", Items.BEACON), RECIPES("Recipes", Items.KNOWLEDGE_BOOK), BOTS("Bots", Items.ARMOR_STAND), ORBITALS("Orbitals", Items.FIREWORK_ROCKET),
         EVENTS("Events", Items.GOLDEN_SWORD), SHOP("Shop", Items.EMERALD), QUESTS("Daily & Quests", Items.CLOCK),
         BOUNTIES("Bounties", Items.TARGET), COSMETICS("Cosmetics", Items.FIREWORK_STAR), BOARDS("Leaderboards", Items.GOLD_INGOT),
-        HOMES("Homes & TP", Items.RED_BED), INFO("Info & Rules", Items.BOOK), SETTINGS("Settings", Items.COMPARATOR),
+        HOMES("Homes & TP", Items.RED_BED), STRUCTURES("Structures", Items.FILLED_MAP), INFO("Info & Rules", Items.BOOK), SETTINGS("Settings", Items.COMPARATOR),
         ADMIN("Admin", Items.COMMAND_BLOCK);
         final String label; final Item icon;
         Tab(String label, Item icon) { this.label = label; this.icon = icon; }
@@ -253,6 +253,7 @@ public class FractureMenuScreen extends Screen {
             case EVENTS -> events(c, now);
             case BOARDS -> boards(c, now);
             case HOMES -> homes(c, now);
+            case STRUCTURES -> structures(c, now);
             case ADMIN -> admin(c, now);
             case PROFILES -> extra.profiles(c, now);
             case KITS -> extra.kits(c, now);
@@ -963,6 +964,52 @@ public class FractureMenuScreen extends Screen {
     }
 
     // ================================================================== HOMES & TP
+
+    /** Unstable SMP builds the server owner added: teleport in to visit, or raid them. */
+    void structures(DrawContext c, long now) {
+        JsonObject st = obj("structures");
+        JsonArray list = arr(st, "list");
+        boolean op = bool(st, "op");
+        title(c, "Structures (" + list.size() + ")", cx + 4, cy + 2);
+        String hint = "Visit = they leave you alone unless you hit them. Raid = everyone fights you.";
+        c.drawText(textRenderer, Ui.trim(textRenderer, hint, cw - 8), cx + 4, cy + 16, Ui.DIM, false);
+        if (op) button(c, "stScan", cx + cw - 64, cy, 60, 14, "Scan files", 0, true, () -> send("structures scan"));
+        int top = cy + 30, h = ch - 30;
+        if (list.isEmpty()) {
+            card(c, cx + 2, top, cw - 4, 60);
+            c.drawText(textRenderer, "No builds on this server yet.", cx + 10, top + 10, Ui.TEXT, false);
+            c.drawText(textRenderer, Ui.trim(textRenderer, "Owner: put .litematic files in " + str(st, "folder", "config/fracture-smp/structures/"), cw - 20), cx + 10, top + 24, Ui.MUTED, false);
+            c.drawText(textRenderer, "then press Scan files (or restart the server).", cx + 10, top + 36, Ui.MUTED, false);
+            return;
+        }
+        int rowH = 40, colW = (cw - 10) / 2;
+        int rows = (list.size() + 1) / 2;
+        int sc = scrollBegin(c, "structures", cx, top, cw, h, rows * (rowH + 4));
+        for (int i = 0; i < list.size(); i++) {
+            JsonObject b = list.get(i).getAsJsonObject();
+            String id = str(b, "id", "");
+            int x = cx + 2 + (i % 2) * (colW + 6), y = top + (i / 2) * (rowH + 4) - sc;
+            if (y + rowH < top || y > top + h) continue;
+            boolean done = bool(b, "done");
+            float hv = hov("st" + id, x, y, colW, rowH);
+            Ui.panel(c, x, y, colW, rowH, Ui.lerp(0x80181226, Ui.CARD_HI, hv), Ui.lerp(Ui.LINE, done ? Ui.CYAN : Ui.GOLD, hv));
+            c.drawItem(new ItemStack(done ? Items.FILLED_MAP : Items.MAP), x + 4, y + 4);
+            c.drawText(textRenderer, Ui.trim(textRenderer, str(b, "name", id), colW - 110), x + 24, y + 4, Ui.TEXT, false);
+            String fac = str(b, "faction", "");
+            c.drawText(textRenderer, Ui.trim(textRenderer, fac.isEmpty() ? str(b, "size", "") : fac, colW - 110), x + 24, y + 14, Ui.GOLD, false);
+            String sub = done ? str(b, "people", "") : str(b, "status", "");
+            if (sub.isEmpty()) sub = str(b, "size", "");
+            c.drawText(textRenderer, Ui.trim(textRenderer, sub, colW - 30), x + 24, y + 26, done ? Ui.MUTED : Ui.GOLD, false);
+            int bx = x + colW - 80;
+            if (done) {
+                button(c, "stGo" + id, bx, y + 4, 38, 16, "Visit", 3, true, () -> { send("structures tp " + id); close(); });
+                if (bool(b, "raid")) button(c, "stRaid" + id, bx + 40, y + 4, 36, 16, "Raid", 2, true, () -> { send("structures raid " + id); close(); });
+            } else if (op) {
+                button(c, "stB" + id, bx + 30, y + 4, 46, 16, "Build", 0, true, () -> send("structures build " + id));
+            }
+        }
+        scrollEnd(c);
+    }
 
     void homes(DrawContext c, long now) {
         int half = (cw - 12) / 2;

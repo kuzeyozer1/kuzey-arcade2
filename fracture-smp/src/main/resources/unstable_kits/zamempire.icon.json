@@ -1,0 +1,37 @@
+{
+  "id": "minecraft:shield",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:mending": 1,
+      "minecraft:unbreaking": 3
+    },
+    "minecraft:banner_patterns": [
+      {
+        "pattern": "minecraft:rhombus",
+        "color": "yellow"
+      },
+      {
+        "pattern": "minecraft:diagonal_up_left",
+        "color": "yellow"
+      },
+      {
+        "pattern": "minecraft:diagonal_up_right",
+        "color": "yellow"
+      },
+      {
+        "pattern": "minecraft:half_horizontal_bottom",
+        "color": "black"
+      },
+      {
+        "pattern": "minecraft:triangles_top",
+        "color": "black"
+      },
+      {
+        "pattern": "minecraft:border",
+        "color": "black"
+      }
+    ],
+    "minecraft:base_color": "black"
+  }
+}

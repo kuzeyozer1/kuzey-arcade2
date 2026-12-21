@@ -1,0 +1,12 @@
+{
+  "id": "minecraft:netherite_sword",
+  "count": 1,
+  "components": {
+    "minecraft:enchantments": {
+      "minecraft:mending": 1,
+      "minecraft:unbreaking": 3,
+      "minecraft:sharpness": 5,
+      "minecraft:sweeping_edge": 3
+    }
+  }
+}
