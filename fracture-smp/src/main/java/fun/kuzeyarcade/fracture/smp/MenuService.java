@@ -32,6 +32,16 @@ public final class MenuService {
         ServerPlayNetworking.send(p, new Net.MenuDataS2C(Config.gson().toJson(data), open));
     }
 
+    /** Story mode's part of the menu, if story mode is in this jar. */
+    static java.lang.reflect.Method STORY_MENU; static boolean storyLooked;
+    static Object storyMenu(ServerPlayerEntity p) {
+        if (!storyLooked) {
+            storyLooked = true;
+            try { STORY_MENU = Class.forName("fun.kuzeyarcade.fracture.story.StoryMode").getMethod("menuData", ServerPlayerEntity.class); } catch (Exception ignored) { }
+        }
+        try { return STORY_MENU == null ? null : STORY_MENU.invoke(null, p); } catch (Exception e) { return null; }
+    }
+
     public static void closed(ServerPlayerEntity p) { WATCHING.remove(p.getUuid()); }
 
     public static void tick(MinecraftServer server) {
@@ -52,7 +62,7 @@ public final class MenuService {
             "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
             "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
             "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile",
-            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures");
+            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures", "story");
         if (!allowed.contains(root)) return;
         if (root.equals("menuclose")) { closed(p); return; }
         MinecraftServer server = p.getEntityWorld().getServer();
@@ -219,6 +229,8 @@ public final class MenuService {
         m.put("kits", kits);
         m.put("unstableKits", UnstableKits.menu(p));
         m.put("structures", fun.kuzeyarcade.fracture.world.UnstableBuilds.menu(p));
+        Object story = storyMenu(p);
+        if (story != null) m.put("story", story);
         m.put("kitsOn", Config.I.kitsEnabled && (Config.I.kitsForEveryone || Msg.isOp(p)));
         m.put("kitsOpsOnly", !Config.I.kitsForEveryone);
         m.put("lag", Map.of("on", Config.I.lagStopper, "level", fun.kuzeyarcade.fracture.bot.LagStopper.level,

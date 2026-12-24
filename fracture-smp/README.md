@@ -219,7 +219,7 @@ People appear when a player arrives and leave 2 minutes after the last player go
 
 ## Story mode
 
-Play the Unstable SMP storylines as 13 chapters, alone or with friends: `/story`. Pick who you are with
+Play the Unstable SMP storylines as 13 chapters, alone or with friends: press **J** (the Story tab in the menu) or type `/story`. Pick who you are with
 `/story characters` (yourself, Wemmbu, FlameFrags, Spoke, ParrotX2, Eggchan or JumperWho; heroes get their gear for
 the chapter and your own items come back after). Chapters have talking, quests, choices that change later chapters,
 fights against bots in faction kits, and orbital strikes. Friends near you join when you press Play; others click

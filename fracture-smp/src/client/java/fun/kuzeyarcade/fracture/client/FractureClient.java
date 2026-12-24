@@ -17,7 +17,7 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class FractureClient implements ClientModInitializer {
-    public static KeyBinding MENU_KEY, ABILITY_1, ABILITY_2;
+    public static KeyBinding MENU_KEY, ABILITY_1, ABILITY_2, STORY_KEY;
 
     public static String keyName(int slot) {
         KeyBinding k = slot == 1 ? ABILITY_1 : ABILITY_2;
@@ -53,10 +53,18 @@ public class FractureClient implements ClientModInitializer {
 
         ABILITY_1 = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.fracture-smp.ability1", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, cat));
         ABILITY_2 = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.fracture-smp.ability2", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, cat));
+        // J opens the Story tab (not S: S walks backwards). Change it in Options > Controls.
+        STORY_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.fracture-smp.story", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, cat));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (ABILITY_1.wasPressed()) if (mc.player != null && ClientPlayNetworking.canSend(Net.AbilityC2S.ID)) ClientPlayNetworking.send(new Net.AbilityC2S(1));
             while (ABILITY_2.wasPressed()) if (mc.player != null && ClientPlayNetworking.canSend(Net.AbilityC2S.ID)) ClientPlayNetworking.send(new Net.AbilityC2S(2));
+            while (STORY_KEY.wasPressed()) {
+                if (mc.player != null && mc.currentScreen == null) {
+                    if (ClientPlayNetworking.canSend(Net.MenuRequestC2S.ID)) ClientPlayNetworking.send(new Net.MenuRequestC2S("story"));
+                    else { FractureMenuScreen.openTab("story"); mc.setScreen(new FractureMenuScreen()); }
+                }
+            }
             while (MENU_KEY.wasPressed()) {
                 if (mc.player != null && mc.currentScreen == null) {
                     if (ClientPlayNetworking.canSend(Net.MenuRequestC2S.ID)) ClientPlayNetworking.send(new Net.MenuRequestC2S("home"));
