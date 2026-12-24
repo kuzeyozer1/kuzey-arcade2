@@ -1,0 +1,2549 @@
+{
+ "characters": [
+  {
+   "id": "me",
+   "name": "Yourself",
+   "about": "Play as you, with your own items."
+  },
+  {
+   "id": "wemmbu",
+   "name": "Wemmbu",
+   "about": "A survivor who just wants to live. Great with a mace.",
+   "kits": [
+    "Wemmbu",
+    "wemmbu1"
+   ],
+   "chapterKits": {
+    "ch4": "PrisonbreakWemmbu",
+    "ch5": "PrisonbreakWemmbu",
+    "ch6": "WemmbuPost2v1000",
+    "ch8": "WemmbuMesaMafia",
+    "ch9": "wemmbufarlands",
+    "ch10": "wemmbunull",
+    "ch12": "WemmbuArachn1d",
+    "ch13": "WemmbuEndOfTheNewestVid"
+   }
+  },
+  {
+   "id": "flame",
+   "name": "FlameFrags",
+   "about": "The strongest PvP player. Hates losing.",
+   "kits": [
+    "FlameFrags",
+    "FlameSMP"
+   ],
+   "chapterKits": {
+    "ch3": "Flame1stRematch",
+    "ch5": "PrisonbreakFlameFrags",
+    "ch6": "FlamePost2v1000",
+    "ch8": "FlameMafiaMesa",
+    "ch11": "Flamefrags_CinderCrest"
+   }
+  },
+  {
+   "id": "spoke",
+   "name": "Spoke",
+   "about": "Knows the server's secrets. Maybe too many.",
+   "kits": [
+    "Spoke",
+    "SpokeIsHeret"
+   ],
+   "chapterKits": {
+    "ch2": "spokezam",
+    "ch5": "PrisonbreakSpokeIsHere",
+    "ch9": "spokefarlands",
+    "ch10": "spokepurgatory"
+   }
+  },
+  {
+   "id": "parrot",
+   "name": "ParrotX2",
+   "about": "Wants a peaceful server. Becomes the First King.",
+   "kits": [
+    "ParrotX2",
+    "parrot"
+   ],
+   "chapterKits": {
+    "ch7": "ParrotX2_King",
+    "ch8": "ParrotX2_King"
+   }
+  },
+  {
+   "id": "egg",
+   "name": "Eggchan",
+   "about": "Wemmbu's best friend. Loyal and brave.",
+   "kits": [
+    "eggchan",
+    "eggchann"
+   ]
+  },
+  {
+   "id": "jumper",
+   "name": "JumperWho",
+   "about": "A spy who always finds a way out.",
+   "kits": [
+    "JumperWho",
+    "JumperWhot"
+   ],
+   "chapterKits": {
+    "ch5": "PrisonbreakJumperWho",
+    "ch10": "JumperWhoNULL"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "id": "ch1",
+   "title": "Something Is Wrong With This Server",
+   "arc": "The Beginning",
+   "at": "build:unstable_spawn",
+   "about": "A brand new hardcore server. One life. And something here is broken on purpose.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "A new hardcore server opens. Thousands of players. One life each."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Okay... spawn looks normal. Trees, houses, people. So why does the sky keep flickering?"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Hey! You saw it too? The flicker? I thought I was going crazy."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Who are you?"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Spoke. I've been testing things. Watch this: TNT here doesn't act like normal TNT. It goes UP. Way up."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "That's... not how Minecraft works."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Exactly. This server is unstable. And whoever learns its tricks first will rule it."
+    },
+    {
+     "t": "give",
+     "item": "minecraft:gunpowder",
+     "n": 5
+    },
+    {
+     "t": "give",
+     "item": "minecraft:sand",
+     "n": 4
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Here. Make one TNT and I'll show you."
+    },
+    {
+     "t": "collect",
+     "item": "minecraft:tnt",
+     "n": 1,
+     "hint": "Craft 1 TNT (5 gunpowder + 4 sand)"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Nice. Now stand back..."
+    },
+    {
+     "t": "strike",
+     "dx": 18,
+     "dz": 0,
+     "type": "ORBITAL",
+     "shot": "STAB"
+    },
+    {
+     "t": "wait",
+     "s": 4
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "WHAT?! It drilled a hole straight down from the SKY!"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "An orbital strike. Nobody else knows yet. Keep it quiet."
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "But somebody was listening."
+    },
+    {
+     "t": "say",
+     "who": "Bandit",
+     "text": "Hand over the secret, newbies! Or lose your only life!",
+     "color": "red"
+    },
+    {
+     "t": "fight",
+     "name": "Bandits at spawn",
+     "enemies": [
+      {
+       "name": "Bandit",
+       "n": 3,
+       "diff": "EASY",
+       "skin": "auto",
+       "kit": [
+        "Bandit_NORMAL",
+        "Normal_bandit"
+       ]
+      }
+     ],
+     "team": "red",
+     "say": "Bandits attack! Protect yourself!"
+    },
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "wemmbu1",
+      "Wemmbu"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Woah, three bandits at once? You fight pretty well for someone who just spawned."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Thanks... who are you?"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Wemmbu. I just want to survive here. You two look like you know something."
+    },
+    {
+     "t": "choice",
+     "q": "Do you tell Wemmbu about the orbital strike?",
+     "opts": [
+      {
+       "text": "Tell him. We need friends.",
+       "set": "told_wemmbu",
+       "goto": "c1_tell"
+      },
+      {
+       "text": "Keep it secret, like Spoke said.",
+       "set": "kept_secret",
+       "goto": "c1_keep"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c1_tell"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "TNT from the sky?! That's insane. Okay. I'm in. But Spoke... he looks like someone who wants it all for himself."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "...I'll pretend I didn't hear that."
+    },
+    {
+     "t": "goto",
+     "id": "c1_end"
+    },
+    {
+     "t": "label",
+     "id": "c1_keep"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Fine, keep your secrets. But this server will not stay friendly for long."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Good choice. Trust nobody. Not even him."
+    },
+    {
+     "t": "label",
+     "id": "c1_end"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "On a hardcore server where one life is all you get, a secret like this changes everything."
+    },
+    {
+     "t": "end",
+     "text": "The server is unstable... and now you know it."
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "title": "Zam's Empire",
+   "arc": "The Empire",
+   "at": "build:city",
+   "about": "PrinceZam is building the biggest empire on the server. Everyone wants in. Somebody wants it gone.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "Weeks later, one name is everywhere: PrinceZam."
+    },
+    {
+     "t": "say",
+     "who": "PrinceZam",
+     "text": "Welcome to my empire! Walls, farms, an army. Here, nobody is alone.",
+     "color": "gold"
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "It's huge. How did you build all this so fast?"
+    },
+    {
+     "t": "say",
+     "who": "PrinceZam",
+     "text": "Teamwork. And a little help from people who know the server's... tricks."
+    },
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "wemmbuzamempire",
+      "wemmbuzam",
+      "Wemmbu"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Zam hired me as a guard. He's okay. But Spoke has been sneaking around the walls at night."
+    },
+    {
+     "t": "reach",
+     "dx": 25,
+     "dz": 0,
+     "dy": 0,
+     "r": 4,
+     "hint": "Check the east wall where Spoke was seen"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "You find a chest hidden in the wall. Inside: maps of the empire, with X marks on every farm."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Someone is planning to blow this whole place up."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Shh! Put that back. Zam is going to betray all of you. I'm just... getting there first."
+    },
+    {
+     "t": "choice",
+     "q": "What do you do?",
+     "opts": [
+      {
+       "text": "Warn Zam about the plan.",
+       "set": "warned_zam",
+       "goto": "c2_warn"
+      },
+      {
+       "text": "Help Spoke. Zam can't be trusted.",
+       "set": "helped_spoke",
+       "goto": "c2_help"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c2_warn"
+    },
+    {
+     "t": "say",
+     "who": "PrinceZam",
+     "text": "Spoke?! After everything I gave him? Guards! Find the saboteurs!"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "You'll regret this. The server doesn't reward loyalty."
+    },
+    {
+     "t": "fight",
+     "name": "Saboteurs in the empire",
+     "enemies": [
+      {
+       "name": "Saboteur",
+       "n": 4,
+       "diff": "NORMAL",
+       "skin": "auto",
+       "kit": [
+        "spokezam",
+        "spokepoor"
+       ]
+      }
+     ],
+     "team": "purple",
+     "say": "Spoke's saboteurs are lighting the farms!"
+    },
+    {
+     "t": "say",
+     "who": "PrinceZam",
+     "text": "You saved the farms. But the walls are already cracked... I'm not sure the empire will last."
+    },
+    {
+     "t": "goto",
+     "id": "c2_end"
+    },
+    {
+     "t": "label",
+     "id": "c2_help"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Good. Light the fuse on the storage room. I'll handle the guards."
+    },
+    {
+     "t": "strike",
+     "dx": 0,
+     "dz": 30,
+     "type": "ORBITAL"
+    },
+    {
+     "t": "say",
+     "who": "PrinceZam",
+     "text": "WHO DID THIS?! Guards! Get them!"
+    },
+    {
+     "t": "fight",
+     "name": "Zam's guards",
+     "enemies": [
+      {
+       "name": "ZamGuard",
+       "n": 4,
+       "diff": "NORMAL",
+       "skin": "auto",
+       "kit": [
+        "zamempire",
+        "PrisonBreakPrinceZamBot"
+       ]
+      }
+     ],
+     "team": "orange",
+     "say": "Zam's army is coming for you!"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "See? Without his storage, Zam's empire is just a big empty box."
+    },
+    {
+     "t": "label",
+     "id": "c2_end"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "Empires fall fast on an unstable server. Zam's fell in a single night."
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Whatever happens next... the people who started this aren't done."
+    },
+    {
+     "t": "end",
+     "text": "The empire has fallen."
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "title": "The Orbital Cannon",
+   "arc": "Wemmbu vs Flame",
+   "at": "arena",
+   "about": "Someone built a real orbital cannon. Two of the best fighters on the server both want it.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "After the empire fell, a rumour spread: someone built a REAL orbital cannon. A machine that can strike anywhere."
+    },
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "Wemmbu1stRematch",
+      "Wemmbu"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "I found it. The cannon. If FlameFrags gets it first, nobody on this server is safe."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Who's FlameFrags?"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "The strongest PvP player here. And he hates losing."
+    },
+    {
+     "t": "reach",
+     "dx": 30,
+     "dz": 10,
+     "dy": 0,
+     "r": 4,
+     "hint": "Get to the cannon room before Flame does"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "Too slow. This cannon is mine now.",
+     "color": "red"
+    },
+    {
+     "t": "strike",
+     "dx": -20,
+     "dz": -20,
+     "type": "ORBITAL"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "Next one lands on YOU. Unless you can beat me in a fair fight."
+    },
+    {
+     "t": "fight",
+     "name": "FlameFrags",
+     "enemies": [
+      {
+       "name": "FlameFrags",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "Flame1stRematch",
+        "FlameFrags"
+       ],
+       "hp": 60,
+       "boss": true
+      }
+     ],
+     "team": "red",
+     "say": "Duel FlameFrags for the cannon!",
+     "win": "FlameFrags is down!"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "...Not bad. Not bad at all."
+    },
+    {
+     "t": "choice",
+     "q": "Flame is beaten. What now?",
+     "opts": [
+      {
+       "text": "Let him go. A fight is a fight.",
+       "set": "spared_flame",
+       "goto": "c3_spare"
+      },
+      {
+       "text": "Destroy the cannon so nobody can use it.",
+       "set": "broke_cannon",
+       "goto": "c3_break"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c3_spare"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "You let me go? ...I'll remember that. But I'm still coming back for a rematch."
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "You're too nice. He'll hunt us down."
+    },
+    {
+     "t": "goto",
+     "id": "c3_end"
+    },
+    {
+     "t": "label",
+     "id": "c3_break"
+    },
+    {
+     "t": "strike",
+     "dx": 30,
+     "dz": 10,
+     "type": "ORBITAL",
+     "shot": "STAB"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "You blew it up?! You're crazy! This isn't over!"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "Flame throws an ender pearl and disappears."
+    },
+    {
+     "t": "label",
+     "id": "c3_end"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "From this day on, Wemmbu and FlameFrags were rivals. Everybody on the server knew it."
+    },
+    {
+     "t": "end",
+     "text": "The rivalry begins."
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "title": "The LAW",
+   "arc": "The LAW Rises",
+   "at": "build:law_hq",
+   "about": "A new group promises to protect the server and punish criminals. Its leader is LettuceK.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "All the chaos scared people. So a new group was formed to 'protect' the server: the LAW."
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "Citizens! Orbital strikes. Stolen empires. Duels in the streets. No more! The LAW will keep you safe.",
+     "color": "blue"
+    },
+    {
+     "t": "say",
+     "who": "SargeLAW",
+     "text": "Every criminal will be found and locked up. Every. Single. One.",
+     "color": "blue"
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "That actually sounds... good?"
+    },
+    {
+     "t": "ally",
+     "name": "JumperWho",
+     "kit": [
+      "JumperWho",
+      "JumperWho_2"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "Don't be fooled. I've seen their list of 'criminals'. Your name is on it."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "MY name? What did I do?"
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "You know about the orbital strikes. That's enough for them."
+    },
+    {
+     "t": "reach",
+     "dx": 20,
+     "dz": -15,
+     "dy": 0,
+     "r": 4,
+     "hint": "Sneak past the LAW HQ gate"
+    },
+    {
+     "t": "say",
+     "who": "LAWSoldier",
+     "text": "Halt! You're on the list!",
+     "color": "blue"
+    },
+    {
+     "t": "fight",
+     "name": "LAW patrol",
+     "enemies": [
+      {
+       "name": "LAWSoldier",
+       "n": 4,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "lawsoliderHQ",
+        "lawsoliderHQ_2",
+        "Law20"
+       ]
+      }
+     ],
+     "team": "blue",
+     "say": "The LAW is trying to arrest you!"
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "Impressive. But I have a thousand soldiers. You have... one friend."
+    },
+    {
+     "t": "fight",
+     "name": "LettuceK's elite",
+     "enemies": [
+      {
+       "name": "LAWElite",
+       "n": 2,
+       "diff": "HARD",
+       "skin": "fracture_knight",
+       "kit": [
+        "LawCommander",
+        "CMLawNeth"
+       ]
+      },
+      {
+       "name": "LettuceK",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "LettuceK",
+        "LettuceKt"
+       ],
+       "hp": 50,
+       "boss": true
+      }
+     ],
+     "team": "blue",
+     "say": "LettuceK attacks!",
+     "win": "You held them off... for now."
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "But more soldiers keep coming. Too many."
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "Take them to the prison. Both of them."
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "Don't worry. I've broken out of worse."
+    },
+    {
+     "t": "end",
+     "text": "Arrested by the LAW."
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "title": "Prison Break",
+   "arc": "The LAW Rises",
+   "at": "build:prison",
+   "about": "Locked in Capital City Prison with Spoke and JumperWho. Time to get out.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "Capital City Prison. Iron bars. LAW guards everywhere."
+    },
+    {
+     "t": "ally",
+     "name": "JumperWho",
+     "kit": [
+      "PrisonbreakJumperWhoBot",
+      "JumperWho"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "ally",
+     "name": "Spoke",
+     "kit": [
+      "PrisonbreakSpokeIsHereBot",
+      "Spoke"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Well well. Look who else got caught."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Spoke?! You're here too?"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "They caught me with a little TNT. Fine. A LOT of TNT. Anyway, I have a plan."
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "The guards change shifts every few minutes. That's our chance."
+    },
+    {
+     "t": "reach",
+     "dx": 12,
+     "dz": 0,
+     "dy": 0,
+     "r": 5,
+     "hint": "Get to the guard room without being seen"
+    },
+    {
+     "t": "fight",
+     "name": "Prison guards",
+     "enemies": [
+      {
+       "name": "PrisonGuard",
+       "n": 4,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "PrisonBreakLawPrisonLawmen",
+        "PrisonbreakLawHQLawmen"
+       ]
+      }
+     ],
+     "team": "blue",
+     "say": "The guards spotted you!"
+    },
+    {
+     "t": "give",
+     "item": "minecraft:golden_apple",
+     "n": 2
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Grab their gear! Now we find the warden's keys."
+    },
+    {
+     "t": "reach",
+     "dx": -15,
+     "dz": 20,
+     "dy": 0,
+     "r": 4,
+     "hint": "Find the warden's office"
+    },
+    {
+     "t": "say",
+     "who": "SargeLAW",
+     "text": "Going somewhere? Nobody escapes MY prison.",
+     "color": "blue"
+    },
+    {
+     "t": "fight",
+     "name": "Warden SargeLAW",
+     "enemies": [
+      {
+       "name": "SargeLAW",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "PrisonBreakSargeLAWPrison",
+        "SargeLAW"
+       ],
+       "hp": 70,
+       "boss": true
+      },
+      {
+       "name": "PrisonGuard",
+       "n": 2,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "PrisonbreakLawHQLawmen"
+       ]
+      }
+     ],
+     "team": "blue",
+     "say": "Beat the warden!",
+     "win": "SargeLAW is down. The keys are yours!"
+    },
+    {
+     "t": "choice",
+     "q": "The prisoners are still locked in their cells. Do you free them?",
+     "opts": [
+      {
+       "text": "Free everyone!",
+       "set": "freed_prisoners",
+       "goto": "c5_free"
+      },
+      {
+       "text": "No time. Just run!",
+       "goto": "c5_run"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c5_free"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "You open every cell. Prisoners pour out, cheering your name."
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "That was brave. They won't forget this."
+    },
+    {
+     "t": "goto",
+     "id": "c5_end"
+    },
+    {
+     "t": "label",
+     "id": "c5_run"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Smart. Every man for himself."
+    },
+    {
+     "t": "label",
+     "id": "c5_end"
+    },
+    {
+     "t": "reach",
+     "dx": 30,
+     "dz": 30,
+     "dy": 0,
+     "r": 6,
+     "hint": "Escape the prison!"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "We're out! Now... the LAW is going to be VERY angry."
+    },
+    {
+     "t": "end",
+     "text": "You broke out of Capital City Prison."
+    }
+   ]
+  },
+  {
+   "id": "ch6",
+   "title": "2 vs 1000",
+   "arc": "Wemmbu & FlameFrags vs The LAW",
+   "at": "build:2v1000",
+   "about": "The LAW sends its whole army. Wemmbu and FlameFrags have to team up.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "The LAW is done waiting. LettuceK sends the whole army: one thousand soldiers."
+    },
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "WemmbuPost2v1000",
+      "Wemmbu_After2v1000",
+      "Wemmbu"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "A thousand. They sent a THOUSAND people after us."
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "Then I guess we're a team now. Don't slow me down.",
+     "color": "red"
+    },
+    {
+     "t": "ally",
+     "name": "FlameFrags",
+     "kit": [
+      "FlamePost2v1000",
+      "Flamefrags_after2v1000",
+      "FlameFrags"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "if",
+     "flag": "spared_flame",
+     "goto": "c6_thanks"
+    },
+    {
+     "t": "goto",
+     "id": "c6_go"
+    },
+    {
+     "t": "label",
+     "id": "c6_thanks"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "And... you let me go back at the cannon. So I owe you one."
+    },
+    {
+     "t": "label",
+     "id": "c6_go"
+    },
+    {
+     "t": "title",
+     "text": "2 vs 1000",
+     "sub": "Hold the line!"
+    },
+    {
+     "t": "fight",
+     "name": "LAW army - wave 1",
+     "enemies": [
+      {
+       "name": "LAWSoldier",
+       "n": 6,
+       "diff": "EASY",
+       "skin": "fracture_knight",
+       "kit": [
+        "Lawparrotarmy",
+        "Lawparrotarmy_2"
+       ]
+      }
+     ],
+     "team": "blue",
+     "say": "The first wave charges!"
+    },
+    {
+     "t": "heal"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "That's maybe fifty. Only nine hundred and fifty left. Easy."
+    },
+    {
+     "t": "fight",
+     "name": "LAW army - wave 2",
+     "enemies": [
+      {
+       "name": "LAWSoldier",
+       "n": 6,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "Lawparrotarmy_3",
+        "Lawparrotarmy_4",
+        "Law20"
+       ]
+      },
+      {
+       "name": "LAWArcher",
+       "n": 2,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "Bow"
+       ]
+      }
+     ],
+     "team": "blue",
+     "say": "They brought archers!"
+    },
+    {
+     "t": "heal"
+    },
+    {
+     "t": "strike",
+     "dx": 25,
+     "dz": 25,
+     "type": "ORBITAL"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "Was that YOUR orbital strike? Nice! Half their army just ran away!"
+    },
+    {
+     "t": "fight",
+     "name": "LettuceK's guard",
+     "enemies": [
+      {
+       "name": "LAWElite",
+       "n": 3,
+       "diff": "HARD",
+       "skin": "fracture_knight",
+       "kit": [
+        "LettuceKv1000",
+        "CMLawDiamond"
+       ]
+      },
+      {
+       "name": "LettuceK",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "LettuceKv1000",
+        "LettuceK"
+       ],
+       "hp": 80,
+       "boss": true
+      }
+     ],
+     "team": "blue",
+     "say": "LettuceK joins the battle himself!",
+     "win": "LettuceK falls to his knees."
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "...I surrender. The LAW... has lost.",
+     "color": "blue"
+    },
+    {
+     "t": "choice",
+     "q": "LettuceK surrenders. What do you do?",
+     "opts": [
+      {
+       "text": "Spare him. Enough people got hurt.",
+       "set": "spared_lettuce",
+       "goto": "c6_spare"
+      },
+      {
+       "text": "Take his crown. The LAW is over.",
+       "set": "took_crown",
+       "goto": "c6_crown"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c6_spare"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Go. But if the LAW ever hunts innocent people again, we'll be back."
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "...Thank you. I won't forget mercy."
+    },
+    {
+     "t": "goto",
+     "id": "c6_end"
+    },
+    {
+     "t": "label",
+     "id": "c6_crown"
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "Take it. It was always heavier than it looked."
+    },
+    {
+     "t": "give",
+     "item": "minecraft:golden_helmet",
+     "n": 1
+    },
+    {
+     "t": "label",
+     "id": "c6_end"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "Two against a thousand. And we won. ...Don't tell anyone I said we make a good team."
+    },
+    {
+     "t": "end",
+     "text": "2 vs 1000. You won."
+    }
+   ]
+  },
+  {
+   "id": "ch7",
+   "title": "Election Day",
+   "arc": "The First King",
+   "at": "build:new_law_hq",
+   "about": "With the LAW broken, the server needs a ruler. Anyone with 100 votes can run.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "Without the LAW, the server is chaos again. So LettuceK calls an election: whoever gets 100 votes becomes the ruler."
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "I'm running! Somebody has to make this server a nice place.",
+     "color": "green"
+    },
+    {
+     "t": "ally",
+     "name": "ParrotX2",
+     "kit": [
+      "ParrotX2",
+      "parrot"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "Will you help me? I need votes. Write them down on paper so nobody can cheat."
+    },
+    {
+     "t": "give",
+     "item": "minecraft:sugar_cane",
+     "n": 9
+    },
+    {
+     "t": "collect",
+     "item": "minecraft:paper",
+     "n": 6,
+     "hint": "Make 6 paper ballots (3 sugar cane = 3 paper)"
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "Perfect! Now let's hand them out in the square."
+    },
+    {
+     "t": "reach",
+     "dx": 20,
+     "dz": 20,
+     "dy": 0,
+     "r": 4,
+     "hint": "Bring the ballots to the town square"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "The votes come in. Parrot is winning... until a group of old LAW soldiers storms the square."
+    },
+    {
+     "t": "say",
+     "who": "Loyalist",
+     "text": "The LAW never ended! No elections! No kings!",
+     "color": "blue"
+    },
+    {
+     "t": "fight",
+     "name": "LAW loyalists",
+     "enemies": [
+      {
+       "name": "Loyalist",
+       "n": 5,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "Law20_2",
+        "Law20_3",
+        "dialaw"
+       ]
+      }
+     ],
+     "team": "blue",
+     "say": "Protect the voters!"
+    },
+    {
+     "t": "if",
+     "flag": "spared_lettuce",
+     "goto": "c7_lettuce"
+    },
+    {
+     "t": "goto",
+     "id": "c7_vote"
+    },
+    {
+     "t": "label",
+     "id": "c7_lettuce"
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "Stop! These are not my orders! You spared me once. Now I'll stand with you.",
+     "color": "blue"
+    },
+    {
+     "t": "ally",
+     "name": "LettuceK",
+     "kit": [
+      "LettuceK"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "label",
+     "id": "c7_vote"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "The last votes are counted. 100... 101..."
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "I... I won? I'm the first king of the server!"
+    },
+    {
+     "t": "choice",
+     "q": "Parrot offers you a place in the new kingdom.",
+     "opts": [
+      {
+       "text": "Become Parrot's royal guard.",
+       "set": "royal_guard"
+      },
+      {
+       "text": "Stay free. No kings for me.",
+       "set": "stayed_free"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "Whatever you choose, thank you. This server finally has a chance."
+    },
+    {
+     "t": "end",
+     "text": "Parrot is the First King."
+    }
+   ]
+  },
+  {
+   "id": "ch8",
+   "title": "The Far Lands",
+   "arc": "Search for the Far Lands",
+   "at": "arena",
+   "about": "A lodestone compass points to a hidden city at the edge of the world.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "Parrot's kingdom isn't safe for long. The Mafia, a gang of rich criminals, wants it."
+    },
+    {
+     "t": "ally",
+     "name": "ParrotX2",
+     "kit": [
+      "ParrotX2_King",
+      "ParrotX2"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "Look what I found in old Luigi's house. A lodestone compass. It points to a city. Out in the Far Lands."
+    },
+    {
+     "t": "say",
+     "who": "Wifies",
+     "text": "The Far Lands? That's the edge of the world! It's way too dangerous, Parrot!",
+     "color": "light_purple"
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "If the Mafia takes my kingdom, the Far Lands are the only place left to hide."
+    },
+    {
+     "t": "choice",
+     "q": "Wifies and Parrot are arguing. Who do you side with?",
+     "opts": [
+      {
+       "text": "Parrot. We go to the Far Lands.",
+       "set": "sided_parrot"
+      },
+      {
+       "text": "Wifies. It's too risky.",
+       "set": "sided_wifies"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "While you argue, someone named Dean quietly sends your location to the Mafia."
+    },
+    {
+     "t": "reach",
+     "dx": 40,
+     "dz": 0,
+     "dy": 0,
+     "r": 5,
+     "hint": "Follow the compass toward the Far Lands"
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "There! The Far Lands City! Walls made of broken stone, floating in the air..."
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "It's beautiful. And for a little while, it's safe. Then the sky turns red."
+    },
+    {
+     "t": "say",
+     "who": "Mafia Boss",
+     "text": "Nice city. We'll take it.",
+     "color": "dark_red"
+    },
+    {
+     "t": "strike",
+     "dx": 20,
+     "dz": 20,
+     "type": "ORBITAL"
+    },
+    {
+     "t": "fight",
+     "name": "Mafia raid",
+     "enemies": [
+      {
+       "name": "Mafia",
+       "n": 5,
+       "diff": "NORMAL",
+       "skin": "auto",
+       "kit": [
+        "mafia",
+        "mafiairon",
+        "mafiadia"
+       ]
+      },
+      {
+       "name": "MafiaCop",
+       "n": 2,
+       "diff": "HARD",
+       "skin": "auto",
+       "kit": [
+        "mafiacop",
+        "mafia_kit_upgraded"
+       ]
+      }
+     ],
+     "team": "red",
+     "say": "The Mafia is destroying the Far Lands City!"
+    },
+    {
+     "t": "heal"
+    },
+    {
+     "t": "say",
+     "who": "ParrotX2",
+     "text": "The city... it's gone. Everything we built."
+    },
+    {
+     "t": "say",
+     "who": "Horace",
+     "text": "Not everything! I built a bunker. Closer to spawn. We call it District 13. Follow me!",
+     "color": "gray"
+    },
+    {
+     "t": "reach",
+     "dx": -30,
+     "dz": -30,
+     "dy": 0,
+     "r": 5,
+     "hint": "Run to District 13"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "In the dark of the bunker, the survivors make a plan. The Mafia will pay for the Far Lands."
+    },
+    {
+     "t": "end",
+     "text": "The Far Lands City has fallen. District 13 rises."
+    }
+   ]
+  },
+  {
+   "id": "ch9",
+   "title": "The Mace Thief",
+   "arc": "Into the Far Lands",
+   "at": "arena",
+   "about": "Sharpness stole Wemmbu's mace and ran to the edge of the world.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "wemmbufarlands",
+      "Wemmbu"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "My MACE. Sharpness stole my mace! The one thing I needed most."
+    },
+    {
+     "t": "ally",
+     "name": "Eggchan",
+     "kit": [
+      "eggchan",
+      "eggchann"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "He ran toward the Far Lands. If we hurry we can catch him!",
+     "color": "yellow"
+    },
+    {
+     "t": "reach",
+     "dx": 35,
+     "dz": 0,
+     "dy": 0,
+     "r": 5,
+     "hint": "Chase Sharpness"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "Wait... my fireworks aren't working! And my ender chest is EMPTY!"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "The Far Lands break everything. Stay close."
+    },
+    {
+     "t": "reach",
+     "dx": 35,
+     "dz": 35,
+     "dy": 0,
+     "r": 5,
+     "hint": "Keep chasing!"
+    },
+    {
+     "t": "say",
+     "who": "Sharpness",
+     "text": "You want the mace? Come and take it.",
+     "color": "dark_aqua"
+    },
+    {
+     "t": "fight",
+     "name": "Sharpness",
+     "enemies": [
+      {
+       "name": "Sharpness",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "sharpnesfarlnads",
+        "sharpness"
+       ],
+       "hp": 70,
+       "boss": true
+      },
+      {
+       "name": "Bandit",
+       "n": 2,
+       "diff": "NORMAL",
+       "skin": "auto",
+       "kit": [
+        "bablufarlandsw"
+       ]
+      }
+     ],
+     "team": "aqua",
+     "say": "Fight Sharpness for the mace!",
+     "win": "Sharpness drops the mace and runs!"
+    },
+    {
+     "t": "give",
+     "item": "minecraft:mace",
+     "n": 1
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Got it back! ...But he got away. This isn't a win. It's a tie."
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "Then a message appears in chat. From Spoke."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Hello, old friends. I have a deal for you. Help me, or I take your orbital cannons. All of them. Far, far away.",
+     "color": "dark_purple"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Spoke... what happened to you?"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "I found something better than cannons. Something called NULL.",
+     "color": "dark_purple"
+    },
+    {
+     "t": "end",
+     "text": "The mace is back. But Spoke has changed."
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "Purgatory and the Totem of NULL",
+   "arc": "NULL",
+   "at": "build:nullbase",
+   "about": "Spoke breaks into Purgatory to fight Jamato for the Totem of NULL.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "Deep under the world is Purgatory, a prison for players who 'died'. Its guardian is Jamato."
+    },
+    {
+     "t": "ally",
+     "name": "Spoke",
+     "kit": [
+      "spokepurgatory",
+      "SpokeAfterPurgatoryV4",
+      "Spoke"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Jamato holds the Totem of NULL. Whoever holds it controls every NULL player. Thousands of them."
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "And you want to control thousands of people?"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "I want to FREE them. ...Mostly."
+    },
+    {
+     "t": "fight",
+     "name": "Purgatory guards",
+     "enemies": [
+      {
+       "name": "NullGuard",
+       "n": 5,
+       "diff": "NORMAL",
+       "skin": "fracture_void",
+       "kit": [
+        "NullSolider",
+        "NullArmy",
+        "null_chungie"
+       ]
+      }
+     ],
+     "team": "purple",
+     "say": "Purgatory's guards wake up!"
+    },
+    {
+     "t": "heal"
+    },
+    {
+     "t": "say",
+     "who": "Jamato",
+     "text": "Nobody leaves Purgatory. Nobody takes the Totem.",
+     "color": "dark_gray"
+    },
+    {
+     "t": "fight",
+     "name": "Jamato",
+     "enemies": [
+      {
+       "name": "Jamato",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "fracture_void",
+       "kit": [
+        "jamato",
+        "JamatoPt",
+        "NullJamatoP"
+       ],
+       "hp": 90,
+       "boss": true
+      }
+     ],
+     "team": "white",
+     "say": "Defeat Jamato!",
+     "win": "Jamato falls. The Totem of NULL glows in Spoke's hand."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "It's mine. I'm the leader of NULL now."
+    },
+    {
+     "t": "ally",
+     "name": "JumperWho",
+     "kit": [
+      "JumperWhoNULL",
+      "JumperWho"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "Spoke, listen to me. That totem is changing you. Destroy it. Please."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Destroy it? And let thousands of NULL players be lost forever? You want me to hurt them?"
+    },
+    {
+     "t": "choice",
+     "q": "Spoke and JumperWho both look at you. What do you say?",
+     "opts": [
+      {
+       "text": "Destroy the totem. It's too dangerous.",
+       "set": "destroyed_totem",
+       "goto": "c10_destroy"
+      },
+      {
+       "text": "Let Spoke keep it. He freed the prisoners.",
+       "set": "spoke_kept_totem",
+       "goto": "c10_keep"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c10_destroy"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "You grab the totem and smash it on the stone floor. Purple light explodes everywhere."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "WHAT HAVE YOU DONE?!"
+    },
+    {
+     "t": "dismiss"
+    },
+    {
+     "t": "fight",
+     "name": "Spoke's NULL army",
+     "enemies": [
+      {
+       "name": "NullSoldier",
+       "n": 5,
+       "diff": "NORMAL",
+       "skin": "fracture_void",
+       "kit": [
+        "NullSpokeArmy",
+        "nullarmy_2"
+       ]
+      },
+      {
+       "name": "Spoke",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "NullSpoke",
+        "SpokeIsHereNull"
+       ],
+       "hp": 80,
+       "boss": true
+      }
+     ],
+     "team": "purple",
+     "say": "Spoke turns on you!",
+     "win": "Spoke escapes into the dark. NULL is weaker without its totem."
+    },
+    {
+     "t": "goto",
+     "id": "c10_end"
+    },
+    {
+     "t": "label",
+     "id": "c10_keep"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Thank you. Finally, someone who understands."
+    },
+    {
+     "t": "say",
+     "who": "JumperWho",
+     "text": "No... I see it now. You always had a bad heart, Spoke. I'm leaving."
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "JumperWho runs. Behind her, Spoke raises the totem, and thousands of NULL players open their eyes."
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "Now. Everybody who isn't useful to NULL... goes.",
+     "color": "dark_purple"
+    },
+    {
+     "t": "label",
+     "id": "c10_end"
+    },
+    {
+     "t": "end",
+     "text": "The Totem of NULL has chosen its fate."
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "Cindercrest",
+   "arc": "Cindercrest vs The LAW",
+   "at": "build:fort_feather",
+   "about": "Saparata's Cindercrest and the old LAW are fighting over spawn. Pick a side.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "With NULL rising, the old powers fight over what's left. At spawn, a new nation stands: Cindercrest."
+    },
+    {
+     "t": "say",
+     "who": "Saparata",
+     "text": "Spawn belongs to Cindercrest now. We rebuilt it when nobody else would.",
+     "color": "gold"
+    },
+    {
+     "t": "say",
+     "who": "SargeLAW",
+     "text": "Spawn belongs to everyone! The LAW will take it back.",
+     "color": "blue"
+    },
+    {
+     "t": "choice",
+     "q": "Both sides want your help. Who do you fight for?",
+     "opts": [
+      {
+       "text": "Cindercrest. They rebuilt spawn.",
+       "set": "side_cinder",
+       "goto": "c11_cinder"
+      },
+      {
+       "text": "The LAW. Spawn should be free.",
+       "set": "side_law",
+       "goto": "c11_law"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c11_cinder"
+    },
+    {
+     "t": "ally",
+     "name": "ShoeBilly",
+     "kit": [
+      "ShoeBilly_CinderCrest",
+      "shoebilly"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "ShoeBilly",
+     "text": "Welcome to Fort Feather! Grab a bow, the LAW is coming over the hill!",
+     "color": "gold"
+    },
+    {
+     "t": "fight",
+     "name": "LAW attack on Fort Feather",
+     "enemies": [
+      {
+       "name": "LAWSoldier",
+       "n": 6,
+       "diff": "NORMAL",
+       "skin": "fracture_knight",
+       "kit": [
+        "lawsoliderHQ",
+        "lawsoliderHQ_2",
+        "Law20"
+       ]
+      },
+      {
+       "name": "SargeLAW",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "SargeLAW",
+        "SargeLawBot"
+       ],
+       "hp": 70,
+       "boss": true
+      }
+     ],
+     "team": "blue",
+     "say": "Defend Fort Feather!",
+     "win": "The LAW retreats from Fort Feather!"
+    },
+    {
+     "t": "say",
+     "who": "Saparata",
+     "text": "You fought like a true Cinder. Cindercrest will remember you."
+    },
+    {
+     "t": "goto",
+     "id": "c11_end"
+    },
+    {
+     "t": "label",
+     "id": "c11_law"
+    },
+    {
+     "t": "ally",
+     "name": "LAW soldier",
+     "kit": [
+      "lawsoliderHQ",
+      "lawsoliderHQ_2",
+      "Law20"
+     ],
+     "diff": "NORMAL",
+     "n": 2,
+     "skin": "fracture_knight"
+    },
+    {
+     "t": "say",
+     "who": "SargeLAW",
+     "text": "We take Fort Feather today. Follow me!",
+     "color": "blue"
+    },
+    {
+     "t": "fight",
+     "name": "Storm Fort Feather",
+     "enemies": [
+      {
+       "name": "CinderSoldier",
+       "n": 6,
+       "diff": "NORMAL",
+       "skin": "fracture_crimson",
+       "kit": [
+        "Cindercrest_Soldier",
+        "Cindercrest_Soldier_2"
+       ]
+      },
+      {
+       "name": "ShoeBilly",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "ShoeBilly_CinderCrest",
+        "shoebilly"
+       ],
+       "hp": 70,
+       "boss": true
+      }
+     ],
+     "team": "orange",
+     "say": "Capture Fort Feather!",
+     "win": "Fort Feather falls to the LAW!"
+    },
+    {
+     "t": "say",
+     "who": "Saparata",
+     "text": "This isn't over. Cindercrest always rises from the ashes."
+    },
+    {
+     "t": "label",
+     "id": "c11_end"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "But while everyone fights at spawn, Wemmbu and Eggchan have vanished."
+    },
+    {
+     "t": "end",
+     "text": "The battle for spawn is decided."
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "Kingdom of the Caves",
+   "arc": "Kingdom of the Caves",
+   "at": "build:mist",
+   "about": "Wemmbu wakes up in an underground civilization of over a thousand players. Egg is missing.",
+   "coins": 150,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "Darkness. Stone. Torches. Wemmbu wakes up somewhere deep underground."
+    },
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "WemmbuArachn1d",
+      "wemmbuarachnid",
+      "Wemmbu"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Where... where am I? There are HUNDREDS of people down here."
+    },
+    {
+     "t": "say",
+     "who": "Cave Dweller",
+     "text": "Welcome to the Kingdom of the Caves. Over a thousand of us live here. Nobody leaves.",
+     "color": "gray"
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Where's Egg? We were together!"
+    },
+    {
+     "t": "say",
+     "who": "Arachn1d",
+     "text": "Your friend is my guest. Prove you're a real fighter, and maybe you'll see him again.",
+     "color": "dark_red"
+    },
+    {
+     "t": "reach",
+     "dx": 15,
+     "dz": 15,
+     "dy": 0,
+     "r": 4,
+     "hint": "Go to the cave arena"
+    },
+    {
+     "t": "fight",
+     "name": "The cave arena",
+     "enemies": [
+      {
+       "name": "CaveFighter",
+       "n": 4,
+       "diff": "NORMAL",
+       "skin": "auto",
+       "kit": [
+        "Cave_Chungy",
+        "Cave_Chungy_2",
+        "arachn1d_"
+       ]
+      }
+     ],
+     "team": "red",
+     "say": "Win the arena to earn their trust!"
+    },
+    {
+     "t": "heal"
+    },
+    {
+     "t": "ally",
+     "name": "Jaden_MAN",
+     "kit": [
+      "Jaden_MANArachn1d",
+      "Jaden_MAN"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Jaden_MAN",
+     "text": "Psst. I saw where they keep Egg. I'll help you, but we need better gear first."
+    },
+    {
+     "t": "give",
+     "item": "minecraft:diamond_chestplate",
+     "n": 1
+    },
+    {
+     "t": "give",
+     "item": "minecraft:golden_apple",
+     "n": 3
+    },
+    {
+     "t": "reach",
+     "dx": -25,
+     "dz": 20,
+     "dy": 0,
+     "r": 4,
+     "hint": "Sneak through the tunnels to Egg's cell"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "Wemmbu! You came! Arachn1d says he'll only let me go if you join his army!",
+     "color": "yellow"
+    },
+    {
+     "t": "choice",
+     "q": "Arachn1d appears. 'Join me, and your friend goes free.'",
+     "opts": [
+      {
+       "text": "Pretend to join, then escape with Egg.",
+       "set": "tricked_arachnid",
+       "goto": "c12_trick"
+      },
+      {
+       "text": "Refuse and fight!",
+       "set": "fought_arachnid",
+       "goto": "c12_fight"
+      }
+     ]
+    },
+    {
+     "t": "label",
+     "id": "c12_trick"
+    },
+    {
+     "t": "say",
+     "who": "Arachn1d",
+     "text": "A wise choice. Welcome to the... wait. WHERE ARE YOU GOING?!"
+    },
+    {
+     "t": "label",
+     "id": "c12_fight"
+    },
+    {
+     "t": "fight",
+     "name": "Arachn1d",
+     "enemies": [
+      {
+       "name": "Arachn1dElite",
+       "n": 3,
+       "diff": "HARD",
+       "skin": "auto",
+       "kit": [
+        "arachn1d_elite",
+        "arachn1d_elite_2"
+       ]
+      },
+      {
+       "name": "Arachn1d",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "auto",
+       "kit": [
+        "Arachn1dArachn1d",
+        "arachnid"
+       ],
+       "hp": 90,
+       "boss": true
+      }
+     ],
+     "team": "red",
+     "say": "Fight Arachn1d!",
+     "win": "Arachn1d is beaten. Egg is free!"
+    },
+    {
+     "t": "ally",
+     "name": "Eggchan",
+     "kit": [
+      "eggchan"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "Look, behind his throne. A portal. The old stories say it leads to the Underworld... and the Forge."
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "The Forge. The only thing strong enough to stop NULL. Let's go."
+    },
+    {
+     "t": "end",
+     "text": "Egg is free. The portal waits."
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "title": "The Underworld",
+   "arc": "The Forge",
+   "at": "build:godofwar",
+   "about": "Through the portal lies the Underworld, the Forge, and the one who guards it.",
+   "coins": 500,
+   "steps": [
+    {
+     "t": "say",
+     "who": "",
+     "text": "The portal spits you out in a world of fire and ancient stone. The Underworld."
+    },
+    {
+     "t": "ally",
+     "name": "Wemmbu",
+     "kit": [
+      "WemmbuEndOfTheNewestVid",
+      "Wemmbu"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "ally",
+     "name": "Eggchan",
+     "kit": [
+      "eggchan"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "There it is. The Forge. It can make weapons that even NULL can't stand against."
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "Something is standing in front of it."
+    },
+    {
+     "t": "say",
+     "who": "TheGodOfWar",
+     "text": "Many came for the Forge. All of them failed. Turn back, or fight me.",
+     "color": "dark_red"
+    },
+    {
+     "t": "if",
+     "flag": "spared_flame",
+     "goto": "c13_flame"
+    },
+    {
+     "t": "goto",
+     "id": "c13_lettuce"
+    },
+    {
+     "t": "label",
+     "id": "c13_flame"
+    },
+    {
+     "t": "say",
+     "who": "FlameFrags",
+     "text": "Did somebody say fight? I told you I'd come back. This time I'm on your side.",
+     "color": "red"
+    },
+    {
+     "t": "ally",
+     "name": "FlameFrags",
+     "kit": [
+      "FlameFrags"
+     ],
+     "diff": "INSANE",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "label",
+     "id": "c13_lettuce"
+    },
+    {
+     "t": "if",
+     "flag": "spared_lettuce",
+     "goto": "c13_lettuce2"
+    },
+    {
+     "t": "goto",
+     "id": "c13_null"
+    },
+    {
+     "t": "label",
+     "id": "c13_lettuce2"
+    },
+    {
+     "t": "say",
+     "who": "LettuceK",
+     "text": "Mercy is paid back. The LAW stands with you one last time.",
+     "color": "blue"
+    },
+    {
+     "t": "ally",
+     "name": "LettuceK",
+     "kit": [
+      "LettuceK"
+     ],
+     "diff": "HARD",
+     "n": 1,
+     "skin": "auto"
+    },
+    {
+     "t": "label",
+     "id": "c13_null"
+    },
+    {
+     "t": "if",
+     "flag": "destroyed_totem",
+     "goto": "c13_weak"
+    },
+    {
+     "t": "say",
+     "who": "Spoke",
+     "text": "You really thought you'd get here first? NULL will take the Forge!",
+     "color": "dark_purple"
+    },
+    {
+     "t": "fight",
+     "name": "NULL ambush",
+     "enemies": [
+      {
+       "name": "NullSoldier",
+       "n": 5,
+       "diff": "HARD",
+       "skin": "fracture_void",
+       "kit": [
+        "NullSpokeArmy",
+        "NullCommander_2"
+       ]
+      }
+     ],
+     "team": "purple",
+     "say": "NULL followed you into the Underworld!"
+    },
+    {
+     "t": "goto",
+     "id": "c13_boss"
+    },
+    {
+     "t": "label",
+     "id": "c13_weak"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "No NULL soldiers here. Without the totem, they couldn't follow us!"
+    },
+    {
+     "t": "label",
+     "id": "c13_boss"
+    },
+    {
+     "t": "heal"
+    },
+    {
+     "t": "title",
+     "text": "The God of War",
+     "sub": "Guardian of the Forge"
+    },
+    {
+     "t": "fight",
+     "name": "TheGodOfWar",
+     "enemies": [
+      {
+       "name": "TheGodOfWar",
+       "n": 1,
+       "diff": "INSANE",
+       "skin": "fracture_crimson",
+       "kit": [
+        "theg0dofwar",
+        "godofwar",
+        "TheG0DofWart"
+       ],
+       "hp": 160,
+       "boss": true
+      },
+      {
+       "name": "WarSpirit",
+       "n": 3,
+       "diff": "HARD",
+       "skin": "fracture_crimson",
+       "kit": [
+        "GoWBot",
+        "GoWBot_2"
+       ]
+      }
+     ],
+     "team": "red",
+     "say": "Defeat the guardian of the Forge!",
+     "win": "The God of War kneels."
+    },
+    {
+     "t": "say",
+     "who": "TheGodOfWar",
+     "text": "...You fight together. That is a strength I do not have. The Forge is yours."
+    },
+    {
+     "t": "give",
+     "item": "minecraft:netherite_ingot",
+     "n": 2
+    },
+    {
+     "t": "say",
+     "who": "Wemmbu",
+     "text": "We did it. With the Forge, we can finally end NULL."
+    },
+    {
+     "t": "if",
+     "flag": "freed_prisoners",
+     "goto": "c13_free"
+    },
+    {
+     "t": "goto",
+     "id": "c13_end"
+    },
+    {
+     "t": "label",
+     "id": "c13_free"
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "Back on the surface, the prisoners you freed long ago are waiting. An army, ready to follow you."
+    },
+    {
+     "t": "label",
+     "id": "c13_end"
+    },
+    {
+     "t": "say",
+     "who": "Eggchan",
+     "text": "So... what happens now?"
+    },
+    {
+     "t": "say",
+     "who": "{me}",
+     "text": "Now? Now we go home. And we finish this."
+    },
+    {
+     "t": "say",
+     "who": "",
+     "text": "To be continued on the Unstable SMP..."
+    },
+    {
+     "t": "end",
+     "text": "You reached the Forge. The story continues!"
+    }
+   ]
+  }
+ ]
+}

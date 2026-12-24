@@ -186,8 +186,9 @@ On by default (`/smp config lagStopper true|false`, or the Admin tab):
 
 The public mod does **not** include any builds. A private server jar can carry them in `bundled_structures/` (with an `index.txt` list); they are copied into the folder on the first start. If you own Unstable SMP build files (`.litematic`), put them in your
 server's `config/fracture-smp/structures/` folder and restart (or run `/structures scan`). The mod pastes them,
-a little every tick, into a separate empty world (`fracture:structures`), one next to the other. Big builds take
-a few minutes; `/structures list` shows the progress. Then everyone can open **M → Structures** and teleport in.
+a little every tick, into the normal **Overworld** at fixed coordinates (from X 10000, Z 10000, 1600 blocks apart),
+so you can also walk or fly there. Big builds take a few minutes; `/structures list` shows the progress and the
+coordinates. Then everyone can open **M → Structures** and teleport straight in.
 
 Each known build gets its people, wearing that faction's Unstable kit:
 
@@ -215,3 +216,14 @@ Each known build gets its people, wearing that faction's Unstable kit:
 
 People appear when a player arrives and leave 2 minutes after the last player goes. If you arrive in a bad spot
 (for example on a roof), an op can stand somewhere better and run `/structures setspawn <build>`.
+
+## Story mode (private server jar only, for now)
+
+Play the Unstable SMP storylines as 13 chapters, alone or with friends: `/story`. Pick who you are with
+`/story characters` (yourself, Wemmbu, FlameFrags, Spoke, ParrotX2, Eggchan or JumperWho; heroes get their gear for
+the chapter and your own items come back after). Chapters have talking, quests, choices that change later chapters,
+fights against bots in faction kits, and orbital strikes. Friends near you join when you press Play; others click
+Join. In a story fight you are knocked out instead of dying (no items lost); if everyone is knocked out the fight
+starts again. Chapters happen at the Unstable builds when they are built.
+
+The story is in `src/story/` and is only built in with `./gradlew build -Pstory`. The normal public build leaves it out.

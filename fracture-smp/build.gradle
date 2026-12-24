@@ -8,6 +8,12 @@ base { archivesName = project.archives_base_name }
 
 repositories { }
 
+// Story mode (chapters) goes only into the private server jar for now: ./gradlew build -Pstory
+if (project.hasProperty('story')) {
+    sourceSets.main.java.srcDir 'src/story/java'
+    sourceSets.main.resources.srcDir 'src/story/resources'
+}
+
 loom {
     splitEnvironmentSourceSets()
     mods {

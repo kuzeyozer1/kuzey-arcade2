@@ -988,7 +988,7 @@ public class FractureMenuScreen extends Screen {
         JsonArray list = arr(st, "list");
         boolean op = bool(st, "op");
         title(c, "Structures (" + list.size() + ")", cx + 4, cy + 2);
-        String hint = "Visit = they leave you alone unless you hit them. Raid = everyone fights you.";
+        String hint = "All builds are in the Overworld. Visit = they leave you alone unless you hit them. Raid = everyone fights you.";
         c.drawText(textRenderer, Ui.trim(textRenderer, hint, cw - 8), cx + 4, cy + 16, Ui.DIM, false);
         if (op) button(c, "stScan", cx + cw - 64, cy, 60, 14, "Scan files", 0, true, () -> send("structures scan"));
         int top = cy + 30, h = ch - 30;
@@ -999,7 +999,7 @@ public class FractureMenuScreen extends Screen {
             c.drawText(textRenderer, "then press Scan files (or restart the server).", cx + 10, top + 36, Ui.MUTED, false);
             return;
         }
-        int rowH = 40, colW = (cw - 10) / 2;
+        int rowH = 50, colW = (cw - 10) / 2;
         int rows = (list.size() + 1) / 2;
         int sc = scrollBegin(c, "structures", cx, top, cw, h, rows * (rowH + 4));
         for (int i = 0; i < list.size(); i++) {
@@ -1017,6 +1017,8 @@ public class FractureMenuScreen extends Screen {
             String sub = done ? str(b, "people", "") : str(b, "status", "");
             if (sub.isEmpty()) sub = str(b, "size", "");
             c.drawText(textRenderer, Ui.trim(textRenderer, sub, colW - 30), x + 24, y + 26, done ? Ui.MUTED : Ui.GOLD, false);
+            String co = str(b, "coords", "");
+            if (!co.isEmpty()) c.drawText(textRenderer, Ui.trim(textRenderer, "At " + co, colW - 30), x + 24, y + 37, Ui.CYAN, false);
             int bx = x + colW - 80;
             if (done) {
                 button(c, "stGo" + id, bx, y + 4, 38, 16, "Visit", 3, true, () -> { send("structures tp " + id); close(); });

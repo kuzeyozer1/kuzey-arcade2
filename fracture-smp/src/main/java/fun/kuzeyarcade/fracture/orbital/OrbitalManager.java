@@ -88,6 +88,17 @@ public final class OrbitalManager {
      * Fire a cannon. Checks rules, cooldown and spawn protection, then starts the lock-on.
      * @return null if fired, or a reason it could not fire.
      */
+    /** Places where strikes don't break blocks for a while (story mode cutscenes): x, z, radius, until (ms). */
+    public static final List<double[]> SAFE = new ArrayList<>();
+    public static void safeZone(double x, double z, double r, int seconds) { SAFE.add(new double[]{x, z, r, System.currentTimeMillis() + seconds * 1000L}); }
+    static boolean blocks(double x, double z) {
+        if (!Config.I.orbitalBlockDamage) return false;
+        long now = System.currentTimeMillis();
+        SAFE.removeIf(a -> a[3] < now);
+        for (double[] a : SAFE) if ((x - a[0]) * (x - a[0]) + (z - a[1]) * (z - a[1]) < a[2] * a[2]) return false;
+        return true;
+    }
+
     public static String fire(ServerPlayerEntity shooter, OrbitalType type, OrbitalSettings s, Vec3d target, LivingEntity targetEntity, boolean force) {
         return fire(shooter.getEntityWorld(), shooter, type, s, target, targetEntity, force);
     }
@@ -281,24 +292,51 @@ public final class OrbitalManager {
     }
 
     // ---- Stab: one TNT after another down the same hole, drilling deep.
+    // Each TNT is dropped a few blocks above the current bottom of the hole and blown up there by us,
+    // so the blast of one TNT can never throw the next one out of the hole (that made stabs only 2 blocks deep).
     static final class StabTask implements Task {
         final ServerWorld w; final Vec3d g; final ServerPlayerEntity owner; final int count; int spawned = 0, t = 0;
-        final BombTask bombs;
+        final int x, z; TntEntity cur; int curAge;
         StabTask(ServerWorld w, Vec3d g, ServerPlayerEntity owner, int depth) {
             this.w = w; this.g = g; this.owner = owner;
             this.count = Math.min(depth, Config.I.maxTntPerStrike);
-            this.bombs = new BombTask(w, owner);
-            OrbitalManager.add(bombs);
+            this.x = MathHelper.floor(g.x); this.z = MathHelper.floor(g.z);
+        }
+        /** The first block that is not air (or water/lava) going down this column from the top of the hole. */
+        int bottom() {
+            int y = (int) Math.min(w.getTopYInclusive(), Math.floor(g.y) + 1);
+            BlockPos.Mutable m = new BlockPos.Mutable(x, y, z);
+            while (m.getY() > w.getBottomY() && (w.getBlockState(m).isAir() || !w.getFluidState(m).isEmpty() || w.getBlockState(m).getCollisionShape(w, m).isEmpty())) m.move(0, -1, 0);
+            return m.getY();
         }
         @Override public boolean tick() {
-            if (t++ % 3 == 0 && spawned < count) {
-                double y = skyY(w, g, 30);
-                TntEntity e = tnt(w, g.x, y, g.z, new Vec3d(0, -3.0, 0), owner);
-                bombs.add(new Bomb(e, 4f, Config.I.orbitalBlockDamage, 200, 1));
-                beam(w, g, 30, false);
-                spawned++;
+            t++;
+            if (cur != null) {
+                curAge++;
+                if (cur.isRemoved()) cur = null;
+                else {
+                    // keep it in the middle of the hole while it falls
+                    cur.setPosition(x + 0.5, cur.getY(), z + 0.5);
+                    int by = bottom();
+                    if (curAge >= 8 || cur.getY() <= by + 1.2 || cur.isOnGround()) {
+                        cur.discard();
+                        w.createExplosion(owner, x + 0.5, by - 0.2, z + 0.5, 4f, blocks(x, z) ? World.ExplosionSourceType.TNT : World.ExplosionSourceType.NONE);
+                        w.spawnParticles(ParticleTypes.END_ROD, true, false, x + 0.5, by + 1, z + 0.5, 8, 0.2, 1.5, 0.2, 0.05);
+                        cur = null;
+                    }
+                }
+                return false;
             }
-            return spawned >= count;
+            if (spawned >= count) return true;
+            if (t % 2 != 0) return false;
+            int by = bottom();
+            if (by <= w.getBottomY() + 1) return true; // drilled to the bottom of the world
+            double y = Math.min(skyY(w, g, 30), by + 6);
+            cur = tnt(w, x + 0.5, y, z + 0.5, new Vec3d(0, -1.6, 0), owner);
+            curAge = 0;
+            beam(w, new Vec3d(x + 0.5, by + 1, z + 0.5), (int) (g.y - by) + 30, false);
+            spawned++;
+            return false;
         }
     }
 
@@ -328,7 +366,7 @@ public final class OrbitalManager {
         double y = skyY(w, g, height);
         for (Vec3d p : pts) {
             TntEntity e = tnt(w, g.x + p.x, y + rnd.nextDouble() * 6, g.z + p.z, new Vec3d(0, -1.6, 0), owner);
-            bombs.add(new Bomb(e, 4f, Config.I.orbitalBlockDamage, 260, 2 + rnd.nextInt(12)));
+            bombs.add(new Bomb(e, 4f, blocks(g.x, g.z), 260, 2 + rnd.nextInt(12)));
         }
         add(bombs);
     }
