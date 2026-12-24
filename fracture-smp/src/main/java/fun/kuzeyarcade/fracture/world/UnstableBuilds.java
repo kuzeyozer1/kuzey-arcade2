@@ -65,9 +65,18 @@ import static net.minecraft.server.command.CommandManager.literal;
 public final class UnstableBuilds {
     private UnstableBuilds() {}
 
-    public static final RegistryKey<World> WORLD = RegistryKey.of(RegistryKeys.WORLD, Identifier.of("fracture", "structures"));
+    /** The old, separate structures world (2.2–2.3). Builds now go in the Overworld; this stays only so old worlds still load. */
+    public static final RegistryKey<World> OLD_WORLD = RegistryKey.of(RegistryKeys.WORLD, Identifier.of("fracture", "structures"));
+    /** Since 2.4 every build is in the normal Overworld at fixed coordinates, so you can walk or fly there too. */
+    public static final RegistryKey<World> WORLD = World.OVERWORLD;
+    static final int GRID_X = 10_000, GRID_Z = 10_000, CELL = 1_600, PER_ROW = 5;
+    /** The fixed slot of every known build: slot n is at X = 10000 + (n % 5) * 1600, Z = 10000 + (n / 5) * 1600. */
+    static final List<String> SLOTS = List.of("law_hq", "new_law_hq", "law_base", "prison", "lawendbase",
+        "unstable_spawn", "fort_feather", "nullbase", "bat_base", "2v1000",
+        "clownpierce", "antagg", "yungi", "mist", "pirate",
+        "godofwar", "blackmarket", "merchant", "wheat", "city",
+        "cogcredit");
     public static final String TAG = "fracture_resident";
-    static final int GAP = 160;            // empty blocks between two builds
     static final long TICK_BUDGET_NS = 20_000_000L; // at most 20 ms of every tick goes to pasting
     static final int MAX_SOLDIERS = 10;
 
@@ -176,6 +185,8 @@ public final class UnstableBuilds {
         public List<Build> builds = new ArrayList<>();
         public int nextX = 0;
         public boolean autoBuild = true;
+        public boolean overworld = false; // false = an old layout in the separate world: lay everything out again
+        public int nextSlot = 0;          // the next free slot for builds that are not in SLOTS
     }
 
     static State S = new State();
@@ -198,6 +209,11 @@ public final class UnstableBuilds {
         } catch (Exception e) { FractureSMP.LOG.error("Could not read unstable_builds.json", e); }
         if (S == null) S = new State();
         if (S.builds == null) S.builds = new ArrayList<>();
+        if (!S.overworld) { // 2.4: move every build to its fixed place in the Overworld (they are built again there)
+            if (!S.builds.isEmpty()) FractureSMP.LOG.info("Moving {} Unstable builds to the Overworld", S.builds.size());
+            S.builds.clear(); S.nextX = 0; S.nextSlot = SLOTS.size(); S.overworld = true;
+        }
+        if (S.nextSlot < SLOTS.size()) S.nextSlot = SLOTS.size();
         unpackBundled();
         scan();
         FractureSMP.LOG.info("Unstable builds: {} found, {} ready", S.builds.stream().filter(b -> !b.missing).count(),
@@ -254,9 +270,11 @@ public final class UnstableBuilds {
             b.faction = pr != null ? pr.faction : "";
             b.about = pr != null ? pr.about : "";
             b.sx = size[0]; b.sy = Math.min(size[1], 384); b.sz = size[2];
-            b.ox = S.nextX; b.oz = -(b.sz / 2) & ~15;
-            b.oy = b.sy > 320 ? -64 : b.sy > 250 ? -64 + (320 - b.sy) / 2 : 0;
-            S.nextX = ((b.ox + b.sx + GAP) + 15) & ~15;
+            int slot = SLOTS.indexOf(id);
+            if (slot < 0) slot = S.nextSlot++;
+            b.ox = GRID_X + (slot % PER_ROW) * CELL; b.oz = GRID_Z + (slot / PER_ROW) * CELL; // both on a chunk corner
+            // tall builds were saved with their own ground from the bottom of the world; short ones stand on the surface
+            b.oy = b.sy > 250 ? -64 : 62;
             b.chunks = ((b.sx + 15) / 16) * ((b.sz + 15) / 16);
             S.builds.add(b);
             seen.add(id);
@@ -348,7 +366,8 @@ public final class UnstableBuilds {
     }
 
     public static void tick(MinecraftServer server) {
-        if (S.builds.isEmpty()) return;
+        srv = server;
+        if (S.builds == null || S.builds.isEmpty()) return;
         ServerWorld w = server.getWorld(WORLD);
         if (w == null) return;
         if (server.getTicks() % 20 == 0) residentsTick(server, w);
@@ -379,8 +398,13 @@ public final class UnstableBuilds {
         if (budget <= 0) return; // server is very busy: wait
         long end = System.nanoTime() + budget;
         Build b = job.b;
+        // Overworld chunks have to be made (generated) before we build in them. Ask for the next few ahead
+        // so the game makes them in the background, and only build in chunks that are ready.
+        for (int c = b.nextChunk; c < Math.min(b.chunks, b.nextChunk + AHEAD); c++) force(w, job, c, true);
         while (b.nextChunk < b.chunks && System.nanoTime() < end) {
+            if (!ready(w, job, b.nextChunk)) break;
             pasteChunk(w, job, b.nextChunk);
+            force(w, job, b.nextChunk, false);
             b.nextChunk++;
             if (b.nextChunk % 200 == 0) save();
         }
@@ -393,6 +417,21 @@ public final class UnstableBuilds {
             for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList())
                 if (Msg.isOp(p)) p.sendMessage(Msg.good("Structure ready: " + b.name + " (/structures tp " + b.id + ")"), false);
         }
+    }
+
+    static final int AHEAD = 6;
+    static final Set<Long> FORCED = new HashSet<>();
+    static int chunkX(Job job, int c) { return (job.b.ox + (c % job.chunksX) * 16) >> 4; }
+    static int chunkZ(Job job, int c) { return (job.b.oz + (c / job.chunksX) * 16) >> 4; }
+    static void force(ServerWorld w, Job job, int c, boolean on) {
+        int x = chunkX(job, c), z = chunkZ(job, c);
+        long key = net.minecraft.util.math.ChunkPos.toLong(x, z);
+        if (on ? FORCED.add(key) : FORCED.remove(key)) w.setChunkForced(x, z, on);
+    }
+    static boolean ready(ServerWorld w, Job job, int c) { return w.isChunkLoaded(chunkX(job, c), chunkZ(job, c)); }
+    static void unforceAll(ServerWorld w) {
+        if (w != null) for (long k : FORCED) w.setChunkForced(net.minecraft.util.math.ChunkPos.getPackedX(k), net.minecraft.util.math.ChunkPos.getPackedZ(k), false);
+        FORCED.clear();
     }
 
     static final int FLAGS = Block.NOTIFY_LISTENERS | Block.FORCE_STATE | Block.SKIP_DROPS | Block.SKIP_BLOCK_ADDED_CALLBACK;
@@ -411,8 +450,12 @@ public final class UnstableBuilds {
                 if (wy < bottom || wy > top) continue;
                 for (int z = z0; z < z1; z++) for (int x = x0; x < x1; x++) {
                     BlockState st = g.at(x - g.mx, y, z - g.mz);
-                    if (st.isAir()) continue;
                     m.set(b.ox + x, wy, b.oz + z);
+                    if (st.isAir()) {
+                        // clear the Overworld's own blocks inside the build, so the build looks like it was saved
+                        if (!w.getBlockState(m).isAir()) w.setBlockState(m, Blocks.AIR.getDefaultState(), FLAGS);
+                        continue;
+                    }
                     w.setBlockState(m, st, FLAGS);
                     if (st.hasBlockEntity()) {
                         NbtCompound t = g.tiles.get(BlockPos.asLong(x - g.mx, y, z - g.mz));
@@ -426,6 +469,17 @@ public final class UnstableBuilds {
                             } catch (Exception ignored) { }
                         }
                     }
+                }
+            }
+            // short builds stand on the surface: fill any gap under their bottom layer down to the ground
+            if (b.oy >= 0 && g.my == 0) for (int z = z0; z < z1; z++) for (int x = x0; x < x1; x++) {
+                BlockState st = g.at(x - g.mx, 0, z - g.mz);
+                if (st.isAir() || !st.isSolidBlock(w, m.set(b.ox + x, b.oy, b.oz + z))) continue;
+                for (int y = b.oy - 1, n = 0; y > bottom && n < 48; y--, n++) {
+                    m.set(b.ox + x, y, b.oz + z);
+                    BlockState here = w.getBlockState(m);
+                    if (here.isSolidBlock(w, m)) break;
+                    w.setBlockState(m, (n < 3 ? Blocks.DIRT : Blocks.STONE).getDefaultState(), FLAGS);
                 }
             }
         }
@@ -615,7 +669,7 @@ public final class UnstableBuilds {
             .then(literal("list").executes(c -> {
                 if (S.builds.isEmpty()) { Msg.bad(c.getSource(), "No builds yet. Put .litematic files in config/fracture-smp/structures/ and run /structures scan"); return 0; }
                 for (Build b : S.builds) if (!b.missing)
-                    c.getSource().sendFeedback(() -> Msg.info(b.id + " - " + b.name + " · " + status(b)), false);
+                    c.getSource().sendFeedback(() -> Msg.info(b.id + " - " + b.name + " · " + coords(b) + " · " + status(b)), false);
                 return 1;
             }))
             .then(literal("tp").then(argument("id", StringArgumentType.word()).suggests((c, sb) -> {
@@ -666,6 +720,12 @@ public final class UnstableBuilds {
         return Kind.NONE;
     }
 
+    /** Where you arrive, in the Overworld. */
+    static String coords(Build b) {
+        if (b.tx != null) return "X " + (int) Math.floor(b.tx) + "  Y " + (int) Math.floor(b.ty) + "  Z " + (int) Math.floor(b.tz);
+        return "X " + (b.ox + b.sx / 2) + "  Z " + (b.oz + b.sz / 2);
+    }
+
     static String status(Build b) {
         if (b.done) return "ready";
         int pct = b.chunks == 0 ? 0 : b.nextChunk * 100 / b.chunks;
@@ -678,12 +738,11 @@ public final class UnstableBuilds {
         Build b = byId(id);
         if (b == null || b.missing) { Msg.bad(src, "No build called " + id); return 0; }
         if (!b.done) { Msg.bad(src, b.name + " is still being built (" + status(b) + "). Try again soon!"); return 0; }
-        if (src.getServer().getWorld(WORLD) == null) { Msg.bad(src, "The structures world is missing"); return 0; }
         Data.Loc to = new Data.Loc(WORLD.getValue().toString(), b.tx, b.ty, b.tz, b.tyaw, 0);
         String err = Teleports.go(p, to, b.name);
         if (err != null) { Msg.bad(src, err); return 0; }
         if (raid) { startRaid(b); Msg.good(src, "RAID! " + b.faction + " will fight you in " + b.name + "."); }
-        else Msg.good(src, "Welcome to " + b.name + (b.faction.isEmpty() ? "" : " (" + b.faction + ")") + ". They only fight if you hit them. Use Raid to fight them all.");
+        else Msg.good(src, "Welcome to " + b.name + (b.faction.isEmpty() ? "" : " (" + b.faction + ")") + " at " + coords(b) + ". They only fight if you hit them. Use Raid to fight them all.");
         return 1;
     }
 
@@ -697,6 +756,7 @@ public final class UnstableBuilds {
             Map<String, Object> e = new LinkedHashMap<>();
             e.put("id", b.id); e.put("name", b.name); e.put("faction", b.faction); e.put("about", b.about);
             e.put("size", b.sx + "×" + b.sy + "×" + b.sz);
+            e.put("coords", coords(b));
             e.put("done", b.done); e.put("status", status(b));
             Kind k = profileKind(b);
             e.put("raid", k == Kind.ARMY || k == Kind.PRISON || k == Kind.BOSS);
@@ -720,9 +780,11 @@ public final class UnstableBuilds {
     }
 
     /** Stop: forget the people, keep the blocks. */
+    static MinecraftServer srv;
     public static void stop() {
         for (String id : new ArrayList<>(RESIDENTS.keySet())) clearResidents(id);
         save();
         job = null; loading = null;
+        unforceAll(srv == null ? null : srv.getWorld(WORLD));
     }
 }
