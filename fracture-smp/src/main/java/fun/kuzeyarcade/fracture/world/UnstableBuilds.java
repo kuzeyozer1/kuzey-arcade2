@@ -720,6 +720,16 @@ public final class UnstableBuilds {
         return Kind.NONE;
     }
 
+    /** For story mode: where a ready build's arrival point is (x, y, z, yaw), or null if it is not built. */
+    public static double[] arrival(String id) {
+        Build b = byId(id);
+        if (b == null || b.missing || !b.done || b.tx == null) return null;
+        return new double[]{b.tx, b.ty, b.tz, b.tyaw};
+    }
+
+    /** For story mode: a block you can stand on in this column, between fromY and toY. */
+    public static BlockPos standOn(ServerWorld w, int x, int z, int fromY, int toY) { return standable(w, x, z, fromY, toY); }
+
     /** Where you arrive, in the Overworld. */
     static String coords(Build b) {
         if (b.tx != null) return "X " + (int) Math.floor(b.tx) + "  Y " + (int) Math.floor(b.ty) + "  Z " + (int) Math.floor(b.tz);

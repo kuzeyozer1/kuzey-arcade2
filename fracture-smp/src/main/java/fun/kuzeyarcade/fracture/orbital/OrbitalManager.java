@@ -88,6 +88,17 @@ public final class OrbitalManager {
      * Fire a cannon. Checks rules, cooldown and spawn protection, then starts the lock-on.
      * @return null if fired, or a reason it could not fire.
      */
+    /** Places where strikes don't break blocks for a while (story mode cutscenes): x, z, radius, until (ms). */
+    public static final List<double[]> SAFE = new ArrayList<>();
+    public static void safeZone(double x, double z, double r, int seconds) { SAFE.add(new double[]{x, z, r, System.currentTimeMillis() + seconds * 1000L}); }
+    static boolean blocks(double x, double z) {
+        if (!Config.I.orbitalBlockDamage) return false;
+        long now = System.currentTimeMillis();
+        SAFE.removeIf(a -> a[3] < now);
+        for (double[] a : SAFE) if ((x - a[0]) * (x - a[0]) + (z - a[1]) * (z - a[1]) < a[2] * a[2]) return false;
+        return true;
+    }
+
     public static String fire(ServerPlayerEntity shooter, OrbitalType type, OrbitalSettings s, Vec3d target, LivingEntity targetEntity, boolean force) {
         return fire(shooter.getEntityWorld(), shooter, type, s, target, targetEntity, force);
     }
@@ -309,7 +320,7 @@ public final class OrbitalManager {
                     int by = bottom();
                     if (curAge >= 8 || cur.getY() <= by + 1.2 || cur.isOnGround()) {
                         cur.discard();
-                        w.createExplosion(owner, x + 0.5, by - 0.2, z + 0.5, 4f, Config.I.orbitalBlockDamage ? World.ExplosionSourceType.TNT : World.ExplosionSourceType.NONE);
+                        w.createExplosion(owner, x + 0.5, by - 0.2, z + 0.5, 4f, blocks(x, z) ? World.ExplosionSourceType.TNT : World.ExplosionSourceType.NONE);
                         w.spawnParticles(ParticleTypes.END_ROD, true, false, x + 0.5, by + 1, z + 0.5, 8, 0.2, 1.5, 0.2, 0.05);
                         cur = null;
                     }
@@ -355,7 +366,7 @@ public final class OrbitalManager {
         double y = skyY(w, g, height);
         for (Vec3d p : pts) {
             TntEntity e = tnt(w, g.x + p.x, y + rnd.nextDouble() * 6, g.z + p.z, new Vec3d(0, -1.6, 0), owner);
-            bombs.add(new Bomb(e, 4f, Config.I.orbitalBlockDamage, 260, 2 + rnd.nextInt(12)));
+            bombs.add(new Bomb(e, 4f, blocks(g.x, g.z), 260, 2 + rnd.nextInt(12)));
         }
         add(bombs);
     }

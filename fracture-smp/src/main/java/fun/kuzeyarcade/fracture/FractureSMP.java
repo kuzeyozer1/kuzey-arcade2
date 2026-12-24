@@ -58,6 +58,11 @@ public class FractureSMP implements ModInitializer {
             fun.kuzeyarcade.fracture.world.UnstableBuilds.register(d);
         });
 
+        // Story mode is only in the private server jar for now: start it if it is there.
+        try { Class.forName("fun.kuzeyarcade.fracture.story.StoryMode").getMethod("init").invoke(null); }
+        catch (ClassNotFoundException ignored) { }
+        catch (Exception e) { LOG.error("Story mode could not start", e); }
+
         ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.smp.Kits::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.world.UnstableBuilds::load);
