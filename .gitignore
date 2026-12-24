@@ -2,3 +2,7 @@
 # Deep-research notes and generated reports stay local; never publish to the live site.
 research_notes/
 reports/
+
+# Paid Unstable SMP builds: never commit them (they go only into a private server jar)
+*.litematic
+bundled_structures/

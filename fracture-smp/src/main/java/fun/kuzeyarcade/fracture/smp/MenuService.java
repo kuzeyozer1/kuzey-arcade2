@@ -65,7 +65,7 @@ public final class MenuService {
         Map<String, Object> km = new LinkedHashMap<>();
         km.put("id", k.id); km.put("name", k.name); km.put("icon", k.icon); km.put("desc", k.desc); km.put("category", k.category);
         km.put("cooldown", k.cooldownMinutes); km.put("locked", k.locked); km.put("random", k.random);
-        long w = Kits.waitMs(p, k);
+        long w = Msg.isOp(p) ? 0 : Kits.waitMs(p, k); // admins never wait
         km.put("wait", w == Long.MAX_VALUE ? -1 : w);
         List<Map<String, Object>> items = new ArrayList<>();
         for (var st : Kits.items(k)) {
@@ -219,7 +219,11 @@ public final class MenuService {
         m.put("kits", kits);
         m.put("unstableKits", UnstableKits.menu(p));
         m.put("structures", fun.kuzeyarcade.fracture.world.UnstableBuilds.menu(p));
-        m.put("kitsOn", Config.I.kitsEnabled);
+        m.put("kitsOn", Config.I.kitsEnabled && (Config.I.kitsForEveryone || Msg.isOp(p)));
+        m.put("kitsOpsOnly", !Config.I.kitsForEveryone);
+        m.put("lag", Map.of("on", Config.I.lagStopper, "level", fun.kuzeyarcade.fracture.bot.LagStopper.level,
+            "mspt", Math.round(fun.kuzeyarcade.fracture.bot.LagStopper.mspt * 10) / 10.0,
+            "sleeping", fun.kuzeyarcade.fracture.bot.LagStopper.sleeping, "awake", fun.kuzeyarcade.fracture.bot.LagStopper.awake));
 
         // modes + powers
         List<Map<String, Object>> modes = new ArrayList<>();

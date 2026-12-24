@@ -41,3 +41,11 @@ new files (it's already bumped as part of each change here).
 - `kit.js` (`window.KIT`) is the shared game kit: profile, sfx, FX, scores, achievements,
   on-screen pad, UI helpers. It also adds the "Ask the Helper" button.
 - `index.html` is the home grid; each game is a card with a small live preview canvas.
+
+## Fracture SMP rules (from the owner)
+
+- Claiming a kit **replaces the player's whole inventory** (armour and offhand too; the ender chest stays). Keep this
+  behaviour in every kit change (`kitsReplaceInventory`, on by default).
+- Operators never get kit cooldowns.
+- The Unstable SMP `.litematic` builds are paid content: never commit them or put them in the public jar. They only go
+  into a private server jar (`bundled_structures/`), which is sent to the owner directly.

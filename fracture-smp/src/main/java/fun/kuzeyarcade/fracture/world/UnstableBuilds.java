@@ -198,9 +198,34 @@ public final class UnstableBuilds {
         } catch (Exception e) { FractureSMP.LOG.error("Could not read unstable_builds.json", e); }
         if (S == null) S = new State();
         if (S.builds == null) S.builds = new ArrayList<>();
+        unpackBundled();
         scan();
         FractureSMP.LOG.info("Unstable builds: {} found, {} ready", S.builds.stream().filter(b -> !b.missing).count(),
             S.builds.stream().filter(b -> b.done && !b.missing).count());
+    }
+
+    /**
+     * A private server jar can carry builds in /bundled_structures/ (listed in index.txt).
+     * They are copied into the structures folder once, so nobody has to put them there by hand.
+     * The public mod has no builds inside.
+     */
+    static void unpackBundled() {
+        try (var idx = UnstableBuilds.class.getResourceAsStream("/bundled_structures/index.txt")) {
+            if (idx == null) return;
+            int n = 0;
+            for (String name : new String(idx.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).split("\\R")) {
+                name = name.trim();
+                if (name.isEmpty() || name.contains("/") || name.contains("\\") || !name.endsWith(".litematic")) continue;
+                Path to = Schematic.folder().resolve(name);
+                if (Files.exists(to)) continue;
+                try (var in = UnstableBuilds.class.getResourceAsStream("/bundled_structures/" + name)) {
+                    if (in == null) continue;
+                    Files.copy(in, to);
+                    n++;
+                }
+            }
+            if (n > 0) FractureSMP.LOG.info("Unpacked {} built-in Unstable builds into the structures folder", n);
+        } catch (Exception e) { FractureSMP.LOG.error("Could not unpack the built-in builds", e); }
     }
 
     /** Finds .litematic files that are new and lays them out along the X axis. */
@@ -350,7 +375,9 @@ public final class UnstableBuilds {
             loading = null;
             if (job == null) return;
         }
-        long end = System.nanoTime() + TICK_BUDGET_NS;
+        long budget = fun.kuzeyarcade.fracture.bot.LagStopper.pasteBudgetNs();
+        if (budget <= 0) return; // server is very busy: wait
+        long end = System.nanoTime() + budget;
         Build b = job.b;
         while (b.nextChunk < b.chunks && System.nanoTime() < end) {
             pasteChunk(w, job, b.nextChunk);
@@ -562,41 +589,14 @@ public final class UnstableBuilds {
         list.add(mob);
     }
 
-    /** Puts a faction kit on a bot: armour, the best weapon from the hotbar, and the offhand. */
+    /** Puts a faction kit on a bot (the first kit in the list that exists). */
     static void dress(BotEntity bot, String[] kits) {
-        Kits.Kit k = null;
         for (String name : kits) {
             String id = UnstableKits.idOf(name);
-            k = UnstableKits.get(id);
-            if (k == null) k = UnstableKits.get("u_" + id);
-            if (k != null) break;
-        }
-        if (k == null || k.slots == null) return;
-        ItemStack weapon = ItemStack.EMPTY;
-        for (var e : k.slots.entrySet()) {
-            int slot = e.getKey();
-            ItemStack s = Kits.dec(e.getValue());
-            if (s.isEmpty()) continue;
-            switch (slot) {
-                case 36 -> bot.equipStack(EquipmentSlot.FEET, s);
-                case 37 -> bot.equipStack(EquipmentSlot.LEGS, s);
-                case 38 -> bot.equipStack(EquipmentSlot.CHEST, s);
-                case 39 -> bot.equipStack(EquipmentSlot.HEAD, s);
-                case 40 -> bot.equipStack(EquipmentSlot.OFFHAND, s);
-                default -> { if (slot < 9 && weapon.isEmpty() && isWeapon(s)) weapon = s; }
+            for (String tryId : new String[]{id, "u_" + id}) {
+                if (Kits.get(tryId) != null && Kits.get(tryId).pack) { bot.kit = tryId; bot.equipGear(); return; }
             }
         }
-        if (weapon.isEmpty()) for (JsonElement e : k.slots.values()) { ItemStack s = Kits.dec(e); if (isWeapon(s)) { weapon = s; break; } }
-        if (!weapon.isEmpty()) {
-            bot.equipStack(EquipmentSlot.MAINHAND, weapon);
-            bot.weapon = Registries.ITEM.getId(weapon.getItem()).getPath();
-        }
-    }
-
-    static boolean isWeapon(ItemStack s) {
-        String id = Registries.ITEM.getId(s.getItem()).getPath();
-        return id.endsWith("_sword") || id.endsWith("_axe") || id.equals("mace") || id.equals("trident") || id.endsWith("_spear")
-            || id.equals("bow") || id.equals("crossbow");
     }
 
     /** Raid: everybody in the build starts hunting the players there. */

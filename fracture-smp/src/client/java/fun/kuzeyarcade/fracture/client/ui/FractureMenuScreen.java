@@ -49,6 +49,9 @@ public class FractureMenuScreen extends Screen {
     }
 
     static Tab lastTab = Tab.HOME;
+    /** The kit picked for new bots ("" = use Weapon/Armor), and whether the Kits tab is picking one right now. */
+    static String botKit = "", botKitName = "", botKitIcon = "";
+    static boolean pickKitForBot = false;
     Tab tab = lastTab;
     final long opened = System.currentTimeMillis();
     long tabChanged = System.currentTimeMillis();
@@ -246,6 +249,7 @@ public class FractureMenuScreen extends Screen {
         m.translate(0, (1 - tIn) * 6);
         hideFields();
         plug.watchCrates(tab == Tab.PLUGINS && PluginTabs.sub.equals("crates"));
+        if (tab != Tab.KITS) pickKitForBot = false;
         switch (tab) {
             case HOME -> home(c, now);
             case BOTS -> bots(c, now);
@@ -256,7 +260,14 @@ public class FractureMenuScreen extends Screen {
             case STRUCTURES -> structures(c, now);
             case ADMIN -> admin(c, now);
             case PROFILES -> extra.profiles(c, now);
-            case KITS -> extra.kits(c, now);
+            case KITS -> {
+                extra.kits(c, now);
+                if (pickKitForBot) {
+                    String l = "Picking a kit for your bots: choose one, then press USE FOR MY BOTS";
+                    c.drawText(textRenderer, Ui.trim(textRenderer, l, cw - 60), cx + 4, cy + ch - 10, Ui.GOLD, true);
+                    button(c, "pickCancel", cx + cw - 52, cy + ch - 14, 50, 14, "Cancel", 2, true, () -> { pickKitForBot = false; switchTo("BOTS"); });
+                }
+            }
             case MODES -> extra.modes(c, now);
             case SHOP -> extra.shop(c, now);
             case QUESTS -> extra.quests(c, now);
@@ -588,6 +599,11 @@ public class FractureMenuScreen extends Screen {
         y += 18;
         cycler(c, "arm", fx, y, fw - 70, "Armor", pretty(A.get(armor % A.size())), item(armorIcon(A.get(armor % A.size()))), () -> armor = (armor + 1) % A.size());
         y = cy + 112;
+        boolean hasKit = !botKit.isEmpty();
+        cycler(c, "bkit", cx + 6, y, fw - (hasKit ? 26 : 8), "Kit", hasKit ? botKitName : "none (pick one)", hasKit ? item(botKitIcon) : new ItemStack(Items.CHEST),
+            () -> { pickKitForBot = true; switchTo("KITS"); });
+        if (hasKit) button(c, "bkitX", cx + fw - 18, y, 16, 16, "✖", 2, true, () -> { botKit = ""; botKitName = ""; });
+        y += 18;
         int cw2 = (fw - 12) / 2;
         cycler(c, "skn", cx + 6, y, cw2, "Skin", pretty(S.get(skin % S.size()).replace("fracture_", "")), ItemStack.EMPTY, () -> skin = (skin + 1) % S.size());
         cycler(c, "tm", cx + 10 + cw2, y, cw2, "Team", TEAMS[team], ItemStack.EMPTY, () -> team = (team + 1) % TEAMS.length);
@@ -602,12 +618,13 @@ public class FractureMenuScreen extends Screen {
                 send("bot set " + n + " armor " + a);
                 send("bot set " + n + " skin " + s);
                 if (team > 0) send("bot set " + n + " team " + TEAMS[team]);
+                if (!botKit.isEmpty()) send("bot set " + n + " kit " + botKit);
                 Ui.ping(1.6f);
                 nameField.setText(randomName());
             });
         y += 26;
         int hw = (fw - 12) / 2;
-        button(c, "squad", cx + 6, y, hw - 16, 18, "Squad x" + squadCount, 0, true, () -> send("bot squad " + squadCount + " " + DIFFS[diff]));
+        button(c, "squad", cx + 6, y, hw - 16, 18, "Squad x" + squadCount, 0, true, () -> send("bot squad " + squadCount + " " + DIFFS[diff] + (botKit.isEmpty() ? "" : " Bot " + botKit)));
         button(c, "squad+", cx + 6 + hw - 14, y, 14, 18, "+", 0, true, () -> squadCount = squadCount % 8 + 1);
         button(c, "duel", cx + 10 + hw, y, hw, 18, "Duel " + DIFFS[diff], 2, true, () -> { send("bot duel " + DIFFS[diff] + " " + W.get(weapon % W.size())); close(); });
         y += 24;
@@ -1072,12 +1089,22 @@ public class FractureMenuScreen extends Screen {
         int sc = scroll.getOrDefault(Tab.ADMIN, 0);
         card(c, cx + 2, cy, half, ch);
         title(c, "Server switches", cx + 8, cy + 6);
+        JsonObject lag = obj("lag");
+        if (lag.has("mspt")) {
+            int lv = num(lag, "level", 0);
+            String st = !bool(lag, "on") ? "off" : lv == 2 ? "very busy" : lv == 1 ? "busy" : "smooth";
+            String l = dbl(lag, "mspt", 0) + "ms " + st + " · " + num(lag, "sleeping", 0) + " bots resting";
+            c.drawText(textRenderer, Ui.trim(textRenderer, l, half - 96), cx + 92, cy + 7, lv == 2 ? Ui.RED : lv == 1 ? Ui.GOLD : Ui.GREEN, false);
+        }
         String[][] toggles = {{"orbitalsEnabled", "Orbitals"}, {"orbitalsForEveryone", "Orbitals for everyone"}, {"orbitalBlockDamage", "Orbital block damage"},
             {"wardenNeedsOp", "Wardens need op"}, {"botsEnabled", "Bots"}, {"botsForEveryone", "Bots for everyone"}, {"combatLogEnabled", "Combat log"},
-            {"deathChestEnabled", "Death chests"}, {"homesEnabled", "Homes"}, {"tpaEnabled", "TPA"}, {"outpostsEnabled", "Far Lands outposts"}};
+            {"deathChestEnabled", "Death chests"}, {"homesEnabled", "Homes"}, {"tpaEnabled", "TPA"}, {"outpostsEnabled", "Far Lands outposts"},
+            {"kitsEnabled", "Kits"}, {"kitsForEveryone", "Kits for everyone"}, {"kitsReplaceInventory", "Kit replaces inventory"},
+            {"lagStopper", "Lag stopper"}};
         String[][] numbers = {{"orbitalCooldownSeconds", "Cooldown (s)", "10"}, {"maxTntPerStrike", "Max TNT", "20"}, {"orbitalRange", "Range", "32"},
             {"spawnProtectionRadius", "Spawn protect", "16"}, {"botLimitPerPlayer", "Bots / player", "1"}, {"botLimitTotal", "Bots total", "10"},
-            {"combatTagSeconds", "Combat tag (s)", "5"}, {"maxHomes", "Max homes", "1"}, {"teleportDelaySeconds", "TP delay (s)", "1"}};
+            {"combatTagSeconds", "Combat tag (s)", "5"}, {"maxHomes", "Max homes", "1"}, {"teleportDelaySeconds", "TP delay (s)", "1"},
+            {"lagMaxAwakeBots", "Bots thinking", "5"}};
         c.enableScissor(cx + 3, cy + 20, cx + half, cy + ch - 2);
         int y = cy + 22 - sc;
         for (String[] t : toggles) {

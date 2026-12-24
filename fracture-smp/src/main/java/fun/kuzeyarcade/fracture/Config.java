@@ -57,6 +57,16 @@ public class Config {
 
     // ---- Kits ----
     public boolean kitsEnabled = true;
+    /** Off = only operators can claim kits. */
+    public boolean kitsForEveryone = true;
+    /** Claiming a kit clears your inventory first, so you get exactly the kit. */
+    public boolean kitsReplaceInventory = true;
+
+    // ---- Lag stopper ----
+    /** Bots far from players sleep, bots re-plan paths less often, and everything slows down when the server is busy. */
+    public boolean lagStopper = true;
+    /** At most this many bots think at once (the ones nearest to players); the rest wait. */
+    public int lagMaxAwakeBots = 30;
 
     // ---- SMP modes (any mix can be on) ----
     public java.util.Set<String> modes = new java.util.TreeSet<>();
