@@ -217,13 +217,14 @@ Each known build gets its people, wearing that faction's Unstable kit:
 People appear when a player arrives and leave 2 minutes after the last player goes. If you arrive in a bad spot
 (for example on a roof), an op can stand somewhere better and run `/structures setspawn <build>`.
 
-## Story mode (private server jar only, for now)
+## Story mode
 
 Play the Unstable SMP storylines as 13 chapters, alone or with friends: `/story`. Pick who you are with
 `/story characters` (yourself, Wemmbu, FlameFrags, Spoke, ParrotX2, Eggchan or JumperWho; heroes get their gear for
 the chapter and your own items come back after). Chapters have talking, quests, choices that change later chapters,
 fights against bots in faction kits, and orbital strikes. Friends near you join when you press Play; others click
 Join. In a story fight you are knocked out instead of dying (no items lost); if everyone is knocked out the fight
-starts again. Chapters happen at the Unstable builds when they are built.
+starts again. Chapters happen at the Unstable builds when the server has them; without the builds they happen at
+open spots out in the Overworld.
 
-The story is in `src/story/` and is only built in with `./gradlew build -Pstory`. The normal public build leaves it out.
+The story is in `src/story/`. Build without it with `./gradlew build -PnoStory`.

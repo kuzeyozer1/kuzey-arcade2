@@ -8,8 +8,8 @@ base { archivesName = project.archives_base_name }
 
 repositories { }
 
-// Story mode (chapters) goes only into the private server jar for now: ./gradlew build -Pstory
-if (project.hasProperty('story')) {
+// Story mode (chapters) is in every jar. Build without it: ./gradlew build -PnoStory
+if (!project.hasProperty('noStory')) {
     sourceSets.main.java.srcDir 'src/story/java'
     sourceSets.main.resources.srcDir 'src/story/resources'
 }
