@@ -240,6 +240,13 @@ final class ExtraTabs {
             else if (wait < 0) label = "Already claimed (once only)";
             else if (wait > 0) label = "Ready in " + time(wait);
             else label = "⚡ CLAIM KIT";
+            if (FractureMenuScreen.pickKitForBot) { // choosing a kit for new bots, not claiming it
+                String nm = str(k, "name", id), ic = str(k, "icon", "minecraft:chest");
+                s.button(c, "kitClaim", dx + 6, y, dw - 12, 22, "✔ USE FOR MY BOTS", 3, true, () -> {
+                    FractureMenuScreen.botKit = id; FractureMenuScreen.botKitName = nm; FractureMenuScreen.botKitIcon = ic;
+                    FractureMenuScreen.pickKitForBot = false; s.switchTo("BOTS"); Ui.ping(1.4f);
+                });
+            } else
             s.button(c, "kitClaim", dx + 6, y, dw - 12, 22, label, can ? 1 : 0, can, () -> { send("kit " + id); Ui.ping(1.4f); });
             y += 28;
             if (op && !bool(k, "pack")) {

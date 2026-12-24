@@ -39,12 +39,16 @@ public final class BotCommands {
             .then(literal("summon").then(argument("name", StringArgumentType.word())
                 .executes(c -> summon(c, "normal"))
                 .then(argument("difficulty", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::difficulties))
-                    .executes(c -> summon(c, Cmd.str(c, "difficulty"))))))
+                    .executes(c -> summon(c, Cmd.str(c, "difficulty")))
+                    .then(argument("kit", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::kitIds))
+                        .executes(c -> summon(c, Cmd.str(c, "difficulty"), Cmd.str(c, "kit")))))))
             .then(literal("squad").then(argument("count", IntegerArgumentType.integer(1, 20))
                 .executes(c -> squad(c, "normal", "Bot"))
                 .then(argument("difficulty", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::difficulties))
                     .executes(c -> squad(c, Cmd.str(c, "difficulty"), "Bot"))
-                    .then(argument("prefix", StringArgumentType.word()).executes(c -> squad(c, Cmd.str(c, "difficulty"), Cmd.str(c, "prefix")))))))
+                    .then(argument("prefix", StringArgumentType.word()).executes(c -> squad(c, Cmd.str(c, "difficulty"), Cmd.str(c, "prefix")))
+                        .then(argument("kit", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::kitIds))
+                            .executes(c -> squad(c, Cmd.str(c, "difficulty"), Cmd.str(c, "prefix"), Cmd.str(c, "kit"))))))))
             .then(literal("remove").then(name.executes(BotCommands::remove)))
             .then(literal("removeall").requires(Msg::isOp).executes(c -> { int n = BotManager.removeAll(); Msg.good(c.getSource(), "Removed " + n + " bots."); return n; }))
             .then(literal("list").executes(BotCommands::list))
@@ -55,7 +59,8 @@ public final class BotCommands {
                 .then(setter("armor", () -> BotManager.ARMORS))
                 .then(setter("skin", () -> BotManager.SKINS))
                 .then(setter("team", BotCommands::teams))
-                .then(setter("mode", BotCommands::modes))))
+                .then(setter("mode", BotCommands::modes))
+                .then(setter("kit", BotCommands::kitIds))))
             .then(literal("follow").then(argument("name", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::botNames))
                 .executes(c -> follow(c, null))
                 .then(argument("player", EntityArgumentType.player()).executes(c -> follow(c, EntityArgumentType.getPlayer(c, "player"))))))
@@ -113,20 +118,39 @@ public final class BotCommands {
         return e.getEntityPos().add(look.x * dist, 0, look.z * dist);
     }
 
-    static int summon(CommandContext<ServerCommandSource> c, String diff) {
+    static Collection<String> kitIds() { List<String> l = new ArrayList<>(fun.kuzeyarcade.fracture.smp.Kits.allIds()); l.add(0, "none"); return l; }
+
+    static int summon(CommandContext<ServerCommandSource> c, String diff) { return summon(c, diff, ""); }
+    static int squad(CommandContext<ServerCommandSource> c, String diff, String prefix) { return squad(c, diff, prefix, ""); }
+
+    static boolean kitOk(ServerCommandSource src, String kit) {
+        if (kit.isEmpty() || kit.equals("none") || fun.kuzeyarcade.fracture.smp.Kits.get(kit) != null) return true;
+        Msg.bad(src, "No kit called " + kit + ". Try /kit list");
+        return false;
+    }
+
+    static void putKit(BotEntity b, String kit) {
+        b.kit = kit.equals("none") ? "" : kit.toLowerCase();
+        b.equipGear();
+    }
+
+    static int summon(CommandContext<ServerCommandSource> c, String diff, String kit) {
+        if (!kitOk(c.getSource(), kit)) return 0;
         BotDifficulty d = BotDifficulty.parse(diff);
         if (d == null) { Msg.bad(c.getSource(), "Difficulty: easy, normal, hard or insane"); return 0; }
         ServerCommandSource src = c.getSource();
         try {
             float yaw = src.getEntity() == null ? 0 : src.getEntity().getYaw() + 180;
             BotEntity b = BotManager.summon(src.getWorld(), inFront(src, 3), yaw, Cmd.str(c, "name"), d, src.getPlayer());
+            if (!kit.isEmpty()) putKit(b, kit);
             Msg.good(src, "Summoned " + b.botName + " (" + d.name().toLowerCase() + ")");
             if (src.getPlayer() != null) Msg.toast(src.getPlayer(), "⚙ Bot summoned", b.botName + " · " + d.name().toLowerCase(), "fracture-smp:bot_spawn_egg");
             return 1;
         } catch (IllegalArgumentException e) { Msg.bad(src, e.getMessage()); return 0; }
     }
 
-    static int squad(CommandContext<ServerCommandSource> c, String diff, String prefix) {
+    static int squad(CommandContext<ServerCommandSource> c, String diff, String prefix, String kit) {
+        if (!kitOk(c.getSource(), kit)) return 0;
         BotDifficulty d = BotDifficulty.parse(diff);
         if (d == null) { Msg.bad(c.getSource(), "Difficulty: easy, normal, hard or insane"); return 0; }
         int n = IntegerArgumentType.getInteger(c, "count"), made = 0;
@@ -135,7 +159,8 @@ public final class BotCommands {
         for (int i = 0; i < n; i++) {
             double a = i * Math.PI * 2 / n;
             try {
-                BotManager.summon(src.getWorld(), at.add(Math.cos(a) * 2.5, 0, Math.sin(a) * 2.5), 0, BotManager.uniqueName(prefix), d, src.getPlayer());
+                BotEntity b = BotManager.summon(src.getWorld(), at.add(Math.cos(a) * 2.5, 0, Math.sin(a) * 2.5), 0, BotManager.uniqueName(prefix), d, src.getPlayer());
+                if (!kit.isEmpty()) putKit(b, kit);
                 made++;
             } catch (IllegalArgumentException e) { Msg.bad(src, e.getMessage()); break; }
         }
@@ -178,8 +203,9 @@ public final class BotCommands {
         v = v.toLowerCase();
         switch (key) {
             case "difficulty" -> { BotDifficulty d = BotDifficulty.parse(v); if (d == null) { Msg.bad(c.getSource(), "easy, normal, hard or insane"); return 0; } b.applyDifficulty(d, false); }
-            case "weapon" -> { if (!BotManager.WEAPONS.contains(v)) { Msg.bad(c.getSource(), "Weapons: " + String.join(", ", BotManager.WEAPONS)); return 0; } b.weapon = v; b.equipGear(); }
-            case "armor" -> { if (!BotManager.ARMORS.contains(v)) { Msg.bad(c.getSource(), "Armor: " + String.join(", ", BotManager.ARMORS)); return 0; } b.armor = v; b.equipGear(); }
+            case "weapon" -> { if (!BotManager.WEAPONS.contains(v)) { Msg.bad(c.getSource(), "Weapons: " + String.join(", ", BotManager.WEAPONS)); return 0; } b.kit = ""; b.weapon = v; b.equipGear(); }
+            case "armor" -> { if (!BotManager.ARMORS.contains(v)) { Msg.bad(c.getSource(), "Armor: " + String.join(", ", BotManager.ARMORS)); return 0; } b.kit = ""; b.armor = v; b.equipGear(); }
+            case "kit" -> { if (!kitOk(c.getSource(), v)) return 0; putKit(b, v); }
             case "skin" -> { if (!BotManager.SKINS.contains(v)) { Msg.bad(c.getSource(), "Skins: " + String.join(", ", BotManager.SKINS)); return 0; } b.setSkin(v); }
             case "team" -> { if (!v.equals("none") && !BotEntity.TEAM_COLORS.containsKey(v)) { Msg.bad(c.getSource(), "Teams: " + String.join(", ", teams())); return 0; } b.setTeam(v.equals("none") ? "" : v); }
             case "mode" -> {

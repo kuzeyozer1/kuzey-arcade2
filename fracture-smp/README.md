@@ -32,7 +32,7 @@ Everything here is original: names, textures, structures and code.
 | SMP Modes | Quick presets (Classic Lifesteal, Gem SMP, Chaos SMP, Elemental Wars, Hardcore, Plain Survival). Turn the 12 modes on or off (ops). Hearts, withdraw, revive list, gem/glitch/element info, element picker, manhunt runners and hunter bots |
 | Plugins | Switch the 11 server plugins (ops). Land Claims map (click to claim), Clans (create, invite, colour, bank, top clans), Auction House (sell what you hold, buy, cancel), Crates (open with a spinning prize reel, buy keys, free daily key) |
 | Recipes | The Recipe Journal: every recipe in a 3×3 grid, and the Legendary Forge with your ingredients and who holds each weapon |
-| Bots | 3D preview, name ("?" for a random one), difficulty, weapon, armor, skin, team. Summon, squad, duel, bot builders. Live list with health and Here / Follow / Guard / Freeze / ✖ |
+| Bots | 3D preview, name ("?" for a random one), difficulty, weapon, armor, **kit** (press Kit, pick any Fracture or Unstable kit, then USE FOR MY BOTS), skin, team. Summon, squad, duel, bot builders. Live list with health and Here / Follow / Guard / Freeze / ✖ |
 | Orbitals | 7 cannons with their own settings, a radar preview of where the TNT lands, cooldown bar, "Link rod" |
 | Events | Free-for-all (shrinking storm ring), King of the Hill, Bot Boss Rush (10 waves). Join / leave; ops can open, start and stop |
 | Shop | 22 items in Combat, Orbital, Lifesteal and Resources, bought with coins ◆ |
@@ -44,7 +44,7 @@ Everything here is original: names, textures, structures and code.
 | Structures | Every Unstable SMP build the server owner added. **Visit** teleports you in (the people there leave you alone unless you hit them); **Raid** makes them all fight you. Ops: Scan files, Build |
 | Info & Rules | Server name, rules, active modes, how to earn coins, keys |
 | Settings | Your server settings (pop-ups, trail, kill effects, bounty alerts, private profile) and game settings (sounds, animations, power HUD) |
-| Admin (ops) | Every server switch and number, item bans (click an icon to unban), remove bots, place structures |
+| Admin (ops) | Every server switch and number (including Kits for everyone, Kit replaces inventory and the Lag stopper, with live tick time),  item bans (click an icon to unban), remove bots, place structures |
 
 ## Orbital cannons
 
@@ -109,7 +109,7 @@ Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottl
 
 ```
 /menu  /fracture help
-/bot summon <any name> [easy|normal|hard|insane]   /bot squad <n> [difficulty]
+/bot summon <any name> [easy|normal|hard|insane] [kit]   /bot squad <n> [difficulty] [prefix] [kit]   /bot set <bot> kit <kit|none>
 /bot set <bot> difficulty|weapon|armor|skin|team|mode <value>
 /bot follow|guard|attack|freeze|unfreeze|tp|tpto|say|info|remove <bot>
 /bot duel [difficulty] [weapon]   /bot list   /bot removeall (op)
@@ -167,9 +167,24 @@ MIT licensed.
 GitHub Actions builds this folder on every push to `main` (workflow `.github/workflows/fracture-smp.yml`).
 The newest jar is on the repo's Releases page under **Fracture SMP mod (newest)**, and each run also keeps it as the *fracture-smp* artifact.
 
+## Lag stopper
+
+On by default (`/smp config lagStopper true|false`, or the Admin tab):
+
+- Bots with no player within 80 blocks rest. They wake up when someone comes close.
+- Only the bots nearest to players think at once (`lagMaxAwakeBots`, 30 by default). When the server is busy this drops to a half, and when it is very busy to a third.
+- Bots plan a new path about twice a second instead of every tick.
+- Busy server (over 32 ms a tick): bots think every 2nd tick and structure building slows down. Very busy (over 45 ms): bots think every 4th tick, building pauses, and old dropped items and stuck arrows are cleaned up.
+
+## Kit rules
+
+- `kitsForEveryone` off means only operators can claim kits.
+- Operators never wait for kit cooldowns.
+- `kitsReplaceInventory` (on by default): claiming a kit clears your inventory, armour and offhand first, so you get exactly the kit. The ender chest is kept.
+
 ## Unstable SMP structures
 
-The mod does **not** include any builds. If you own Unstable SMP build files (`.litematic`), put them in your
+The public mod does **not** include any builds. A private server jar can carry them in `bundled_structures/` (with an `index.txt` list); they are copied into the folder on the first start. If you own Unstable SMP build files (`.litematic`), put them in your
 server's `config/fracture-smp/structures/` folder and restart (or run `/structures scan`). The mod pastes them,
 a little every tick, into a separate empty world (`fracture:structures`), one next to the other. Big builds take
 a few minutes; `/structures list` shows the progress. Then everyone can open **M → Structures** and teleport in.

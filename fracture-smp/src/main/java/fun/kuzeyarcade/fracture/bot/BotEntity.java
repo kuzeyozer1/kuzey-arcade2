@@ -68,6 +68,12 @@ public class BotEntity extends PathAwareEntity {
     @Nullable public BlockPos guardPos;
     public int gapples = 1;
     public String botName = "Bot";
+    /** A kit this bot wears (any Fracture or Unstable kit id), or "" for the weapon/armor settings. */
+    public String kit = "";
+    /** Lag stopper: no player nearby, so this bot is not thinking. */
+    public transient boolean asleep, overCap;
+    private int repathIn;
+    @Nullable private Vec3d lastPathGoal;
 
     private int attackCooldown, pearlCooldown = 40, strafeTicks, eatTicks, bowCharge, retargetIn, stuckTicks;
     private boolean strafeLeft, wantCrit, totemUsed;
@@ -103,7 +109,7 @@ public class BotEntity extends PathAwareEntity {
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
         this.goalSelector.add(8, new WanderAroundFarGoal(this, 0.8) {
-            @Override public boolean canStart() { return (mode == BotMode.IDLE || mode == BotMode.FIGHT) && getTarget() == null && super.canStart(); }
+            @Override public boolean canStart() { return !asleep && !overCap && (mode == BotMode.IDLE || mode == BotMode.FIGHT) && getTarget() == null && super.canStart(); }
         });
         this.goalSelector.add(9, new LookAtEntityGoal(this, PlayerEntity.class, 10f));
         this.goalSelector.add(10, new LookAroundGoal(this));
@@ -158,6 +164,7 @@ public class BotEntity extends PathAwareEntity {
         this.equipStack(EquipmentSlot.LEGS, stackOf(parts[2]));
         this.equipStack(EquipmentSlot.FEET, stackOf(parts[3]));
         this.equipStack(EquipmentSlot.OFFHAND, difficulty.totem && !totemUsed ? new ItemStack(Items.TOTEM_OF_UNDYING) : ItemStack.EMPTY);
+        if (!kit.isEmpty() && !fun.kuzeyarcade.fracture.smp.Kits.dressBot(this, kit)) kit = "";
     }
 
     static ItemStack stackOf(String id) {
@@ -204,6 +211,10 @@ public class BotEntity extends PathAwareEntity {
             return;
         }
         if (mode == BotMode.BUILD) return; // BuildTask drives us
+        if (!LagStopper.think(this, world)) {
+            if (asleep || overCap) { this.getNavigation().stop(); this.setTarget(null); }
+            return;
+        }
         if (attackCooldown > 0) attackCooldown--;
         if (pearlCooldown > 0) pearlCooldown--;
 
@@ -221,6 +232,22 @@ public class BotEntity extends PathAwareEntity {
         }
         if (isRanged()) rangedCombat(world, t); else meleeCombat(world, t);
         unstick(world, t);
+    }
+
+    /** Walk to an entity without planning a new path every tick (planning paths is the slow part). */
+    void moveTo(Entity t, double speed) { moveTo(t.getX(), t.getY(), t.getZ(), speed, t); }
+    void moveTo(double x, double y, double z, double speed) { moveTo(x, y, z, speed, null); }
+
+    private void moveTo(double x, double y, double z, double speed, @Nullable Entity t) {
+        Vec3d goal = new Vec3d(x, y, z);
+        boolean idle = this.getNavigation().isIdle();
+        boolean moved = lastPathGoal == null || lastPathGoal.squaredDistanceTo(goal) > 2.25;
+        repathIn--;
+        if (LagStopper.on() && !idle && !moved && repathIn > 0) { this.getNavigation().setSpeed(speed); return; }
+        if (LagStopper.on() && idle && !moved && repathIn > 0) return; // tried a moment ago and there was no path
+        boolean ok = t != null ? this.getNavigation().startMovingTo(t, speed) : this.getNavigation().startMovingTo(x, y, z, speed);
+        lastPathGoal = goal;
+        repathIn = ok ? 8 + this.random.nextInt(6) : 20;
     }
 
     void pickTarget(ServerWorld world) {
@@ -264,11 +291,11 @@ public class BotEntity extends PathAwareEntity {
         if (mode == BotMode.FOLLOW && follow != null && world.getEntity(follow) instanceof LivingEntity f) {
             double d = this.squaredDistanceTo(f);
             if (d > 400) { this.refreshPositionAndAngles(f.getX(), f.getY(), f.getZ(), this.getYaw(), 0); this.getNavigation().stop(); }
-            else if (d > 9) this.getNavigation().startMovingTo(f, 1.1);
+            else if (d > 9) moveTo(f, 1.1);
             else this.getNavigation().stop();
             this.getLookControl().lookAt(f);
         } else if (mode == BotMode.GUARD && guardPos != null) {
-            if (!this.getBlockPos().isWithinDistance(guardPos, 3)) this.getNavigation().startMovingTo(guardPos.getX() + 0.5, guardPos.getY(), guardPos.getZ() + 0.5, 1.0);
+            if (!this.getBlockPos().isWithinDistance(guardPos, 3)) moveTo(guardPos.getX() + 0.5, guardPos.getY(), guardPos.getZ() + 0.5, 1.0);
         }
     }
 
@@ -295,7 +322,7 @@ public class BotEntity extends PathAwareEntity {
 
         // chase: pearls when far away, sprint-jump when mid range
         if (dist > 3.2) {
-            this.getNavigation().startMovingTo(t, dist > 8 ? 1.35 : 1.2);
+            moveTo(t, dist > 8 ? 1.35 : 1.2);
             if (difficulty.pearls && dist > 14 && pearlCooldown <= 0 && this.canSee(t)) throwPearl(world, t);
             if (difficulty.strafe && dist > 5 && this.isOnGround() && this.random.nextInt(6) == 0) this.getJumpControl().setActive();
             return;
@@ -358,7 +385,7 @@ public class BotEntity extends PathAwareEntity {
     void rangedCombat(ServerWorld world, LivingEntity t) {
         this.getLookControl().lookAt(t, 40f, 40f);
         double dist = this.distanceTo(t);
-        if (dist > 18 || !this.canSee(t)) { this.getNavigation().startMovingTo(t, 1.2); bowCharge = 0; this.clearActiveItem(); return; }
+        if (dist > 18 || !this.canSee(t)) { moveTo(t, 1.2); bowCharge = 0; this.clearActiveItem(); return; }
         this.getNavigation().stop();
         if (--strafeTicks <= 0) { strafeTicks = 25 + this.random.nextInt(25); strafeLeft = this.random.nextBoolean(); }
         this.getMoveControl().strafeTo(dist < 7 ? -0.5f : dist > 14 ? 0.4f : 0f, difficulty.strafe ? (strafeLeft ? 0.5f : -0.5f) : 0f);
@@ -468,6 +495,7 @@ public class BotEntity extends PathAwareEntity {
         view.putString("Difficulty", difficulty.name());
         view.putString("Weapon", weapon);
         view.putString("Armor", armor);
+        view.putString("Kit", kit);
         view.putString("Mode", mode.name());
         view.putString("BotTeam", team());
         view.putString("Skin", skin());
@@ -486,6 +514,7 @@ public class BotEntity extends PathAwareEntity {
         BotDifficulty d = BotDifficulty.parse(view.getString("Difficulty", "NORMAL"));
         difficulty = d == null ? BotDifficulty.NORMAL : d;
         weapon = view.getString("Weapon", difficulty.weapon);
+        kit = view.getString("Kit", "");
         armor = view.getString("Armor", difficulty.armor);
         try { mode = BotMode.valueOf(view.getString("Mode", "FIGHT")); } catch (Exception e) { mode = BotMode.FIGHT; }
         if (mode == BotMode.BUILD) mode = BotMode.IDLE;

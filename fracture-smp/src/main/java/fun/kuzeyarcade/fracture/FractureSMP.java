@@ -65,6 +65,7 @@ public class FractureSMP implements ModInitializer {
         ServerLifecycleEvents.AFTER_SAVE.register((s, flush, force) -> Data.save());
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            fun.kuzeyarcade.fracture.bot.LagStopper.tick(server);
             fun.kuzeyarcade.fracture.world.UnstableBuilds.tick(server);
             OrbitalManager.tick(server);
             Summons.tick();

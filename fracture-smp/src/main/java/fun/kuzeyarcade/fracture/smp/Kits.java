@@ -116,6 +116,7 @@ public final class Kits {
         Kit k = get(id);
         if (k == null) return "No kit called " + id + ". Try /kit list";
         boolean op = Msg.isOp(p);
+        if (!Config.I.kitsForEveryone && !op) return "Kits are only for operators on this server.";
         if (k.locked && !op) return k.name + " is locked by the server.";
         long wait = waitMs(p, k);
         if (wait > 0 && !op) return wait == Long.MAX_VALUE ? "You already claimed " + k.name + " (one time only)." : k.name + " is ready in " + time(wait) + ".";
@@ -128,6 +129,10 @@ public final class Kits {
     }
 
     public static void giveKit(ServerPlayerEntity p, Kit k) {
+        if (Config.I.kitsReplaceInventory) { // a kit replaces your whole inventory (armour and offhand too)
+            p.getInventory().clear();
+            p.currentScreenHandler.sendContentUpdates();
+        }
         if (k.pack) { UnstableKits.give(p, k); return; }
         List<ItemStack> list = k.random ? randomItems(6) : items(k);
         for (ItemStack s : list) {
@@ -137,6 +142,58 @@ public final class Kits {
             if (c.isOf(Items.SHIELD) && p.getOffHandStack().isEmpty()) { p.equipStack(EquipmentSlot.OFFHAND, c); continue; }
             Economy.give(p, c);
         }
+    }
+
+    // ------------------------------------------------------------ kits on bots
+
+    /** Puts a kit on a bot: its armour, its offhand and its best weapon. Returns false if there is no such kit. */
+    public static boolean dressBot(fun.kuzeyarcade.fracture.bot.BotEntity bot, String id) {
+        Kit k = get(id);
+        if (k == null || k.random) return false;
+        ItemStack weapon = ItemStack.EMPTY;
+        if (k.pack && k.slots != null) {
+            for (var e : k.slots.entrySet()) {
+                int slot = e.getKey();
+                ItemStack st = dec(e.getValue());
+                if (st.isEmpty()) continue;
+                switch (slot) {
+                    case 36 -> bot.equipStack(EquipmentSlot.FEET, st);
+                    case 37 -> bot.equipStack(EquipmentSlot.LEGS, st);
+                    case 38 -> bot.equipStack(EquipmentSlot.CHEST, st);
+                    case 39 -> bot.equipStack(EquipmentSlot.HEAD, st);
+                    case 40 -> bot.equipStack(EquipmentSlot.OFFHAND, st);
+                    default -> { if (slot < 9 && weapon.isEmpty() && isWeapon(st)) weapon = st; }
+                }
+            }
+            if (weapon.isEmpty()) for (JsonElement e : k.slots.values()) { ItemStack st = dec(e); if (isWeapon(st)) { weapon = st; break; } }
+        } else {
+            for (ItemStack st : items(k)) {
+                EquippableComponent eq = st.get(DataComponentTypes.EQUIPPABLE);
+                if (eq != null && eq.slot().isArmorSlot()) bot.equipStack(eq.slot(), st.copy());
+                else if (st.isOf(Items.SHIELD) || st.isOf(Items.TOTEM_OF_UNDYING)) bot.equipStack(EquipmentSlot.OFFHAND, st.copy());
+                else if (weapon.isEmpty() && isWeapon(st)) weapon = st.copy();
+            }
+        }
+        if (!weapon.isEmpty()) {
+            bot.equipStack(EquipmentSlot.MAINHAND, weapon);
+            bot.weapon = Registries.ITEM.getId(weapon.getItem()).getPath();
+        }
+        for (EquipmentSlot s : EquipmentSlot.values()) bot.setEquipmentDropChance(s, 0f);
+        return true;
+    }
+
+    public static boolean isWeapon(ItemStack s) {
+        String id = Registries.ITEM.getId(s.getItem()).getPath();
+        return id.endsWith("_sword") || id.endsWith("_axe") || id.equals("mace") || id.equals("trident") || id.endsWith("_spear")
+            || id.equals("bow") || id.equals("crossbow");
+    }
+
+    /** Every kit id, for command suggestions. */
+    public static List<String> allIds() {
+        List<String> out = new ArrayList<>();
+        for (Kit k : KITS) out.add(k.id);
+        for (Kit k : UnstableKits.ALL) out.add(k.id);
+        return out;
     }
 
     static final Random R = new Random();
