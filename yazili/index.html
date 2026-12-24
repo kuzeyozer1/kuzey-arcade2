@@ -21,6 +21,7 @@
   --night:#141033; --panel:#1e1849; --panel-hi:#2a2263; --line:#3a3080; --ink:#f4f1ff; --mute:#b1a8db;
   --gold:#ffd166; --good:#6ee7a8; --bad:#ff7a7a;
   --tr:#ff9a76; --fen:#6ee7a8; --en:#7cc7ff; --din:#ffd166; --brk:#f0a6ff;
+  --mat:#ff6b9d; --fenm:#2dd4bf; --sos:#a78bfa; --de:#f87171; --cmat:#bef264;
   --display:'Fredoka', ui-rounded, system-ui, sans-serif; --body:'Nunito', system-ui, sans-serif;
   color-scheme:dark;
 }
@@ -89,6 +90,7 @@ header{padding-block:16px 6px;display:flex;align-items:center;gap:12px;flex-wrap
 .tag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--panel-hi);color:var(--mute);margin-left:6px;vertical-align:2px}
 .tag.cd{background:var(--gold);color:#241a00}
 .donelist{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.oldround{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.oldround>summary{cursor:pointer;font-weight:800;padding:4px 0}.oldround[open]>summary{margin-bottom:8px}
 /* activity sheet */
 .sheet{position:fixed;inset:0;background:var(--night);z-index:10;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 .sheet header{position:sticky;top:0;background:var(--night);z-index:2;border-bottom:1px solid var(--line);padding-block:10px;margin-bottom:16px}
@@ -350,7 +352,7 @@ details.notes summary{cursor:pointer}
   <header>
     <a class="brand" href="../" aria-label="Back to Kuzey Arcade">
       <img src="icons/icon-192.png" alt="">
-      <div><h1>Yazılı Planı <span class="ver" title="Version 2.1">v2.1</span></h1><p>Version 2.1 · 1. Dönem 1. Yazılılar · 5. sınıf</p></div>
+      <div><h1>Yazılı Planı <span class="ver" title="Version 3.0">v3.0</span></h1><p>Version 3.0 · 1. Dönem 2. Yazılılar · 5. sınıf</p></div>
     </a>
     <div class="next" id="next"></div>
     <div class="xp" id="xp"></div>
@@ -397,16 +399,21 @@ const SUBJ={
 
 // ---------- exams still to come ----------
 const EXAMS=[
-  {d:"2026-11-10",t:"09.20–10.00",s:"tr",name:"Türkçe"},
-  {d:"2026-11-10",t:"10.15–10.55",s:"tr",name:"Türkçe – Dinleme Sınavı"},
-  {d:"2026-11-11",t:"09.20–10.00",s:"brk",name:"Kültür ve Medeniyetimize Yön Verenler",skip:true},
-  {d:"2026-11-11",t:"11.10–11.50",s:"fen",name:"Cambridge Fen Bilimleri"},
-  {d:"2026-11-12",t:"09.20–10.00",s:"en",name:"Yabancı Dil / İngilizce (MEB, Theme 1–2)"},
-  {d:"2026-11-12",t:"10.15–10.55",s:"en",name:"İngilizce – Dinleme Sınavı"},
-  {d:"2026-11-13",t:"09.20–10.00",s:"en",name:"Cambridge İngiliz Dili (Units 1–2)"},
-  {d:"2026-11-13",t:"10.15–10.55",s:"din",name:"Din Kültürü ve Ahlak Bilgisi"}
+  {d:"2027-01-04",t:"09.20–10.00",s:"mat",name:"Matematik"},
+  {d:"2027-01-05",t:"12.05–12.45",s:"de",name:"2. Yabancı Dil (Almanca)"},
+  {d:"2027-01-06",t:"09.20–10.00",s:"din",name:"Din Kültürü ve Ahlak Bilgisi"},
+  {d:"2027-01-07",t:"09.20–10.00",s:"fenm",name:"Fen Bilimleri"},
+  {d:"2027-01-08",t:"09.20–10.00",s:"tr",name:"Türkçe"},
+  {d:"2027-01-08",t:"10.15–10.55",s:"tr",name:"Türkçe – Dinleme Sınavı"},
+  {d:"2027-01-11",t:"09.20–10.00",s:"en",name:"Yabancı Dil / İngilizce (MEB, Themes 1–3)"},
+  {d:"2027-01-11",t:"10.15–10.55",s:"en",name:"İngilizce – Dinleme Sınavı"},
+  {d:"2027-01-12",t:"09.20–10.00",s:"sos",name:"Sosyal Bilgiler"},
+  {d:"2027-01-12",t:"12.05–12.45",s:"brk",name:"Kültür ve Medeniyetimize Yön Verenler",skip:true},
+  {d:"2027-01-13",t:"09.20–10.00",s:"fen",name:"Cambridge Fen Bilimleri"},
+  {d:"2027-01-14",t:"09.20–10.00",s:"cmat",name:"Cambridge Matematik"},
+  {d:"2027-01-15",t:"11.10–11.50",s:"en",name:"Cambridge İngiliz Dili (Units 3–4)"}
 ];
-const DONE_ALREADY=["Matematik","Cambridge Matematik","Fen Bilimleri","Sosyal Bilgiler","Almanca","Türkçe konuşma sınavı"];
+const DONE_ALREADY=["Görsel Sanatlar","Müzik","Beden Eğitimi","Bilişim Teknolojileri","Oyun ve Fiziki Etkinlikler"];
 
 // ---------- practice sets ----------
 // Quiz questions: o[0] is always the right answer; options are shuffled when shown.
@@ -1604,8 +1611,8 @@ Object.assign(SETS,{
 });
 
 // ---------- English tab (v2.1): everything for the two English exams in one place ----------
-const EN_CAM={lessons:["L-en-will","L-en-past","L-en-grammar"],sets:["en-cam-mix","en-will","en-will-sort","en-will-type","en-will-speed","en-will-dinle","en-verbs","cam-stative-sort","en-past","cam-past-type","cam-irregular-speed","en-cond","cam-cond-sort","cam-cond-type","en-nature","en-nature-match","cam-nature-read","cam-jobs-match","cam-dream-read","ex-en-cam","ex-en-cam2","ex-en-mix"]};
-const EN_MEB={lessons:["L-en-meb","L-en-school"],sets:["en-meb-mix","en-meb","en-country-match","en-school","en-time","en-school-words","en-school-match","en-dinle","ex-en-meb","ex-en-dinle","en-speak"]};
+const EN_CAM={lessons:["L-en-cam34"],sets:["cam-u34-mix","cam-money","cam-money-match","cam-enough","cam-pp","cam-pp-type","cam-shop-read","cam-comp","cam-comp-type","cam-sense","cam-body-read","cam-body-match"]};
+const EN_MEB={lessons:["L-en-meb3","L-en-meb","L-en-school"],sets:["en-meb3-mix","en-routine","en-freq","en-freq-sort","en-tag","en-meb3-type","en-body","en-body-match","en-meb3-dinle","en-meb","en-school","en-time","en-school-words","en-dinle","ex-en-meb","en-speak"]};
 Object.assign(SETS,{
 "en-cam-mix":{s:"en",kind:"quiz",title:"Cambridge Quick Mix",mix:["en-will","en-verbs","en-past","en-cond","cam-nature-read","cam-dream-read"],n:15},
 "en-meb-mix":{s:"en",kind:"quiz",title:"MEB Quick Mix",mix:["en-meb","en-school"],n:12},
@@ -1616,6 +1623,9 @@ const EXTRA_WORDS=[["goal","hedef","Unit 2"],["dream","hayal","Unit 2"],["achiev
  ["environment","çevre","Unit 1"],["forest","orman","Unit 1"],["ocean","okyanus","Unit 1"],["planet","gezegen","Unit 1"],["rubbish","çöp","Unit 1"],["plastic","plastik","Unit 1"]];
 function wordBank(){
   const out=[],add=(w,m,t)=>{if(!out.some(x=>x.w===w))out.push({w,m,t})};
+  SETS["en-body"].cards.forEach(c=>add(c.f,strip(c.b),"Body & clothes"));
+  SETS["cam-money"].cards.forEach(c=>add(c.f,strip(c.b),"Money"));
+  SETS["cam-body-match"].pairs.forEach(([w,m])=>add(w,m,"Inside the body"));
   SETS["en-nature"].cards.forEach(c=>add(c.f,strip(c.b).replace(/^.*\(([^)]*)\)\s*$/,"$1"),"Unit 1"));
   EXTRA_WORDS.forEach(([w,m,t])=>add(w,m,t));
   SETS["cam-jobs-match"].pairs.forEach(([w,m])=>add(w,m,"Jobs"));
@@ -1631,11 +1641,19 @@ function readiness(group){const scored=group.sets.filter(id=>SETS[id]&&!["cards"
   const sc=scored.reduce((a,id)=>a+Math.min(100,S.best[id]||0),0)/(scored.length*100);const ls=group.lessons.filter(id=>S.lessons[id]).length/group.lessons.length;
   return Math.round((sc*.8+ls*.2)*100)}
 const GRAMMAR=[
+ ["cam","too / too much / too many / enough",`<p><b>too</b> + adjective: <i>too expensive</i> · <b>too much</b> + uncountable: <i>too much sugar</i> · <b>too many</b> + plural: <i>too many people</i></p><p>adjective + <b>enough</b>: <i>old enough</i> · <b>enough</b> + noun: <i>enough money</i></p>`],
+ ["cam","Present perfect",`<p><b>have / has + past participle</b>: <i>I've <b>saved</b> 300 lira. She <b>has</b> never <b>been</b> to Paris. Have you <b>finished</b> yet?</i></p><p>ever · never · just · already · yet · <b>for</b> + period (for 2 years) · <b>since</b> + start (since 2024)</p><p class="ex">✗ I have bought it yesterday → ✓ I bought it yesterday (finished time = past simple)</p>`],
+ ["cam","Comparatives, superlatives, as … as",`<p>tall → tall<b>er than</b> → <b>the</b> tall<b>est</b> · big → bigger → the biggest · heavy → heavier → the heaviest · important → <b>more</b> important → <b>the most</b> important · good → better → the best · bad → worse → the worst</p><p><b>as</b> tall <b>as</b> = the same · <b>not as</b> tall <b>as</b> = less</p>`],
+ ["cam","Sense verbs",`<p><b>look, sound, smell, taste, feel</b> + adjective: <i>It tastes <b>delicious</b>. You look <b>tired</b>.</i> · + <b>like</b> + noun: <i>It looks <b>like</b> a heart.</i></p><p class="ex">✗ It smells well → ✓ It smells good</p>`],
+ ["meb","Simple present & routines",`<p>I / you / we / they <b>play</b> · he / she / it <b>plays</b> (watch<b>es</b>, go<b>es</b>, stud<b>ies</b>) · <b>don't / doesn't</b> + verb · <b>Do / Does</b> … ?</p><p>get up · have a shower · get dressed · brush my teeth · have breakfast · go to school · do homework · go to bed</p>`],
+ ["meb","Adverbs of frequency",`<p><b>always</b> 100% · <b>usually</b> · <b>often</b> · <b>sometimes</b> 50% · <b>rarely</b> · <b>never</b> 0%</p><p>Before the main verb: <i>I <b>often</b> read.</i> · After be: <i>She <b>is always</b> happy.</i></p>`],
+ ["meb","Question tags",`<p>Positive → negative tag: <i>You like it, <b>don't you</b>? · He is tall, <b>isn't he</b>?</i></p><p>Negative → positive tag: <i>She doesn't swim, <b>does she</b>? · They aren't here, <b>are they</b>?</i></p>`],
+ ["meb","Possessive adjectives",`<p>I → <b>my</b> · you → <b>your</b> · he → <b>his</b> · she → <b>her</b> · it → <b>its</b> · we → <b>our</b> · they → <b>their</b></p>`],
  ["cam","Will or be going to?",`<p><b>will</b>: predictions with <i>I think / maybe / probably</i>, decisions made now, promises, offers. <i>I think it <b>will</b> rain. · I<b>'ll</b> help you!</i></p><p><b>be going to</b>: plans made before, proof you can see now. <i>We<b>'re going to</b> visit Rize. · Look at the clouds! It<b>'s going to</b> rain.</i></p><p class="ex">✗ I will going to · ✗ She going to · ✗ He will goes</p>`],
  ["cam","Past simple & past continuous",`<p><b>Past simple</b> = a finished, short action: <i>I <b>saw</b> a deer.</i> · <b>Past continuous</b> = was/were + -ing, an action in progress: <i>I <b>was walking</b>.</i></p><p><i>I was walking <b>when</b> I saw a deer. · <b>While</b> we were playing, it started to rain.</i></p>`],
  ["cam","Stative & action verbs",`<p>Stative verbs (no -ing): <b>know, like, love, hate, want, need, believe, understand, think</b> (opinion), <b>own, belong, seem, taste, smell</b>.</p><p><i>✓ I know the answer. ✗ I'm knowing.</i> · Action verbs can be continuous: <i>She is running.</i></p>`],
  ["cam","First & second conditional",`<p><b>First</b> (real): <b>If</b> + present, <b>will</b> + verb. <i>If it rains, we will stay home.</i></p><p><b>Second</b> (imaginary): <b>If</b> + past, <b>would</b> + verb. <i>If I had wings, I would fly. · If I were you, I'd…</i></p>`],
- ["cam","Irregular verbs",null],
+ ["cam","Irregular verbs (past simple, from Units 1–2)",null],
  ["meb","Rules: must, have to, mustn't, can't",`<p><b>must / have to</b> = necessary · <b>mustn't / can't</b> = not allowed · <b>don't have to</b> = not necessary.</p><p>Imperatives: <i>Open your book! · <b>Don't</b> run!</i></p>`],
  ["meb","Likes & dislikes",`<p>love ❤️ · like / enjoy 🙂 · don't mind 😐 · don't like 🙁 · hate / can't stand 😖 + <b>verb-ing</b>: <i>I enjoy <b>reading</b>.</i> · <i>Do you like dancing? Yes, I do. / No, I don't.</i></p>`],
  ["meb","Telling the time",`<p>:15 <b>quarter past</b> · :30 <b>half past</b> · :45 <b>quarter to</b> (next hour) · 1–30 min = <b>past</b>, 31–59 = <b>to</b>. <i>7:45 = quarter to eight · 10:10 = ten past ten</i></p>`],
@@ -1652,18 +1670,18 @@ function renderEnglish(){
     <h3>📖 Lessons</h3><div class="sets">${g.lessons.map(lcard).join("")}</div>
     <h3>🎯 Practice & exams</h3><div class="sets">${g.sets.map(card).join("")}</div></div>`};
   const cam=EXAMS.find(e=>e.name.startsWith("Cambridge İngiliz")&&nextEn.includes(e)),meb=EXAMS.find(e=>e.name.startsWith("Yabancı Dil")&&nextEn.includes(e));
+  const camB=()=>block(EN_CAM,"Cambridge English (Units 3–4)",cam),mebB=()=>block(EN_MEB,"MEB English (Themes 1–3)",meb);
   const words=wordBank(),topics=[...new Set(words.map(w=>w.t))];
   const verbs=SETS["cam-irregular-speed"].items.map(i=>[i.q.replace(" →",""),i.o[0]]);
   $("#tab-english").innerHTML=`<div class="enhero"><div><h2>🇬🇧 English practice</h2><p class="mute">Everything for your two English exams. Fix your mistakes, learn the words and grammar, then do the Quick Mix.</p></div>
-    <div class="enquick">${card("en-review")}${card(cam?"en-cam-mix":"en-meb-mix")}</div></div>
-    ${cam?block(EN_CAM,"Cambridge English (Units 1–2)",cam):""}
+    <div class="enquick">${card("en-review")}${card(meb||!cam?"en-meb3-mix":"cam-u34-mix")}</div></div>
+    ${meb?mebB():cam?camB():""}
     <div class="engroup"><h2>📚 Word bank</h2><p class="mute">Tap 🔊 to hear a word. ${words.length} words.</p>
       <input id="wbq" type="search" placeholder="Search a word (English or Turkish)" aria-label="Search the word bank" autocapitalize="off">
       <div class="chips wbt" id="wbt"><button class="chip on" data-t="">All</button>${topics.map(t=>`<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
       <div class="wb" id="wb"></div></div>
-    <div class="engroup"><h2>🧠 Grammar cheat sheet</h2>${GRAMMAR.filter(g=>cam||g[0]==="meb").map(([k,h,b])=>`<details class="gram"><summary>${k==="cam"?"Cambridge":"MEB"} · ${esc(h)}</summary>${b||`<div class="tblwrap"><table class="tbl"><tr><th>Verb</th><th>Past simple</th><th>Verb</th><th>Past simple</th></tr>${verbs.reduce((a,v,i)=>i%2?a:a+`<tr><td>${v[0]}</td><td><b>${v[1]}</b></td><td>${verbs[i+1]?verbs[i+1][0]:""}</td><td><b>${verbs[i+1]?verbs[i+1][1]:""}</b></td></tr>`,"")}</table></div>`}</details>`).join("")}</div>
-    ${block(EN_MEB,"MEB English (Themes 1–2)",meb)}
-    ${!cam?block(EN_CAM,"Cambridge English (Units 1–2)",null):""}`;
+    <div class="engroup"><h2>🧠 Grammar cheat sheet</h2>${GRAMMAR.map(([k,h,b])=>`<details class="gram"><summary>${k==="cam"?"Cambridge":"MEB"} · ${esc(h)}</summary>${b||`<div class="tblwrap"><table class="tbl"><tr><th>Verb</th><th>Past simple</th><th>Verb</th><th>Past simple</th></tr>${verbs.reduce((a,v,i)=>i%2?a:a+`<tr><td>${v[0]}</td><td><b>${v[1]}</b></td><td>${verbs[i+1]?verbs[i+1][0]:""}</td><td><b>${verbs[i+1]?verbs[i+1][1]:""}</b></td></tr>`,"")}</table></div>`}</details>`).join("")}</div>
+    ${meb?camB():cam?mebB():mebB()+camB()}`;
   let topic="";const paint=()=>{const q=($("#wbq").value||"").toLocaleLowerCase("tr").trim();
     const list=words.filter(w=>(!topic||w.t===topic)&&(!q||w.w.toLowerCase().includes(q)||w.m.toLocaleLowerCase("tr").includes(q)));
     $("#wb").innerHTML=list.map(w=>`<div class="wbrow"><button class="say" data-say="${esc(w.w)}" aria-label="Say ${esc(w.w)}">🔊</button><b>${esc(w.w)}</b><span>${esc(w.m)}</span><small>${esc(w.t)}</small></div>`).join("")||'<p class="mute">No words found.</p>';
@@ -1671,112 +1689,1131 @@ function renderEnglish(){
   $("#wbq").oninput=paint;$("#wbt").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{topic=b.dataset.t;$("#wbt").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));paint()});paint();
 }
 
-// ---------- the plan: about an hour a day ----------
+const V2KEYS=new Set([...Object.keys(SETS),...Object.keys(LESSONS)]);
+// ================= v3: 1. Dönem 2. Yazılılar (4–15 Ocak 2027) =================
+// New subjects and practice for the second exams. Older sets stay in SETS so saved scores keep working;
+// R2 lists what the tabs show now (new ones + the older ones that are on these exams too).
+Object.assign(SUBJ,{
+  mat:{name:"Matematik",c:"var(--mat)"},
+  fenm:{name:"Fen Bilimleri",c:"var(--fenm)"},
+  sos:{name:"Sosyal Bilgiler",c:"var(--sos)"},
+  de:{name:"Almanca",c:"var(--de)"},
+  cmat:{name:"Cambridge Maths",c:"var(--cmat)"}
+});
+const P_ORMAN="Pazar sabahı Deniz ile dedesi ormana yürüyüşe çıktılar. Ağaçlar, rüzgârda birbirine fısıldıyordu sanki. Bir süre sonra patikada küçük, yaralı bir serçe gördüler. Serçenin kanadı incinmişti. Deniz çok üzüldü, gözleri doldu. Dedesi serçeyi dikkatle avucuna aldı. “Korkma ufaklık, seni iyileştireceğiz.” dedi. Eve dönünce serçeye küçük bir kutudan yuva yaptılar, ona su ve ekmek kırıntısı verdiler. Bir hafta boyunca Deniz her sabah serçeyi besledi. Sekizinci gün serçe pencerenin önünde kanatlarını çırptı ve gökyüzüne uçtu. Deniz, bir canlıya yardım etmenin dünyanın en güzel duygusu olduğunu o gün anladı.";
+const P_ANKARA="Ankara Kalesi, şehrin en eski yapılarından biridir. Kalenin çevresindeki dar sokaklarda tarihî Ankara evleri bulunur. Bu evlerin bazıları bugün müze, kafe ve el sanatları dükkânı olarak kullanılıyor. Eskiden bu bölgede tiftik keçisinin yününden kumaş dokunurdu. Ankara’nın meşhur “sof” kumaşı dünyanın birçok yerine gönderilirdi. Bugün kaleyi gezmeye gelen turistler hem şehrin manzarasını izliyor hem de bu eski el sanatlarını tanıyor.";
+Object.assign(SETS,{
+// ---------------- MATEMATİK (Senaryo 3) ----------------
+"mat-sayi":{s:"mat",kind:"quiz",title:"Çok basamaklı sayılar",
+notes:`<h3>Basamaklar ve bölükler</h3><ul>
+<li>Sayılar sağdan sola üçlü <b>bölüklere</b> ayrılır: <b>birler</b> bölüğü, <b>binler</b> bölüğü, <b>milyonlar</b> bölüğü, <b>milyarlar</b> bölüğü.</li>
+<li>Her bölükte üç basamak vardır: birler, onlar, yüzler.</li>
+<li><b>Okurken</b> soldan başla, her bölüğü okuyup bölüğün adını söyle: 34 052 100 → “otuz dört <b>milyon</b> elli iki <b>bin</b> yüz”.</li>
+<li><b>Yazarken</b> boş kalan basamaklara <b>0</b> yaz: “iki milyon beş bin yedi” → 2 005 007.</li>
+<li><b>Basamak değeri</b> = rakam × basamağın değeri: 4 <u>7</u>00 000 sayısında 7’nin basamak değeri 700 000’dir. <b>Sayı değeri</b> ise rakamın kendisi: 7.</li></ul>`,
+qs:[
+ {q:"“Yirmi üç milyon dört yüz bin altmış” sayısının rakamla yazılışı hangisidir?",o:["23 400 060","23 040 060","23 400 600","2 340 060"],e:"23 milyon | 400 bin | 060 → 23 400 060."},
+ {q:"5 060 300 sayısının okunuşu hangisidir?",o:["beş milyon altmış bin üç yüz","beş milyon altı yüz bin üç yüz","elli milyon altmış bin üç yüz","beş milyon altmış bin otuz"],e:"5 | 060 | 300 → beş milyon altmış bin üç yüz."},
+ {q:"74 815 293 sayısında 8 rakamının basamak değeri kaçtır?",o:["800 000","80 000","8 000 000","8"],e:"8, yüz binler basamağındadır → 800 000."},
+ {q:"“İki milyar beş milyon” sayısı kaç basamaklıdır?",o:["10","9","7","12"],e:"2 005 000 000 → 10 basamak."},
+ {q:"Milyonlar bölüğünde 305, binler bölüğünde 9, birler bölüğünde 40 olan sayı hangisidir?",o:["305 009 040","305 900 400","305 090 040","3 059 040"],e:"Her bölük üç basamaklı yazılır: 305 | 009 | 040."},
+ {q:"Hangi sayının binler bölüğü “406”dır?",o:["12 406 050","12 046 406","406 120 050","1 240 605"],e:"12 | 406 | 050 → binler bölüğü 406."},
+ {q:"9 999 999 sayısından 1 fazla olan sayı hangisidir?",o:["10 000 000","1 000 000","99 999 999","100 000 000"],e:"9 999 999 + 1 = 10 000 000 (on milyon)."},
+ {q:"Rakamları farklı, 7 basamaklı en büyük sayı hangisidir?",o:["9 876 543","9 999 999","9 876 540","7 654 321"],e:"En büyük rakamlardan başlayarak sırayla yaz: 9 876 543."},
+ {q:"6 _ 4 0 0 0 0 sayısının okunuşu “altı milyon kırk bin” ise boşluğa hangi rakam gelir?",o:["0","4","6","1"],e:"6 | 0 4 0 | 0 0 0 → altı milyon kırk bin. Yüz binler basamağı boş, yani 0."},
+ {q:"Bir şehrin nüfusu 5 803 000’dir. Bu sayının okunuşu hangisidir?",o:["beş milyon sekiz yüz üç bin","beş milyon seksen üç bin","beş milyon sekiz yüz otuz bin","elli sekiz milyon üç bin"],e:"5 | 803 | 000 → beş milyon sekiz yüz üç bin."}
+]},
+"mat-basamak-type":{s:"mat",kind:"type",title:"Yaz bakalım: sayıları rakamla yaz",ask:"Okunuşu verilen sayıyı rakamla yaz (boşluk bırakmadan da yazabilirsin).",items:[
+ {t:"on iki milyon yüz bin",a:["12100000","12 100 000","12.100.000"],h:"12 | 100 | 000",e:"12 100 000"},
+ {t:"üç milyon kırk bin beş",a:["3040005","3 040 005","3.040.005"],h:"3 | 040 | 005",e:"3 040 005"},
+ {t:"yedi yüz milyon",a:["700000000","700 000 000","700.000.000"],h:"700 | 000 | 000",e:"700 000 000"},
+ {t:"bir milyar iki yüz milyon",a:["1200000000","1 200 000 000","1.200.000.000"],h:"1 | 200 | 000 | 000",e:"1 200 000 000"},
+ {t:"doksan milyon dokuz bin doksan",a:["90009090","90 009 090","90.009.090"],h:"90 | 009 | 090",e:"90 009 090"},
+ {t:"beş yüz altı bin kırk",a:["506040","506 040","506.040"],h:"506 | 040",e:"506 040"}
+]},
+"mat-problem":{s:"mat",kind:"quiz",title:"Problemler (doğal sayılar)",
+notes:`<h3>Problem çözme adımları</h3><ol>
+<li><b>Anla:</b> Ne verilmiş? Ne isteniyor? Önemli sayıların altını çiz.</li>
+<li><b>Plan yap:</b> Hangi işlem(ler) gerekli? “Toplam, hepsi” → toplama; “kaç fazla, kalan” → çıkarma; “her birinde, … katı” → çarpma; “eşit paylaştır, kaçar” → bölme.</li>
+<li><b>Çöz:</b> İşlem sırasına dikkat: önce parantez, sonra çarpma–bölme, en son toplama–çıkarma.</li>
+<li><b>Kontrol et:</b> Cevap mantıklı mı? Tahmin ederek kontrol et.</li></ol>`,
+qs:[
+ {q:"Bir kırtasiye her biri 35 TL olan defterlerden 24 tane sattı. Kırtasiye kaç TL kazandı?",o:["840 TL","740 TL","59 TL","8 400 TL"],e:"35 × 24 = 840."},
+ {q:"Ayşe 1 250 TL’si ile 480 TL’lik ayakkabı ve 395 TL’lik çanta aldı. Kaç TL’si kaldı?",o:["375 TL","875 TL","385 TL","475 TL"],e:"480 + 395 = 875; 1 250 − 875 = 375."},
+ {q:"144 öğrenci, her otobüse 36 öğrenci binecek şekilde gezi otobüslerine yerleşecek. Kaç otobüs gerekir?",o:["4","3","5","6"],e:"144 ÷ 36 = 4."},
+ {q:"150 öğrenci 40 kişilik otobüslere binecek. En az kaç otobüs gerekir?",o:["4","3","5","110"],e:"150 ÷ 40 = 3, kalan 30. Kalan 30 öğrenci için bir otobüs daha → 4."},
+ {q:"Bir çiftlikte 128 tavuk, tavukların 3 katı kadar ördek var. Çiftlikte toplam kaç kanatlı hayvan vardır?",o:["512","384","256","131"],e:"Ördek: 128 × 3 = 384. Toplam: 128 + 384 = 512."},
+ {q:"Bir kitap 245 sayfadır. Ali her gün 35 sayfa okursa kitabı kaç günde bitirir?",o:["7","6","8","210"],e:"245 ÷ 35 = 7."},
+ {q:"Bir fabrikada günde 2 450 oyuncak üretiliyor. 6 günde kaç oyuncak üretilir?",o:["14 700","12 700","14 500","2 456"],e:"2 450 × 6 = 14 700."},
+ {q:"12 + 8 × 5 işleminin sonucu kaçtır?",o:["52","100","60","25"],e:"Önce çarpma: 8 × 5 = 40, sonra 12 + 40 = 52."},
+ {q:"(45 − 15) ÷ 6 işleminin sonucu kaçtır?",o:["5","42","7","30"],e:"Önce parantez: 30; 30 ÷ 6 = 5."},
+ {q:"Bir sinema salonunda 18 sıra, her sırada 24 koltuk vardır. 350 kişi geldiyse kaç koltuk boş kalır?",o:["82","432","92","58"],e:"18 × 24 = 432; 432 − 350 = 82."}
+]},
+"mat-geo":{s:"mat",kind:"quiz",title:"Çokgenler ve çemberle üçgen",
+notes:`<h3>Çokgen</h3><ul>
+<li>Düzlemde, uç uca eklenen ve birbirini <b>ardışık</b> olarak kesen doğru parçalarının oluşturduğu <b>kapalı</b> şekle <b>çokgen</b> denir.</li>
+<li>Kenarlar kesişmez ya da şekil açıksa çokgen <b>değildir</b>. Eğri çizgi varsa (daire gibi) çokgen değildir.</li>
+<li>Kenar sayısı = köşe sayısı = iç açı sayısı. Üçgen 3, dörtgen 4, beşgen 5, altıgen 6, sekizgen 8 kenarlı.</li></ul>
+<h3>Kesişen iki çember ve üçgen</h3><ul>
+<li>Merkezleri A ve B olan iki çember C noktasında kesişsin. <b>ABC</b> üçgeninde: <b>AC</b> = birinci çemberin yarıçapı, <b>BC</b> = ikinci çemberin yarıçapı.</li>
+<li>Çemberlerin yarıçapları <b>eşitse</b> AC = BC → üçgen <b>ikizkenar</b> olur.</li>
+<li>Yarıçaplar eşit ve merkezler arası uzaklık (AB) da yarıçapa eşitse üç kenar eşit → <b>eşkenar</b> üçgen.</li>
+<li>Üç kenar da farklıysa <b>çeşitkenar</b> üçgen.</li></ul>`,
+qs:[
+ {q:"Hangisi bir çokgendir?",o:["Kare","Daire","Ucu açık bir zikzak çizgi","Yarım daire"],e:"Kare, kapalı ve doğru parçalarından oluşur. Daire ve yarım daire eğri çizgi içerir; açık şekil çokgen değildir."},
+ {q:"6 kenarlı bir çokgenin kaç köşesi vardır?",o:["6","5","12","3"],e:"Kenar sayısı = köşe sayısı."},
+ {q:"Bir çokgenin 8 iç açısı varsa bu çokgenin adı nedir?",o:["Sekizgen","Altıgen","Beşgen","Dörtgen"],e:"8 iç açı → 8 kenar → sekizgen."},
+ {q:"Yarıçapları 5 cm olan iki çember kesişiyor. Merkezler ve kesişim noktalarından biriyle oluşan üçgen kesinlikle hangisidir?",o:["İkizkenar üçgen","Çeşitkenar üçgen","Dik üçgen","Hiçbiri"],e:"Kesişim noktasının iki merkeze uzaklığı iki yarıçaptır (5 cm ve 5 cm) → iki kenar eşit → ikizkenar."},
+ {q:"Yarıçapları 4 cm olan iki çemberin merkezleri arası 4 cm’dir. Merkezler ve bir kesişim noktasıyla oluşan üçgen hangisidir?",o:["Eşkenar üçgen","Çeşitkenar üçgen","Geniş açılı üçgen","Dörtgen"],e:"Kenarlar: 4, 4 ve 4 cm → eşkenar."},
+ {q:"Yarıçapları 3 cm ve 5 cm olan iki çemberin merkezleri arası 6 cm’dir. Oluşan üçgenin kenar uzunlukları nelerdir?",o:["3 cm, 5 cm, 6 cm","3 cm, 3 cm, 6 cm","5 cm, 5 cm, 6 cm","3 cm, 5 cm, 8 cm"],e:"İki kenar yarıçaplar (3 ve 5), üçüncüsü merkezler arası uzaklık (6) → çeşitkenar."},
+ {q:"Hangisi çokgenin tanımına uygundur?",o:["Doğru parçalarının ardışık kesişmesiyle oluşan kapalı şekil","Eğri çizgilerle çizilen kapalı şekil","Bir doğru ile bir ışının oluşturduğu şekil","Uçları birleşmeyen doğru parçaları"],e:"Kapalı + doğru parçaları + ardışık kesişme."},
+ {q:"Pergel ile çember çizerken pergelin iki ucu arasındaki açıklık neyi belirler?",o:["Yarıçapı","Merkezi","Kenar sayısını","Köşe sayısını"],e:"Pergelin açıklığı yarıçaptır; sivri ucun durduğu nokta merkezdir."}
+]},
+"mat-dikd":{s:"mat",kind:"quiz",title:"Dikdörtgenin çevresi",
+notes:`<h3>Dikdörtgen</h3><ul>
+<li>Karşılıklı kenarları eşittir. Çevre = <b>kısa kenar + uzun kenar + kısa kenar + uzun kenar</b> = 2 × (kısa + uzun).</li>
+<li>Çevresi verilen dikdörtgenin kenarlarını bulmak için önce çevrenin <b>yarısını</b> bul: bu, bir kısa + bir uzun kenarın toplamıdır.</li>
+<li>Örnek: Çevre 20 cm → yarısı 10 cm. Kenarlar (1, 9), (2, 8), (3, 7), (4, 6) cm olabilir; (5, 5) ise karedir.</li></ul>`,
+qs:[
+ {q:"Kenarları 7 cm ve 4 cm olan dikdörtgenin çevresi kaç cm’dir?",o:["22","11","28","18"],e:"2 × (7 + 4) = 22."},
+ {q:"Çevresi 30 cm olan bir dikdörtgenin bir kısa ve bir uzun kenarının toplamı kaç cm’dir?",o:["15","30","60","10"],e:"Çevrenin yarısı: 30 ÷ 2 = 15."},
+ {q:"Çevresi 18 cm ve kısa kenarı 3 cm olan dikdörtgenin uzun kenarı kaç cm’dir?",o:["6","15","12","9"],e:"Yarı çevre 9; 9 − 3 = 6."},
+ {q:"Çevresi 16 cm olan, kenar uzunlukları doğal sayı olan bir dikdörtgenin kenarları hangisi OLAMAZ?",o:["3 cm ve 6 cm","1 cm ve 7 cm","2 cm ve 6 cm","3 cm ve 5 cm"],e:"Yarı çevre 8 olmalı. 3 + 6 = 9 ≠ 8."},
+ {q:"Uzun kenarı kısa kenarının 2 katı olan dikdörtgenin çevresi 24 cm’dir. Kısa kenarı kaç cm’dir?",o:["4","8","6","12"],e:"Yarı çevre 12 = kısa + 2 × kısa = 3 × kısa → kısa 4, uzun 8."},
+ {q:"Çevresi 12 cm olan, kenarları doğal sayı olan kaç farklı dikdörtgen çizilebilir? (Kare hariç)",o:["2","3","5","6"],e:"Yarı çevre 6: (1,5), (2,4). (3,3) karedir → 2 dikdörtgen."},
+ {q:"Bir bahçenin etrafı 40 m tel ile çevrilecek. Bahçe dikdörtgen ve kısa kenarı 8 m ise uzun kenarı kaç metredir?",o:["12","32","24","20"],e:"Yarı çevre 20; 20 − 8 = 12."}
+]},
+"mat-tf":{s:"mat",kind:"speed",title:"Matematik doğru mu, yanlış mı?",how:"60 seconds! True or false? Get several right in a row for a combo bonus.",items:[
+ {q:"1 milyon = 1 000 000",o:["Doğru","Yanlış"]},{q:"Daire bir çokgendir.",o:["Yanlış","Doğru"]},{q:"Beşgenin 5 köşesi vardır.",o:["Doğru","Yanlış"]},
+ {q:"3 405 000 = üç milyon dört yüz beş bin",o:["Doğru","Yanlış"]},{q:"Dikdörtgenin çevresi 2 × (kısa + uzun)",o:["Doğru","Yanlış"]},
+ {q:"10 + 2 × 3 = 36",o:["Yanlış","Doğru"]},{q:"Bir milyar 10 basamaklıdır.",o:["Doğru","Yanlış"]},{q:"Kenarları 2 ve 5 cm olan dikdörtgenin çevresi 10 cm’dir.",o:["Yanlış","Doğru"]},
+ {q:"Eşit yarıçaplı kesişen iki çemberden ikizkenar üçgen elde edilir.",o:["Doğru","Yanlış"]},{q:"Altıgenin 8 kenarı vardır.",o:["Yanlış","Doğru"]},
+ {q:"45 × 10 = 450",o:["Doğru","Yanlış"]},{q:"720 ÷ 8 = 90",o:["Doğru","Yanlış"]},{q:"Milyonlar bölüğü, binler bölüğünün solundadır.",o:["Doğru","Yanlış"]},
+ {q:"Çevresi 20 cm olan dikdörtgenin kenarları 4 ve 6 cm olabilir.",o:["Doğru","Yanlış"]},{q:"Pergel açıklığı çemberin çapını verir.",o:["Yanlış","Doğru"]},
+ {q:"(8 + 2) × 5 = 50",o:["Doğru","Yanlış"]},{q:"2 050 000’da 5’in basamak değeri 5 000’dir.",o:["Yanlış","Doğru"]},{q:"Üçgen en az kenarlı çokgendir.",o:["Doğru","Yanlış"]}
+]},
+"mat-mix":{s:"mat",kind:"quiz",title:"Matematik Quick Mix",mix:["mat-sayi","mat-problem","mat-geo","mat-dikd"],n:12},
+// ---------------- FEN BİLİMLERİ (Senaryo 4) ----------------
+"fenm-ay":{s:"fenm",kind:"quiz",title:"Ay’ın özellikleri ve hareketleri",
+notes:`<h3>Ay’ı tanıyalım</h3><ul>
+<li>Ay, Dünya’nın tek <b>doğal uydusudur</b>. Kendi ışığı yoktur; <b>Güneş’ten aldığı ışığı yansıtır</b>.</li>
+<li>Yüzeyinde <b>krater</b> denen çukurlar vardır. <b>Atmosferi (havası) ve sıvı suyu yoktur</b>, canlı yaşamaz. Gece ve gündüz sıcaklık farkı çok fazladır.</li>
+<li>Ay, Dünya’dan küçüktür; yer çekimi Dünya’nınkinin yaklaşık <b>altıda biri</b> kadardır.</li></ul>
+<h3>Hareketleri</h3><ul>
+<li><b>Dönme:</b> Ay kendi ekseni etrafında döner.</li>
+<li><b>Dolanma:</b> Ay, Dünya’nın etrafında dolanır. Ay aynı zamanda Dünya ile birlikte Güneş’in etrafında da dolanır.</li>
+<li>Dönme ve dolanma süreleri <b>eşittir</b> (yaklaşık 27,3 gün). Bu yüzden Dünya’dan Ay’ın hep <b>aynı yüzünü</b> görürüz.</li>
+<li>Ay’ın evreleri yaklaşık <b>29,5 günde</b> (bir ay) tekrar eder.</li></ul>`,
+qs:[
+ {q:"Ay geceleri neden parlak görünür?",o:["Güneş’ten aldığı ışığı yansıttığı için","Kendi ışığı olduğu için","Dünya’nın ışığını ürettiği için","Yüzeyindeki ateşler yüzünden"],e:"Ay ışık kaynağı değildir."},
+ {q:"Dünya’dan Ay’ın hep aynı yüzünü görmemizin sebebi nedir?",o:["Dönme ve dolanma sürelerinin eşit olması","Ay’ın hiç dönmemesi","Ay’ın Güneş’in etrafında dönmemesi","Ay’ın çok uzak olması"],e:"Ay, bir tur dolanırken kendi etrafında da bir tur döner."},
+ {q:"Ay’da canlı yaşamamasının sebeplerinden biri hangisidir?",o:["Atmosferinin ve sıvı suyunun olmaması","Kraterlerinin olması","Dünya’ya yakın olması","Işığı yansıtması"],e:"Canlılar için hava ve su gerekir."},
+ {q:"Ay yüzeyindeki çukurlara ne ad verilir?",o:["Krater","Volkan","Vadi","Okyanus"],e:"Göktaşı çarpmalarıyla oluşan çukurlar."},
+ {q:"Hangisi Ay için YANLIŞTIR?",o:["Dünya’dan büyüktür.","Dünya’nın uydusudur.","Kendi ekseni etrafında döner.","Dünya’nın etrafında dolanır."],e:"Ay, Dünya’dan küçüktür."},
+ {q:"Ay’ın evreleri yaklaşık kaç günde bir tekrar eder?",o:["29,5","7","365","1"],e:"Yeni Ay’dan bir sonraki Yeni Ay’a yaklaşık 29,5 gün."},
+ {q:"Dünya’da 60 kg kütleli bir astronotun Ay’daki kütlesi kaç kg olur?",o:["60","10","360","0"],e:"Kütle her yerde aynıdır. Değişen ağırlıktır (Ay’da yaklaşık 6’da 1)."},
+ {q:"Ay’da gece ile gündüz arasındaki sıcaklık farkının çok fazla olmasının sebebi nedir?",o:["Atmosferinin olmaması","Krater olması","Güneş’e çok uzak olması","Suyunun çok olması"],e:"Atmosfer ısıyı tutar; Ay’da atmosfer yok."}
+]},
+"fenm-evre":{s:"fenm",kind:"order",title:"Ay’ın evrelerini sırala",puzzles:[
+ {title:"Yeni Ay’dan başlayarak evreleri sırayla dokun:",items:["Yeni Ay","Hilal (büyüyen)","İlk Dördün","Şişkin Ay (büyüyen)","Dolunay","Şişkin Ay (küçülen)","Son Dördün","Hilal (küçülen)"]},
+ {title:"Ay’ın Dünya’dan görünen aydınlık kısmı: en azdan en çoğa doğru sırala:",items:["Yeni Ay (hiç görünmez)","Hilal","İlk Dördün (yarısı)","Şişkin Ay","Dolunay (tamamı)"]}
+]},
+"fenm-evre-quiz":{s:"fenm",kind:"quiz",title:"Evreler modeli",
+notes:`<h3>Ay’ın evreleri</h3><p>Ay’ın her zaman <b>yarısı</b> Güneş’ten ışık alır. Ay, Dünya’nın etrafında dolandıkça aydınlık kısmın <b>Dünya’dan görünen</b> bölümü değişir. Buna <b>Ay’ın evreleri</b> denir.</p>
+<ul><li><b>Yeni Ay:</b> Ay, Güneş ile Dünya arasındadır; aydınlık yüz Dünya’ya bakmaz, Ay görünmez.</li>
+<li><b>İlk Dördün</b> ve <b>Son Dördün:</b> Ay’ın Dünya’ya bakan yüzünün yarısı aydınlık görünür.</li>
+<li><b>Dolunay:</b> Dünya, Güneş ile Ay arasındadır; Ay’ın Dünya’ya bakan yüzünün tamamı aydınlık görünür.</li>
+<li><b>Modelde:</b> Lamba = Güneş, top = Ay, senin başın = Dünya. Topu başının etrafında döndürünce evreleri görürsün.</li></ul>`,
+qs:[
+ {q:"Ay’ın evrelerinin oluşmasının sebebi nedir?",o:["Ay’ın Dünya etrafında dolanırken aydınlık yüzünün farklı kısımlarını görmemiz","Dünya’nın gölgesinin Ay’ı her gün kapatması","Ay’ın kendi ışığının azalıp çoğalması","Bulutların Ay’ı kapatması"],e:"Evreler gölge değil, bakış açısıyla ilgilidir."},
+ {q:"Yeni Ay evresinde Ay nerededir?",o:["Güneş ile Dünya’nın arasında","Dünya’nın arkasında","Güneş’in arkasında","Dünya’nın gölgesinde"],e:"Aydınlık yüzü Güneş’e, karanlık yüzü bize dönük."},
+ {q:"Dolunay evresinden yaklaşık kaç gün sonra tekrar Dolunay görülür?",o:["29,5","15","7","365"],e:"Evrelerin bir turu yaklaşık 29,5 gün."},
+ {q:"Sınıfta Ay’ın evrelerini gösteren bir model yapılıyor. Lamba neyi temsil eder?",o:["Güneş’i","Ay’ı","Dünya’yı","Yıldızları"],e:"Işık kaynağı Güneş’tir."},
+ {q:"İlk Dördün evresinden sonra hangi evre gelir?",o:["Şişkin Ay","Hilal","Yeni Ay","Son Dördün"],e:"Yeni Ay → Hilal → İlk Dördün → Şişkin Ay → Dolunay → …"},
+ {q:"Dolunay evresinde Ay’ın Dünya’dan görünen kısmının ne kadarı aydınlıktır?",o:["Tamamı","Yarısı","Hiçbiri","Çeyreği"],e:"Dolunayda bize bakan yüzün tamamı aydınlık."}
+]},
+"fenm-kuvvet":{s:"fenm",kind:"quiz",title:"Kuvvet, kütle ve ağırlık",
+notes:`<h3>Kuvvet</h3><ul>
+<li><b>İtme</b> ya da <b>çekme</b> etkisine kuvvet denir. Kuvvet, cisimlerin hareketini başlatabilir, durdurabilir, yönünü veya hızını değiştirebilir, şeklini değiştirebilir.</li>
+<li>Kuvvetin birimi <b>Newton (N)</b>’dur. Kuvvet <b>dinamometre</b> ile ölçülür. Dinamometrenin içindeki yay, uygulanan kuvvet arttıkça daha çok uzar.</li></ul>
+<h3>Kütle ve ağırlık</h3><table class="tbl"><tr><th></th><th>Kütle</th><th>Ağırlık</th></tr>
+<tr><td>Nedir?</td><td>Cismin madde miktarı</td><td>Cisme etki eden yer çekimi kuvveti</td></tr>
+<tr><td>Birimi</td><td>kilogram (kg), gram (g)</td><td>Newton (N)</td></tr>
+<tr><td>Ölçen araç</td><td>Eşit kollu terazi</td><td>Dinamometre</td></tr>
+<tr><td>Yere göre</td><td><b>Değişmez</b></td><td><b>Değişir</b> (Ay’da Dünya’dakinin yaklaşık 6’da 1’i)</td></tr></table>`,
+qs:[
+ {q:"Kuvvetin birimi hangisidir?",o:["Newton","Kilogram","Metre","Litre"],e:"Kuvvet ve ağırlık Newton (N) ile ölçülür."},
+ {q:"Ağırlığı ölçmek için hangi araç kullanılır?",o:["Dinamometre","Eşit kollu terazi","Termometre","Cetvel"],e:"Ağırlık bir kuvvettir → dinamometre."},
+ {q:"Hangisi kütlenin özelliğidir?",o:["Bulunduğu yere göre değişmez.","Birimi Newton’dur.","Dinamometre ile ölçülür.","Bir kuvvettir."],e:"Kütle madde miktarıdır, Ay’da da Dünya’da da aynıdır."},
+ {q:"Bir dinamometreye asılan cismin ağırlığı arttıkça ne olur?",o:["Yay daha çok uzar.","Yay kısalır.","Yay hiç değişmez.","Dinamometre kütleyi gösterir."],e:"Daha büyük kuvvet → daha çok uzama."},
+ {q:"Dünya’da 120 N gelen bir cisim Ay’da yaklaşık kaç N gelir?",o:["20","120","720","60"],e:"Ay’daki ağırlık yaklaşık 6’da 1: 120 ÷ 6 = 20."},
+ {q:"Hangisi kuvvetin bir cisim üzerindeki etkilerinden biri DEĞİLDİR?",o:["Cismin kütlesini değiştirmek","Hareketini başlatmak","Yönünü değiştirmek","Şeklini değiştirmek"],e:"Kuvvet, kütleyi (madde miktarını) değiştirmez."},
+ {q:"Hamuru sıkınca şekli değişti. Bu, kuvvetin hangi etkisidir?",o:["Şekil değiştirme","Hareket başlatma","Yön değiştirme","Hız artırma"],e:"Kuvvet cisimlerin şeklini değiştirebilir."},
+ {q:"Kapıyı açmak için kolu kendimize doğru çektik. Uyguladığımız kuvvet nedir?",o:["Çekme kuvveti","İtme kuvveti","Sürtünme kuvveti","Yer çekimi"],e:"Kendine doğru → çekme."}
+]},
+"fenm-kutle-sort":{s:"fenm",kind:"sort",title:"Kütle mi, ağırlık mı?",ask:"Bu bilgi kütle için mi, ağırlık için mi doğru?",buckets:["Kütle","Ağırlık"],items:[
+ {t:"Birimi kilogramdır.",k:0,e:"Kütle: kg, g."},{t:"Birimi Newton’dur.",k:1,e:"Ağırlık bir kuvvettir."},
+ {t:"Eşit kollu terazi ile ölçülür.",k:0,e:"Terazi kütleyi karşılaştırır."},{t:"Dinamometre ile ölçülür.",k:1,e:"Dinamometre kuvvet ölçer."},
+ {t:"Ay’a gidince azalır.",k:1,e:"Yer çekimi azalınca ağırlık azalır."},{t:"Her yerde aynıdır.",k:0,e:"Madde miktarı değişmez."},
+ {t:"Cisme etki eden yer çekimi kuvvetidir.",k:1,e:"Ağırlığın tanımı."},{t:"Cismin madde miktarıdır.",k:0,e:"Kütlenin tanımı."},
+ {t:"Bir kuvvettir.",k:1,e:"Ağırlık = yer çekimi kuvveti."},{t:"Gram ile ifade edilebilir.",k:0,e:"1 kg = 1 000 g."}
+]},
+"fenm-surtunme":{s:"fenm",kind:"quiz",title:"Sürtünme kuvveti",
+notes:`<h3>Sürtünme</h3><ul>
+<li>Birbirine temas eden yüzeyler arasında, <b>harekete zıt yönde</b> oluşan kuvvete <b>sürtünme kuvveti</b> denir. Hareketi yavaşlatır ya da zorlaştırır.</li>
+<li><b>Katı ortamda:</b> Yüzey ne kadar <b>pürüzlüyse</b> sürtünme o kadar <b>fazla</b> olur (halı, kum, asfalt). Kaygan yüzeyde (buz, cam) az olur.</li>
+<li><b>Sıvı ortamda:</b> Su direnci. Yüzücüler ve balıklar suda havadakinden yavaş hareket eder. Gemilerin ve balıkların sivri burnu direnci azaltır.</li>
+<li><b>Gaz ortamda:</b> Hava direnci. Paraşüt hava direncini artırır; yarış arabaları ve uçaklar direnci azaltan şekildedir.</li>
+<li><b>Yararları:</b> Yürüyebilmek, fren yapmak, kibrit yakmak, yazı yazmak. <b>Zararları:</b> Ayakkabı ve lastiklerin aşınması, makinelerin ısınması, yakıt harcamasının artması.</li></ul>`,
+qs:[
+ {q:"Sürtünme kuvvetinin yönü nasıldır?",o:["Harekete zıt yöndedir","Hareketle aynı yöndedir","Her zaman yukarı doğrudur","Yönü yoktur"],e:"Sürtünme hareketi zorlaştırır."},
+ {q:"Aynı top, hangi yüzeyde en uzağa yuvarlanır?",o:["Buz","Halı","Kum","Çim"],e:"Buz en kaygan yüzeydir → en az sürtünme."},
+ {q:"Kışın buzlu yollara kum ve tuz dökülmesinin amacı nedir?",o:["Sürtünmeyi artırmak","Sürtünmeyi azaltmak","Yolu ısıtmak","Hava direncini artırmak"],e:"Pürüzlü yüzey → daha çok sürtünme → kaymayı önler."},
+ {q:"Paraşütçünün yavaşça yere inmesini sağlayan nedir?",o:["Hava direnci","Su direnci","Mıknatıs","Yer çekiminin artması"],e:"Paraşütün geniş yüzeyi hava direncini artırır."},
+ {q:"Balıkların ve gemilerin ön kısmının sivri olmasının sebebi nedir?",o:["Su direncini azaltmak","Su direncini artırmak","Daha ağır olmak","Hava direncini artırmak"],e:"Sivri şekil suyu kolay yarar."},
+ {q:"Hangisi sürtünmenin YARARINA bir örnektir?",o:["Bisikletin frenle durması","Ayakkabı tabanının aşınması","Makine parçalarının ısınması","Araba lastiğinin eskimesi"],e:"Fren, sürtünme sayesinde çalışır."},
+ {q:"Bir öğrenci, aynı oyuncak arabayı cam, tahta ve halı üzerinde aynı kuvvetle itiyor. Bu deneyde neyi araştırıyor?",o:["Yüzeyin cinsinin sürtünmeye etkisini","Arabanın kütlesini","Hava direncini","Işığın yansımasını"],e:"Değişen tek şey yüzey → yüzeyin etkisi araştırılıyor."},
+ {q:"Kapı menteşesine yağ sürülmesinin sebebi nedir?",o:["Sürtünmeyi azaltmak","Sürtünmeyi artırmak","Kapıyı ağırlaştırmak","Kapıyı boyamak"],e:"Yağ yüzeyleri kaygan yapar."}
+]},
+"fenm-surt-sort":{s:"fenm",kind:"sort",title:"Sürtünme: artırmak mı, azaltmak mı?",ask:"Bu durumda sürtünme artırılmak mı, azaltılmak mı isteniyor?",buckets:["Artırmak","Azaltmak"],items:[
+ {t:"Kış lastiği takmak",k:0,e:"Daha iyi tutunma."},{t:"Kızak altını cilalamak",k:1,e:"Daha hızlı kaymak için."},
+ {t:"Buzlu yola kum dökmek",k:0,e:"Kaymayı önler."},{t:"Bisiklet zincirini yağlamak",k:1,e:"Zincir rahat dönsün."},
+ {t:"Krampon giymek",k:0,e:"Futbolcu kaymasın."},{t:"Yüzücünün bone takması",k:1,e:"Su direncini azaltır."},
+ {t:"Paraşüt açmak",k:0,e:"Hava direncini artırır."},{t:"Yarış arabasının sivri tasarımı",k:1,e:"Hava direncini azaltır."},
+ {t:"Banyoya kaydırmaz paspas koymak",k:0,e:"Düşmeyi önler."},{t:"Menteşeye yağ sürmek",k:1,e:"Gıcırtı ve aşınma azalır."}
+]},
+"fenm-hucre":{s:"fenm",kind:"quiz",title:"Bitki ve hayvan hücresi",
+notes:`<h3>Hücre</h3><p>Canlıların yapısını oluşturan en küçük birime <b>hücre</b> denir. Hücreler genellikle <b>mikroskopla</b> görülür.</p>
+<table class="tbl"><tr><th>Kısım</th><th>Görevi</th><th>Bitki</th><th>Hayvan</th></tr>
+<tr><td>Hücre zarı</td><td>Madde giriş çıkışını kontrol eder</td><td>✓</td><td>✓</td></tr>
+<tr><td>Sitoplazma</td><td>Hücrenin içini dolduran sıvı; yaşamsal olaylar burada olur</td><td>✓</td><td>✓</td></tr>
+<tr><td>Çekirdek</td><td>Hücreyi yönetir, kalıtsal bilgiyi taşır</td><td>✓</td><td>✓</td></tr>
+<tr><td>Hücre duvarı</td><td>Zarın dışında, hücreye destek ve şekil verir</td><td>✓</td><td>✗</td></tr>
+<tr><td>Kloroplast</td><td>Fotosentez yapar, yeşil rengi verir</td><td>✓</td><td>✗</td></tr>
+<tr><td>Koful</td><td>Su ve madde depolar</td><td>Büyük, az sayıda</td><td>Küçük, çok sayıda (ya da yok)</td></tr></table>
+<p>Bitki hücresi <b>köşeli</b>, hayvan hücresi genellikle <b>yuvarlak</b> görünür.</p>`,
+qs:[
+ {q:"Hangisi yalnızca bitki hücresinde bulunur?",o:["Kloroplast","Çekirdek","Hücre zarı","Sitoplazma"],e:"Kloroplast fotosentez yapar; hayvan hücresinde yoktur."},
+ {q:"Hücreyi yöneten kısım hangisidir?",o:["Çekirdek","Koful","Hücre duvarı","Sitoplazma"],e:"Çekirdek hücrenin yönetim merkezidir."},
+ {q:"Bitki hücresinin köşeli görünmesini sağlayan kısım hangisidir?",o:["Hücre duvarı","Çekirdek","Sitoplazma","Kloroplast"],e:"Hücre duvarı sert yapıdadır, şekil verir."},
+ {q:"Hem bitki hem hayvan hücresinde bulunan kısımlar hangisinde doğru verilmiştir?",o:["Hücre zarı, sitoplazma, çekirdek","Hücre duvarı, kloroplast, çekirdek","Kloroplast, sitoplazma, hücre zarı","Hücre duvarı, hücre zarı, koful"],e:"Ortak üç temel kısım: zar, sitoplazma, çekirdek."},
+ {q:"Hücreye madde giriş çıkışını kontrol eden yapı hangisidir?",o:["Hücre zarı","Çekirdek","Kloroplast","Koful"],e:"Zar, seçici bir kapı gibidir."},
+ {q:"Mikroskopta incelenen bir hücrede kloroplast ve hücre duvarı görülüyor. Bu hücre hangi canlıya ait olabilir?",o:["Elma ağacı","Kedi","İnsan","Kuş"],e:"Kloroplast + hücre duvarı → bitki."},
+ {q:"Hangisi bitki ve hayvan hücresi arasındaki farklardan biri DEĞİLDİR?",o:["Çekirdek bulunması","Kloroplast bulunması","Hücre duvarı bulunması","Koful büyüklüğü"],e:"İkisinde de çekirdek vardır."},
+ {q:"Hücrenin içini dolduran, yaşamsal olayların gerçekleştiği sıvı kısım hangisidir?",o:["Sitoplazma","Hücre duvarı","Çekirdek","Kloroplast"],e:"Sitoplazma."}
+]},
+"fenm-hucre-sort":{s:"fenm",kind:"sort",title:"Bitki mi, hayvan mı, ikisi de mi?",ask:"Bu yapı hangi hücrede bulunur?",buckets:["Yalnızca bitki","İkisinde de"],items:[
+ {t:"Kloroplast",k:0,e:"Fotosentez → bitki."},{t:"Hücre zarı",k:1,e:"Her hücrede var."},{t:"Hücre duvarı",k:0,e:"Hayvan hücresinde yok."},
+ {t:"Çekirdek",k:1,e:"İkisinde de var."},{t:"Sitoplazma",k:1,e:"İkisinde de var."},{t:"Büyük merkezi koful",k:0,e:"Bitki hücresinde büyük koful."},
+ {t:"Köşeli şekil",k:0,e:"Hücre duvarı sayesinde."},{t:"Mitokondri (enerji üretir)",k:1,e:"İkisinde de var."}
+]},
+"fenm-tf":{s:"fenm",kind:"speed",title:"Fen: doğru mu, yanlış mı?",how:"60 seconds! Doğru mu, yanlış mı? Combo bonus for answers in a row.",items:[
+ {q:"Ay kendi ışığını üretir.",o:["Yanlış","Doğru"]},{q:"Ay’ın hep aynı yüzünü görürüz.",o:["Doğru","Yanlış"]},{q:"Ay’da atmosfer vardır.",o:["Yanlış","Doğru"]},
+ {q:"Dolunayda Ay’ın bize bakan yüzünün tamamı aydınlıktır.",o:["Doğru","Yanlış"]},{q:"Kuvvetin birimi kilogramdır.",o:["Yanlış","Doğru"]},
+ {q:"Dinamometre ağırlığı ölçer.",o:["Doğru","Yanlış"]},{q:"Kütle Ay’da azalır.",o:["Yanlış","Doğru"]},{q:"Ağırlık bir kuvvettir.",o:["Doğru","Yanlış"]},
+ {q:"Sürtünme harekete zıt yöndedir.",o:["Doğru","Yanlış"]},{q:"Pürüzlü yüzeyde sürtünme azdır.",o:["Yanlış","Doğru"]},{q:"Paraşüt hava direncini artırır.",o:["Doğru","Yanlış"]},
+ {q:"Hayvan hücresinde kloroplast vardır.",o:["Yanlış","Doğru"]},{q:"Bitki hücresinde hücre duvarı vardır.",o:["Doğru","Yanlış"]},{q:"Çekirdek hücreyi yönetir.",o:["Doğru","Yanlış"]},
+ {q:"Yeni Ay evresinde Ay görünmez.",o:["Doğru","Yanlış"]},{q:"Su direnci bir sürtünme çeşididir.",o:["Doğru","Yanlış"]},{q:"Evreler yaklaşık 7 günde tekrar eder.",o:["Yanlış","Doğru"]},
+ {q:"Eşit kollu terazi kütleyi ölçer.",o:["Doğru","Yanlış"]}
+]},
+"fenm-words":{s:"fenm",kind:"match",title:"Fen kavramları eşleştirme",pairs:[
+ ["krater","Ay yüzeyindeki çukur"],["uydu","bir gezegenin etrafında dolanan gök cismi"],["dolanma","bir cismin başka bir cismin etrafında hareketi"],["dinamometre","kuvvet ölçen araç"],
+ ["Newton","kuvvet birimi"],["kütle","madde miktarı"],["ağırlık","yer çekimi kuvveti"],["sürtünme","harekete zıt kuvvet"],["kloroplast","fotosentez yapan yapı"],["hücre duvarı","bitki hücresine şekil verir"]
+]},
+"fenm-mix":{s:"fenm",kind:"quiz",title:"Fen Bilimleri Quick Mix",mix:["fenm-ay","fenm-evre-quiz","fenm-kuvvet","fenm-surtunme","fenm-hucre"],n:14},
+// ---------------- TÜRKÇE (Senaryo 1) ----------------
+"tr-sanat":{s:"tr",kind:"quiz",title:"Söz sanatları",
+notes:`<h3>5. sınıfta söz sanatları</h3><ul>
+<li><b>Benzetme (teşbih):</b> Bir varlığı, bir özelliği bakımından daha güçlü bir varlığa benzetmek. Genellikle <b>gibi, kadar, sanki</b> kelimeleriyle yapılır. <span class="ex">“Kar, pamuk gibi bembeyazdı.”</span></li>
+<li><b>Kişileştirme (teşhis):</b> İnsan dışındaki varlıklara insana ait özellikler (ağlamak, gülmek, düşünmek, küsmek…) vermek. <span class="ex">“Güneş bize gülümsüyordu.”</span></li>
+<li><b>Konuşturma (intak):</b> İnsan dışındaki varlıkları <b>konuşturmak</b>. Konuşturma varsa kişileştirme de vardır. <span class="ex">Ağaç: “Dallarımı kırmayın!” dedi.</span></li>
+<li><b>Abartma (mübalağa):</b> Bir durumu olduğundan çok daha büyük ya da küçük göstermek. <span class="ex">“Bu çanta bir ton geliyor!” · “Gözlerimden sel gibi yaşlar aktı.”</span></li></ul>`,
+qs:[
+ {q:"“Bulutlar, küçük kuzular gibi gökyüzünde geziniyordu.” cümlesindeki söz sanatı hangisidir?",o:["Benzetme","Konuşturma","Abartma","Hiçbiri"],e:"Bulutlar “gibi” ile kuzulara benzetilmiş."},
+ {q:"“Rüzgâr, pencerenin önünde ağlayıp duruyordu.” cümlesindeki söz sanatı hangisidir?",o:["Kişileştirme","Benzetme","Abartma","Konuşturma"],e:"Ağlamak insana ait bir özelliktir."},
+ {q:"“Kalem, defterin kulağına: ‘Bugün çok yoruldum.’ dedi.” cümlesinde hangi söz sanatı vardır?",o:["Konuşturma","Benzetme","Abartma","Hiçbiri"],e:"Kalem konuşuyor → konuşturma (ve kişileştirme)."},
+ {q:"“Seni bin kere aradım, açmadın!” cümlesindeki söz sanatı hangisidir?",o:["Abartma","Benzetme","Kişileştirme","Konuşturma"],e:"“Bin kere” gerçek değil, abartılmış."},
+ {q:"Hangi cümlede benzetme vardır?",o:["Kardeşimin yanakları elma gibi kırmızıydı.","Güneş bugün bize küsmüş.","Bu sınıf bir milyon kez temizlendi.","Çiçekler suyu çok seviyormuş."],e:"Yanaklar “gibi” ile elmaya benzetilmiş."},
+ {q:"Hangi cümlede kişileştirme vardır?",o:["Yaşlı çınar, yılların yorgunluğuyla iç çekti.","Deniz ayna gibi düzdü.","Çantam dağ kadar ağırdı.","Kuşlar ağaçta ötüyordu."],e:"İç çekmek insana ait bir davranıştır. Kuşların ötmesi zaten gerçektir."},
+ {q:"“Annemin sesi ipek kadar yumuşaktı.” cümlesinde ses neye benzetilmiştir?",o:["İpeğe","Anneye","Yumuşaklığa","Hiçbir şeye"],e:"Benzetilen: ses, benzetilen şey: ipek, ortak özellik: yumuşaklık."},
+ {q:"“Açlıktan bir fil yiyebilirim!” cümlesindeki söz sanatı hangisidir?",o:["Abartma","Kişileştirme","Benzetme","Konuşturma"],e:"Olmayacak kadar büyütülmüş bir söz."}
+]},
+"tr-sanat-sort":{s:"tr",kind:"sort",title:"Hangi söz sanatı?",ask:"Cümledeki söz sanatını seç.",buckets:["Benzetme","Kişileştirme / Konuşturma","Abartma"],items:[
+ {t:"Gözleri yıldızlar gibi parlıyordu.",k:0,e:"“gibi” ile benzetme."},{t:"Ay, bulutların arkasına saklanıp utandı.",k:1,e:"Utanmak insana özgü."},
+ {t:"Bu yolu yürüyünce ayaklarım kilometrelerce uzadı.",k:2,e:"Gerçek dışı büyütme."},{t:"Elma ağacı: “Meyvelerimi yere atmayın!” diye bağırdı.",k:1,e:"Ağaç konuşuyor."},
+ {t:"Su buz gibi soğuktu.",k:0,e:"“gibi” ile benzetme."},{t:"Gülmekten yerlere yattık, bir saat kalkamadık.",k:2,e:"Abartılı anlatım."},
+ {t:"Rüzgâr, pencereyi tıklatıp içeri girmek istedi.",k:1,e:"İstemek, tıklatmak insana ait."},{t:"Oda fırın gibi sıcaktı.",k:0,e:"“gibi” ile benzetme."},
+ {t:"Bu bavul bir ton ağırlığında!",k:2,e:"Abartma."},{t:"Saat, “Geç kalıyorsun!” diye uyardı.",k:1,e:"Konuşturma."}
+]},
+"tr-hikaye":{s:"tr",kind:"quiz",title:"Okuma: Yaralı serçe (hikâye unsurları)",
+notes:`<h3>Hikâye unsurları</h3><ul><li><b>Olay:</b> Hikâyede ne oldu?</li><li><b>Kişiler (karakterler):</b> Olayı yaşayanlar. İnsan, hayvan ya da kişileştirilmiş varlıklar olabilir.</li><li><b>Yer (mekân):</b> Olay nerede geçiyor?</li><li><b>Zaman:</b> Olay ne zaman geçiyor? (sabah, kışın, pazar günü, bir hafta boyunca…)</li></ul>
+<h3>Metin</h3><div class="passage">${P_ORMAN}</div>`,
+qs:[
+ {p:P_ORMAN,q:"Metnin ana kişileri kimlerdir?",o:["Deniz, dedesi ve serçe","Deniz ve annesi","Dedesi ve komşu","Yalnızca serçe"],e:"Olayı yaşayanlar: Deniz, dede ve yaralı serçe."},
+ {p:P_ORMAN,q:"Olay ilk olarak nerede başlıyor?",o:["Ormanda","Okulda","Parkta","Deniz kenarında"],e:"“Ormana yürüyüşe çıktılar… patikada… serçe gördüler.”"},
+ {p:P_ORMAN,q:"Metnin zamanıyla ilgili bilgi hangisidir?",o:["Pazar sabahı","Bir kış gecesi","Okulun ilk günü","Yaz tatilinin sonu"],e:"Metin “Pazar sabahı” ile başlıyor."},
+ {p:P_ORMAN,q:"Serçe kaçıncı gün uçtu?",o:["Sekizinci","Yedinci","Birinci","Onuncu"],e:"“Sekizinci gün serçe … gökyüzüne uçtu.”"},
+ {p:P_ORMAN,q:"“Ağaçlar, rüzgârda birbirine fısıldıyordu sanki.” cümlesinde hangi söz sanatı vardır?",o:["Kişileştirme","Abartma","Konuşturma","Benzetme yok, söz sanatı yok"],e:"Fısıldamak insana ait bir özelliktir."},
+ {p:P_ORMAN,q:"Metnin ana fikri hangisidir?",o:["Bir canlıya yardım etmek insana mutluluk verir.","Ormanda yürüyüş yapmak sağlıklıdır.","Serçeler ekmek kırıntısı sever.","Dedeler torunlarını çok sever."],e:"Son cümlede açıkça yazıyor."},
+ {p:P_ORMAN,q:"Metnin anahtar kelimeleri hangileri olabilir?",o:["serçe, yardım, iyileştirmek","pencere, ekmek, kutu","pazar, patika, göz","dede, sabah, gökyüzü"],e:"Konuyu en iyi anlatan, önemli kelimeler."},
+ {p:P_ORMAN,q:"“Deniz çok üzüldü, gözleri doldu.” cümlesindeki “gözleri dolmak” ne anlama gelir?",o:["Ağlamaklı olmak","Çok sevinmek","Uykusu gelmek","Gözü ağrımak"],e:"Gözleri dolmak: ağlayacak hâle gelmek."}
+]},
+"tr-ankara":{s:"tr",kind:"quiz",title:"Okuma: Ankara Kalesi (yüzey anlam, söz varlığı)",
+notes:`<h3>Metin</h3><div class="passage">${P_ANKARA}</div><p class="mute">Yüzey anlam sorularında cevap metinde açıkça yazılıdır. Bilmediğin kelimenin anlamını cümlenin gelişinden tahmin et.</p>`,
+qs:[
+ {p:P_ANKARA,q:"Metne göre kale çevresindeki tarihî evler bugün nasıl kullanılıyor?",o:["Müze, kafe ve el sanatları dükkânı olarak","Okul olarak","Hastane olarak","Hiç kullanılmıyor"],e:"Metinde açıkça yazıyor."},
+ {p:P_ANKARA,q:"Metne göre eskiden kumaş neyden dokunurdu?",o:["Tiftik keçisinin yününden","Pamuktan","İpek böceğinden","Koyun yününden"],e:"“tiftik keçisinin yününden kumaş dokunurdu.”"},
+ {p:P_ANKARA,q:"Ankara’nın meşhur kumaşının adı nedir?",o:["Sof","Kilim","Basma","Keten"],e:"“Ankara’nın meşhur ‘sof’ kumaşı”"},
+ {p:P_ANKARA,q:"Metinde geçen “meşhur” kelimesinin anlamı nedir?",o:["Ünlü, tanınmış","Pahalı","Eski","Küçük"],e:"Dünyanın birçok yerine gönderilen → ünlü."},
+ {p:P_ANKARA,q:"Metnin konusu hangisidir?",o:["Ankara Kalesi ve çevresinin tarihî değerleri","Ankara’nın nüfusu","Keçilerin beslenmesi","Turistlerin alışverişi"],e:"Kale, tarihî evler ve el sanatları anlatılıyor."},
+ {p:P_ANKARA,q:"Hangisi metnin anahtar kelimelerinden biri değildir?",o:["deniz","kale","sof","el sanatları"],e:"Metinde deniz geçmiyor."}
+]},
+"tr-deyim10":{s:"tr",kind:"cards",title:"Konuşma sınavı: 10 deyim",cards:[
+ {f:"Foyası meydana çıkmak",b:"<b>Anlamı:</b> Birinin gizlediği kötü yönü, hilesi ortaya çıkmak.<br><b>Hikâyesi:</b> Kuyumcular eskiden sahte taşların altına parlak bir metal yaprak (foya) koyarak onları gerçek mücevher gibi parlatırdı. Taş yerinden çıkınca altındaki foya görünür, taşın sahte olduğu anlaşılırdı.<br><b>Cümle:</b> Kopya çeken öğrencinin foyası sınav kâğıtları karşılaştırılınca meydana çıktı."},
+ {f:"İpe un sermek",b:"<b>Anlamı:</b> İstenen bir işi yapmamak için türlü bahaneler uydurmak.<br><b>Hikâyesi:</b> Komşusu Nasreddin Hoca’dan ipini ister. Hoca “İpe un serdim.” der. Komşu “Hiç ipe un serilir mi?” diye şaşırınca Hoca, “Vermeye gönlüm olmayınca serilir.” der.<br><b>Cümle:</b> Kardeşimden odayı toplamasını isteyince yine ipe un sermeye başladı."},
+ {f:"Saman altından su yürütmek",b:"<b>Anlamı:</b> Kimseye belli etmeden, gizlice iş çevirmek.<br><b>Hikâyesi:</b> Samanın altından akan su dışarıdan fark edilmez. Saman üstte kuru görünür ama altı ıslanıp çürür. Gizli yapılan işler de böyledir.<br><b>Cümle:</b> Sessiz görünse de saman altından su yürütüp herkesin oyununu bozmuş."},
+ {f:"Balık kavağa çıkınca",b:"<b>Anlamı:</b> Hiçbir zaman, olmayacak bir zamanda.<br><b>Hikâyesi:</b> Balık suda yaşar, kavak ağacına çıkması imkânsızdır. Olmayacak bir işi bu olmayacak zamana bağlamak için söylenir.<br><b>Cümle:</b> “Ödevini ne zaman bitireceksin?” diye sordum, “Balık kavağa çıkınca!” diye güldü."},
+ {f:"Mürekkep yalamak",b:"<b>Anlamı:</b> Okumuş, eğitim görmüş olmak.<br><b>Hikâyesi:</b> Eski okullarda öğrenciler hokkadaki mürekkebe batırılan kamış kalemlerle yazardı. Kalemin ucunu ağızlarıyla ıslatır, dudakları mürekkep olurdu. Bu yüzden okula gidenlere “mürekkep yalamış” denirdi.<br><b>Cümle:</b> Biraz mürekkep yalamış biri bu yanlışı yapmaz."},
+ {f:"Geçti Bor’un pazarı, sür eşeğini Niğde’ye",b:"<b>Anlamı:</b> Fırsat kaçtı, iş işten geçti; artık uğraşmanın yararı yok.<br><b>Hikâyesi:</b> Bir köylü, ürünlerini satmak için eşeğiyle Niğde’nin Bor ilçesindeki pazara gider. Ama geç kalır, pazar dağılmıştır. Ona “Geçti Bor’un pazarı, sür eşeğini Niğde’ye!” derler.<br><b>Cümle:</b> Başvurular dün bitti; geçti Bor’un pazarı, sür eşeğini Niğde’ye."},
+ {f:"Keçileri kaçırmak",b:"<b>Anlamı:</b> Aklını oynatmak, çıldırmak.<br><b>Hikâyesi:</b> Keçiler çok hareketli hayvanlardır, kaçan keçileri toplamak çok zordur. Keçilerini kaçıran çoban ne yapacağını şaşırır, telaştan aklı başından gider.<br><b>Cümle:</b> Bu kadar gürültüde çalışmaya devam edersem keçileri kaçıracağım!"},
+ {f:"Pabucu dama atılmak",b:"<b>Anlamı:</b> Önemini, değerini yitirmek; yerine başkası geçmek.<br><b>Hikâyesi:</b> Ahilik teşkilatında kötü ve hileli iş yapan bir ayakkabıcının yaptığı pabuç herkesin önünde dama atılırdı. Böylece o ustanın itibarı kalmazdı.<br><b>Cümle:</b> Yeni telefon çıkınca eski modelin pabucu dama atıldı."},
+ {f:"Diş bilemek",b:"<b>Anlamı:</b> Birine kin besleyip öç almak için fırsat kollamak.<br><b>Hikâyesi:</b> Bazı hayvanlar (yaban domuzu gibi) saldırmadan önce dişlerini sert yerlere sürterek sivriltir. İnsan da intikam için hazırlanınca “diş biliyor” denir.<br><b>Cümle:</b> Geçen yıl yenildiği için rakip takıma diş biliyordu."},
+ {f:"Püf noktası",b:"<b>Anlamı:</b> Bir işin en önemli, ince ve gizli noktası.<br><b>Hikâyesi:</b> Bir testi ustasının çırağı ne yaparsa yapsın testileri pişirince çatlarmış. Sonunda usta, testiyi bitirmeden önce bir yerine “püf” diye üflediğini göstermiş. Testinin sağlam kalmasının sırrı bu “püf noktası”ymış.<br><b>Cümle:</b> Kekin kabarmasının püf noktası, fırının kapağını erken açmamaktır."}
+]},
+"tr-deyim10-match":{s:"tr",kind:"match",title:"10 deyim: anlamıyla eşleştir",pairs:[
+ ["Foyası meydana çıkmak","gizli kötülüğü ortaya çıkmak"],["İpe un sermek","bahane uydurmak"],["Saman altından su yürütmek","gizlice iş çevirmek"],["Balık kavağa çıkınca","hiçbir zaman"],
+ ["Mürekkep yalamak","okumuş olmak"],["Geçti Bor’un pazarı","fırsat kaçtı"],["Keçileri kaçırmak","aklını oynatmak"],["Pabucu dama atılmak","değerini yitirmek"],["Diş bilemek","öç almak için fırsat kollamak"],["Püf noktası","işin incelikli noktası"]
+]},
+"tr-deyim10-quiz":{s:"tr",kind:"quiz",title:"Deyimler: hangisi uygun?",qs:[
+ {q:"“Annem bulaşıkları yıkamamı isteyince ___.” Boşluğa hangisi gelmelidir?",o:["ipe un sermeye başladım","mürekkep yaladım","püf noktası oldum","diş biledim"],e:"Yapmamak için bahane → ipe un sermek."},
+ {q:"“Herkes ondan şüphelenince sonunda ___.” Boşluğa hangisi gelmelidir?",o:["foyası meydana çıktı","pabucu dama atıldı","keçileri kaçırdı","mürekkep yaladı"],e:"Gizli hilesi ortaya çıktı."},
+ {q:"Hangisi “fırsat kaçtı” anlamındadır?",o:["Geçti Bor’un pazarı, sür eşeğini Niğde’ye","Balık kavağa çıkınca","Saman altından su yürütmek","Diş bilemek"],e:"Bor pazarı dağılmış, iş işten geçmiş."},
+ {q:"“Bu bulmacanın ___ köşelerden başlamaktır.” Boşluğa hangisi gelmelidir?",o:["püf noktası","foyası","pabucu","keçileri"],e:"İşin incelikli noktası."},
+ {q:"Hangi cümlede deyim anlamına uygun kullanılmıştır?",o:["Dedem çok mürekkep yalamış, üniversitede öğretmenlik yapmış.","Kalemim mürekkep yaladı.","Kedi mürekkep yaladı.","Mürekkep yalamak için kalem aldım."],e:"Mürekkep yalamak = okumuş olmak."},
+ {q:"“Akıllı saatler çıkınca kol saatlerinin ___.” Boşluğa hangisi gelmelidir?",o:["pabucu dama atıldı","foyası meydana çıktı","püf noktası çıktı","dişi bilendi"],e:"Değerini yitirdi."}
+]},
+"tr-konusma":{s:"tr",kind:"speak",lang:"tr-TR",title:"Konuşma sınavı provası",sub:"Seçtiğin deyimi sesli anlat, kaydet ve kontrol et",
+check:["Deyimin anlamını söyledim.","Hikâyesini / ortaya çıkışını kendi sözlerimle anlattım.","Deyimi iki farklı cümlede kullandım.","Yaklaşık bir dakika konuştum.","Açık ve anlaşılır konuştum, acele etmedim."],tasks:[
+ {t:"1. Deyimini tanıt",p:"Seçtiğin deyimi söyle ve anlamını açıkla.",ph:["Benim seçtiğim deyim “…”.","Bu deyim … anlamına gelir.","Bu deyimi seçtim çünkü …"],m:"Benim seçtiğim deyim “Geçti Bor’un pazarı, sür eşeğini Niğde’ye”. Bu deyim, fırsatın kaçtığını, iş işten geçtiğini anlatır. Bu deyimi seçtim çünkü hikâyesi çok eğlenceli."},
+ {t:"2. Hikâyesini anlat",p:"Deyimin hikâyesini ya da nasıl ortaya çıktığını kendi sözlerinle anlat.",ph:["Bu deyimin bir hikâyesi var.","Eskiden …","Bu yüzden insanlar …"],m:"Bu deyimin bir hikâyesi var. Eskiden bir köylü, ürünlerini satmak için eşeğiyle Niğde’nin Bor ilçesindeki pazara gitmiş. Ama yolda oyalanmış ve pazara geç kalmış. Vardığında pazar çoktan dağılmış. Onu görenler “Geçti Bor’un pazarı, sür eşeğini Niğde’ye!” demişler. Yani artık burada yapacak bir şey kalmadı, demişler."},
+ {t:"3. İki cümlede kullan",p:"Deyimi iki farklı cümlede, anlamına uygun olarak kullan.",ph:["Birinci cümlem: …","İkinci cümlem: …"],m:"Birinci cümlem: Kayıtlar dün bitmiş, geçti Bor’un pazarı, sür eşeğini Niğde’ye. İkinci cümlem: Biletlerin hepsi satılınca babam “Geçti Bor’un pazarı.” dedi ve eve döndük."}
+]},
+"tr-yaratici":{s:"tr",kind:"cards",title:"Yaratıcı yazı: fikir kartları",cards:[
+ {f:"Bir giriş, bir gelişme, bir sonuç",b:"Yazına <b>giriş</b> ile başla (kim, nerede, ne zaman). <b>Gelişmede</b> olayı ya da düşünceni anlat. <b>Sonuçta</b> bitir ve bir duygu ya da ders ekle."},
+ {f:"Duyularını kullan",b:"Ne <b>gördün</b>, ne <b>duydun</b>, ne <b>kokladın</b>, ne <b>hissettin</b>? “Mis gibi kurabiye kokusu mutfaktan yayılıyordu.”"},
+ {f:"Söz sanatı ekle",b:"Bir <b>benzetme</b> (… gibi), bir <b>kişileştirme</b> (rüzgâr şarkı söylüyordu) yazını canlandırır."},
+ {f:"Başlık koy",b:"Kısa ve merak uyandıran bir başlık: “Kutudaki Sır”, “Uçan Serçe”."},
+ {f:"Yazım ve noktalama",b:"Cümleye <b>büyük harfle</b> başla, sonuna nokta koy. Özel isimlere gelen ekleri kesmeyle ayır: Ankara’da. “de/da, ki, mi” yazımına dikkat."},
+ {f:"Örnek konu: Bir gün hayvanların dilini anlasaydım…",b:"Giriş: Sabah uyandığımda kedimizin konuştuğunu duydum! · Gelişme: Bana neler anlattı? · Sonuç: Ne öğrendim?"},
+ {f:"Örnek konu: Sınıfımızın yeni öğrencisi bir robot",b:"Robotun adı ne? Neler yapabiliyor? Başına neler geldi? Hikâyeyi sevgiyle ya da şaşırtıcı bir sonla bitir."}
+]},
+// ---------------- DİN KÜLTÜRÜ (Senaryo 5) ----------------
+"din-namaz":{s:"din",kind:"quiz",title:"Namaz ibadeti",
+notes:`<h3>Namaz</h3><ul>
+<li>Namaz, Allah’a saygı ve şükrü belli hareketlerle gösterdiğimiz bir <b>ibadettir</b>. Ergenlik çağına gelen her Müslümana <b>farzdır</b>.</li>
+<li>Günde <b>beş vakit</b> kılınır: <b>sabah, öğle, ikindi, akşam, yatsı</b>.</li>
+<li>Farz rekât sayıları: sabah <b>2</b>, öğle <b>4</b>, ikindi <b>4</b>, akşam <b>3</b>, yatsı <b>4</b>.</li>
+<li>Namazdan önce <b>abdest</b> alınır. Ayrıca beden, elbise ve namaz kılınan yer <b>temiz</b> olmalı, <b>kıbleye</b> (Kâbe’ye) dönülmeli, <b>vakit</b> girmiş olmalı ve <b>niyet</b> edilmelidir.</li>
+<li>Namazın içindeki farzlar: <b>iftitah tekbiri</b> (“Allahu ekber” diyerek başlamak), <b>kıyam</b> (ayakta durmak), <b>kıraat</b> (Kur’an okumak), <b>rükû</b> (eğilmek), <b>secde</b> ve <b>son oturuş</b>.</li>
+<li>Cuma günü öğle vaktinde camide cemaatle <b>cuma namazı</b> kılınır.</li></ul>`,
+qs:[
+ {q:"Günde kaç vakit namaz kılınır?",o:["5","3","7","2"],e:"Sabah, öğle, ikindi, akşam, yatsı."},
+ {q:"Akşam namazının farzı kaç rekâttır?",o:["3","2","4","5"],e:"Sabah 2, öğle 4, ikindi 4, akşam 3, yatsı 4."},
+ {q:"Namaza başlarken söylenen “Allahu ekber” sözüne ne ad verilir?",o:["İftitah tekbiri","Selam","Rükû","Kıraat"],e:"İftitah = başlangıç."},
+ {q:"Namazda eğilerek ellerin dizlere konduğu harekete ne denir?",o:["Rükû","Secde","Kıyam","Kade"],e:"Rükû: eğilmek."},
+ {q:"Hangisi namazdan önce yapılması gerekenlerden biridir?",o:["Abdest almak","Selam vermek","Secde etmek","Tesbih çekmek"],e:"Abdest namazın dışındaki şartlardandır."},
+ {q:"Namazda yüzümüzü hangi yöne döneriz?",o:["Kâbe’ye (kıbleye)","Güneş’in doğduğu yöne","Kuzeye","Evimizin kapısına"],e:"Kıble Kâbe’nin yönüdür."},
+ {q:"Hangisi namazın içindeki farzlardan biri DEĞİLDİR?",o:["Abdest","Kıyam","Secde","Kıraat"],e:"Abdest namazdan önce alınır; namazın dışındaki şartlardandır."},
+ {q:"Namaz, nasıl bitirilir?",o:["Önce sağa, sonra sola selam verilerek","Ayağa kalkılarak","Secdede kalarak","Ellerini kaldırarak"],e:"“Esselâmu aleyküm ve rahmetullah”."}
+]},
+"din-namaz-order":{s:"din",kind:"order",title:"Namazın kılınışını sırala",puzzles:[
+ {title:"İki rekâtlık bir namazın ilk rekâtını sıraya koy:",items:["Niyet etmek","İftitah tekbiri almak","Kıyamda Sübhaneke, Fatiha ve bir sure okumak","Rükûya eğilmek","Rükûdan doğrulmak","Secdeye gitmek","Kısa bir oturuş","İkinci secdeyi yapmak"]},
+ {title:"Namazın sonu: son rekâttan sonra sırayla dokun:",items:["Son oturuşta oturmak","Ettehiyyâtü okumak","Salli ve Bârik dualarını okumak","Rabbenâ dualarını okumak","Sağa selam vermek","Sola selam vermek"]},
+ {title:"Farz namazları gün içindeki sırasına koy:",items:["Sabah","Öğle","İkindi","Akşam","Yatsı"]}
+]},
+"din-namaz-kazan":{s:"din",kind:"quiz",title:"Namazın insana kazandırdıkları",
+notes:`<h3>Namaz bize neler kazandırır?</h3><ul>
+<li><b>Allah’a yakınlık ve huzur:</b> Namaz, Allah ile kul arasında bir bağdır; insanın kalbini rahatlatır.</li>
+<li><b>Düzen ve zaman bilinci:</b> Günde beş vakit kılınması, zamanı planlamayı öğretir.</li>
+<li><b>Temizlik:</b> Abdest ve temiz yer, beden ve çevre temizliğini alışkanlık hâline getirir.</li>
+<li><b>Kötülüklerden uzak durma:</b> Kur’an’da namazın insanı kötülüklerden alıkoyduğu bildirilir (Ankebût suresi, 45. ayet).</li>
+<li><b>Kardeşlik ve eşitlik:</b> Cemaatle kılınan namazda zengin–fakir herkes yan yana durur.</li>
+<li><b>Sabır, disiplin ve şükür.</b></li></ul>`,
+qs:[
+ {q:"Namazın günde beş vakit kılınması insana hangi alışkanlığı kazandırır?",o:["Zamanı düzenli kullanma","Çok uyuma","Acele etme","Tek başına kalma"],e:"Vakitler günü düzenler."},
+ {q:"Cemaatle kılınan namazda herkesin yan yana durması hangi değeri gösterir?",o:["Eşitlik ve kardeşlik","Yarışma","Bencillik","Gösteriş"],e:"Allah katında herkes eşittir."},
+ {q:"Abdest almak ve temiz bir yerde namaz kılmak hangi alışkanlığı geliştirir?",o:["Temizlik","Tembellik","İsraf","Savurganlık"],e:"İslam temizliğe önem verir."},
+ {q:"“Namaz insanı hayâsızlıktan ve kötülükten alıkoyar.” (Ankebût, 45) ayetinden hangi sonuç çıkarılabilir?",o:["Namaz kılan kişi kötü davranışlardan uzak durmaya çalışır.","Namaz yalnızca sabah kılınır.","Namaz sadece camide kılınır.","Namaz bir spordur."],e:"Namaz, kişinin davranışlarını güzelleştirir."},
+ {q:"Hangisi namazın kişiye kazandırdıklarından biri değildir?",o:["Kibir","Huzur","Sabır","Disiplin"],e:"Namaz kibri değil, alçakgönüllülüğü öğretir."},
+ {q:"Zeynep, namaz kıldıktan sonra kendini rahatlamış hissettiğini söylüyor. Bu durum namazın hangi yönünü gösterir?",o:["Manevi huzur vermesini","Bedenin yorulmasını","Zaman kaybını","Yemek düzenini"],e:"Namaz kalbe huzur verir."}
+]},
+"din-namaz-sort":{s:"din",kind:"sort",title:"Namazdan önce mi, namazın içinde mi?",ask:"Bu farz (şart) namazın dışında mı, içinde mi?",buckets:["Namazdan önce (dışında)","Namazın içinde"],items:[
+ {t:"Abdest almak",k:0,e:"Namazdan önce."},{t:"Kıbleye dönmek",k:0,e:"Namaza başlamadan."},{t:"Vaktin girmesi",k:0,e:"Namazın dışındaki şart."},
+ {t:"Niyet etmek",k:0,e:"Namazın dışındaki şart."},{t:"İftitah tekbiri",k:1,e:"Namazı başlatan tekbir."},{t:"Kıyam (ayakta durmak)",k:1,e:"İçindeki farz."},
+ {t:"Rükû",k:1,e:"İçindeki farz."},{t:"Secde",k:1,e:"İçindeki farz."},{t:"Temiz elbise giymek",k:0,e:"Necasetten taharet."},{t:"Son oturuş",k:1,e:"İçindeki farz."}
+]},
+"din-namaz-tf":{s:"din",kind:"speed",title:"Namaz: doğru mu, yanlış mı?",how:"60 seconds! Doğru mu, yanlış mı?",items:[
+ {q:"Sabah namazının farzı 2 rekâttır.",o:["Doğru","Yanlış"]},{q:"Yatsı namazının farzı 3 rekâttır.",o:["Yanlış","Doğru"]},{q:"Namaza iftitah tekbiriyle başlanır.",o:["Doğru","Yanlış"]},
+ {q:"Namazda kıbleye dönülür.",o:["Doğru","Yanlış"]},{q:"Rükû, alnın yere konmasıdır.",o:["Yanlış","Doğru"]},{q:"Secdede alın yere konur.",o:["Doğru","Yanlış"]},
+ {q:"Abdest namazın içindeki farzlardandır.",o:["Yanlış","Doğru"]},{q:"Günde beş vakit namaz vardır.",o:["Doğru","Yanlış"]},{q:"Namaz selamla bitirilir.",o:["Doğru","Yanlış"]},
+ {q:"Öğle namazının farzı 4 rekâttır.",o:["Doğru","Yanlış"]},{q:"Cuma namazı akşam vaktinde kılınır.",o:["Yanlış","Doğru"]},{q:"Cemaatle namaz kardeşliği güçlendirir.",o:["Doğru","Yanlış"]},
+ {q:"Evrendeki düzen tesadüfen oluşmuştur.",o:["Yanlış","Doğru"]},{q:"Mevsimlerin sırayla gelmesi evrendeki düzene örnektir.",o:["Doğru","Yanlış"]}
+]},
+"din-mix":{s:"din",kind:"quiz",title:"Din Kültürü Quick Mix",mix:["din-namaz","din-namaz-kazan","din-duzen"],n:12},
+// ---------------- SOSYAL BİLGİLER (Senaryo 7) ----------------
+"sos-grup":{s:"sos",kind:"quiz",title:"Gruplar, roller ve ilimiz",
+notes:`<h3>Gruplar ve roller</h3><ul>
+<li>Ortak amaç için bir araya gelen insanlar <b>grup</b> oluşturur: aile, sınıf, takım, kulüp, arkadaş grubu.</li>
+<li>Bir grupta üstlendiğimiz göreve <b>rol</b> denir. Aynı kişinin farklı gruplarda farklı rolleri vardır: evde <b>çocuk, kardeş</b>; okulda <b>öğrenci, sınıf başkanı</b>; takımda <b>oyuncu, kaptan</b>.</li>
+<li>Her rolün <b>hakları</b> ve <b>sorumlulukları</b> vardır. Rollerimizi yerine getirmezsek grup zarar görür.</li></ul>
+<h3>Doğal ve beşerî çevre</h3><ul>
+<li><b>Doğal çevre:</b> İnsan eli değmeden oluşan unsurlar: dağ, ova, akarsu, göl, orman, iklim.</li>
+<li><b>Beşerî çevre:</b> İnsanların oluşturduğu unsurlar: bina, yol, köprü, baraj, fabrika, park.</li>
+<li>İlimizde çevre değişir: <b>nedenleri</b> nüfus artışı, göç, sanayi, yeni yollar; <b>sonuçları</b> yeşil alanların azalması, trafik, hava kirliliği ama aynı zamanda yeni okullar, hastaneler, iş imkânları.</li></ul>`,
+qs:[
+ {q:"Hangisi bir öğrencinin ailesindeki rollerinden biridir?",o:["Kardeş","Sınıf başkanı","Takım kaptanı","Kulüp üyesi"],e:"Aile içinde: çocuk, kardeş, torun."},
+ {q:"Sınıf başkanı olan Efe’nin bu rolle ilgili sorumluluğu hangisidir?",o:["Sınıfın sorunlarını öğretmene iletmek","Ailesine yemek yapmak","Takıma gol atmak","Okul müdürünü seçmek"],e:"Rol → sorumluluk."},
+ {q:"Hangisi doğal çevre unsurudur?",o:["Kızılırmak","Köprü","Baraj","Otoyol"],e:"Akarsu doğaldır; köprü, baraj, otoyol beşerîdir."},
+ {q:"Hangisi beşerî çevre unsurudur?",o:["Hastane","Orman","Göl","Dağ"],e:"İnsan yapımı."},
+ {q:"Şehre çok göç gelmesinin olası sonucu hangisidir?",o:["Konut ve trafik sorunlarının artması","Dağların yükselmesi","İklimin değişip kutup olması","Nüfusun azalması"],e:"Göç → nüfus artışı → konut ve trafik ihtiyacı."},
+ {q:"Bir gruptaki herkesin rolünü yerine getirmesinin sonucu ne olur?",o:["Grup amacına ulaşır, iş birliği artar.","Grup dağılır.","Kimse sorumluluk almaz.","Sadece lider çalışır."],e:"Roller birbirini tamamlar."},
+ {q:"Eskiden tarla olan bir alana fabrika yapıldı. Bu, çevrede hangi değişimi gösterir?",o:["Doğal çevrenin beşerî çevreye dönüşmesi","Beşerî çevrenin doğala dönüşmesi","İklimin değişmesi","Nüfusun azalması"],e:"İnsan doğayı değiştirdi."}
+]},
+"sos-afet":{s:"sos",kind:"quiz",title:"Afetler ve farkındalık",
+notes:`<h3>Afetler</h3><ul>
+<li><b>Doğal afetler:</b> deprem, sel, heyelan, çığ, kuraklık, orman yangını (bazıları insan kaynaklıdır).</li>
+<li>Türkiye bir <b>deprem ülkesidir</b>. Afetlerde <b>AFAD</b> koordinasyon yapar; acil durum numarası <b>112</b>.</li>
+<li><b>Afetten önce:</b> deprem çantası hazırlamak, dolap ve eşyaları duvara sabitlemek, aile buluşma noktası belirlemek, tatbikat yapmak.</li>
+<li><b>Deprem sırasında:</b> <b>Çök – Kapan – Tutun.</b> Pencere ve camlardan uzak dur, asansör kullanma, merdivene koşma.</li>
+<li><b>Afetten sonra:</b> Güvenli alana / toplanma alanına git, hasarlı binalara girme, telefonu gerektiği kadar kullan.</li>
+<li><b>Farkındalık etkinliği:</b> Okulda afet bilgilendirme panosu, broşür, tatbikat, deprem çantası hazırlama kampanyası gibi fikirleri <b>eyleme dönüştürmek</b>.</li></ul>`,
+qs:[
+ {q:"Deprem sırasında yapılması gereken doğru davranış hangisidir?",o:["Çök – kapan – tutun","Asansöre binmek","Pencereden atlamak","Merdivenlerden koşmak"],e:"Sağlam bir eşyanın yanında çök, başını koru, tutun."},
+ {q:"Hangisi depremden ÖNCE yapılması gereken bir hazırlıktır?",o:["Dolapları duvara sabitlemek","Hasarlı binaya girmek","Toplanma alanına koşmak","Telefonla sürekli konuşmak"],e:"Önceden sabitlenen eşya devrilmez."},
+ {q:"Türkiye’de afetlerde koordinasyonu sağlayan kurum hangisidir?",o:["AFAD","TÜİK","TRT","MEB"],e:"Afet ve Acil Durum Yönetimi Başkanlığı."},
+ {q:"Acil durumda aranması gereken numara hangisidir?",o:["112","110","155","444"],e:"Türkiye’de tek acil numara 112’dir."},
+ {q:"Okulunda afet farkındalığı oluşturmak isteyen bir öğrencinin yapabileceği en uygun etkinlik hangisidir?",o:["Deprem çantası hazırlama kampanyası başlatmak","Teneffüste koşu yarışması yapmak","Sınıfı süslemek","Kantine yeni ürün getirmek"],e:"Farkındalığı eyleme dönüştüren bir etkinlik."},
+ {q:"Sağanak yağmurdan sonra dere yatağına yapılan evleri su bastı. Bu afet hangisidir?",o:["Sel","Çığ","Deprem","Kuraklık"],e:"Dere yatağına yapılaşma sel riskini artırır."},
+ {q:"Eğimli bir arazide toprağın kayması hangi afettir?",o:["Heyelan","Sel","Çığ","Fırtına"],e:"Heyelan: toprak kayması."},
+ {q:"Deprem çantasında hangisinin bulunması gerekmez?",o:["Oyun konsolu","Su","El feneri","İlk yardım malzemesi"],e:"Çantada temel ihtiyaçlar olmalı."}
+]},
+"sos-afet-sort":{s:"sos",kind:"sort",title:"Önce, sırasında, sonra",ask:"Bu davranış depremden önce mi, sırasında mı, sonra mı yapılmalı?",buckets:["Önce","Sırasında","Sonra"],items:[
+ {t:"Deprem çantası hazırlamak",k:0,e:"Önceden hazırlık."},{t:"Çök – kapan – tutun",k:1,e:"Sarsıntı anında."},{t:"Toplanma alanına gitmek",k:2,e:"Sarsıntı bitince."},
+ {t:"Eşyaları duvara sabitlemek",k:0,e:"Önceden hazırlık."},{t:"Pencerelerden uzak durmak",k:1,e:"Cam kırılabilir."},{t:"Hasarlı binaya girmemek",k:2,e:"Artçı deprem riski."},
+ {t:"Aile buluşma noktası belirlemek",k:0,e:"Önceden plan."},{t:"Asansör kullanmamak",k:1,e:"Elektrik kesilebilir."},{t:"Yakınlarına güvende olduğunu haber vermek",k:2,e:"Hatları meşgul etmeden kısa bir mesaj."}
+]},
+"sos-komsu":{s:"sos",kind:"quiz",title:"Kara sınırı komşularımız",
+notes:`<h3>Türkiye’nin kara sınırı komşuları (8)</h3><table class="tbl"><tr><th>Ülke</th><th>Başkenti</th><th>Yönü</th></tr>
+<tr><td>Yunanistan</td><td>Atina</td><td>Batı (Trakya)</td></tr><tr><td>Bulgaristan</td><td>Sofya</td><td>Kuzeybatı (Trakya)</td></tr>
+<tr><td>Gürcistan</td><td>Tiflis</td><td>Kuzeydoğu</td></tr><tr><td>Ermenistan</td><td>Erivan</td><td>Doğu</td></tr>
+<tr><td>Azerbaycan (Nahçıvan)</td><td>Bakü</td><td>Doğu</td></tr><tr><td>İran</td><td>Tahran</td><td>Doğu</td></tr>
+<tr><td>Irak</td><td>Bağdat</td><td>Güneydoğu</td></tr><tr><td>Suriye</td><td>Şam</td><td>Güney</td></tr></table>
+<ul><li>En uzun kara sınırımız <b>Suriye</b> ile, en kısa kara sınırımız <b>Azerbaycan’ın Nahçıvan</b> bölgesiyledir.</li>
+<li>Komşularımızla ticaret, turizm ve kültür alanlarında ilişkilerimiz vardır. <b>Azerbaycan</b> ile dilimiz ve kültürümüz çok yakındır.</li>
+<li>Bilgi toplarken <b>güvenilir kaynaklar</b> kullanılır: atlas, ansiklopedi, resmî kurumların siteleri.</li></ul>`,
+qs:[
+ {q:"Türkiye’nin kaç kara sınırı komşusu vardır?",o:["8","6","4","10"],e:"Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak, Suriye."},
+ {q:"En uzun kara sınırımız hangi ülke iledir?",o:["Suriye","İran","Bulgaristan","Gürcistan"],e:"Suriye sınırı yaklaşık 900 km’dir."},
+ {q:"Hangi ülke Türkiye’nin kara sınırı komşusu DEĞİLDİR?",o:["Romanya","Gürcistan","Irak","Bulgaristan"],e:"Romanya ile kara sınırımız yoktur; Karadeniz ile ayrılırız."},
+ {q:"Gürcistan’ın başkenti neresidir?",o:["Tiflis","Bakü","Erivan","Sofya"],e:"Tiflis."},
+ {q:"Trakya’da (Avrupa yakasında) komşu olduğumuz ülkeler hangileridir?",o:["Yunanistan ve Bulgaristan","İran ve Irak","Gürcistan ve Ermenistan","Suriye ve Irak"],e:"Trakya’da iki komşumuz var."},
+ {q:"Dil ve kültür olarak bize en yakın komşumuz hangisidir?",o:["Azerbaycan","Yunanistan","İran","Ermenistan"],e:"Azerbaycan Türkçesi Türkçeye çok yakındır."},
+ {q:"Komşu bir ülke hakkında bilgi toplarken hangisi en güvenilir kaynaktır?",o:["Resmî kurumların siteleri ve atlas","İsmi bilinmeyen bir sosyal medya hesabı","Arkadaşının tahmini","Reklam broşürü"],e:"Bilgi doğrulanabilir kaynaktan alınmalı."},
+ {q:"İran’ın başkenti neresidir?",o:["Tahran","Bağdat","Şam","Atina"],e:"Tahran."}
+]},
+"sos-komsu-match":{s:"sos",kind:"match",title:"Komşular ve başkentleri",pairs:[
+ ["Yunanistan","Atina"],["Bulgaristan","Sofya"],["Gürcistan","Tiflis"],["Ermenistan","Erivan"],["Azerbaycan","Bakü"],["İran","Tahran"],["Irak","Bağdat"],["Suriye","Şam"]
+]},
+"sos-miras":{s:"sos",kind:"quiz",title:"İlimizdeki ortak miras",
+notes:`<h3>Ortak miras</h3><ul>
+<li>Geçmişten bugüne gelen ve bir toplumun hepsine ait olan değerlere <b>ortak miras</b> (kültürel miras) denir.</li>
+<li><b>Somut (elle tutulan) miras:</b> kale, cami, han, hamam, köprü, müze eserleri. Ankara’da: <b>Anıtkabir, Ankara Kalesi, Hacı Bayram Camii, Augustus Tapınağı, Roma Hamamı, Anadolu Medeniyetleri Müzesi</b>.</li>
+<li><b>Somut olmayan miras:</b> halk oyunları, türküler, el sanatları, yemekler, gelenekler, bayramlar. Ankara’da: <b>Seğmen</b> geleneği ve seğmen oyunları, tiftik keçisinden <b>sof</b> dokumacılığı, Ankara tava.</li>
+<li>Ortak mirası korumak hepimizin görevidir. Ortak miras hakkında hazırladığın <b>afiş, sunum, broşür, video</b> gibi bir ürünü sınıfta, okul panosunda ya da ailende paylaşabilirsin.</li></ul>`,
+qs:[
+ {q:"Hangisi somut olmayan kültürel mirastır?",o:["Halk oyunları","Ankara Kalesi","Roma Hamamı","Anıtkabir"],e:"Elle tutulamayan gelenekler ve sanatlar."},
+ {q:"Hangisi Ankara’daki somut kültürel miras ögelerinden biridir?",o:["Augustus Tapınağı","Seğmen oyunu","Türküler","Bayram gelenekleri"],e:"Yapılar somut mirastır."},
+ {q:"Ortak mirası korumak için hangisi yapılmalıdır?",o:["Tarihî yapılara yazı yazmamak, temiz tutmak","Kalenin taşlarını hatıra olarak almak","Müzede eserlere dokunmak","Tarihî yapıları yıkıp yenisini yapmak"],e:"Saygı ve koruma."},
+ {q:"Ortak miras hakkında hazırladığı afişi okulda paylaşan bir öğrenci neyi amaçlar?",o:["Bu mirasın tanınmasını ve korunmasını","Afişi satmayı","Sınıfı süslemeyi","Ödevden kaçmayı"],e:"Paylaşmak farkındalık oluşturur."},
+ {q:"Ankara’nın seğmen geleneği hangi miras türüne örnektir?",o:["Somut olmayan kültürel miras","Doğal miras","Somut miras","Hiçbiri"],e:"Gelenek ve halk oyunu."},
+ {q:"Ortak miras neden “ortak” olarak adlandırılır?",o:["Toplumun tamamına ait olduğu için","Tek bir kişiye ait olduğu için","Yeni yapıldığı için","Satılabildiği için"],e:"Hepimize aittir."}
+]},
+"sos-tf":{s:"sos",kind:"speed",title:"Sosyal: doğru mu, yanlış mı?",how:"60 seconds! Doğru mu, yanlış mı?",items:[
+ {q:"Türkiye’nin 8 kara sınırı komşusu vardır.",o:["Doğru","Yanlış"]},{q:"Bulgaristan’ın başkenti Bükreş’tir.",o:["Yanlış","Doğru"]},{q:"Köprü beşerî bir unsurdur.",o:["Doğru","Yanlış"]},
+ {q:"Orman doğal çevre unsurudur.",o:["Doğru","Yanlış"]},{q:"Deprem sırasında asansöre binilir.",o:["Yanlış","Doğru"]},{q:"Acil numara 112’dir.",o:["Doğru","Yanlış"]},
+ {q:"Halk oyunları somut mirastır.",o:["Yanlış","Doğru"]},{q:"Ankara Kalesi somut mirastır.",o:["Doğru","Yanlış"]},{q:"En uzun kara sınırımız Suriye iledir.",o:["Doğru","Yanlış"]},
+ {q:"Bir kişinin farklı gruplarda farklı rolleri olabilir.",o:["Doğru","Yanlış"]},{q:"Irak’ın başkenti Bağdat’tır.",o:["Doğru","Yanlış"]},{q:"Heyelan karın kaymasıdır.",o:["Yanlış","Doğru"]},
+ {q:"Gürcistan’ın başkenti Tiflis’tir.",o:["Doğru","Yanlış"]},{q:"Rollerin sorumlulukları yoktur.",o:["Yanlış","Doğru"]}
+]},
+"sos-mix":{s:"sos",kind:"quiz",title:"Sosyal Bilgiler Quick Mix",mix:["sos-grup","sos-afet","sos-komsu","sos-miras"],n:14}
+});
+
+const P_MALL="Last Saturday, Elif went to the shopping centre with her pocket money. She has saved 300 lira since September. First, she looked at a pair of trainers, but they were too expensive: they cost 900 lira. Then she found a blue T-shirt for 250 lira. It was a bargain because there was a 50% discount. She paid with cash and the shop assistant gave her 50 lira change and a receipt. Elif has never bought clothes alone before, so she felt very proud.";
+const P_BRAIN="Your brain is the most important organ in your body. It is heavier than your heart but lighter than your skin. It controls everything: when you touch something hot, your skin sends a message to your brain and you move your hand faster than you can think! Your heart is a strong muscle. It pumps blood all around your body. Your lungs are bigger than your heart and they take in oxygen. Your skeleton has more than 200 bones. The smallest bone is in your ear, and the longest one is in your leg.";
+Object.assign(SETS,{
+// ---------------- MEB ENGLISH Theme 3: Personal Life ----------------
+"en-body":{s:"en",kind:"cards",title:"Body parts & clothes",cards:[
+ {f:"head",b:"baş"},{f:"hair",b:"saç"},{f:"face",b:"yüz"},{f:"eye / eyes",b:"göz"},{f:"ear",b:"kulak"},{f:"nose",b:"burun"},{f:"mouth",b:"ağız"},{f:"teeth (tooth)",b:"dişler (diş)"},
+ {f:"neck",b:"boyun"},{f:"shoulder",b:"omuz"},{f:"arm",b:"kol"},{f:"hand",b:"el"},{f:"finger",b:"parmak"},{f:"leg",b:"bacak"},{f:"knee",b:"diz"},{f:"foot / feet",b:"ayak / ayaklar"},
+ {f:"T-shirt",b:"tişört"},{f:"shirt",b:"gömlek"},{f:"jumper / sweater",b:"kazak"},{f:"jacket",b:"ceket, mont"},{f:"coat",b:"palto"},{f:"trousers",b:"pantolon"},{f:"jeans",b:"kot pantolon"},{f:"skirt",b:"etek"},
+ {f:"dress",b:"elbise"},{f:"shorts",b:"şort"},{f:"socks",b:"çorap"},{f:"shoes",b:"ayakkabı"},{f:"trainers",b:"spor ayakkabı"},{f:"boots",b:"bot, çizme"},{f:"hat / cap",b:"şapka / kasket"},{f:"scarf",b:"atkı"},{f:"gloves",b:"eldiven"},{f:"uniform",b:"üniforma"}
+]},
+"en-body-match":{s:"en",kind:"match",title:"Body & clothes match",pairs:[["knee","diz"],["shoulder","omuz"],["neck","boyun"],["finger","parmak"],["feet","ayaklar"],["teeth","dişler"],["scarf","atkı"],["gloves","eldiven"],["trousers","pantolon"],["skirt","etek"],["boots","bot"],["jumper","kazak"]]},
+"en-routine":{s:"en",kind:"quiz",title:"Daily routines & simple present",
+notes:`<h3>Simple present</h3><ul>
+<li>Use it for <b>routines</b> and habits: <i>I <b>get up</b> at seven. She <b>brushes</b> her teeth.</i></li>
+<li><b>he / she / it</b> + verb<b>-s</b>: plays, gets, watches (<b>-es</b> after ch, sh, s, x, o: goes, does, brushes), studies (y → ies).</li>
+<li>Negative: <b>don't / doesn't</b> + verb: <i>He <b>doesn't</b> watch TV.</i> · Question: <b>Do / Does</b> … ? <i><b>Does</b> she <b>walk</b> to school?</i></li></ul>
+<h3>Routines</h3><p>wake up · get up · have a shower · get dressed · brush my teeth · comb my hair · have breakfast · go to school · have lunch · do homework · have dinner · go to bed</p>`,
+qs:[
+ {q:"My brother ___ his teeth after breakfast.",o:["brushes","brush","brushs","brushing"],e:"he → brushes (sh + es)."},
+ {q:"We ___ to school by bus.",o:["go","goes","going","gos"],e:"we → go."},
+ {q:"Selin ___ TV in the mornings.",o:["doesn't watch","don't watch","doesn't watches","not watch"],e:"she → doesn't + verb (no -s)."},
+ {q:"___ your father drive to work?",o:["Does","Do","Is","Are"],e:"he → Does."},
+ {q:"Which one is a morning routine?",o:["get dressed","go to bed","have dinner","do homework"],e:"You get dressed in the morning."},
+ {q:"Ali ___ his homework at five o'clock.",o:["does","do","dos","doing"],e:"do → does."},
+ {q:"“What time do you get up?” – “___”",o:["I get up at half past seven.","Yes, I do.","I'm getting up.","At school."],e:"Answer with the time."},
+ {q:"My sister ___ English and Maths every day.",o:["studies","studys","study","studyes"],e:"y → ies."},
+ {q:"Choose the correct sentence.",o:["He has a shower every morning.","He have a shower every morning.","He haves a shower every morning.","He having a shower every morning."],e:"have → has for he/she/it."}
+]},
+"en-freq":{s:"en",kind:"quiz",title:"Adverbs of frequency & possessives",
+notes:`<h3>Adverbs of frequency</h3><p><b>always</b> 100% · <b>usually</b> 90% · <b>often</b> 70% · <b>sometimes</b> 50% · <b>rarely / seldom</b> 10% · <b>never</b> 0%</p>
+<ul><li>They come <b>before</b> the main verb: <i>I <b>often</b> play chess.</i></li><li>They come <b>after</b> be (am / is / are): <i>She <b>is always</b> happy.</i></li></ul>
+<h3>Possessive adjectives</h3><table class="tbl"><tr><td>I → <b>my</b></td><td>you → <b>your</b></td><td>he → <b>his</b></td><td>she → <b>her</b></td></tr><tr><td>it → <b>its</b></td><td>we → <b>our</b></td><td>they → <b>their</b></td><td></td></tr></table>`,
+qs:[
+ {q:"I ___ eat breakfast. It's my favourite meal! (100%)",o:["always","never","rarely","sometimes"],e:"100% = always."},
+ {q:"Choose the correct sentence.",o:["She is always late.","She always is late.","Always she is late.","She is late always is."],e:"After be: is always."},
+ {q:"Choose the correct sentence.",o:["We usually play football on Sundays.","We play usually football on Sundays.","Usually we football play on Sundays.","We play football usually on Sundays usually."],e:"Before the main verb."},
+ {q:"Tom ___ eats fish. He hates it! (0%)",o:["never","always","often","usually"],e:"0% = never."},
+ {q:"This is Ayşe. ___ hair is long.",o:["Her","His","Its","Their"],e:"she → her."},
+ {q:"Mehmet and Ali are brothers. ___ house is near the school.",o:["Their","Our","His","Your"],e:"they → their."},
+ {q:"The cat is playing with ___ ball.",o:["its","it's","his","their"],e:"it → its (no apostrophe!)."},
+ {q:"“How often do you go swimming?” – “___”",o:["Twice a week.","At the pool.","Yes, I do.","With my friends."],e:"How often → frequency."},
+ {q:"We love ___ teacher. She is very kind.",o:["our","we","us","ours"],e:"we → our."}
+]},
+"en-tag":{s:"en",kind:"quiz",title:"Question tags",
+notes:`<h3>Question tags</h3><p>A short question at the end of a sentence to check something: <i>You like pizza, <b>don't you</b>?</i></p>
+<ul><li><b>Positive</b> sentence → <b>negative</b> tag: <i>She plays the piano, <b>doesn't she</b>?</i></li>
+<li><b>Negative</b> sentence → <b>positive</b> tag: <i>They don't live here, <b>do they</b>?</i></li>
+<li>With <b>be</b>: <i>He is tall, <b>isn't he</b>? · You aren't tired, <b>are you</b>?</i></li>
+<li>Use the same helper verb and a pronoun: <i>Ali walks → doesn't <b>he</b></i>.</li></ul>`,
+qs:[
+ {q:"You get up early, ___?",o:["don't you","do you","aren't you","doesn't you"],e:"Positive, simple present (you) → don't you."},
+ {q:"She wears glasses, ___?",o:["doesn't she","don't she","isn't she","does she"],e:"she → doesn't she."},
+ {q:"They don't like football, ___?",o:["do they","don't they","are they","does they"],e:"Negative → positive tag."},
+ {q:"Your sister is a doctor, ___?",o:["isn't she","doesn't she","is she","aren't she"],e:"be → isn't she."},
+ {q:"Ali doesn't play the guitar, ___?",o:["does he","doesn't he","is he","do he"],e:"Negative → does he."},
+ {q:"We are friends, ___?",o:["aren't we","don't we","are we","isn't we"],e:"be → aren't we."},
+ {q:"It isn't cold today, ___?",o:["is it","isn't it","does it","doesn't it"],e:"Negative be → is it."}
+]},
+"en-freq-sort":{s:"en",kind:"sort",title:"How often? Sort the adverbs",ask:"Is this adverb more or less than half the time?",buckets:["More than 50%","50% or less"],items:[
+ {t:"always",k:0,e:"100%"},{t:"usually",k:0,e:"about 90%"},{t:"often",k:0,e:"about 70%"},{t:"sometimes",k:1,e:"about 50%"},{t:"rarely",k:1,e:"about 10%"},{t:"seldom",k:1,e:"= rarely"},{t:"never",k:1,e:"0%"},{t:"every day",k:0,e:"= always"}
+]},
+"en-meb3-type":{s:"en",kind:"type",title:"Type it: routines, tags & possessives",ask:"Write the missing word or words.",items:[
+ {t:"She ___ (watch) TV every evening.",a:["watches"],h:"she + verb-es",e:"watch → watches"},
+ {t:"He ___ (not / like) coffee.",a:["doesn't like","does not like"],h:"doesn't + verb",e:"He doesn't like coffee."},
+ {t:"You are in 5-A, ___ ___?",a:["aren't you"],h:"positive be → negative tag",e:"aren't you"},
+ {t:"They play tennis, ___ ___?",a:["don't they"],h:"positive → negative",e:"don't they"},
+ {t:"This is my uncle. ___ name is Kemal.",a:["His","his"],h:"he → ?",e:"His"},
+ {t:"I ___ (go) to bed at ten.",a:["go"],h:"I + verb",e:"go"},
+ {t:"My mother ___ (fly) to London every month.",a:["flies"],h:"y → ies",e:"flies"}
+]},
+"en-meb3-dinle":{s:"en",kind:"listen",title:"Listening: Can's busy day",lang:"en-GB",
+text:"Hi, I'm Can. I'm eleven years old. On school days I always get up at quarter to seven. I have a shower and I get dressed. I usually wear my school uniform, but on Fridays we wear our sports clothes. I have breakfast with my sister. Her name is Defne. She never eats eggs, but she loves cheese. We go to school by bus. After school I sometimes play basketball with my friends. I do my homework at six o'clock and I go to bed at half past nine.",
+qs:[
+ {q:"What time does Can get up?",o:["at quarter to seven","at seven o'clock","at half past six","at quarter past seven"],e:"“I always get up at quarter to seven.”"},
+ {q:"What do they wear on Fridays?",o:["sports clothes","school uniform","jeans","coats"],e:"“on Fridays we wear our sports clothes.”"},
+ {q:"What is his sister's name?",o:["Defne","Deniz","Duru","Derya"],e:"“Her name is Defne.”"},
+ {q:"What does Defne never eat?",o:["eggs","cheese","bread","olives"],e:"“She never eats eggs.”"},
+ {q:"How do they go to school?",o:["by bus","on foot","by car","by bike"],e:"“We go to school by bus.”"},
+ {q:"When does Can go to bed?",o:["at half past nine","at nine o'clock","at ten o'clock","at quarter to ten"],e:"“I go to bed at half past nine.”"}
+]},
+"en-meb3-mix":{s:"en",kind:"quiz",title:"MEB Quick Mix (Themes 1–3)",mix:["en-meb","en-school","en-routine","en-freq","en-tag"],n:15},
+// ---------------- CAMBRIDGE ENGLISH Units 3–4 ----------------
+"cam-money":{s:"en",kind:"cards",title:"Shopping & money words",cards:[
+ {f:"price",b:"fiyat"},{f:"cost",b:"(fiyatı) tutmak, mal olmak · It costs 20 lira."},{f:"spend (spent)",b:"harcamak"},{f:"save",b:"biriktirmek; tasarruf etmek"},
+ {f:"afford",b:"(parası) yetmek · I can't afford it."},{f:"cash",b:"nakit para"},{f:"credit card",b:"kredi kartı"},{f:"change",b:"para üstü; bozuk para"},
+ {f:"receipt",b:"fiş, makbuz"},{f:"discount",b:"indirim"},{f:"bargain",b:"kelepir, çok ucuz iyi alışveriş"},{f:"sale",b:"indirim dönemi · on sale = indirimde"},
+ {f:"pocket money",b:"harçlık"},{f:"customer",b:"müşteri"},{f:"shop assistant",b:"satış görevlisi"},{f:"refund",b:"para iadesi"},
+ {f:"borrow",b:"ödünç almak"},{f:"lend",b:"ödünç vermek"},{f:"expensive",b:"pahalı"},{f:"cheap",b:"ucuz"},{f:"wallet / purse",b:"cüzdan / bozuk para cüzdanı"},{f:"queue",b:"kuyruk, sıra"},{f:"coin / note",b:"madeni para / kâğıt para"},{f:"pay (paid)",b:"ödemek"}
+]},
+"cam-money-match":{s:"en",kind:"match",title:"Money words match",pairs:[["receipt","fiş"],["discount","indirim"],["bargain","kelepir"],["change","para üstü"],["afford","parası yetmek"],["borrow","ödünç almak"],["lend","ödünç vermek"],["refund","para iadesi"],["customer","müşteri"],["pocket money","harçlık"],["save","biriktirmek"],["cash","nakit"]]},
+"cam-enough":{s:"en",kind:"quiz",title:"too, too much / many, (not) enough",
+notes:`<h3>too / enough</h3><ul>
+<li><b>too + adjective</b> = more than we want: <i>These shoes are <b>too small</b>.</i></li>
+<li><b>too much</b> + uncountable (money, water, sugar, time): <i>There's <b>too much</b> sugar.</i></li>
+<li><b>too many</b> + countable plural (people, books, toys): <i>There are <b>too many</b> people.</i></li>
+<li><b>adjective + enough</b>: <i>He isn't <b>tall enough</b>.</i> · <b>enough + noun</b>: <i>I don't have <b>enough money</b>.</i></li></ul>`,
+qs:[
+ {q:"I can't buy this bike. It's ___ expensive.",o:["too","enough","too much","many"],e:"too + adjective."},
+ {q:"There are ___ cars in the city centre.",o:["too many","too much","enough too","too"],e:"cars = countable → too many."},
+ {q:"Don't put ___ salt in the soup!",o:["too much","too many","enough","too"],e:"salt = uncountable → too much."},
+ {q:"She is only eight. She isn't ___ to drive.",o:["old enough","enough old","too old","too much old"],e:"adjective + enough."},
+ {q:"We haven't got ___ to buy tickets for everyone.",o:["enough money","money enough","too much money","too many money"],e:"enough + noun."},
+ {q:"I can't sleep. There's ___ noise outside.",o:["too much","too many","enough","too"],e:"noise = uncountable."},
+ {q:"This coat is ___ big for me. I need a smaller one.",o:["too","enough","many","much"],e:"too big."},
+ {q:"Is the water ___ for swimming?",o:["warm enough","enough warm","too much warm","warm too"],e:"adjective + enough."}
+]},
+"cam-pp":{s:"en",kind:"quiz",title:"Present perfect",
+notes:`<h3>Present perfect: have / has + past participle</h3><ul>
+<li>Experiences (ever / never): <i>Have you <b>ever been</b> to London? · I've <b>never eaten</b> sushi.</i></li>
+<li>Recent actions with a result now (just / already / yet): <i>I've <b>just finished</b>. · She has <b>already paid</b>. · Have you bought it <b>yet</b>? · I haven't saved enough <b>yet</b>.</i></li>
+<li>Something that started in the past and continues: <b>for</b> + a period (for two years), <b>since</b> + a starting point (since 2024, since Monday).</li>
+<li>Past participles: buy → <b>bought</b>, spend → <b>spent</b>, pay → <b>paid</b>, see → <b>seen</b>, go → <b>gone / been</b>, eat → <b>eaten</b>, save → <b>saved</b>, lose → <b>lost</b>.</li>
+<li>✗ <i>I have bought it yesterday.</i> With a finished time (yesterday, last week) use the <b>past simple</b>: <i>I bought it yesterday.</i></li></ul>`,
+qs:[
+ {q:"I ___ my pocket money since September.",o:["have saved","saved","am saving","save"],e:"since + starting point → present perfect."},
+ {q:"___ you ever ___ a bargain online?",o:["Have / found","Did / found","Have / find","Do / find"],e:"ever → Have you ever + past participle."},
+ {q:"She ___ all her money. Now she can't buy a ticket.",o:["has spent","have spent","spended","has spend"],e:"she → has + spent."},
+ {q:"We have lived in Ankara ___ five years.",o:["for","since","yet","ago"],e:"a period → for."},
+ {q:"I haven't paid for it ___.",o:["yet","already","just","ever"],e:"Negative + yet at the end."},
+ {q:"Which sentence is correct?",o:["I bought these trainers last week.","I have bought these trainers last week.","I have buy these trainers.","I has bought these trainers."],e:"last week = finished time → past simple."},
+ {q:"Tom has ___ to the shop. He's not here now.",o:["gone","been","go","went"],e:"gone = he is there now; been = he went and came back."},
+ {q:"“Have you finished your homework?” – “Yes, I've ___ finished it.”",o:["just","yet","since","for"],e:"just = a short time ago."}
+]},
+"cam-pp-type":{s:"en",kind:"type",title:"Type it: present perfect",ask:"Write the verb in the present perfect (have / has + past participle).",items:[
+ {t:"I ___ (buy) a new wallet.",a:["have bought","'ve bought"],h:"buy → bought",e:"have bought"},
+ {t:"She ___ (never / be) to Paris.",a:["has never been","'s never been"],h:"has never + been",e:"has never been"},
+ {t:"We ___ (save) 500 lira.",a:["have saved","'ve saved"],h:"save → saved",e:"have saved"},
+ {t:"___ you ___ (see) the new shop?",a:["Have you seen","have you seen"],h:"Have you + seen",e:"Have you seen"},
+ {t:"He ___ (not / pay) yet.",a:["hasn't paid","has not paid"],h:"hasn't + paid",e:"hasn't paid"},
+ {t:"They ___ (lose) their tickets!",a:["have lost","'ve lost"],h:"lose → lost",e:"have lost"}
+]},
+"cam-shop-read":{s:"en",kind:"quiz",title:"Cambridge reading: Elif goes shopping",notes:`<div class="passage" lang="en">${P_MALL}</div>`,qs:[
+ {p:P_MALL,q:"How much money has Elif saved?",o:["300 lira","900 lira","250 lira","50 lira"],e:"“She has saved 300 lira since September.”"},
+ {p:P_MALL,q:"Why didn't she buy the trainers?",o:["They were too expensive.","They were too small.","They weren't on sale.","She didn't like the colour."],e:"“they were too expensive”"},
+ {p:P_MALL,q:"Why was the T-shirt a bargain?",o:["There was a 50% discount.","It was free.","It was very big.","The shop assistant was kind."],e:"Discount."},
+ {p:P_MALL,q:"How did she pay?",o:["with cash","with a credit card","she borrowed money","she didn't pay"],e:"“She paid with cash.”"},
+ {p:P_MALL,q:"What did the shop assistant give her?",o:["50 lira change and a receipt","a discount card","a refund","a free T-shirt"],e:"Change + receipt."},
+ {p:P_MALL,q:"Which sentence is true?",o:["Elif has never bought clothes alone before.","Elif often goes shopping alone.","Elif spent all her money.","Elif bought trainers."],e:"Last sentence."}
+]},
+"cam-comp":{s:"en",kind:"quiz",title:"Comparatives, superlatives & as … as",
+notes:`<h3>Comparing</h3><table class="tbl"><tr><th></th><th>Comparative (2 things)</th><th>Superlative (all)</th></tr>
+<tr><td>short: tall</td><td>tall<b>er than</b></td><td><b>the</b> tall<b>est</b></td></tr>
+<tr><td>-e: large</td><td>larger</td><td>the largest</td></tr>
+<tr><td>CVC: big, thin</td><td>bi<b>gg</b>er, thi<b>nn</b>er</td><td>the biggest</td></tr>
+<tr><td>-y: heavy</td><td>heav<b>ier</b></td><td>the heav<b>iest</b></td></tr>
+<tr><td>long: important</td><td><b>more</b> important</td><td><b>the most</b> important</td></tr>
+<tr><td>good / bad / far</td><td>better / worse / farther (further)</td><td>the best / the worst / the farthest</td></tr></table>
+<ul><li><b>as + adjective + as</b> = the same: <i>My arm is <b>as long as</b> yours.</i></li><li><b>not as … as</b> = less: <i>A cat is<b>n't as heavy as</b> a dog.</i></li></ul>`,
+qs:[
+ {q:"The brain is ___ than the heart.",o:["heavier","heavyer","more heavy","heaviest"],e:"heavy → heavier."},
+ {q:"The skin is ___ organ in the body.",o:["the biggest","the bigest","bigger","the most big"],e:"big → the biggest."},
+ {q:"Sleep is ___ than video games!",o:["more important","importanter","most important","the more important"],e:"Long adjective → more."},
+ {q:"This is ___ day of my life!",o:["the best","the goodest","better","the most good"],e:"good → better → the best."},
+ {q:"My cold is ___ today than yesterday.",o:["worse","badder","worst","more bad"],e:"bad → worse."},
+ {q:"Ali is 150 cm. Can is 150 cm. Ali is ___ Can.",o:["as tall as","taller than","the tallest","not as tall as"],e:"Same → as … as."},
+ {q:"A mouse is ___ an elephant.",o:["not as big as","as big as","bigger than","the biggest"],e:"not as … as = less."},
+ {q:"Which sentence is correct?",o:["Lungs are bigger than the heart.","Lungs are more big than the heart.","Lungs are biggest than the heart.","Lungs are big than the heart."],e:"big → bigger than."}
+]},
+"cam-comp-type":{s:"en",kind:"type",title:"Type it: comparatives & superlatives",ask:"Write the correct form of the adjective.",items:[
+ {t:"My leg bone is ___ (long) than my arm bone.",a:["longer"],h:"long + er",e:"longer"},
+ {t:"The smallest bone is in your ear. It's ___ (small) bone in the body.",a:["the smallest"],h:"the + est",e:"the smallest"},
+ {t:"Running is ___ (healthy) than sitting.",a:["healthier"],h:"y → ier",e:"healthier"},
+ {t:"This exercise is ___ (difficult) than that one.",a:["more difficult"],h:"long adjective",e:"more difficult"},
+ {t:"Today is ___ (hot) day of the year.",a:["the hottest"],h:"hot → hottest",e:"the hottest"},
+ {t:"My handwriting is ___ (good) than my brother's.",a:["better"],h:"irregular",e:"better"}
+]},
+"cam-sense":{s:"en",kind:"quiz",title:"Sense verbs & thinking expressions",
+notes:`<h3>Sense verbs</h3><ul>
+<li><b>look, sound, smell, taste, feel</b> + <b>adjective</b>: <i>This cake <b>tastes delicious</b>. · You <b>look tired</b>. · That <b>sounds great</b>! · The soup <b>smells good</b>. · I <b>feel sick</b>.</i></li>
+<li>✗ <i>It smells <b>well</b>.</i> ✓ <i>It smells <b>good</b>.</i> (adjective, not adverb)</li>
+<li>+ <b>like</b> + noun: <i>It <b>looks like</b> a heart. · She <b>sounds like</b> her mother.</i></li></ul>
+<h3>Thinking expressions</h3><p><i>I think … · I believe … · In my opinion, … · I'm not sure … · I wonder if … · It seems to me that … · I guess … · I've changed my mind. · Let me think.</i></p>`,
+qs:[
+ {q:"Mmm! This pizza ___ delicious.",o:["tastes","tastes like","is tasting","taste"],e:"taste + adjective."},
+ {q:"You ___ tired. Did you sleep well?",o:["look","look like","see","watch"],e:"look + adjective."},
+ {q:"“Let's go to the cinema.” – “That ___ great!”",o:["sounds","sounds like","hears","listens"],e:"sound + adjective."},
+ {q:"This cloud ___ a rabbit!",o:["looks like","looks","sees","is looking"],e:"look like + noun."},
+ {q:"The flowers smell ___.",o:["good","well","goodly","better than"],e:"Sense verb + adjective (good), not adverb (well)."},
+ {q:"Which one is a thinking expression for an opinion?",o:["In my opinion, …","Yes, please.","Nice to meet you.","See you later."],e:"Giving your opinion."},
+ {q:"I ___ sick. I think I ate too much chocolate.",o:["feel","feel like","touch","am feel"],e:"feel + adjective."}
+]},
+"cam-body-read":{s:"en",kind:"quiz",title:"Cambridge reading: How your body works",notes:`<div class="passage" lang="en">${P_BRAIN}</div>`,qs:[
+ {p:P_BRAIN,q:"Which organ is the most important, according to the text?",o:["the brain","the heart","the skin","the lungs"],e:"First sentence."},
+ {p:P_BRAIN,q:"Which is true?",o:["The brain is heavier than the heart.","The heart is heavier than the brain.","The brain is heavier than the skin.","The lungs are smaller than the heart."],e:"“heavier than your heart but lighter than your skin”"},
+ {p:P_BRAIN,q:"What does the heart do?",o:["It pumps blood around the body.","It takes in oxygen.","It controls everything.","It sends messages to the skin."],e:"The heart pumps blood."},
+ {p:P_BRAIN,q:"How many bones are there in the skeleton?",o:["more than 200","about 100","exactly 150","less than 50"],e:"“more than 200 bones”"},
+ {p:P_BRAIN,q:"Where is the longest bone?",o:["in your leg","in your ear","in your arm","in your back"],e:"“the longest one is in your leg”"},
+ {p:P_BRAIN,q:"Find a superlative in the text.",o:["the smallest","heavier","bigger","faster"],e:"the smallest / the longest / the most important."}
+]},
+"cam-body-match":{s:"en",kind:"match",title:"Inside the body: words",pairs:[["brain","beyin"],["heart","kalp"],["lungs","akciğerler"],["muscle","kas"],["bone","kemik"],["skeleton","iskelet"],["skin","deri"],["blood","kan"],["stomach","mide"],["nerve","sinir"]]},
+"cam-u34-mix":{s:"en",kind:"quiz",title:"Cambridge Quick Mix (Units 3–4)",mix:["cam-enough","cam-pp","cam-shop-read","cam-comp","cam-sense","cam-body-read"],n:15},
+// ---------------- ALMANCA ----------------
+"de-words":{s:"de",kind:"cards",title:"Almanca kelimeler",cards:[
+ {f:"rot · blau · gelb · grün",b:"kırmızı · mavi · sarı · yeşil"},{f:"schwarz · weiß · braun · grau",b:"siyah · beyaz · kahverengi · gri"},{f:"orange · lila · rosa",b:"turuncu · mor · pembe"},
+ {f:"der Kuli · der Bleistift",b:"tükenmez kalem · kurşun kalem"},{f:"das Heft · das Buch",b:"defter · kitap"},{f:"der Radiergummi · das Lineal",b:"silgi · cetvel"},{f:"die Tasche · die Schere",b:"çanta · makas"},
+ {f:"der Tisch · der Stuhl · die Tafel",b:"masa · sandalye · tahta"},{f:"Was ist das? – Das ist ein Heft.",b:"Bu ne? – Bu bir defter."},
+ {f:"Deutschland · Österreich · die Schweiz",b:"Almanya · Avusturya · İsviçre"},{f:"die Türkei · Berlin · München · Frankfurt",b:"Türkiye · Berlin · Münih · Frankfurt"},
+ {f:"der Vater · die Mutter · die Eltern",b:"baba · anne · ebeveynler"},{f:"der Bruder · die Schwester · die Geschwister",b:"erkek kardeş · kız kardeş · kardeşler"},{f:"der Opa · die Oma",b:"dede · nine"},
+ {f:"der Hund · die Katze · der Vogel",b:"köpek · kedi · kuş"},{f:"der Fisch · das Kaninchen · der Hamster",b:"balık · tavşan · hamster"},
+ {f:"schwimmen · tanzen · malen · lesen",b:"yüzmek · dans etmek · resim yapmak · okumak"},{f:"Fußball spielen · Rad fahren · Musik hören",b:"futbol oynamak · bisiklet sürmek · müzik dinlemek"}
+]},
+"de-match":{s:"de",kind:"match",title:"Almanca eşleştirme",pairs:[["rot","kırmızı"],["gelb","sarı"],["schwarz","siyah"],["das Heft","defter"],["der Kuli","tükenmez kalem"],["die Schwester","kız kardeş"],["der Bruder","erkek kardeş"],["die Katze","kedi"],["der Hund","köpek"],["malen","resim yapmak"],["schwimmen","yüzmek"],["die Oma","nine"]]},
+"de-satz":{s:"de",kind:"quiz",title:"Almanca: sorular ve fiiller",
+notes:`<h3>Kendini tanıt</h3><ul><li><b>Wie heißt du?</b> – Ich heiße Kuzey. (Adın ne?)</li><li><b>Wie alt bist du?</b> – Ich bin elf Jahre alt. (Kaç yaşındasın?)</li><li><b>Woher kommst du?</b> – Ich komme aus der Türkei. (Nerelisin?)</li><li><b>Wo wohnst du?</b> – Ich wohne in Ankara. (Nerede oturuyorsun?)</li><li><b>Was machst du in deiner Freizeit?</b> – Ich schwimme gern. (Boş zamanında ne yaparsın?)</li></ul>
+<h3>Fiil çekimi (Präsens)</h3><table class="tbl"><tr><th></th><th>kommen</th><th>wohnen</th><th>heißen</th><th>lesen</th><th>sprechen</th><th>fahren</th></tr>
+<tr><td>ich</td><td>komm<b>e</b></td><td>wohn<b>e</b></td><td>heiß<b>e</b></td><td>les<b>e</b></td><td>sprech<b>e</b></td><td>fahr<b>e</b></td></tr>
+<tr><td>du</td><td>komm<b>st</b></td><td>wohn<b>st</b></td><td>heiß<b>t</b></td><td><b>liest</b></td><td><b>sprichst</b></td><td><b>fährst</b></td></tr>
+<tr><td>er/sie/es</td><td>komm<b>t</b></td><td>wohn<b>t</b></td><td>heiß<b>t</b></td><td><b>liest</b></td><td><b>spricht</b></td><td><b>fährt</b></td></tr></table>
+<p><b>W-Fragen:</b> wie (nasıl), was (ne), wo (nerede), woher (nereden). <b>Ja/Nein-Frage:</b> fiil başa gelir: <i>Kommst du aus Berlin?</i></p>`,
+qs:[
+ {q:"“Wie heißt du?” sorusunun anlamı nedir?",o:["Adın ne?","Kaç yaşındasın?","Nerelisin?","Nasılsın?"],e:"heißen = adı … olmak."},
+ {q:"“Ich ___ elf Jahre alt.”",o:["bin","bist","ist","heiße"],e:"sein: ich bin, du bist, er ist."},
+ {q:"“Woher kommst du?” – “___”",o:["Ich komme aus der Türkei.","Ich wohne in Ankara.","Ich heiße Ela.","Ich bin zehn."],e:"woher = nereden."},
+ {q:"“Du ___ aus Deutschland.”",o:["kommst","komme","kommt","kommen"],e:"du → -st."},
+ {q:"“Er ___ gern Bücher.” (lesen)",o:["liest","lest","lese","lesst"],e:"lesen → er liest (düzensiz)."},
+ {q:"“Sie ___ gut Deutsch.” (sprechen, o/kız)",o:["spricht","sprecht","sprichst","spreche"],e:"sprechen → sie spricht."},
+ {q:"“Wo wohnst du?” sorusuna uygun cevap hangisidir?",o:["Ich wohne in Ankara.","Ich bin zwölf.","Ich male gern.","Das ist ein Buch."],e:"wo = nerede."},
+ {q:"“Was ist das?” – “Das ist ___ Heft.”",o:["ein","eine","einen","der"],e:"das Heft → ein Heft."},
+ {q:"Hangisi bir Ja/Nein-Frage (evet/hayır sorusu) örneğidir?",o:["Spielst du Fußball?","Wie alt bist du?","Wo wohnst du?","Was machst du?"],e:"Fiil başta, W-sorusu yok."},
+ {q:"“Das ist meine Schwester. ___ heißt Lara.”",o:["Sie","Er","Es","Ich"],e:"kız kardeş → sie."}
+]},
+"de-type":{s:"de",kind:"type",title:"Almanca: fiili çek",ask:"Parantezdeki fiili doğru şekilde yaz.",items:[
+ {t:"Ich ___ (wohnen) in Ankara.",a:["wohne"],h:"ich → -e",e:"wohne"},{t:"Du ___ (kommen) aus Österreich.",a:["kommst"],h:"du → -st",e:"kommst"},
+ {t:"Er ___ (heißen) Max.",a:["heißt","heisst"],h:"er → -t",e:"heißt"},{t:"Du ___ (fahren) Rad.",a:["fährst","faehrst"],h:"a → ä",e:"fährst"},
+ {t:"Sie ___ (lesen) ein Buch.",a:["liest"],h:"e → ie",e:"liest"},{t:"Ich ___ (spielen) gern Fußball.",a:["spiele"],h:"ich → -e",e:"spiele"},
+ {t:"Du ___ (sprechen) Türkisch.",a:["sprichst"],h:"e → i",e:"sprichst"}
+]},
+"de-tf":{s:"de",kind:"speed",title:"Almanca hız yarışı",how:"60 saniye! Doğru mu, yanlış mı?",items:[
+ {q:"rot = kırmızı",o:["Doğru","Yanlış"]},{q:"grün = mavi",o:["Yanlış","Doğru"]},{q:"die Katze = kedi",o:["Doğru","Yanlış"]},{q:"der Vater = anne",o:["Yanlış","Doğru"]},
+ {q:"ich komme · du kommst",o:["Doğru","Yanlış"]},{q:"er lest",o:["Yanlış","Doğru"]},{q:"das Heft = defter",o:["Doğru","Yanlış"]},{q:"schwimmen = koşmak",o:["Yanlış","Doğru"]},
+ {q:"Woher = nereden",o:["Doğru","Yanlış"]},{q:"die Oma = nine",o:["Doğru","Yanlış"]},{q:"du fährst",o:["Doğru","Yanlış"]},{q:"schwarz = beyaz",o:["Yanlış","Doğru"]},
+ {q:"der Hund = köpek",o:["Doğru","Yanlış"]},{q:"Ich bin elf Jahre alt.",o:["Doğru","Yanlış"]},{q:"die Geschwister = ebeveynler",o:["Yanlış","Doğru"]},{q:"Berlin ist in Deutschland.",o:["Doğru","Yanlış"]}
+]},
+// ---------------- CAMBRIDGE MATHS ----------------
+"cmat-avg":{s:"cmat",kind:"quiz",title:"Mode and median",
+notes:`<h3>Averages</h3><ul>
+<li><b>Mode</b> = the value that appears <b>most often</b>. There can be more than one mode, or no mode.</li>
+<li><b>Median</b> = the <b>middle</b> value when the numbers are put <b>in order</b>. If there are two middle numbers, the median is halfway between them (add them and divide by 2).</li>
+<li><b>Range</b> = largest − smallest (shows how spread out the data is).</li></ul>
+<p class="ex">3, 7, 2, 7, 5 → in order: 2, 3, 5, 7, 7 → mode 7, median 5, range 5.</p>`,
+qs:[
+ {q:"What is the mode of 4, 6, 4, 9, 2, 4, 6?",o:["4","6","9","5"],e:"4 appears three times."},
+ {q:"What is the median of 8, 3, 5, 9, 1?",o:["5","3","8","9"],e:"In order: 1, 3, 5, 8, 9 → middle is 5."},
+ {q:"What is the median of 2, 4, 6, 10?",o:["5","4","6","10"],e:"Middle numbers 4 and 6 → (4 + 6) ÷ 2 = 5."},
+ {q:"Shoe sizes: 35, 36, 36, 37, 38, 38, 38. What is the mode?",o:["38","36","37","35"],e:"38 appears three times."},
+ {q:"What must you do first to find the median?",o:["Put the numbers in order","Add all the numbers","Find the biggest number","Count the even numbers"],e:"Order first, then find the middle."},
+ {q:"Test scores: 12, 15, 15, 18, 20. What is the range?",o:["8","15","5","20"],e:"20 − 12 = 8."},
+ {q:"Which set has no mode?",o:["1, 2, 3, 4, 5","2, 2, 3, 4","5, 5, 6, 6, 7","1, 1, 1, 2"],e:"Every value appears once."},
+ {q:"Seven children have 1, 3, 0, 2, 3, 5, 3 pets. What is the median?",o:["3","2","5","1"],e:"0, 1, 2, 3, 3, 3, 5 → 4th value is 3."}
+]},
+"cmat-data":{s:"cmat",kind:"quiz",title:"Data: tables, frequency diagrams & line graphs",
+notes:`<h3>Representing data</h3><ul>
+<li>A <b>tally chart / frequency table</b> counts how many times each value appears (the <b>frequency</b>).</li>
+<li>A <b>frequency diagram</b> is like a bar chart for <b>grouped</b> data (e.g. heights 120–129 cm, 130–139 cm). The bars <b>touch</b> each other because the groups are continuous.</li>
+<li>A <b>line graph</b> shows how something <b>changes over time</b> (temperature in a day, a plant's height each week). Read the value at a point; the line going up = increasing.</li>
+<li>Always read the <b>title, the axis labels and the scale</b> first!</li></ul>`,
+qs:[
+ {q:"Which graph is best to show the temperature every hour during one day?",o:["A line graph","A pictogram","A pie chart of favourite colours","A Venn diagram"],e:"Change over time → line graph."},
+ {q:"In a frequency table, what does “frequency” mean?",o:["How many times something happens","The biggest number","The average","The name of the graph"],e:"Frequency = how often."},
+ {q:"Tally: |||| ||| — what number is this?",o:["8","7","5","3"],e:"A gate of 5 + 3 = 8."},
+ {q:"Heights of 30 children are grouped as 120–129, 130–139, 140–149 cm. Which graph should you draw?",o:["A frequency diagram","A line graph","A Carroll diagram","A pictogram with 30 faces"],e:"Grouped continuous data → frequency diagram (bars touch)."},
+ {q:"A line graph of a plant's height goes up every week. What does this show?",o:["The plant is growing.","The plant is getting shorter.","The plant didn't change.","We can't tell anything."],e:"Line goes up → increasing."},
+ {q:"On a graph's vertical axis, each square is worth 2. A bar reaches 7 squares. What is its value?",o:["14","7","9","2"],e:"7 × 2 = 14. Always check the scale!"},
+ {q:"Why do the bars in a frequency diagram for heights touch?",o:["The data is continuous (no gaps between groups).","To save space.","Because they are all the same.","Because it is a line graph."],e:"Continuous groups."}
+]},
+"cmat-prob":{s:"cmat",kind:"quiz",title:"Probability: likelihood & experiments",
+notes:`<h3>The probability scale</h3><p><b>impossible</b> (0) — <b>unlikely</b> — <b>even chance</b> (½) — <b>likely</b> — <b>certain</b> (1)</p>
+<ul><li>A fair coin: heads or tails → <b>even chance</b> (½).</li>
+<li>A fair dice (1–6): rolling a 7 → <b>impossible</b>; rolling a number less than 7 → <b>certain</b>; rolling a 6 → <b>unlikely</b> (1 out of 6).</li>
+<li><b>Experiment:</b> do something many times and record the results (e.g. spin a spinner 50 times). A <b>simulation</b> uses a model (dice, coin, computer) to act out a real situation.</li>
+<li>The more times you repeat an experiment, the closer the results usually get to what you expect.</li></ul>`,
+qs:[
+ {q:"How likely is it that the sun will rise tomorrow?",o:["certain","likely","even chance","impossible"],e:"It always happens."},
+ {q:"You roll a fair dice. How likely is it to get a 7?",o:["impossible","unlikely","even chance","certain"],e:"A dice only has 1–6."},
+ {q:"You flip a fair coin. The chance of getting heads is…",o:["even chance","certain","impossible","very likely"],e:"1 out of 2."},
+ {q:"A bag has 9 red balls and 1 blue ball. Taking a red ball is…",o:["likely","unlikely","impossible","even chance"],e:"9 out of 10."},
+ {q:"Which number on the probability scale means “impossible”?",o:["0","1","½","10"],e:"0 = impossible, 1 = certain."},
+ {q:"You roll a fair dice. How likely is an even number (2, 4, 6)?",o:["even chance","unlikely","certain","impossible"],e:"3 out of 6 = ½."},
+ {q:"Zeynep flips a coin 100 times and gets 52 heads. What does this show?",o:["Results of an experiment are close to, but not exactly, what we expect.","The coin is broken.","Heads is certain.","Tails is impossible."],e:"Expected 50; real experiments vary a little."},
+ {q:"A spinner has 4 equal parts: red, red, red, green. Landing on green is…",o:["unlikely","likely","certain","even chance"],e:"1 out of 4."}
+]},
+"cmat-prob-sort":{s:"cmat",kind:"sort",title:"Sort by likelihood",ask:"How likely is this event?",buckets:["Impossible","Unlikely / even","Likely / certain"],items:[
+ {t:"A cat will become a teacher.",k:0,e:"Impossible."},{t:"It will snow in Ankara in July.",k:1,e:"Very unlikely."},{t:"You roll a 3 on a dice.",k:1,e:"1 out of 6."},
+ {t:"A coin lands on tails.",k:1,e:"Even chance."},{t:"Tomorrow will come after today.",k:2,e:"Certain."},{t:"You roll a number from 1 to 6 on a dice.",k:2,e:"Certain."},
+ {t:"You pick a red sweet from a bag with 8 red and 2 yellow.",k:2,e:"Likely."},{t:"You roll a 0 on a normal dice.",k:0,e:"Impossible."},{t:"It will rain in London this month.",k:2,e:"Likely."}
+]},
+"cmat-tf":{s:"cmat",kind:"speed",title:"Cambridge Maths true or false",how:"60 seconds! True or false?",items:[
+ {q:"The mode is the most common value.",o:["True","False"]},{q:"The median is the biggest value.",o:["False","True"]},{q:"Median of 1, 2, 3 is 2.",o:["True","False"]},
+ {q:"Mode of 5, 5, 6 is 6.",o:["False","True"]},{q:"0 means certain on the probability scale.",o:["False","True"]},{q:"A coin flip has an even chance of heads.",o:["True","False"]},
+ {q:"Line graphs show change over time.",o:["True","False"]},{q:"Rolling 7 on a 1–6 dice is likely.",o:["False","True"]},{q:"Range = biggest − smallest.",o:["True","False"]},
+ {q:"Median of 2, 4, 6, 8 is 5.",o:["True","False"]},{q:"Frequency means how often.",o:["True","False"]},{q:"Bars touch in a frequency diagram.",o:["True","False"]},
+ {q:"Certain = 1",o:["True","False"]},{q:"You must order numbers before finding the mode.",o:["False","True"]}
+]},
+"cmat-mix":{s:"cmat",kind:"quiz",title:"Cambridge Maths Quick Mix",mix:["cmat-avg","cmat-data","cmat-prob"],n:14},
+// ---------------- CAMBRIDGE SCIENCE (Units 3.1–3.3, 5.1) ----------------
+"fen-water":{s:"fen",kind:"quiz",title:"Properties of water",
+notes:`<h3>Water</h3><ul>
+<li>Water can be a <b>solid</b> (ice), a <b>liquid</b> (water) or a <b>gas</b> (water vapour).</li>
+<li>Pure water <b>freezes / melts at 0 °C</b> and <b>boils at 100 °C</b>.</li>
+<li>Unusual property: water <b>expands</b> when it freezes, so ice is <b>less dense</b> than water and <b>floats</b>. Frozen pipes can burst!</li>
+<li>Water is a good <b>solvent</b>: many things (salt, sugar) <b>dissolve</b> in it.</li>
+<li>Water has <b>surface tension</b>: the surface acts like a thin skin, so some insects can walk on it.</li></ul>`,
+qs:[
+ {q:"At what temperature does pure water boil?",o:["100 °C","0 °C","50 °C","37 °C"],e:"Boiling point of water = 100 °C."},
+ {q:"At what temperature does ice melt?",o:["0 °C","100 °C","10 °C","−10 °C"],e:"Melting point = freezing point = 0 °C."},
+ {q:"Why does ice float on water?",o:["Ice is less dense than water.","Ice is heavier than water.","Ice is a gas.","Water pushes everything up."],e:"Water expands when it freezes → less dense."},
+ {q:"Why can water pipes burst in very cold weather?",o:["Water expands when it freezes.","Water evaporates.","Ice is a liquid.","Pipes get hot."],e:"Ice takes up more space."},
+ {q:"What do we call water as a gas?",o:["water vapour","ice","steam cloud only","oxygen"],e:"Water vapour (steam is hot visible vapour)."},
+ {q:"Sugar disappears when you stir it into tea. What happened?",o:["It dissolved.","It evaporated.","It melted.","It froze."],e:"Water is a good solvent."},
+ {q:"How can a pond skater (insect) walk on water?",o:["Surface tension","Evaporation","Condensation","Gravity is weaker on water"],e:"The surface acts like a skin."}
+]},
+"fen-evap":{s:"fen",kind:"quiz",title:"Evaporation and condensation",
+notes:`<h3>Changing state</h3><ul>
+<li><b>Evaporation:</b> liquid → gas. It happens at the <b>surface</b> of a liquid and at <b>any temperature</b> (puddles dry up, wet clothes dry).</li>
+<li><b>Boiling:</b> liquid → gas <b>everywhere</b> in the liquid, at the boiling point (bubbles!).</li>
+<li>Evaporation is <b>faster</b> when it is <b>warmer</b>, <b>windier</b>, and when the liquid has a <b>bigger surface area</b>.</li>
+<li><b>Condensation:</b> gas → liquid when water vapour <b>cools down</b>, often on a <b>cold surface</b> (a cold glass, a bathroom mirror, dew on grass).</li>
+<li>The <b>water cycle</b> uses both: water evaporates from seas, condenses into clouds, falls as rain.</li></ul>`,
+qs:[
+ {q:"Wet clothes dry on a washing line. Which process is this?",o:["evaporation","condensation","freezing","melting"],e:"Liquid water → water vapour."},
+ {q:"Drops of water appear on a cold glass of juice. Which process is this?",o:["condensation","evaporation","boiling","dissolving"],e:"Water vapour in the air cools on the glass."},
+ {q:"Which will make a puddle dry fastest?",o:["A hot, windy day","A cold, still day","A cloudy night","A rainy day"],e:"Heat and wind speed up evaporation."},
+ {q:"Why does water in a wide plate evaporate faster than water in a narrow glass?",o:["It has a bigger surface area.","The plate is heavier.","The glass is colder.","It doesn't; they are the same."],e:"More surface = more particles can escape."},
+ {q:"What is the difference between evaporation and boiling?",o:["Evaporation happens at the surface at any temperature; boiling happens all through the liquid at the boiling point.","There is no difference.","Boiling is gas → liquid.","Evaporation only happens at 100 °C."],e:"Key difference."},
+ {q:"The bathroom mirror goes misty after a hot shower. Why?",o:["Water vapour condenses on the cold mirror.","The mirror evaporates.","The mirror melts.","Soap makes it misty."],e:"Condensation on a cold surface."},
+ {q:"In the water cycle, how are clouds formed?",o:["Water vapour cools and condenses into tiny drops.","Rain evaporates in the sky.","The sun makes new water.","Snow melts in the air."],e:"Condensation."}
+]},
+"fen-evap-sort":{s:"fen",kind:"sort",title:"Evaporation or condensation?",ask:"Which process is happening?",buckets:["Evaporation","Condensation"],items:[
+ {t:"A puddle disappears on a sunny day.",k:0,e:"Liquid → gas."},{t:"Dew on the grass in the morning.",k:1,e:"Vapour cools → liquid."},{t:"Your breath makes a window foggy in winter.",k:1,e:"Warm vapour hits cold glass."},
+ {t:"Wet hair dries with a hairdryer.",k:0,e:"Heat speeds up evaporation."},{t:"Clouds forming in the sky.",k:1,e:"Vapour condenses."},{t:"Salt is left after seawater dries.",k:0,e:"The water evaporated."},
+ {t:"Water drops on the inside of a pan lid.",k:1,e:"Steam cools on the lid."},{t:"Sweat drying on your skin.",k:0,e:"Evaporation cools you down."}
+]},
+"fen-forces":{s:"fen",kind:"quiz",title:"Gravity, normal force & applied force",
+notes:`<h3>Forces</h3><ul>
+<li>A force is a <b>push or a pull</b>. It is measured in <b>newtons (N)</b> with a <b>forcemeter</b> (spring balance). We draw forces as <b>arrows</b>: the arrow shows the <b>direction</b>, a longer arrow means a bigger force.</li>
+<li><b>Gravity:</b> the pull of the Earth on everything, towards the <b>centre of the Earth</b> (down). The force of gravity on an object is its <b>weight</b>.</li>
+<li><b>Normal force:</b> a surface (a table, the floor) <b>pushes back up</b> on an object resting on it. It stops the object falling through.</li>
+<li><b>Applied force:</b> a push or pull from a person or thing: kicking a ball, pulling a sledge.</li>
+<li>If forces are <b>balanced</b> (equal size, opposite directions), the object stays still or keeps moving at the same speed. <b>Unbalanced</b> forces make it speed up, slow down or change direction.</li></ul>`,
+qs:[
+ {q:"A book is resting on a table. Which force pushes it up?",o:["normal force","gravity","applied force","air resistance"],e:"The table pushes back up."},
+ {q:"In which direction does gravity pull?",o:["Towards the centre of the Earth","Up","Sideways","Towards the Sun only"],e:"Down, towards Earth's centre."},
+ {q:"What is the unit of force?",o:["newton (N)","kilogram (kg)","metre (m)","litre (l)"],e:"Newtons."},
+ {q:"Ela kicks a ball. What kind of force is the kick?",o:["applied force","normal force","gravity","friction"],e:"A push from a person."},
+ {q:"A book on a table doesn't move. What can you say about the forces?",o:["They are balanced.","There are no forces.","Gravity is bigger.","The normal force is bigger."],e:"Gravity down = normal force up."},
+ {q:"What does a longer force arrow show?",o:["A bigger force","A smaller force","A faster object","A heavier arrow"],e:"Length = size of force."},
+ {q:"What do we call the force of gravity on an object?",o:["weight","mass","normal force","volume"],e:"Weight is a force (N); mass is in kg."},
+ {q:"Which instrument measures force?",o:["a forcemeter","a thermometer","a ruler","a measuring cylinder"],e:"Also called a spring balance."}
+]},
+"fen-sci2-tf":{s:"fen",kind:"speed",title:"Cambridge Science true or false",how:"60 seconds! True or false?",items:[
+ {q:"Water boils at 100 °C.",o:["True","False"]},{q:"Ice sinks in water.",o:["False","True"]},{q:"Water expands when it freezes.",o:["True","False"]},
+ {q:"Evaporation only happens at 100 °C.",o:["False","True"]},{q:"Condensation is gas → liquid.",o:["True","False"]},{q:"Wind makes evaporation slower.",o:["False","True"]},
+ {q:"Gravity pulls things towards the Earth's centre.",o:["True","False"]},{q:"Force is measured in kilograms.",o:["False","True"]},{q:"A table pushes up on a cup with a normal force.",o:["True","False"]},
+ {q:"Kicking a ball is an applied force.",o:["True","False"]},{q:"Gases have a fixed shape.",o:["False","True"]},{q:"Gases can be compressed.",o:["True","False"]},
+ {q:"Weight is a force.",o:["True","False"]},{q:"Balanced forces make an object speed up.",o:["False","True"]}
+]},
+"fen-sci2-mix":{s:"fen",kind:"quiz",title:"Cambridge Science Quick Mix",mix:["fen-gas","fen-water","fen-evap","fen-forces"],n:14}
+});
+
+Object.assign(LESSONS,{
+"L-mat-sayi":{s:"mat",title:"Çok basamaklı sayılar",sub:"bölükler, okuma ve yazma",practice:["mat-sayi","mat-basamak-type"],pages:[
+ {h:"Bölükler",html:`<p>Sayıyı sağdan sola <b>üçerli</b> ayır. Her üçlü bir <b>bölüktür</b>.</p>
+<div class="tblwrap"><table class="tbl tt"><tr><th colspan="3">Milyarlar</th><th colspan="3">Milyonlar</th><th colspan="3">Binler</th><th colspan="3">Birler</th></tr>
+<tr><td>Y</td><td>O</td><td>B</td><td>Y</td><td>O</td><td>B</td><td>Y</td><td>O</td><td>B</td><td>Y</td><td>O</td><td>B</td></tr>
+<tr><td></td><td></td><td>2</td><td>0</td><td>4</td><td>5</td><td>1</td><td>0</td><td>0</td><td>3</td><td>7</td><td>8</td></tr></table></div>
+<p>2 045 100 378 → “iki <b>milyar</b> kırk beş <b>milyon</b> yüz <b>bin</b> üç yüz yetmiş sekiz”.</p>`,
+ check:{q:"340 250 007 sayısının milyonlar bölüğündeki sayı hangisidir?",o:["340","250","007","3"],e:"340 | 250 | 007."}},
+ {h:"Yazarken sıfırları unutma",html:`<p>Okunuşta söylenmeyen basamaklara <b>0</b> yazılır. Her bölük <b>üç</b> rakamla yazılır.</p>
+<p>“on milyon altı bin dört” → 10 | <b>006</b> | <b>004</b> → <b>10 006 004</b></p><p class="tip">💡 Önce bölük adlarını (milyon, bin) bul, aralarına üçer rakam yerleştir.</p>`,
+ check:{q:"“Dört milyon yirmi” sayısı nasıl yazılır?",o:["4 000 020","4 020 000","400 020","4 000 200"],e:"4 | 000 | 020."}},
+ {h:"Basamak değeri",html:`<p><b>Basamak değeri</b> = rakam × bulunduğu basamağın değeri. 63 <u>5</u>00 000 sayısında 5 yüz binler basamağındadır → basamak değeri <b>500 000</b>.</p>`,
+ check:{q:"1 2<u>9</u>0 000 sayısında 9’un basamak değeri nedir?",o:["90 000","9 000","900 000","9"],e:"9 on binler basamağında."}}]},
+"L-mat-geo":{s:"mat",title:"Çokgenler, çemberler ve dikdörtgen",sub:"çokgen nedir, çemberle üçgen, çevre",practice:["mat-geo","mat-dikd"],pages:[
+ {h:"Çokgen mi, değil mi?",html:`<div class="cards4"><div class="box"><b>✓ Çokgen</b><p>Üçgen, kare, dikdörtgen, beşgen, altıgen</p></div><div class="box"><b>✗ Çokgen değil</b><p>Daire, yarım daire (eğri çizgi), ucu açık şekiller, kenarları çaprazlama kesişen şekiller</p></div></div>
+<p>Çokgen: doğru parçalarının <b>uç uca</b> ve <b>ardışık</b> kesişmesiyle oluşan <b>kapalı</b> şekil.</p>`,
+ check:{q:"Hangisi çokgen değildir?",o:["Daire","Üçgen","Beşgen","Kare"],e:"Daire eğri bir çizgidir."}},
+ {h:"İki çember, bir üçgen",html:`<svg viewBox="0 0 300 170" style="max-width:340px;width:100%;background:#fff8e8;border-radius:12px"><circle cx="110" cy="95" r="60" fill="none" stroke="#6b4fe0" stroke-width="2"/><circle cx="190" cy="95" r="60" fill="none" stroke="#e2553f" stroke-width="2"/>
+<polygon points="110,95 190,95 150,50" fill="rgba(255,209,102,.5)" stroke="#2a2340" stroke-width="2"/><g font-family="Nunito" font-size="14" font-weight="800" fill="#2a2340"><text x="98" y="112">A</text><text x="192" y="112">B</text><text x="145" y="42">C</text></g></svg>
+<p>A ve B çemberlerin merkezleri, C kesişim noktası. <b>AC</b> = A çemberinin yarıçapı, <b>BC</b> = B çemberinin yarıçapı. Yarıçaplar eşitse <b>ikizkenar</b>, merkezler arası da aynıysa <b>eşkenar</b> üçgen olur.</p>`,
+ check:{q:"Yarıçapları 6 cm olan iki çemberin merkezleri arası 6 cm ise oluşan üçgen hangisidir?",o:["Eşkenar","Çeşitkenar","Dik","Geniş açılı"],e:"6, 6, 6."}},
+ {h:"Çevresi verilen dikdörtgen",html:`<p>Çevre ÷ 2 = <b>kısa kenar + uzun kenar</b>.</p><p>Çevre 14 cm → yarısı 7: (1, 6), (2, 5), (3, 4) cm olabilir.</p>`,
+ check:{q:"Çevresi 26 cm, uzun kenarı 9 cm olan dikdörtgenin kısa kenarı kaç cm?",o:["4","17","8","13"],e:"26 ÷ 2 = 13; 13 − 9 = 4."}}]},
+"L-fenm-ay":{s:"fenm",title:"Ay ve evreleri",sub:"Ay’ın özellikleri, hareketleri, evre modeli",practice:["fenm-ay","fenm-evre","fenm-evre-quiz"],pages:[
+ {h:"Ay’ın özellikleri",html:`<div class="cards4"><div class="box"><b>💡 Işık</b><p>Kendi ışığı yok, Güneş ışığını yansıtır.</p></div><div class="box"><b>🕳️ Krater</b><p>Yüzeyinde göktaşı çukurları var.</p></div><div class="box"><b>🌬️ Atmosfer</b><p>Yok. Su ve canlı da yok.</p></div><div class="box"><b>⚖️ Yer çekimi</b><p>Dünya’nın yaklaşık 6’da 1’i.</p></div></div>`,
+ check:{q:"Ay’da ses duyulmamasının sebebi nedir?",o:["Atmosferinin (havasının) olmaması","Krater olması","Güneş’e yakın olması","Çok soğuk olması"],e:"Ses havada yayılır; Ay’da hava yok."}},
+ {h:"Dönme ve dolanma",html:`<p>Ay <b>kendi etrafında döner</b> ve <b>Dünya’nın etrafında dolanır</b>. İkisi de yaklaşık <b>27,3 gün</b> sürer. Bu yüzden Ay’ın hep <b>aynı yüzünü</b> görürüz.</p>`,
+ check:{q:"Ay’ın hep aynı yüzünü görmemizin sebebi nedir?",o:["Dönme ve dolanma sürelerinin eşit olması","Ay’ın dönmemesi","Dünya’nın dönmemesi","Bulutlar"],e:"Eşit süreler."}},
+ {h:"Evreler",html:`<p style="font-size:30px;text-align:center;letter-spacing:4px">🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘</p><p>Yeni Ay → Hilal → İlk Dördün → Şişkin Ay → <b>Dolunay</b> → Şişkin Ay → Son Dördün → Hilal → Yeni Ay (yaklaşık <b>29,5 gün</b>). Ay’ın hep yarısı aydınlıktır; biz bu yarının farklı kısımlarını görürüz.</p>`,
+ check:{q:"İlk Dördün ile Son Dördün arasındaki evre hangisidir?",o:["Dolunay","Yeni Ay","Hilal","Hiçbiri"],e:"İlk Dördün → Şişkin Ay → Dolunay → Şişkin Ay → Son Dördün."}}]},
+"L-fenm-kuvvet":{s:"fenm",title:"Kuvvet, kütle, ağırlık ve sürtünme",sub:"Newton, dinamometre, sürtünmenin etkileri",practice:["fenm-kuvvet","fenm-kutle-sort","fenm-surtunme","fenm-surt-sort"],pages:[
+ {h:"Kuvveti ölçmek",html:`<p>Kuvvet <b>dinamometre</b> ile ölçülür, birimi <b>Newton (N)</b>’dur. Dinamometrenin yayı, kuvvet büyüdükçe daha çok uzar.</p><p>Ağırlık bir kuvvettir → dinamometre. Kütle madde miktarıdır → eşit kollu terazi, kg.</p>`,
+ check:{q:"Bir cismin Ay’daki ağırlığı Dünya’dakine göre nasıldır?",o:["Daha az","Daha fazla","Aynı","Sıfır"],e:"Ay’ın çekimi zayıf; kütle aynı kalır."}},
+ {h:"Sürtünme her yerde",html:`<div class="cards4"><div class="box"><b>🧱 Katı</b><p>Pürüzlü yüzey → çok sürtünme.</p></div><div class="box"><b>💧 Sıvı</b><p>Su direnci: suda yavaş hareket ederiz.</p></div><div class="box"><b>🌬️ Gaz</b><p>Hava direnci: paraşüt, uçurtma.</p></div></div><p>Sürtünme her zaman harekete <b>zıt</b> yöndedir.</p>`,
+ check:{q:"Yüzücülerin vücut kıllarını tıraş etmesinin ve bone takmasının amacı nedir?",o:["Su direncini azaltmak","Su direncini artırmak","Isınmak","Ağırlaşmak"],e:"Daha az direnç = daha hızlı."}}]},
+"L-fenm-hucre":{s:"fenm",title:"Bitki ve hayvan hücresi",sub:"temel kısımlar ve farklar",practice:["fenm-hucre","fenm-hucre-sort"],pages:[
+ {h:"Üç ortak kısım",html:`<p>Her iki hücrede de: <b>hücre zarı</b> (kapı görevlisi), <b>sitoplazma</b> (içini dolduran sıvı), <b>çekirdek</b> (yönetici).</p>`,
+ check:{q:"Hücrenin yönetim merkezi hangisidir?",o:["Çekirdek","Zar","Sitoplazma","Koful"],e:"Çekirdek."}},
+ {h:"Bitkiye özel",html:`<p>Bitki hücresinde ayrıca <b>hücre duvarı</b> (şekil ve destek, köşeli görünüm), <b>kloroplast</b> (fotosentez, yeşil renk) ve <b>büyük bir koful</b> vardır.</p>`,
+ check:{q:"Hayvan hücresinde bulunmayan iki yapı hangileridir?",o:["Hücre duvarı ve kloroplast","Zar ve çekirdek","Sitoplazma ve zar","Çekirdek ve mitokondri"],e:"Duvar + kloroplast yalnızca bitkide."}}]},
+"L-tr-sanat":{s:"tr",title:"Söz sanatları ve hikâye unsurları",sub:"benzetme, kişileştirme, konuşturma, abartma",practice:["tr-sanat","tr-sanat-sort","tr-hikaye"],pages:[
+ {h:"Dört söz sanatı",html:`<div class="cards4"><div class="box"><b>🔗 Benzetme</b><p>“gibi, kadar” ile: Kar <u>pamuk gibi</u>.</p></div><div class="box"><b>🙂 Kişileştirme</b><p>İnsan özelliği: Rüzgâr <u>ağladı</u>.</p></div><div class="box"><b>💬 Konuşturma</b><p>Varlık konuşur: Kedi “Mırr, acıktım!” <u>dedi</u>.</p></div><div class="box"><b>🎈 Abartma</b><p>Aşırı büyütme: <u>Bin kere</u> söyledim!</p></div></div>`,
+ check:{q:"“Güneş, dağların arkasından utangaç utangaç baktı.” cümlesindeki söz sanatı hangisidir?",o:["Kişileştirme","Benzetme","Abartma","Konuşturma"],e:"Utanmak ve bakmak insana özgü."}},
+ {h:"Hikâyenin dört unsuru",html:`<p><b>Olay</b> (ne oldu?), <b>kişiler</b> (kimler?), <b>yer</b> (nerede?), <b>zaman</b> (ne zaman?). Bir hikâye okurken bu dört soruyu sor ve cevaplarını metinden bul.</p>`,
+ check:{q:"“Kış tatilinde köydeki dedemin evinde kardan adam yaptık.” cümlesinde yer unsuru hangisidir?",o:["Köydeki dedemin evi","Kış tatili","Kardan adam","Biz"],e:"Nerede? → dedemin evi."}}]},
+"L-tr-konusma":{s:"tr",title:"Konuşma sınavına hazırlık",sub:"10 deyimden birini seç ve anlat",practice:["tr-deyim10","tr-deyim10-match","tr-konusma"],pages:[
+ {h:"Dört adım",html:`<ol><li><b>Seç:</b> 10 deyimden birini seç (Deyim kartlarına bak).</li><li><b>Araştır:</b> Anlamını ve hikâyesini öğren.</li><li><b>Tanıt:</b> Anlamını ve hikâyesini <b>kendi sözlerinle</b> anlat (ezberden okuma!).</li><li><b>Kullan:</b> Deyimi <b>iki farklı</b> cümlede doğru kullan.</li></ol>
+<p class="tip">💡 Hikâyesi olan deyimler anlatması en kolay olanlardır: İpe un sermek, Geçti Bor’un pazarı, Pabucu dama atılmak, Püf noktası, Mürekkep yalamak.</p>`,
+ check:{q:"Konuşma sınavında senden kaç cümle örnek istenir?",o:["İki","Bir","Beş","On"],e:"Deyimi iki farklı cümlede kullanmalısın."}},
+ {h:"İyi bir konuşmacı",html:`<ul><li>Göz teması kur, dik dur.</li><li>Yavaş ve anlaşılır konuş.</li><li>“Şey, ııı” gibi dolgu sözlerden kaçın.</li><li>Başla: “Benim seçtiğim deyim …” · Bitir: “Dinlediğiniz için teşekkür ederim.”</li></ul>`,
+ check:{q:"Hangisi iyi bir konuşma için doğru davranıştır?",o:["Göz teması kurmak","Kâğıttan okumak","Çok hızlı konuşmak","Yere bakmak"],e:"Dinleyiciyle bağ kurulur."}}]},
+"L-din-namaz":{s:"din",title:"Namaz",sub:"vakitler, kılınışı, kazandırdıkları",practice:["din-namaz","din-namaz-order","din-namaz-kazan","din-namaz-sort"],pages:[
+ {h:"Beş vakit",html:`<div class="tblwrap"><table class="tbl tt"><tr><th>Vakit</th><th>Sabah</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr><tr><td>Farz rekât</td><td>2</td><td>4</td><td>4</td><td>3</td><td>4</td></tr></table></div><p>Toplam <b>17</b> rekât farz.</p>`,
+ check:{q:"İkindi namazının farzı kaç rekâttır?",o:["4","2","3","5"],e:"İkindi: 4."}},
+ {h:"Kılınışı",html:`<p>Niyet → <b>İftitah tekbiri</b> (“Allahu ekber”) → <b>Kıyam</b> (Sübhaneke, Fatiha, sure) → <b>Rükû</b> → doğrulma → <b>Secde</b> → oturma → ikinci secde → … → <b>Son oturuş</b> (Ettehiyyâtü, Salli-Bârik, Rabbenâ) → <b>Selam</b> (önce sağa, sonra sola).</p>`,
+ check:{q:"Rükûdan sonra hangi hareket gelir?",o:["Doğrulup secdeye gitmek","Selam vermek","İftitah tekbiri","Niyet"],e:"Rükû → doğrulma → secde."}},
+ {h:"Namaz bize ne kazandırır?",html:`<p>Allah’a yakınlık ve <b>huzur</b> · <b>zaman</b> bilinci ve düzen · <b>temizlik</b> · kötülükten uzak durma (Ankebût, 45) · cemaatle <b>kardeşlik ve eşitlik</b> · sabır ve disiplin.</p>`,
+ check:{q:"Cemaatle namazda zengin ve fakirin yan yana durması neyi gösterir?",o:["Eşitliği","Zenginliği","Yarışmayı","Gösterişi"],e:"Allah katında herkes eşittir."}}]},
+"L-sos":{s:"sos",title:"Sosyal Bilgiler: ilimiz, afetler, komşularımız",sub:"roller, çevre, afet, komşular, ortak miras",practice:["sos-grup","sos-afet","sos-afet-sort","sos-komsu","sos-komsu-match","sos-miras"],pages:[
+ {h:"Roller",html:`<p>Ayşe evde <b>kız kardeş</b>, okulda <b>öğrenci</b> ve <b>sınıf başkanı</b>, voleybol takımında <b>kaptan</b>. Her rolün <b>hak</b> ve <b>sorumlulukları</b> var.</p>`,
+ check:{q:"Takım kaptanının sorumluluğu hangisidir?",o:["Takım arkadaşlarını cesaretlendirmek","Okul müdürünü seçmek","Ailesine yemek yapmak","Sınıfı temizlemek"],e:"Rol → sorumluluk."}},
+ {h:"Afetlere hazır ol",html:`<div class="cards4"><div class="box"><b>Önce</b><p>Deprem çantası, eşyaları sabitle, buluşma noktası.</p></div><div class="box"><b>Sırasında</b><p>Çök – kapan – tutun. Asansör yok!</p></div><div class="box"><b>Sonra</b><p>Toplanma alanı, hasarlı binaya girme. 112, AFAD.</p></div></div>`,
+ check:{q:"Deprem anında yapılması gereken hangisidir?",o:["Çök – kapan – tutun","Asansöre binmek","Balkona koşmak","Merdivenden inmek"],e:"Sarsıntı bitene kadar korunarak bekle."}},
+ {h:"8 komşu",html:`<p style="font-size:17px;line-height:1.9">🇬🇷 Yunanistan (Atina) · 🇧🇬 Bulgaristan (Sofya) · 🇬🇪 Gürcistan (Tiflis) · 🇦🇲 Ermenistan (Erivan) · 🇦🇿 Azerbaycan–Nahçıvan (Bakü) · 🇮🇷 İran (Tahran) · 🇮🇶 Irak (Bağdat) · 🇸🇾 Suriye (Şam)</p><p>En uzun sınır: <b>Suriye</b>. En kısa: <b>Nahçıvan</b>.</p>`,
+ check:{q:"Hangisi kara sınırı komşumuz değildir?",o:["Rusya","İran","Gürcistan","Irak"],e:"Rusya ile kara sınırımız yok."}}]},
+"L-de":{s:"de",title:"Almanca: Das bin ich!",sub:"kendini tanıtma, fiiller, aile ve hobiler",practice:["de-satz","de-type","de-words","de-match"],pages:[
+ {h:"Kendini tanıt",html:`<p lang="de"><b>Hallo! Ich heiße Kuzey. Ich bin elf Jahre alt. Ich komme aus der Türkei. Ich wohne in Ankara. Ich spiele gern Fußball und ich lese gern.</b></p><p>Merhaba! Adım Kuzey. On bir yaşındayım. Türkiye’denim. Ankara’da oturuyorum. Futbol oynamayı ve okumayı severim.</p>`,
+ check:{q:"“Ich wohne in Ankara.” cümlesinin anlamı nedir?",o:["Ankara’da oturuyorum.","Ankara’dan geliyorum.","Ankara’yı seviyorum.","Ankara büyük."],e:"wohnen = oturmak, yaşamak."}},
+ {h:"Fiil sonları",html:`<p><b>ich</b> -e · <b>du</b> -st · <b>er/sie/es</b> -t → spiel<b>e</b>, spiel<b>st</b>, spiel<b>t</b></p><p>Düzensizler: lesen → du <b>liest</b>, er <b>liest</b> · sprechen → du <b>sprichst</b>, er <b>spricht</b> · fahren → du <b>fährst</b>, er <b>fährt</b>.</p>`,
+ check:{q:"“Er ___ Rad.” (fahren)",o:["fährt","fahrt","fährst","fahre"],e:"fahren → er fährt."}}]},
+"L-cmat":{s:"cmat",title:"Averages, data & probability",sub:"mode, median, graphs, likelihood",practice:["cmat-avg","cmat-data","cmat-prob","cmat-prob-sort"],pages:[
+ {h:"Mode & median",html:`<p>Data: <b>6, 2, 9, 2, 5</b></p><p>Order it: 2, 2, <b>5</b>, 6, 9 → <b>median = 5</b> (middle). <b>Mode = 2</b> (most often).</p><p>Even number of values? 3, 4, <b>6, 8</b>, 9, 10 → median = (6 + 8) ÷ 2 = <b>7</b>.</p>`,
+ check:{q:"What is the median of 10, 4, 7?",o:["7","4","10","21"],e:"4, 7, 10 → 7."}},
+ {h:"Which graph?",html:`<div class="cards4"><div class="box"><b>📊 Bar chart</b><p>Separate categories (favourite fruits).</p></div><div class="box"><b>📶 Frequency diagram</b><p>Grouped continuous data, bars touch (heights, times).</p></div><div class="box"><b>📈 Line graph</b><p>Change over time (temperature each hour).</p></div></div>`,
+ check:{q:"You measure a puppy's mass every week. Which graph shows how it changes?",o:["Line graph","Pictogram","Venn diagram","Carroll diagram"],e:"Change over time."}},
+ {h:"Probability scale",html:`<p style="text-align:center;font-weight:800">0 impossible — unlikely — ½ even chance — likely — 1 certain</p><p>Experiments: repeat many times and record the results. More trials → results closer to what we expect.</p>`,
+ check:{q:"A bag has 5 red and 5 blue counters. Picking red is…",o:["even chance","certain","impossible","unlikely"],e:"5 out of 10 = ½."}}]},
+"L-fen-water":{s:"fen",title:"Water, evaporation & forces",sub:"Cambridge Science 3.2, 3.3 and 5.1",practice:["fen-water","fen-evap","fen-evap-sort","fen-forces"],pages:[
+ {h:"Amazing water",html:`<p>Freezes at <b>0 °C</b>, boils at <b>100 °C</b>. Water <b>expands</b> when it freezes, so <b>ice floats</b>. Many things <b>dissolve</b> in water.</p>`,
+ check:{q:"Why does a bottle full of water crack in the freezer?",o:["Water expands when it freezes.","Water evaporates.","Ice is lighter.","The bottle melts."],e:"Ice needs more space."}},
+ {h:"Evaporation vs condensation",html:`<p><b>Evaporation</b>: liquid → gas, at the surface, any temperature; faster when warm, windy, wide.</p><p><b>Condensation</b>: gas → liquid when vapour cools on a cold surface.</p>`,
+ check:{q:"Which dries washing fastest?",o:["A warm, windy day","A cold, still day","A foggy morning","A rainy night"],e:"Heat + wind."}},
+ {h:"Three forces",html:`<p>⬇️ <b>Gravity</b> pulls down (weight). ⬆️ <b>Normal force</b>: a surface pushes up. ➡️ <b>Applied force</b>: a push or pull by someone. Measured in <b>newtons</b>; drawn as arrows.</p>`,
+ check:{q:"A cup sits on a table. Which two forces are balanced?",o:["Gravity and the normal force","Applied force and gravity","Friction and gravity","There are no forces"],e:"Down = up."}}]},
+"L-en-meb3":{s:"en",title:"Personal life: routines, tags & possessives",sub:"MEB Theme 3",practice:["en-routine","en-freq","en-tag","en-meb3-type"],pages:[
+ {h:"My day",html:`<p lang="en">I <b>always</b> get up at seven. I <b>usually</b> have eggs for breakfast. My brother <b>never</b> eats breakfast! He <b>gets</b> dressed very fast and <b>goes</b> to school by bike.</p>`,
+ check:{q:"My father ___ the newspaper every morning.",o:["reads","read","reading","is read"],e:"he → reads."}},
+ {h:"Question tags",html:`<p lang="en">Positive → negative tag: <i>You like music, <b>don't you</b>?</i><br>Negative → positive tag: <i>She isn't here, <b>is she</b>?</i></p>`,
+ check:{q:"He plays chess, ___?",o:["doesn't he","does he","isn't he","don't he"],e:"positive → doesn't he."}},
+ {h:"my, your, his, her…",html:`<p lang="en">I → <b>my</b> · you → <b>your</b> · he → <b>his</b> · she → <b>her</b> · it → <b>its</b> · we → <b>our</b> · they → <b>their</b></p>`,
+ check:{q:"Zeynep and I are classmates. ___ teacher is Mr Demir.",o:["Our","Their","My","Her"],e:"Zeynep and I = we → our."}}]},
+"L-en-cam34":{s:"en",title:"Cambridge Units 3–4: money & the body",sub:"enough / too, present perfect, comparatives, sense verbs",practice:["cam-enough","cam-pp","cam-comp","cam-sense"],pages:[
+ {h:"too & enough",html:`<p lang="en">It's <b>too</b> expensive. · There's <b>too much</b> sugar. · There are <b>too many</b> people. · I'm not <b>old enough</b>. · I haven't got <b>enough money</b>.</p>`,
+ check:{q:"I can't buy it. I don't have ___.",o:["enough money","money enough","too money","too many money"],e:"enough + noun."}},
+ {h:"Present perfect",html:`<p lang="en">have / has + past participle: <i>I've <b>saved</b> 200 lira. Have you <b>ever been</b> to a market? She hasn't <b>paid</b> yet.</i> · for + period, since + start.</p>`,
+ check:{q:"I have had this wallet ___ 2024.",o:["since","for","yet","ago"],e:"Starting point → since."}},
+ {h:"Comparing & senses",html:`<p lang="en">heart <b>bigger than</b> a fist? · the brain is <b>the most</b> important · <b>not as heavy as</b> · It <b>smells good</b>. It <b>looks like</b> a heart.</p>`,
+ check:{q:"This soup ___ amazing!",o:["smells","smells like","is smell","smell well"],e:"smell + adjective."}}]}
+});
+// ---------- 2. yazılı deneme sınavları (open-ended, self-scored with the rubric) ----------
+Object.assign(SETS,{
+"ex-mat":{s:"mat",kind:"exam",title:"Matematik Deneme (Senaryo 3)",sub:"7 açık uçlu soru · 100 puan · 40 dakika",mins:40,qs:[
+ {k:"MAT.5.3.5",text:"",parts:[{q:"1. Çokgen nedir? Tanımlayınız ve çokgen olmayan bir şekil örneği vererek nedenini açıklayınız.",pts:12,rub:[["Doğru parçalarının ardışık kesişmesiyle oluşan kapalı şekil tanımı",6],["Çokgen olmayan örnek (daire, açık şekil) ve nedeni",6]],model:"Çokgen, düzlemde doğru parçalarının uç uca ve ardışık olarak kesişmesiyle oluşan kapalı şekildir. Daire çokgen değildir, çünkü eğri bir çizgiden oluşur."}]},
+ {k:"MAT.5.3.7",text:"<p>Merkezleri K ve L olan, yarıçapları 5 cm olan iki çember A noktasında kesişiyor. K ile L arasındaki uzaklık 7 cm’dir.</p>",parts:[{q:"2. KLA üçgeninin kenar uzunluklarını yazınız ve üçgenin kenarlarına göre çeşidini nedeniyle belirtiniz.",pts:14,rub:[["KA = 5 cm, LA = 5 cm (yarıçap)",6],["KL = 7 cm",2],["İkizkenar üçgen; iki kenarı eşit",6]],model:"KA = 5 cm ve LA = 5 cm (ikisi de yarıçap), KL = 7 cm. İki kenar eşit olduğu için ikizkenar üçgendir."}]},
+ {k:"MAT.5.1.1",text:"",parts:[{q:"3. “Kırk iki milyon yüz beş bin altı yüz” sayısını rakamla yazınız.",pts:10,rub:[["42 105 600",10]],model:"42 105 600"}]},
+ {k:"MAT.5.1.1",text:"",parts:[{q:"4. 3 070 400 509 sayısını okunuşuyla yazınız ve 7 rakamının basamak değerini belirtiniz.",pts:14,rub:[["Okunuş: üç milyar yetmiş milyon dört yüz bin beş yüz dokuz",8],["7’nin basamak değeri 70 000 000",6]],model:"Üç milyar yetmiş milyon dört yüz bin beş yüz dokuz. 7’nin basamak değeri 70 000 000’dur."}]},
+ {k:"MAT.5.1.2",text:"<p>Bir okulun kermesinde tanesi 45 TL olan kurabiyelerden 128 tane, tanesi 60 TL olan keklerden 75 tane satıldı.</p>",parts:[{q:"5. Kermeste toplam kaç TL kazanıldığını işlemlerini göstererek bulunuz.",pts:14,rub:[["Kurabiye: 45 × 128 = 5 760",5],["Kek: 60 × 75 = 4 500",5],["Toplam: 10 260 TL",4]],model:"45 × 128 = 5 760 TL; 60 × 75 = 4 500 TL; 5 760 + 4 500 = 10 260 TL."}]},
+ {k:"MAT.5.1.2",text:"<p>Bir kütüphanede 1 850 kitap var. Kütüphaneye her ay 125 yeni kitap geliyor, her ay 40 eski kitap ise başka okullara bağışlanıyor.</p>",parts:[{q:"6. 6 ay sonra kütüphanede kaç kitap olur? İşlemlerinizi gösteriniz.",pts:16,rub:[["Bir aydaki artış: 125 − 40 = 85",6],["6 ayda: 85 × 6 = 510",5],["Sonuç: 1 850 + 510 = 2 360",5]],model:"Her ay 125 − 40 = 85 kitap artar. 6 ayda 85 × 6 = 510. 1 850 + 510 = 2 360 kitap olur."}]},
+ {k:"MAT.5.4.1",text:"",parts:[{q:"7. Çevresi 22 cm olan ve kenar uzunlukları doğal sayı olan dikdörtgenlerden üç tanesinin kenar uzunluklarını yazınız. Nasıl bulduğunuzu açıklayınız.",pts:20,rub:[["Yarı çevrenin 11 olduğunu belirtti",6],["Üç doğru kenar çifti (1–10, 2–9, 3–8, 4–7, 5–6)",12],["Açıklama düzgün",2]],model:"Çevrenin yarısı 22 ÷ 2 = 11 cm’dir; bu, kısa ve uzun kenarın toplamıdır. Kenarlar 1 ve 10 cm, 2 ve 9 cm, 3 ve 8 cm olabilir (4–7, 5–6 da olur)."}]}
+]},
+"ex-fenm":{s:"fenm",kind:"exam",title:"Fen Bilimleri Deneme (Senaryo 4)",sub:"8 açık uçlu soru · 100 puan · 40 dakika",mins:40,qs:[
+ {k:"FB.5.1.2",text:"",parts:[{q:"1. Ay’ın hep aynı yüzünü görmemizin nedenini dönme ve dolanma hareketleriyle açıklayınız.",pts:14,rub:[["Ay hem kendi etrafında döner hem Dünya etrafında dolanır",7],["Bu iki hareketin süresi eşittir (yaklaşık 27,3 gün)",7]],model:"Ay kendi ekseni etrafında dönerken aynı zamanda Dünya’nın etrafında dolanır. Bu iki hareketin süresi eşit olduğu için Ay’ın hep aynı yüzü Dünya’ya bakar."}]},
+ {k:"FB.5.1.3",text:"<p>Elif karanlık bir odada lamba, top ve kendisiyle Ay’ın evrelerini gösteren bir model kuruyor.</p>",parts:[{q:"2. Modelde lamba, top ve Elif’in başı neyi temsil eder? Dolunay evresini görmek için topu nereye tutmalıdır?",pts:16,rub:[["Lamba = Güneş, top = Ay, baş = Dünya",10],["Dolunay: top, Elif’in arkasında (Elif lamba ile topun arasında), ışığın aydınlattığı yüz Elif’e dönük",6]],model:"Lamba Güneş’i, top Ay’ı, Elif’in başı Dünya’yı temsil eder. Dolunay için Elif lamba ile topun arasında durmalı, topu lambanın tam karşısında (kendi arkasında, biraz yukarıda) tutmalıdır."}]},
+ {k:"FB.5.2.1",text:"<p>Bir dinamometreye sırayla 10 N, 20 N ve 30 N’luk cisimler asılıyor.</p>",parts:[{q:"3. Dinamometrenin yayının uzama miktarı nasıl değişir? Kuvvetin birimini ve ölçme aracını yazınız.",pts:14,rub:[["Kuvvet arttıkça yay daha çok uzar",7],["Birim Newton (N), araç dinamometre",7]],model:"Cismin ağırlığı arttıkça yay daha çok uzar. Kuvvetin birimi Newton (N), ölçme aracı dinamometredir."}]},
+ {k:"FB.5.2.3",text:"<p>Dünya’da kütlesi 30 kg olan bir çocuğun ağırlığı yaklaşık 300 N’dur.</p>",parts:[{q:"4. Bu çocuk Ay’a giderse kütlesi ve ağırlığı nasıl değişir? Nedenini açıklayınız.",pts:16,rub:[["Kütle değişmez (30 kg)",5],["Ağırlık azalır (yaklaşık 50 N)",5],["Neden: Ay’ın çekim kuvveti Dünya’nın yaklaşık 6’da 1’i",6]],model:"Kütlesi 30 kg olarak kalır, çünkü madde miktarı değişmez. Ağırlığı yaklaşık 300 ÷ 6 = 50 N olur, çünkü Ay’ın çekimi Dünya’nınkinin yaklaşık altıda biridir."}]},
+ {k:"FB.5.2.4",text:"<p>Ali aynı oyuncak arabayı aynı kuvvetle buz, tahta ve halı üzerinde itiyor. Araba buzda 3 m, tahtada 2 m, halıda 1 m gidiyor.</p>",parts:[
+  {q:"5.1 Bu deneyden sürtünme kuvvetiyle ilgili hangi genellemeye ulaşılır?",pts:10,rub:[["Yüzey pürüzlüleştikçe sürtünme artar, araba daha az yol alır",10]],model:"Yüzey ne kadar pürüzlüyse sürtünme kuvveti o kadar büyük olur ve araba o kadar kısa yol alır."},
+  {q:"5.2 Sürtünmenin sıvı ve gaz ortamdaki etkisine birer örnek yazınız.",pts:10,rub:[["Sıvı: su direnci örneği (yüzücü, balık, gemi)",5],["Gaz: hava direnci örneği (paraşüt, uçurtma)",5]],model:"Sıvı ortam: Suda yürümek havada yürümekten zordur (su direnci). Gaz ortam: Paraşüt hava direnci sayesinde yavaş iner."}]},
+ {k:"FB.5.3.1",text:"<p>Mikroskopta iki hücre inceleniyor. A hücresi köşeli ve yeşil yapılar içeriyor. B hücresi yuvarlak ve yeşil yapı içermiyor.</p>",parts:[
+  {q:"6.1 A ve B hücrelerinin hangi canlılara ait olabileceğini nedenleriyle yazınız.",pts:10,rub:[["A: bitki hücresi (hücre duvarı → köşeli, kloroplast → yeşil)",5],["B: hayvan hücresi (hücre duvarı ve kloroplast yok)",5]],model:"A bitki hücresidir; hücre duvarı köşeli görünüm, kloroplast yeşil renk verir. B hayvan hücresidir; hücre duvarı ve kloroplastı yoktur."},
+  {q:"6.2 İki hücrede de bulunan üç temel kısmı ve birinin görevini yazınız.",pts:10,rub:[["Hücre zarı, sitoplazma, çekirdek",6],["Birinin görevi doğru",4]],model:"Hücre zarı, sitoplazma ve çekirdek. Çekirdek hücreyi yönetir."}]}
+]},
+"ex-sos":{s:"sos",kind:"exam",title:"Sosyal Bilgiler Deneme (Senaryo 7)",sub:"8 açık uçlu soru · 100 puan · 40 dakika",mins:40,qs:[
+ {k:"SB.5.1.1",text:"<p>Kerem evde ağabey, okulda sınıf başkanı, futbol takımında kaleci ve satranç kulübünde üyedir.</p>",parts:[{q:"1. Kerem’in dâhil olduğu gruplardan ikisini ve bu gruplardaki rollerinin birer sorumluluğunu yazınız.",pts:12,rub:[["İki grup ve rol doğru",6],["Her rol için uygun sorumluluk",6]],model:"Ailede ağabeydir; kardeşine yardım eder. Sınıfta başkandır; sınıfın isteklerini öğretmene iletir."}]},
+ {k:"SB.5.2.2",text:"<p>Eskiden şehrimizin kenarında geniş tarlalar vardı. Son yıllarda bu alanlara yeni mahalleler, yollar ve bir alışveriş merkezi yapıldı.</p>",parts:[
+  {q:"2. Bu değişimin iki nedenini yazınız.",pts:12,rub:[["İki uygun neden (nüfus artışı, göç, konut ihtiyacı, iş imkânı)",12]],model:"Şehrin nüfusunun artması ve köylerden şehre göç edilmesi; insanların konut ihtiyacı."},
+  {q:"3. Bu değişimin bir olumlu, bir olumsuz sonucunu yazınız.",pts:12,rub:[["Olumlu sonuç (yeni iş, hizmetlere ulaşım)",6],["Olumsuz sonuç (tarım alanı ve yeşil alan azalması, trafik)",6]],model:"Olumlu: Yeni iş yerleri açıldı, insanlar hizmetlere kolay ulaşıyor. Olumsuz: Tarım alanları ve yeşil alanlar azaldı, trafik arttı."}]},
+ {k:"SB.5.2.3",text:"",parts:[
+  {q:"4. Okulunuzda deprem farkındalığı için yapılabilecek bir etkinlik fikri yazınız ve nasıl uygulanacağını iki adımda anlatınız.",pts:12,rub:[["Uygun etkinlik fikri",4],["Uygulama adımları (iki adım)",8]],model:"Deprem çantası kampanyası: 1) Sınıflarda çantada olması gerekenlerin listesini gösteren afişler asarız. 2) Her öğrenci ailesiyle bir çanta hazırlar ve fotoğrafını panoya ekler."},
+  {q:"5. Deprem sırasında ve sonrasında yapılması gereken birer davranış yazınız.",pts:12,rub:[["Sırasında: çök-kapan-tutun / pencereden uzak dur",6],["Sonrasında: toplanma alanına git / hasarlı binaya girme",6]],model:"Sırasında: Çök, kapan, tutun. Sonrasında: Binadan sakince çıkıp toplanma alanına gideriz."}]},
+ {k:"SB.5.2.4",text:"",parts:[
+  {q:"6. Türkiye’nin kara sınırı komşularından dördünü ve başkentlerini yazınız.",pts:12,rub:[["Dört doğru ülke",6],["Doğru başkentler",6]],model:"Yunanistan – Atina, Gürcistan – Tiflis, İran – Tahran, Irak – Bağdat."},
+  {q:"7. Komşu bir ülke hakkında bilgi toplarken hangi kaynakları kullanırsınız? Bu kaynakların neden güvenilir olduğunu açıklayınız.",pts:12,rub:[["İki güvenilir kaynak",6],["Güvenilirlik açıklaması",6]],model:"Atlas, ansiklopedi ve resmî kurumların web siteleri. Bu kaynaklardaki bilgiler uzmanlar tarafından hazırlanır ve kontrol edilir."}]},
+ {k:"SB.5.3.1",text:"",parts:[{q:"8. Yaşadığınız ildeki bir ortak miras ögesini tanıtan bir afiş hazırlayacaksınız. Afişte hangi bilgilere yer verirsiniz ve afişi nerede paylaşırsınız?",pts:16,rub:[["İlden doğru bir ortak miras ögesi",4],["Afişte yer alacak iki bilgi (tarihi, önemi, nasıl korunacağı)",8],["Paylaşım yeri",4]],model:"Ankara Kalesi: Kalenin ne zaman yapıldığı, neden önemli olduğu ve korumak için neler yapmamız gerektiği. Afişi okul panosunda ve sınıfta paylaşırım."}]}
+]},
+"ex-din2":{s:"din",kind:"exam",title:"Din Kültürü Deneme (Senaryo 5)",sub:"6 açık uçlu soru · 100 puan · 40 dakika",mins:40,qs:[
+ {k:"DKAB.5.1.1",text:"",parts:[{q:"1. Evrendeki mükemmel düzene üç örnek yazınız.",pts:15,rub:[["Üç uygun örnek (gece-gündüz, mevsimler, gezegenlerin yörüngesi, insan vücudu)",15]],model:"Gece ile gündüzün sırayla gelmesi, mevsimlerin düzenli değişmesi, gezegenlerin kendi yörüngelerinde dönmesi."}]},
+ {k:"DKAB.5.1.2",text:"",parts:[{q:"2. Evrendeki düzenden hareketle Allah’ın varlığı ve birliği hakkında hangi sonuca ulaşırsınız? Açıklayınız.",pts:15,rub:[["Düzenin tesadüf olmadığı, bir yaratıcısı olduğu",8],["Düzenin bozulmaması yaratıcının bir olduğunu gösterir",7]],model:"Evrendeki bu kusursuz düzen tesadüfen oluşamaz; onu yaratan ve yöneten Allah’tır. Düzenin hiç bozulmaması, evreni yöneten tek bir güç olduğunu, yani Allah’ın bir olduğunu gösterir."}]},
+ {k:"DKAB.5.2.1",text:"",parts:[{q:"3. Namazın ne olduğunu kısaca özetleyiniz ve beş vakit namazın adlarını yazınız.",pts:15,rub:[["Namazın tanımı (Allah’a belirli hareketlerle yapılan ibadet)",5],["Beş vakit: sabah, öğle, ikindi, akşam, yatsı",10]],model:"Namaz, Allah’a saygı ve şükrümüzü belirli söz ve hareketlerle gösterdiğimiz ibadettir. Vakitleri: sabah, öğle, ikindi, akşam, yatsı."}]},
+ {k:"DKAB.5.2.2",text:"",parts:[{q:"4. Namazın kılınışını başlangıcından bitişine kadar dört adımda yazınız.",pts:15,rub:[["Niyet / iftitah tekbiri ile başlama",4],["Kıyam ve kıraat",4],["Rükû ve secde",4],["Son oturuş ve selam",3]],model:"Niyet edilip “Allahu ekber” diyerek başlanır. Ayakta Sübhaneke, Fatiha ve bir sure okunur. Rükûya eğilinir, doğrulunur ve iki secde yapılır. Son oturuşta dualar okunur ve sağa-sola selam verilerek bitirilir."}]},
+ {k:"DKAB.5.2.3",text:"<blockquote>“…Namazı kıl. Çünkü namaz, insanı hayâsızlıktan ve kötülükten alıkoyar…” <span class=\"ex\">(Ankebût, 45)</span></blockquote>",parts:[
+  {q:"5. Ayete göre namazın insana kazandırdığı bir özelliği yazınız ve günlük hayattan bir örnekle açıklayınız.",pts:20,rub:[["Kötülükten uzak durma özelliğini belirtti",8],["Uygun günlük hayat örneği",12]],model:"Namaz kılan kişi Allah’ı sık sık hatırladığı için yalan söylemekten, kul hakkı yemekten uzak durmaya çalışır. Örneğin bir öğrenci kopya çekmenin yanlış olduğunu bilir ve çekmez."},
+  {q:"6. Namazın insana kazandırdığı iki faydayı daha yazınız.",pts:20,rub:[["Birinci fayda (huzur, zaman bilinci, temizlik, kardeşlik, disiplin)",10],["İkinci fayda",10]],model:"Günde beş vakit kılındığı için zamanı düzenli kullanmayı öğretir. Cemaatle kılınınca insanlar arasında kardeşlik ve eşitlik duygusu gelişir."}]}
+]}
+});
+
+// R2 = what the 2. yazılılar need: everything added in v3, plus older sets and lessons that are on these exams too.
+const R2=new Set([...Object.keys(SETS),...Object.keys(LESSONS)].filter(k=>!V2KEYS.has(k)).concat(["tr-okuma","tr-okuma2","tr-anlam","tr-dinle","tr-dinle2","L-tr-okuma",
+ "fen-gas","fen-states-sort","L-fen-matter","din-duzen","din-duzen-sort","L-din-duzen","en-meb","en-school","en-time","en-school-words","en-dinle","ex-en-meb","en-speak","L-en-meb","L-en-school","en-review","en-meb-mix"]));
+// ---------- the plan for the 2. yazılılar: about 45–60 minutes a day ----------
 const DAYS=[
- {d:"2026-11-08",note:"Türkçe is on Tuesday, so start with it. Finished fast? Do the bonus games below and collect XP!",tasks:[
-  {set:"tr-yazim",min:20,desc:"Read the notes, then do the quiz"},
-  {set:"tr-yazim-cards",min:5,desc:"Which spelling is right?"},
+ {d:"2026-12-24",note:"Day 1! Maths is the first exam (4 January), so start with numbers. Then pick your idiom for the Türkçe speaking exam.",tasks:[
+  {lesson:"L-mat-sayi",min:8,desc:"Bölükler, okuma, yazma, basamak değeri"},
+  {set:"mat-sayi",min:12,desc:"Read the notes, then the quiz"},
+  {set:"mat-basamak-type",min:5,desc:"Write the numbers yourself"},
   {brk:1,min:5},
-  {set:"tr-anlam",min:15,desc:"Guess word meanings from the sentence"},
-  {set:"din-esma",min:15,desc:"First look at the names; it's fine not to know them yet"},
-  {set:"tr-de-sort",min:5,desc:"Bonus: sort each “de/da” — joined or separate?"},
-  {set:"tr-speed",min:3,desc:"Bonus: 60-second spelling race. Beat your score!"},
-  {set:"tr-deyim-match",min:5,desc:"Bonus: match the idioms to their meanings"},
-  {set:"en-will-sort",min:5,desc:"Bonus: a first try at will vs going to"},
-  {lesson:"L-tr-yazim",min:8,desc:"Bonus: the full spelling lesson, with a quick check on every page"},
-  {lesson:"L-tr-nokta",min:6,desc:"Bonus: punctuation explained"}]},
- {d:"2026-11-09",note:"Tomorrow: Türkçe 09.20 and the listening exam 10.15. Türkçe first, then a bit of science.",tasks:[
-  {lesson:"L-tr-okuma",min:8,desc:"How to answer reading and listening questions"},
-  {set:"tr-okuma",min:10,desc:"Reading, key words and pictures"},
-  {set:"tr-okuma2",min:10,desc:"A new text about polar bears"},
-  {set:"tr-dinle",min:8,desc:"Listen carefully, like the real listening exam"},
-  {set:"tr-dinle2",min:8,desc:"A second listening: the science fair"},
-  {set:"tr-speed",min:3,desc:"Spelling race again. Can you beat yesterday?"},
+  {set:"tr-deyim10",min:10,desc:"Read all 10 idioms and choose YOUR one for the speaking exam"},
+  {lesson:"L-fenm-ay",min:8,desc:"Fen: the Moon and its phases"}]},
+ {d:"2026-12-25",note:"Maths word problems today, and your first German words.",tasks:[
+  {set:"mat-problem",min:15,desc:"Read the 4 steps, then solve"},
+  {set:"mat-tf",min:3,desc:"60-second Maths race"},
   {brk:1,min:5},
-  {lesson:"L-fen-matter",min:8,desc:"Watch the particles move!"},
-  {set:"fen-gas",min:10,desc:"Cambridge Science: read the notes, then the quiz"},
-  {set:"fen-states-sort",min:5,desc:"Solid, liquid or gas? Sort them"},
-  {lesson:"L-fen-digest",min:6,desc:"Follow a bite of food through the body"},
-  {set:"fen-digest",min:10,desc:"The digestive system quiz"},
-  {set:"fen-order",min:5,desc:"Put the journey of food in order"},
-  {set:"ex-tr-1",min:40,desc:"📝 Full practice exam, like tomorrow’s real one. Then score it with the answer key."},
-  {set:"ex-tr-2",min:40,desc:"📝 A second practice exam (do it if you have time, or tomorrow morning)"},
-  {set:"ex-tr-dinle",min:15,desc:"🎧 Practice for the Türkçe listening exam"},
-  {set:"ex-tr-mix",min:35,desc:"📊 Mixed exam: punctuation gaps, a chart to tap, a table, matching + written questions"}]},
- {d:"2026-11-10",note:"Türkçe is done today. Tomorrow at 11.10: Cambridge Science. (Kültür ve Medeniyetimize Yön Verenler at 09.20 is skipped.)",tasks:[
-  {set:"fen-match",min:5,desc:"Match the science words, as fast as you can"},
-  {lesson:"L-fen-diet",min:6,desc:"Tap the healthy plate"},
-  {set:"fen-diet",min:10,desc:"Nutrients and their jobs"},
-  {set:"fen-food-sort",min:5,desc:"Which nutrient group is each food?"},
-  {set:"fen-tf",min:3,desc:"60-second true or false"},
-  {set:"fen-all",min:10,desc:"A mixed test from all three topics"},
+  {lesson:"L-de",min:8,desc:"Almanca: Das bin ich!"},
+  {set:"de-words",min:8,desc:"German flashcards"},
+  {set:"fenm-ay",min:10,desc:"Fen: the Moon quiz"}]},
+ {d:"2026-12-26",note:"Saturday: geometry for Maths, and the Moon phases model.",tasks:[
+  {lesson:"L-mat-geo",min:10,desc:"Polygons, two circles and a triangle, perimeter"},
+  {set:"mat-geo",min:12,desc:"Çokgenler ve çemberle üçgen"},
+  {set:"mat-dikd",min:10,desc:"Dikdörtgenin çevresi"},
   {brk:1,min:5},
-  {lesson:"L-en-will",min:10,desc:"Rules, forms and the decision machine"},
-  {set:"en-will",min:12,desc:"Will or be going to: notes and quiz"},
-  {set:"en-will-sort",min:5,desc:"Sort the sentences: will or going to?"},
-  {set:"en-nature-match",min:5,desc:"Unit 1 nature words"},
-  {set:"ex-fen-cam",min:40,desc:"📝 Open-ended practice exam for tomorrow"},
-  {set:"ex-fen-mix",min:35,desc:"📊 Mixed exam: table, evaporation chart, matching, gaps + written"}]},
- {d:"2026-11-11",note:"Tomorrow: MEB English 09.20 (Themes 1–2: school life, classroom life) and the English listening exam 10.15. Today is all about those topics. ✨ Version 2: you have more time today, so there are extra Cambridge English and Din Kültürü exercises at the bottom.",tasks:[
-  {lesson:"L-en-meb",min:8,desc:"Clubs, countries, national days, rules, a/an/the"},
-  {set:"en-meb",min:6,desc:"Quiz on the MEB school-life topics"},
-  {set:"en-country-match",min:4,desc:"Countries and nationalities"},
-  {lesson:"L-en-school",min:6,desc:"Rules, likes and the interactive clock"},
-  {set:"en-school",min:12,desc:"Rules, likes and telling the time"},
-  {set:"en-time",min:6,desc:"Clock game: read the clock in English"},
-  {set:"en-school-match",min:5,desc:"School and classroom words"},
+  {set:"fenm-evre",min:5,desc:"Put the phases in order"},
+  {set:"fenm-evre-quiz",min:8,desc:"The Moon phases model"},
+  {set:"tr-deyim10-match",min:5,desc:"Match the idioms"}]},
+ {d:"2026-12-27",note:"Sunday: German verbs, Din lesson about namaz, a Maths mix.",tasks:[
+  {set:"de-satz",min:12,desc:"German questions and verb endings"},
+  {set:"de-match",min:5,desc:"German words match"},
   {brk:1,min:5},
-  {set:"ex-en-meb",min:40,desc:"📝 Open-ended practice exam (MEB Themes 1–2)"},
-  {set:"ex-en-dinle",min:15,desc:"🎧 Practice for tomorrow’s English listening exam"},
-  {set:"en-dinle",min:6,desc:"🎧 One more listening: Emma's trip"},
-  {set:"en-speak",min:15,desc:"🎤 Speak out loud, record yourself, compare with the sample"},
-  {lesson:"L-din-duzen",min:6,desc:"Düzen, akıl yürütme ve tevhid"},
-  {set:"din-duzen",min:10,desc:"Start Din Kültürü for Friday"},
-  {set:"cam-nature-read",min:6,desc:"✨ v2 · Cambridge Unit 1 reading: natural resources"},
-  {set:"cam-stative-sort",min:5,desc:"✨ v2 · Sort: stative or action verb?"},
-  {set:"cam-past-type",min:8,desc:"✨ v2 · Type the past simple / past continuous"},
-  {set:"cam-irregular-speed",min:3,desc:"✨ v2 · 60 seconds of irregular verbs"},
-  {set:"cam-cond-sort",min:5,desc:"✨ v2 · Sort: first or second conditional?"},
-  {set:"cam-cond-type",min:6,desc:"✨ v2 · Type the conditional forms"},
-  {set:"cam-jobs-match",min:4,desc:"✨ v2 · Unit 2 jobs match"},
-  {set:"cam-dream-read",min:6,desc:"✨ v2 · Cambridge Unit 2 reading: Selin's dream"},
-  {set:"ex-en-cam2",min:35,desc:"✨ v2 · 📊 Cambridge mixed exam 2: table, matching, gaps + writing"},
-  {set:"din-duzen-sort",min:4,desc:"✨ v2 · Sort: evrendeki düzene örnek mi?"},
-  {set:"din-ayet-quiz",min:6,desc:"✨ v2 · Ayetler ve kavramlar (Rahmân 5, Enbiyâ 22, Nahl 68)"},
-  {set:"din-esma-type",min:6,desc:"✨ v2 · Durumu oku, ismi yaz"},
-  {set:"din-ihlas-match",min:3,desc:"✨ v2 · İhlas: ayet ve anlam eşleştirme"},
-  {set:"din-ihlas-type",min:4,desc:"✨ v2 · İhlas: eksik kelimeyi yaz"},
-  {set:"ex-din-mix2",min:35,desc:"✨ v2 · 📊 Din karma deneme 2: tablo, eşleştirme, boşluk + yazılı"}]},
- {d:"2026-11-12",note:"Last study day! Tomorrow: Cambridge English 09.20 (Units 1–2: nature, past tenses, conditionals, will / going to) and Din Kültürü 10.15.",tasks:[
-  {lesson:"L-en-will",min:8,desc:"Will or be going to: rules and the decision machine"},
-  {set:"en-will-type",min:10,desc:"Type the answers yourself"},
-  {set:"en-will-speed",min:3,desc:"60-second will vs going to challenge"},
-  {set:"en-will-dinle",min:8,desc:"Listening: Deniz's summer plans"},
-  {lesson:"L-en-past",min:6,desc:"The timeline of past tenses"},
-  {set:"en-past",min:10,desc:"Was reading when … rang"},
-  {lesson:"L-en-grammar",min:6,desc:"Stative verbs and if-sentences"},
-  {set:"en-verbs",min:8,desc:"Stative and action verbs"},
-  {set:"en-cond",min:10,desc:"If …, will / would; goals and jobs"},
-  {set:"en-nature-match",min:5,desc:"Unit 1 nature words"},
-  {set:"ex-en-cam",min:40,desc:"📝 Open-ended practice exam for Cambridge English"},
-  {set:"ex-en-mix",min:35,desc:"📊 Mixed exam: table, chart, matching, gaps + writing"},
+  {lesson:"L-din-namaz",min:10,desc:"Din: namaz vakitleri, kılınışı"},
+  {set:"din-namaz",min:10,desc:"Namaz quiz"},
+  {set:"mat-mix",min:10,desc:"Maths Quick Mix"}]},
+ {d:"2026-12-28",note:"Forces in Fen, the order of namaz, more German.",tasks:[
+  {lesson:"L-fenm-kuvvet",min:8,desc:"Kuvvet, kütle, ağırlık, sürtünme"},
+  {set:"fenm-kuvvet",min:10,desc:"Kuvvet, kütle ve ağırlık"},
+  {set:"fenm-kutle-sort",min:5,desc:"Kütle mi, ağırlık mı?"},
   {brk:1,min:5},
-  {lesson:"L-din-esma",min:8,desc:"İsimler ve hangi durumda kullanıldıkları"},
-  {set:"din-esma-match",min:5,desc:"Match the names and meanings"},
-  {set:"din-esmaq",min:10,desc:"Which name fits the sentence?"},
-  {lesson:"L-din-ihlas",min:6,desc:"Ayet ayet anlamı"},
-  {set:"din-ihlas",min:10,desc:"İhlas: reading, meaning and facts"},
-  {set:"din-ihlas-order",min:5,desc:"Put the verses in order"},
-  {set:"din-tf",min:3,desc:"60-second true or false"},
-  {set:"ex-din-1",min:40,desc:"📝 Din Kültürü practice exam (Senaryo 4)"},
-  {set:"ex-din-mix",min:35,desc:"📊 Karma deneme: tablo, besin zinciri grafiği, eşleştirme, boşluk + yazılı"},
-  {set:"ex-din-2",min:40,desc:"📝 A second Din Kültürü practice exam (if you have time)"},
-  {set:"en-cam-mix",min:8,desc:"🇬🇧 v2.1 · Cambridge Quick Mix: 15 questions from every topic"},
-  {set:"en-review",min:6,desc:"🇬🇧 v2.1 · Fix the English questions you got wrong (English tab)"}]},
- {d:"2026-11-13",note:"Exam day! Just a short warm-up at breakfast. Good luck! 🍀",tasks:[
-  {set:"en-will-speed",min:3,desc:"Quick warm-up for Cambridge English"},
-  {set:"din-esma-speed",min:3,desc:"Quick warm-up for Din Kültürü"},
-  {set:"en-cam-mix",min:6,desc:"🇬🇧 Last Quick Mix before the exam"}]}
+  {set:"din-namaz-order",min:6,desc:"Namazın kılınışını sırala"},
+  {set:"de-type",min:6,desc:"Type the German verbs"}]},
+ {d:"2026-12-29",note:"Friction and cells for Fen, then what namaz gives us.",tasks:[
+  {set:"fenm-surtunme",min:10,desc:"Sürtünme: katı, sıvı, gaz ortam"},
+  {set:"fenm-surt-sort",min:5,desc:"Sürtünmeyi artırmak mı, azaltmak mı?"},
+  {lesson:"L-fenm-hucre",min:6,desc:"Bitki ve hayvan hücresi"},
+  {set:"fenm-hucre",min:10,desc:"Hücre quiz"},
+  {brk:1,min:5},
+  {set:"din-namaz-kazan",min:8,desc:"Namazın insana kazandırdıkları"}]},
+ {d:"2026-12-30",note:"Practice exam day! Do the Maths deneme like the real thing (40 minutes), then score it with the answer key.",tasks:[
+  {set:"ex-mat",min:40,desc:"📝 Matematik Deneme: 7 open questions, then score yourself"},
+  {brk:1,min:5},
+  {set:"de-tf",min:3,desc:"60-second German race"},
+  {set:"fenm-hucre-sort",min:4,desc:"Bitki mi, ikisi de mi?"}]},
+ {d:"2026-12-31",note:"Last day of the year 🎉 A shorter day: Din review and Türkçe figures of speech.",tasks:[
+  {set:"din-namaz-sort",min:5,desc:"Namazdan önce mi, içinde mi?"},
+  {set:"din-duzen",min:8,desc:"Evrendeki düzen ve Allah’ın birliği"},
+  {lesson:"L-tr-sanat",min:8,desc:"Söz sanatları ve hikâye unsurları"},
+  {set:"tr-sanat",min:8,desc:"Söz sanatları quiz"}]},
+ {d:"2027-01-01",note:"Happy New Year! A light day: games only.",tasks:[
+  {set:"mat-tf",min:3,desc:"Maths race. Beat your best!"},
+  {set:"fenm-tf",min:3,desc:"Fen race"},
+  {set:"din-namaz-tf",min:3,desc:"Din race"},
+  {set:"de-match",min:4,desc:"German match. Can you do it under 45 seconds?"}]},
+ {d:"2027-01-02",note:"Saturday: big review for Maths and German. Fix your mistakes!",tasks:[
+  {set:"mat-mix",min:12,desc:"Maths Quick Mix"},
+  {set:"mat-problem",min:12,desc:"Problems again: aim for 100%"},
+  {brk:1,min:5},
+  {set:"de-satz",min:10,desc:"German questions: aim for 100%"},
+  {set:"de-words",min:6,desc:"German flashcards one more time"},
+  {set:"fenm-mix",min:10,desc:"Fen Quick Mix"}]},
+ {d:"2027-01-03",note:"Tomorrow: Matematik at 09.20. Review, then sleep early. You've got this!",tasks:[
+  {set:"mat-sayi",min:8,desc:"Numbers one more time"},
+  {set:"mat-geo",min:8,desc:"Polygons and circles"},
+  {set:"mat-dikd",min:6,desc:"Rectangles"},
+  {brk:1,min:5},
+  {set:"de-type",min:6,desc:"German verbs (exam on Tuesday)"},
+  {set:"mat-tf",min:3,desc:"Last Maths race"}]},
+ {d:"2027-01-04",note:"Maths done ✓ Tomorrow: Almanca at 12.05. German first, then a bit of Din.",tasks:[
+  {set:"de-satz",min:10,desc:"German quiz"},
+  {set:"de-type",min:6,desc:"German verbs"},
+  {set:"de-tf",min:3,desc:"German race"},
+  {brk:1,min:5},
+  {set:"din-namaz",min:8,desc:"Din: namaz (exam on Wednesday)"}]},
+ {d:"2027-01-05",note:"Tomorrow: Din Kültürü at 09.20. Do the practice exam, then review.",tasks:[
+  {set:"ex-din2",min:30,desc:"📝 Din Kültürü Deneme: 6 open questions"},
+  {set:"din-mix",min:8,desc:"Din Quick Mix"},
+  {set:"din-namaz-order",min:4,desc:"The order of namaz one more time"},
+  {brk:1,min:5},
+  {set:"fenm-ay",min:8,desc:"Fen warm-up (exam on Thursday)"}]},
+ {d:"2027-01-06",note:"Tomorrow: Fen Bilimleri at 09.20. Practice exam, then fix weak topics.",tasks:[
+  {set:"ex-fenm",min:35,desc:"📝 Fen Bilimleri Deneme: 8 open questions"},
+  {brk:1,min:5},
+  {set:"fenm-mix",min:10,desc:"Fen Quick Mix"},
+  {set:"fenm-words",min:4,desc:"Match the science words"},
+  {set:"fenm-tf",min:3,desc:"Fen race"}]},
+ {d:"2027-01-07",note:"Tomorrow: Türkçe at 09.20 and the listening exam at 10.15.",tasks:[
+  {lesson:"L-tr-okuma",min:6,desc:"How to answer reading and listening questions"},
+  {set:"tr-hikaye",min:10,desc:"Okuma: Yaralı serçe"},
+  {set:"tr-ankara",min:8,desc:"Okuma: Ankara Kalesi"},
+  {set:"tr-sanat-sort",min:5,desc:"Hangi söz sanatı?"},
+  {brk:1,min:5},
+  {set:"tr-dinle2",min:8,desc:"Listening practice, like the real exam"},
+  {set:"tr-yaratici",min:5,desc:"Creative writing tips"}]},
+ {d:"2027-01-08",note:"Türkçe done ✓ Next week starts with English (MEB) on Monday. Practise your speaking idiom too.",tasks:[
+  {lesson:"L-en-meb3",min:8,desc:"Theme 3: routines, tags, possessives"},
+  {set:"en-routine",min:10,desc:"Daily routines & simple present"},
+  {set:"en-body",min:8,desc:"Body parts & clothes flashcards"},
+  {brk:1,min:5},
+  {lesson:"L-tr-konusma",min:5,desc:"Türkçe speaking exam: 4 steps"},
+  {set:"tr-konusma",min:10,desc:"🎤 Tell your idiom out loud and record yourself"}]},
+ {d:"2027-01-09",note:"Saturday: English MEB and Sosyal Bilgiler.",tasks:[
+  {set:"en-freq",min:10,desc:"Adverbs of frequency & possessives"},
+  {set:"en-tag",min:8,desc:"Question tags"},
+  {set:"en-body-match",min:4,desc:"Body & clothes match"},
+  {brk:1,min:5},
+  {lesson:"L-sos",min:10,desc:"Sosyal: roller, afetler, komşular"},
+  {set:"sos-grup",min:8,desc:"Gruplar, roller, ilimiz"},
+  {set:"sos-komsu",min:8,desc:"Kara sınırı komşularımız"}]},
+ {d:"2027-01-10",note:"Tomorrow: İngilizce at 09.20 and the listening exam at 10.15.",tasks:[
+  {set:"en-meb3-type",min:6,desc:"Type it: routines, tags, possessives"},
+  {set:"en-meb3-dinle",min:6,desc:"Listening: Can's busy day"},
+  {set:"en-meb3-mix",min:10,desc:"MEB Quick Mix (Themes 1–3)"},
+  {set:"en-time",min:5,desc:"Clock game"},
+  {brk:1,min:5},
+  {set:"sos-afet",min:8,desc:"Afetler ve farkındalık"},
+  {set:"sos-komsu-match",min:4,desc:"Countries and capitals"}]},
+ {d:"2027-01-11",note:"Tomorrow: Sosyal Bilgiler at 09.20. Practice exam and review.",tasks:[
+  {set:"ex-sos",min:35,desc:"📝 Sosyal Bilgiler Deneme: 8 open questions"},
+  {set:"sos-afet-sort",min:5,desc:"Önce, sırasında, sonra"},
+  {set:"sos-miras",min:8,desc:"İlimizdeki ortak miras"},
+  {brk:1,min:5},
+  {set:"sos-tf",min:3,desc:"Sosyal race"}]},
+ {d:"2027-01-12",note:"Tomorrow: Cambridge Science at 09.20.",tasks:[
+  {lesson:"L-fen-matter",min:6,desc:"States of matter & gases (from the 1st exam, it's on again)"},
+  {lesson:"L-fen-water",min:8,desc:"Water, evaporation, forces"},
+  {set:"fen-water",min:8,desc:"Properties of water"},
+  {set:"fen-evap",min:8,desc:"Evaporation and condensation"},
+  {brk:1,min:5},
+  {set:"fen-forces",min:8,desc:"Gravity, normal and applied forces"},
+  {set:"fen-sci2-mix",min:8,desc:"Cambridge Science Quick Mix"}]},
+ {d:"2027-01-13",note:"Tomorrow: Cambridge Maths at 09.20.",tasks:[
+  {lesson:"L-cmat",min:10,desc:"Averages, data, probability"},
+  {set:"cmat-avg",min:8,desc:"Mode and median"},
+  {set:"cmat-data",min:8,desc:"Tables and graphs"},
+  {set:"cmat-prob",min:8,desc:"Probability"},
+  {brk:1,min:5},
+  {set:"cmat-prob-sort",min:4,desc:"Sort by likelihood"},
+  {set:"cmat-tf",min:3,desc:"Maths race"}]},
+ {d:"2027-01-14",note:"Tomorrow: Cambridge English at 11.10. The last one!",tasks:[
+  {lesson:"L-en-cam34",min:8,desc:"Units 3–4 in one lesson"},
+  {set:"cam-money",min:6,desc:"Shopping & money words"},
+  {set:"cam-enough",min:8,desc:"too / enough"},
+  {set:"cam-pp",min:8,desc:"Present perfect"},
+  {brk:1,min:5},
+  {set:"cam-comp",min:8,desc:"Comparatives & superlatives"},
+  {set:"cam-sense",min:6,desc:"Sense verbs"},
+  {set:"cam-u34-mix",min:8,desc:"Cambridge Quick Mix"}]},
+ {d:"2027-01-15",note:"Last exam day! A short warm-up at breakfast. Good luck! 🍀",tasks:[
+  {set:"cam-pp-type",min:4,desc:"Present perfect warm-up"},
+  {set:"cam-comp-type",min:4,desc:"Comparatives warm-up"},
+  {set:"cam-money-match",min:3,desc:"Money words match"}]}
 ];
 // Each task's id is its day plus what it is (2026-11-09#tr-okuma), never its position.
 // So new tasks can be added, moved or removed in an update and saved progress stays on the right task.
@@ -1862,20 +2899,20 @@ function renderPlan(){
 
 // ---------- lessons tab ----------
 function renderLessons(){
-  const order=["tr","fen","en","din"],n=Object.keys(LESSONS).length,k=Object.keys(LESSONS).filter(id=>S.lessons[id]).length;
-  $("#tab-lessons").innerHTML=`<p class="mute">Konu anlatımı: short lessons with examples, interactive models and a quick check on every page. ${k} of ${n} finished. Each new lesson gives +50 XP.</p>`+order.map(s=>{
-    const ids=Object.keys(LESSONS).filter(id=>LESSONS[id].s===s);
-    return `<div class="group" style="--c:${SUBJ[s].c}"><h2>${SUBJ[s].name}</h2><div class="sets">${ids.map(id=>{const L=LESSONS[id];
-      return `<button class="set lessoncard${S.lessons[id]?" done":""}" style="--c:${SUBJ[s].c}" data-open="lesson:${id}"><b>📖 ${esc(L.title)}</b><span>${esc(L.sub)} · ${L.pages.length} pages${S.lessons[id]?" · ✓ done":""}</span></button>`}).join("")}</div></div>`}).join("");
+  const order=["mat","de","din","fenm","tr","en","sos","fen","cmat"],all=Object.keys(LESSONS),cur=all.filter(id=>R2.has(id)),old=all.filter(id=>!R2.has(id)),k=cur.filter(id=>S.lessons[id]).length;
+  const card=id=>{const L=LESSONS[id],c=SUBJ[L.s].c;return `<button class="set lessoncard${S.lessons[id]?" done":""}" style="--c:${c}" data-open="lesson:${id}"><b>📖 ${esc(L.title)}</b><span>${esc(L.sub)} · ${L.pages.length} pages${S.lessons[id]?" · ✓ done":""}</span></button>`};
+  const groups=ids=>order.map(s=>{const g=ids.filter(id=>LESSONS[id].s===s);return g.length?`<div class="group" style="--c:${SUBJ[s].c}"><h2>${SUBJ[s].name}</h2><div class="sets">${g.map(card).join("")}</div></div>`:""}).join("");
+  $("#tab-lessons").innerHTML=`<p class="mute">Konu anlatımı for the 2. yazılılar: short lessons with examples and a quick check on every page. ${k} of ${cur.length} finished. Each new lesson gives +50 XP.</p>`+groups(cur)+
+    `<details class="oldround"><summary>📦 1. yazılı lessons (${old.length})</summary>${groups(old)}</details>`;
 }
 
 // ---------- practice tab ----------
 function renderPractice(){
-  const order=["tr","fen","en","din"];
-  $("#tab-practice").innerHTML=`<p class="mute">Everything in the plan, plus extras. Do any of them as often as you like.</p>`+order.map(s=>{
-    const ids=Object.keys(SETS).filter(id=>SETS[id].s===s);
-    return `<div class="group" style="--c:${SUBJ[s].c}"><h2>${SUBJ[s].name}</h2><div class="sets">${ids.map(id=>{const x=SETS[id];
-      return `<button class="set" style="--c:${SUBJ[s].c}" data-open="${id}"><b>${esc(x.title)}</b><span>${kindLabel(x)}${bestText(id)}</span></button>`}).join("")}</div></div>`}).join("");
+  const order=["mat","de","din","fenm","tr","en","sos","fen","cmat"],all=Object.keys(SETS).filter(id=>SUBJ[SETS[id].s]),cur=all.filter(id=>R2.has(id)),old=all.filter(id=>!R2.has(id));
+  const card=id=>{const x=SETS[id],c=SUBJ[x.s].c;return `<button class="set" style="--c:${c}" data-open="${id}"><b>${esc(x.title)}</b><span>${kindLabel(x)}${bestText(id)}</span></button>`};
+  const groups=ids=>order.map(s=>{const g=ids.filter(id=>SETS[id].s===s);return g.length?`<div class="group" style="--c:${SUBJ[s].c}"><h2>${SUBJ[s].name}</h2><div class="sets">${g.map(card).join("")}</div></div>`:""}).join("");
+  $("#tab-practice").innerHTML=`<p class="mute">Everything for the 2. yazılılar, in exam order. Do any of them as often as you like.</p>`+groups(cur)+
+    `<details class="oldround"><summary>📦 1. yazılı practice (${old.length})</summary>${groups(old)}</details>`;
 }
 
 // ---------- exams tab ----------
@@ -1886,7 +2923,7 @@ function renderExams(){
     const tag=e.skip?'<span class="tag">skipped</span>':past?'<span class="tag">done</span>':n===0?'<span class="tag cd">today</span>':n===1?'<span class="tag cd">tomorrow</span>':`<span class="tag">${n} days</span>`;
     return `<div class="exam${past||e.skip?" past":""}" style="--c:${SUBJ[e.s].c}"><div class="when"><b>${dt.getDate()} ${MON[dt.getMonth()]}</b><span>${WD[dt.getDay()]}</span></div>
       <div><h3>${esc(e.name)}${tag}</h3><p>${e.t}</p></div></div>`}).join("")+
-    `<div class="donelist"><b>✓ Already done:</b> ${DONE_ALREADY.map(esc).join(", ")}.<br><span class="mute">Görsel Sanatlar, Müzik and the other lessons are assessed in their own class periods.</span></div>`;
+    `<div class="donelist"><b>🏫 Assessed in class (no written exam):</b> ${DONE_ALREADY.map(esc).join(", ")}.<br><span class="mute">The Türkçe speaking exam (konuşma sınavı) is done in a Türkçe lesson: pick one of the 10 idioms and practise it with “Konuşma sınavı provası”.</span></div>`;
 }
 
 // ---------- tabs ----------
@@ -2378,7 +3415,7 @@ const petFor=lv=>PETS.filter(p=>lv>=p[0]).pop();
 const STICKERS=["🦊","🐼","🐙","🦖","🐳","🐝","🦋","🐢","🦁","🐧","🚀","🛸","🌋","⚽","🎸","🎮","🧪","🔭","🧲","🌙","⭐","🍕","🍩","🍉","🏆","🦕","🦈","🐱","🐶","🎨","💎","👑","🐲","🌈","🪐","🦄"];
 const RARE=new Set(["💎","👑","🐲","🌈","🪐","🦄"]);
 const allTaskIds=()=>DAYS.flatMap(d=>d.tasks.map(t=>t.id));
-const subjOK=s=>Object.keys(SETS).filter(id=>SETS[id].s===s&&["quiz","sort","type","listen"].includes(SETS[id].kind)).every(id=>(S.best[id]||0)>=80);
+const subjOK=s=>Object.keys(SETS).filter(id=>R2.has(id)&&SETS[id].s===s&&["quiz","sort","type","listen"].includes(SETS[id].kind)).every(id=>(S.best[id]||0)>=80);
 const BADGES=[
  ["first","🚀","İlk adım","Finish your first task",()=>Object.keys(S.done).length>=1],
  ["lesson1","📖","Konu kurdu","Finish your first lesson",()=>Object.keys(S.lessons).length>=1],
@@ -2395,6 +3432,11 @@ const BADGES=[
  ["fen","🔬","Bilim insanı","80%+ in every science quiz",()=>subjOK("fen")],
  ["en","🗣️","English star","80%+ in every English quiz",()=>subjOK("en")],
  ["din","🌙","Din Kültürü yıldızı","80%+ in every Din Kültürü quiz",()=>subjOK("din")],
+ ["mat","➗","Matematik dâhisi","80%+ in every Matematik quiz",()=>subjOK("mat")],
+ ["fenm","🌓","Ay kâşifi","80%+ in every Fen Bilimleri quiz",()=>subjOK("fenm")],
+ ["sos","🗺️","Haritacı","80%+ in every Sosyal Bilgiler quiz",()=>subjOK("sos")],
+ ["de","🇩🇪","Deutsch-Profi","80%+ in every Almanca quiz",()=>subjOK("de")],
+ ["cmat","📊","Data detective","80%+ in every Cambridge Maths quiz",()=>subjOK("cmat")],
  ["profesor","🎓","Profesör","Finish all the lessons",()=>Object.keys(LESSONS).every(id=>S.lessons[id])],
  ["lv5","🦜","Papağan","Reach level 5",()=>(S.xp||0)>=4*LV],
  ["lv10","🐉","Ejderha","Reach level 10",()=>(S.xp||0)>=9*LV],
@@ -2573,20 +3615,24 @@ function runSpeak(id){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const stopAll=()=>{try{rec&&rec.state==="recording"&&rec.stop()}catch(e){}try{recog&&recog.stop()}catch(e){}if("speechSynthesis" in window)speechSynthesis.cancel()};
   cleanup=stopAll;
-  const sayModel=t=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;
-    const v=speechSynthesis.getVoices().find(v=>/^en[-_]GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)};
+  const LANG=X.lang||"en-GB",TRK=LANG.startsWith("tr"),re1=new RegExp("^"+LANG.replace("-","[-_]"),"i"),re2=new RegExp("^"+LANG.slice(0,2),"i");
+  const W=TRK?{ph:"İşine yarayacak kalıplar",prep:"⏳ Hazırlan (30 sn)",go:"🎙️ Konuşmaya başla",hint:"<b>Hazırlan</b>’a bas: 30 saniye düşün, sonra yaklaşık 1 dakika konuş.",sample:"Örnek cevap",sampleS:"(önce sen dene, sonra dinle ya da oku)",hear:"🔊 Örneği dinle",check:"Kendini kontrol et",task:"Görev",next:"Sonraki görev →",fin:"Bitir ✓",back:"← Geri"}
+    :{ph:"Useful phrases",prep:"⏳ Prepare (30 s)",go:"🎙️ Start speaking",hint:"Press <b>Prepare</b>: 30 seconds to think, then speak for about 1 minute.",sample:"Sample answer",sampleS:"(listen or read after you try)",hear:"🔊 Listen to the sample",check:"Check yourself",task:"Task",next:"Next task →",fin:"Finish ✓",back:"← Back"};
+  const CHECK=X.check||["I answered every part of the task.","I spoke for about one minute.","I used full sentences.","I used some of the useful phrases.","I spoke clearly, not too fast."];
+  const sayModel=t=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG;u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>re1.test(v.lang))||speechSynthesis.getVoices().find(v=>re2.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)};
   const show=()=>{
     stopAll();if(i>=X.tasks.length)return done();
     const T=X.tasks[i];
-    body().innerHTML=`<div class="dots">${X.tasks.map((_,k)=>`<i class="${k<i?"past":k===i?"now":""}"></i>`).join("")}<span>Task ${i+1} / ${X.tasks.length}</span></div>
+    body().innerHTML=`<div class="dots">${X.tasks.map((_,k)=>`<i class="${k<i?"past":k===i?"now":""}"></i>`).join("")}<span>${W.task} ${i+1} / ${X.tasks.length}</span></div>
       <article class="lesson"><h2>🎤 ${esc(T.t)}</h2><p class="task-p">${esc(T.p)}</p>
-      <div class="box"><b>Useful phrases</b><ul>${T.ph.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-      <div class="speakctl"><div class="timer small" id="sp">0:30</div><p class="hint" id="sph">Press <b>Prepare</b>: 30 seconds to think, then speak for about 1 minute.</p>
-      <div class="row center"><button class="btn" id="prep">⏳ Prepare (30 s)</button><button class="btn quiet" id="go">🎙️ Start speaking</button></div>
+      <div class="box"><b>${W.ph}</b><ul>${T.ph.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="speakctl"><div class="timer small" id="sp">0:30</div><p class="hint" id="sph">${W.hint}</p>
+      <div class="row center"><button class="btn" id="prep">${W.prep}</button><button class="btn quiet" id="go">${W.go}</button></div>
       <div id="recarea"></div><p class="transcript" id="tr" hidden></p></div>
-      <details class="notes"><summary><b>Sample answer</b> (listen or read after you try)</summary><p>${esc(T.m)}</p><button class="btn small quiet" id="hear">🔊 Listen to the sample</button></details>
-      <div class="box"><b>Check yourself</b>${["I answered every part of the task.","I spoke for about one minute.","I used full sentences.","I used some of the useful phrases.","I spoke clearly, not too fast."].map((c,k)=>`<label class="ck"><input type="checkbox" data-c="${k}"> ${c}</label>`).join("")}</div></article>
-      <div class="row lessonnav">${i?'<button class="btn quiet" id="pv">← Back</button>':""}<button class="btn" id="nx">${i+1<X.tasks.length?"Next task →":"Finish ✓"}</button></div>`;
+      <details class="notes"><summary><b>${W.sample}</b> ${W.sampleS}</summary><p>${esc(T.m)}</p><button class="btn small quiet" id="hear">${W.hear}</button></details>
+      <div class="box"><b>${W.check}</b>${CHECK.map((c,k)=>`<label class="ck"><input type="checkbox" data-c="${k}"> ${c}</label>`).join("")}</div></article>
+      <div class="row lessonnav">${i?`<button class="btn quiet" id="pv">${W.back}</button>`:""}<button class="btn" id="nx">${i+1<X.tasks.length?W.next:W.fin}</button></div>`;
     $("#hear").onclick=()=>sayModel(T.m);
     let iv=null;const countdown=(sec,label,after)=>{clearInterval(iv);let left=sec;$("#sp").textContent=Math.floor(left/60)+":"+pad(left%60);$("#sph").textContent=label;
       iv=setInterval(()=>{left--;$("#sp")&&($("#sp").textContent=Math.floor(left/60)+":"+pad(left%60));if(left<=0){clearInterval(iv);after&&after()}},1000)};
@@ -2602,7 +3648,7 @@ function runSpeak(id){
           $("#recarea")&&($("#recarea").innerHTML=`<p class="hint">Listen to yourself:</p><audio controls src="${url}"></audio>`)};
         rec.start();$("#recarea").innerHTML='<p class="recdot">● Recording… <button class="btn small quiet" id="stopr">Stop</button></p>';$("#stopr").onclick=()=>stopSpeak();
       }catch(e){$("#recarea").innerHTML='<p class="hint">Recording isn’t available here. That’s fine: speak out loud, maybe to someone at home, and use the checklist.</p>'}
-      if(SR){try{recog=new SR();recog.lang="en-GB";recog.continuous=true;recog.interimResults=true;
+      if(SR){try{recog=new SR();recog.lang=LANG;recog.continuous=true;recog.interimResults=true;
         recog.onresult=ev=>{let t="";for(const r of ev.results)t+=r[0].transcript+" ";const el=$("#tr");if(el){el.hidden=false;el.textContent="What the device heard: "+t}};recog.onerror=()=>{};recog.start()}catch(e){}}
     };
     const stopSpeak=()=>{clearInterval(iv);try{rec&&rec.state==="recording"&&rec.stop()}catch(e){}try{recog&&recog.stop()}catch(e){}$("#sph")&&($("#sph").textContent="Well done! Listen to yourself, then compare with the sample answer.")};
@@ -2619,7 +3665,8 @@ function runSpeak(id){
 
 // ---------- start ----------
 renderNext();renderPlan();renderXP();updateRewardDot();
-if(!S.seenV21){S.seenV21=true;S.seenV2=true;save();setTimeout(()=>toast("🇬🇧 Version 2.1: a new English tab with a word bank, grammar cheat sheet, Quick Mix and your mistakes to fix!"),600)}
+if(!S.seenV3){S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📚 Version 3: your plan for the 2nd exams (4–15 January) is ready! New: Matematik, Almanca, Fen, Sosyal, Cambridge Maths and the Türkçe speaking exam."),600)}
+else if(!S.seenV21){S.seenV21=true;S.seenV2=true;save();setTimeout(()=>toast("🇬🇧 Version 2.1: a new English tab with a word bank, grammar cheat sheet, Quick Mix and your mistakes to fix!"),600)}
 else if(!S.seenV2){S.seenV2=true;save();setTimeout(()=>toast("✨ Version 2: 15 new Cambridge English and Din Kültürü exercises in today’s plan!"),600)}
 setInterval(renderNext,60e3);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closeSheet()});
