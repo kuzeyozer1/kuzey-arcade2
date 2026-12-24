@@ -354,7 +354,7 @@ details.notes summary{cursor:pointer}
   <header>
     <a class="brand" href="../" aria-label="Back to Kuzey Arcade">
       <img src="icons/icon-192.png" alt="">
-      <div><h1>Yazılı Planı <span class="ver" title="Version 3.1">v3.1</span></h1><p>Version 3.1 · 1. Dönem 2. Yazılılar · 5. sınıf</p></div>
+      <div><h1>Yazılı Planı <span class="ver" title="Version 3.2">v3.2</span></h1><p>Version 3.2 · 1. Dönem 2. Yazılılar · 5. sınıf</p></div>
     </a>
     <div class="next" id="next"></div>
     <div class="xp" id="xp"></div>
@@ -1613,8 +1613,8 @@ Object.assign(SETS,{
 });
 
 // ---------- English tab (v2.1): everything for the two English exams in one place ----------
-const EN_CAM={lessons:["L-en-cam34"],sets:["cam-u34-mix","cam-money","cam-money-match","cam-enough","cam-pp","cam-pp-type","cam-shop-read","cam-comp","cam-comp-type","cam-sense","cam-body-read","cam-body-match"]};
-const EN_MEB={lessons:["L-en-meb3","L-en-meb","L-en-school"],sets:["en-meb3-mix","en-routine","en-freq","en-freq-sort","en-tag","en-meb3-type","en-body","en-body-match","en-meb3-dinle","en-meb","en-school","en-time","en-school-words","en-dinle","ex-en-meb","en-speak"]};
+const EN_CAM={lessons:["L-en-cam34","L-en-money","L-en-mindbody"],sets:["cam-u34-mix","cam-u34-mix2","ex-en-cam34","cam-u34-speak","cam-shop-dinle","cam-u34-speed","cam-money2","cam-quant-sort","cam-forsince-sort","cam-pp2","cam-market-read","cam-senses-read","cam-think","cam-sense-sort","cam-comp-sort","cam-money","cam-money-match","cam-enough","cam-pp","cam-pp-type","cam-shop-read","cam-comp","cam-comp-type","cam-sense","cam-body-read","cam-body-match"]};
+const EN_MEB={lessons:["L-en-meb3","L-en-routine","L-en-body","L-en-meb","L-en-school"],sets:["en-meb3-mix","en-meb3-mix2","ex-en-meb3","en-meb3-speak","en-meb3-dinle2","en-meb3-speed","en-routine-cards","en-routine-match","en-day-order","en-sentence-order","en-zeynep-read","en-body-quiz","en-clothes-sort","en-tag-type","en-freq-type","en-routine","en-freq","en-freq-sort","en-tag","en-meb3-type","en-body","en-body-match","en-meb3-dinle","en-meb","en-school","en-time","en-school-words","en-dinle","ex-en-meb","en-speak"]};
 Object.assign(SETS,{
 "en-cam-mix":{s:"en",kind:"quiz",title:"Cambridge Quick Mix",mix:["en-will","en-verbs","en-past","en-cond","cam-nature-read","cam-dream-read"],n:15},
 "en-meb-mix":{s:"en",kind:"quiz",title:"MEB Quick Mix",mix:["en-meb","en-school"],n:12},
@@ -1626,7 +1626,10 @@ const EXTRA_WORDS=[["goal","hedef","Unit 2"],["dream","hayal","Unit 2"],["achiev
 function wordBank(){
   const out=[],add=(w,m,t)=>{if(!out.some(x=>x.w===w))out.push({w,m,t})};
   SETS["en-body"].cards.forEach(c=>add(c.f,strip(c.b),"Body & clothes"));
+  SETS["en-routine-cards"].cards.forEach(c=>add(c.f,strip(c.b),"Routines"));
   SETS["cam-money"].cards.forEach(c=>add(c.f,strip(c.b),"Money"));
+  SETS["cam-money2"].cards.forEach(c=>add(c.f,strip(c.b),"Money phrases"));
+  SETS["cam-think"].pairs.forEach(([w,m])=>add(w,m,"Thinking"));
   SETS["cam-body-match"].pairs.forEach(([w,m])=>add(w,m,"Inside the body"));
   SETS["en-nature"].cards.forEach(c=>add(c.f,strip(c.b).replace(/^.*\(([^)]*)\)\s*$/,"$1"),"Unit 1"));
   EXTRA_WORDS.forEach(([w,m,t])=>add(w,m,t));
@@ -1646,6 +1649,8 @@ const GRAMMAR=[
  ["cam","too / too much / too many / enough",`<p><b>too</b> + adjective: <i>too expensive</i> · <b>too much</b> + uncountable: <i>too much sugar</i> · <b>too many</b> + plural: <i>too many people</i></p><p>adjective + <b>enough</b>: <i>old enough</i> · <b>enough</b> + noun: <i>enough money</i></p>`],
  ["cam","Present perfect",`<p><b>have / has + past participle</b>: <i>I've <b>saved</b> 300 lira. She <b>has</b> never <b>been</b> to Paris. Have you <b>finished</b> yet?</i></p><p>ever · never · just · already · yet · <b>for</b> + period (for 2 years) · <b>since</b> + start (since 2024)</p><p class="ex">✗ I have bought it yesterday → ✓ I bought it yesterday (finished time = past simple)</p>`],
  ["cam","Comparatives, superlatives, as … as",`<p>tall → tall<b>er than</b> → <b>the</b> tall<b>est</b> · big → bigger → the biggest · heavy → heavier → the heaviest · important → <b>more</b> important → <b>the most</b> important · good → better → the best · bad → worse → the worst</p><p><b>as</b> tall <b>as</b> = the same · <b>not as</b> tall <b>as</b> = less</p>`],
+ ["cam","Present perfect or past simple?",`<p>Finished time (yesterday, last week, ago, in 2023) → <b>past simple</b>: <i>I bought it yesterday.</i></p><p>No time, ever / never / just / already / yet / for / since → <b>present perfect</b>: <i>I've just bought it.</i> · <b>When</b> …? → past simple.</p>`],
+ ["cam","Countable & uncountable",`<p>Countable: coins, toys, people → <b>many</b>, <b>too many</b>, <b>How many …?</b></p><p>Uncountable: money, time, sugar, homework, water → <b>much</b>, <b>too much</b>, <b>How much …?</b> · Both: <b>enough</b>.</p>`],
  ["cam","Sense verbs",`<p><b>look, sound, smell, taste, feel</b> + adjective: <i>It tastes <b>delicious</b>. You look <b>tired</b>.</i> · + <b>like</b> + noun: <i>It looks <b>like</b> a heart.</i></p><p class="ex">✗ It smells well → ✓ It smells good</p>`],
  ["meb","Simple present & routines",`<p>I / you / we / they <b>play</b> · he / she / it <b>plays</b> (watch<b>es</b>, go<b>es</b>, stud<b>ies</b>) · <b>don't / doesn't</b> + verb · <b>Do / Does</b> … ?</p><p>get up · have a shower · get dressed · brush my teeth · have breakfast · go to school · do homework · go to bed</p>`],
  ["meb","Adverbs of frequency",`<p><b>always</b> 100% · <b>usually</b> · <b>often</b> · <b>sometimes</b> 50% · <b>rarely</b> · <b>never</b> 0%</p><p>Before the main verb: <i>I <b>often</b> read.</i> · After be: <i>She <b>is always</b> happy.</i></p>`],
@@ -2655,6 +2660,255 @@ Object.assign(SETS,{
 ]}
 });
 
+// ---------- v3.2: much more English (MEB Themes 1–3, Cambridge Units 3–4) ----------
+const P_ZEYNEP="Zeynep is eleven and she lives in İzmir. On weekdays she always wakes up at half past six. She has a quick shower, gets dressed and has breakfast with her parents. She usually eats cheese, olives and an egg. Her brother Kaan never eats breakfast because he always gets up late! Zeynep walks to school with her best friend. Their school starts at quarter past eight. After school she sometimes goes to the swimming pool, but on Wednesdays she has a piano lesson. In the evening she does her homework, has dinner and reads a book. She goes to bed at ten o'clock. At the weekend she often visits her grandparents. Her grandmother's house is near the sea.";
+const P_MARKET="Every Saturday, Mr and Mrs Kaya go to the street market. It is cheaper than the supermarket and the fruit and vegetables are fresher. Today they have bought three kilos of tomatoes, some peppers and two big watermelons. Mrs Kaya wanted to buy cherries too, but there weren't enough. They were sold out! Their son Emre has saved his pocket money for two months. He has bought a football shirt from a stall for 400 lira. It wasn't as expensive as the shirts in the shopping centre. The seller gave Emre a small discount because he paid in cash. Emre has never been so happy at the market.";
+const P_SENSES="We have five senses: sight, hearing, smell, taste and touch. Your eyes help you see, but did you know that your brain does most of the work? Your eyes send messages to your brain and your brain tells you what you are looking at. Your nose is very powerful. It can smell more than one trillion different smells! Taste and smell work together. When you have a cold, food tastes boring because your nose doesn't work well. Your skin is the biggest organ and it feels hot, cold, soft and hard things. Your ears are smaller than your eyes, but they never stop working, even when you are sleeping.";
+Object.assign(SETS,{
+// ---- MEB Theme 3 ----
+"en-routine-cards":{s:"en",kind:"cards",title:"Daily routines: words & phrases",cards:[
+ {f:"wake up",b:"uyanmak"},{f:"get up",b:"kalkmak (yataktan)"},{f:"have a shower",b:"duş almak"},{f:"wash my face",b:"yüzümü yıkamak"},
+ {f:"brush my teeth",b:"dişlerimi fırçalamak"},{f:"comb my hair",b:"saçımı taramak"},{f:"get dressed",b:"giyinmek"},{f:"have breakfast",b:"kahvaltı yapmak"},
+ {f:"catch the bus",b:"otobüse yetişmek"},{f:"go to school",b:"okula gitmek"},{f:"have lunch",b:"öğle yemeği yemek"},{f:"come back home",b:"eve dönmek"},
+ {f:"do my homework",b:"ödevimi yapmak"},{f:"tidy my room",b:"odamı toplamak"},{f:"walk the dog",b:"köpeği gezdirmek"},{f:"have dinner",b:"akşam yemeği yemek"},
+ {f:"watch TV",b:"televizyon izlemek"},{f:"read a book",b:"kitap okumak"},{f:"go to bed",b:"yatmak"},{f:"in the morning / afternoon / evening",b:"sabah / öğleden sonra / akşam"},
+ {f:"at night · at the weekend",b:"gece · hafta sonu"},{f:"on weekdays",b:"hafta içi"},{f:"before / after school",b:"okuldan önce / sonra"},{f:"How often …?",b:"Ne sıklıkla …?"}
+]},
+"en-routine-match":{s:"en",kind:"match",title:"Routines match",pairs:[["get dressed","giyinmek"],["wake up","uyanmak"],["brush my teeth","dişlerimi fırçalamak"],["comb my hair","saçımı taramak"],["tidy my room","odamı toplamak"],["walk the dog","köpeği gezdirmek"],["have a shower","duş almak"],["catch the bus","otobüse yetişmek"],["on weekdays","hafta içi"],["at the weekend","hafta sonu"]]},
+"en-day-order":{s:"en",kind:"order",title:"Put the day in order",puzzles:[
+ {title:"Ali's morning. Tap in order:",items:["The alarm rings","Ali wakes up","He gets up","He has a shower","He gets dressed","He has breakfast","He brushes his teeth","He catches the school bus"]},
+ {title:"Ece's evening. Tap in order:",items:["She comes back home","She has a snack","She does her homework","She has dinner with her family","She watches TV","She puts on her pyjamas","She goes to bed"]}
+]},
+"en-sentence-order":{s:"en",kind:"order",title:"Build the sentence",puzzles:[
+ {title:"Tap the words in order:",items:["She","always","gets","up","at","seven."]},
+ {title:"Tap the words in order:",items:["We","are","never","late","for","school."]},
+ {title:"Tap the words in order:",items:["Does","your","brother","play","basketball?"]},
+ {title:"Tap the words in order:",items:["My","father","doesn't","drink","coffee."]},
+ {title:"Tap the words in order:",items:["You","like","pizza,","don't","you?"]},
+ {title:"Tap the words in order:",items:["Their","house","is","near","the","park."]},
+ {title:"Tap the words in order:",items:["How","often","do","you","go","swimming?"]}
+]},
+"en-clothes-sort":{s:"en",kind:"sort",title:"Hot or cold weather clothes?",ask:"When do you usually wear this?",buckets:["Hot weather ☀️","Cold weather ❄️"],items:[
+ {t:"shorts",k:0,e:"Summer."},{t:"a scarf",k:1,e:"Keeps your neck warm."},{t:"sandals",k:0,e:"Open shoes for summer."},{t:"gloves",k:1,e:"For your hands in winter."},
+ {t:"a T-shirt",k:0,e:"Short sleeves."},{t:"a coat",k:1,e:"A warm, long jacket."},{t:"a sun hat",k:0,e:"Protects you from the sun."},{t:"boots",k:1,e:"Good in snow and rain."},
+ {t:"a swimsuit",k:0,e:"For the beach."},{t:"a woolly hat",k:1,e:"A warm hat (beanie)."},{t:"a jumper",k:1,e:"A warm top."},{t:"sunglasses",k:0,e:"For sunny days."}
+]},
+"en-body-quiz":{s:"en",kind:"quiz",title:"Body parts & clothes quiz",
+notes:`<h3>Body & clothes</h3><p>Plurals: one <b>foot</b> → two <b>feet</b> · one <b>tooth</b> → <b>teeth</b> · one <b>knee</b> → knees. Always plural: <b>trousers, jeans, shorts, glasses, pyjamas</b> (a pair of trousers).</p>
+<p><b>wear</b> = üzerinde olmak, giymek (genel): <i>I wear a uniform.</i> · <b>put on</b> = giymek (hareket): <i>Put on your coat!</i> · <b>take off</b> = çıkarmak.</p>`,
+qs:[
+ {q:"You see with your ___.",o:["eyes","ears","nose","knees"],e:"see → eyes."},
+ {q:"You wear gloves on your ___.",o:["hands","feet","head","neck"],e:"gloves → hands."},
+ {q:"One foot, two ___.",o:["feet","foots","feets","foot"],e:"Irregular plural."},
+ {q:"It's cold. ___ your coat!",o:["Put on","Take off","Wear on","Put off"],e:"put on = start wearing."},
+ {q:"You wear a scarf around your ___.",o:["neck","knee","finger","mouth"],e:"neck."},
+ {q:"Which one is always plural?",o:["trousers","shirt","skirt","dress"],e:"a pair of trousers."},
+ {q:"We bend our legs at the ___.",o:["knees","shoulders","elbows","ears"],e:"knee = diz."},
+ {q:"“What are you wearing today?” – “___”",o:["I'm wearing jeans and a blue jumper.","I wear on jeans.","Yes, I am.","I'm a jumper."],e:"Present continuous for now."},
+ {q:"You chew food with your ___.",o:["teeth","toes","shoulders","hair"],e:"teeth."}
+]},
+"en-zeynep-read":{s:"en",kind:"quiz",title:"Reading: Zeynep's week",notes:`<div class="passage" lang="en">${P_ZEYNEP}</div>`,qs:[
+ {p:P_ZEYNEP,q:"What time does Zeynep wake up on weekdays?",o:["at half past six","at quarter past eight","at seven o'clock","at ten o'clock"],e:"“she always wakes up at half past six”"},
+ {p:P_ZEYNEP,q:"What does she usually eat for breakfast?",o:["cheese, olives and an egg","nothing","cereal and milk","bread and jam"],e:"Second paragraph."},
+ {p:P_ZEYNEP,q:"Why doesn't Kaan eat breakfast?",o:["He always gets up late.","He doesn't like eggs.","He is ill.","He eats at school."],e:"“because he always gets up late”"},
+ {p:P_ZEYNEP,q:"How does Zeynep go to school?",o:["She walks.","By bus.","By car.","By bike."],e:"“Zeynep walks to school”"},
+ {p:P_ZEYNEP,q:"What does she do on Wednesdays?",o:["She has a piano lesson.","She goes swimming.","She visits her grandparents.","She plays football."],e:"“on Wednesdays she has a piano lesson”"},
+ {p:P_ZEYNEP,q:"How often does she visit her grandparents at the weekend?",o:["often","never","rarely","every day"],e:"“she often visits her grandparents”"},
+ {p:P_ZEYNEP,q:"Find a possessive adjective in the text.",o:["Her","She","Kaan","Their school starts"],e:"Her brother, her parents, her best friend, their school."}
+]},
+"en-tag-type":{s:"en",kind:"type",title:"Type it: question tags",ask:"Write the question tag (two words).",items:[
+ {t:"You live in Ankara, ___?",a:["don't you"],h:"positive → negative",e:"don't you"},
+ {t:"She is your sister, ___?",a:["isn't she"],h:"be → isn't",e:"isn't she"},
+ {t:"They don't eat meat, ___?",a:["do they"],h:"negative → positive",e:"do they"},
+ {t:"He likes chess, ___?",a:["doesn't he"],h:"he → doesn't",e:"doesn't he"},
+ {t:"We aren't late, ___?",a:["are we"],h:"negative be → positive",e:"are we"},
+ {t:"Your dog doesn't bite, ___?",a:["does it"],h:"dog → it",e:"does it"},
+ {t:"Ali and Can are cousins, ___?",a:["aren't they"],h:"Ali and Can → they",e:"aren't they"}
+]},
+"en-freq-type":{s:"en",kind:"type",title:"Type it: frequency & possessives",ask:"Write the missing word.",items:[
+ {t:"I ___ eat vegetables. I eat them every day! (100%)",a:["always"],h:"100%",e:"always"},
+ {t:"She ___ watches horror films. She hates them! (0%)",a:["never"],h:"0%",e:"never"},
+ {t:"We ___ go to the cinema, about once a week. (70%)",a:["often","usually"],h:"70%",e:"often"},
+ {t:"This is my cat. ___ name is Pamuk.",a:["Its","its"],h:"it → ?",e:"Its (no apostrophe)"},
+ {t:"We love ___ new classroom.",a:["our","Our"],h:"we → ?",e:"our"},
+ {t:"Elif and Defne are twins. ___ birthday is in May.",a:["Their","their"],h:"they → ?",e:"Their"},
+ {t:"Is this ___ pencil, Mert? – Yes, it's mine.",a:["your","Your"],h:"you → ?",e:"your"}
+]},
+"en-meb3-speed":{s:"en",kind:"speed",title:"MEB race: right or wrong?",how:"60 seconds! Is the sentence correct?",items:[
+ {q:"She gets up at seven.",o:["Correct","Wrong"]},{q:"He brush his teeth.",o:["Wrong","Correct"]},{q:"I always am happy.",o:["Wrong","Correct"]},
+ {q:"We never eat fast food.",o:["Correct","Wrong"]},{q:"Does she likes milk?",o:["Wrong","Correct"]},{q:"You are tall, aren't you?",o:["Correct","Wrong"]},
+ {q:"He plays tennis, does he?",o:["Wrong","Correct"]},{q:"This is Ayşe. His bag is red.",o:["Wrong","Correct"]},{q:"Their house is big.",o:["Correct","Wrong"]},
+ {q:"The cat drinks it's milk.",o:["Wrong","Correct"]},{q:"two foots",o:["Wrong","Correct"]},{q:"a pair of trousers",o:["Correct","Wrong"]},
+ {q:"My mother doesn't drive.",o:["Correct","Wrong"]},{q:"I usually walk to school.",o:["Correct","Wrong"]},{q:"She studys every day.",o:["Wrong","Correct"]},
+ {q:"They don't like rice, do they?",o:["Correct","Wrong"]}
+]},
+"en-meb3-dinle2":{s:"en",kind:"listen",title:"Listening 2: What is Mia wearing?",lang:"en-GB",
+text:"Hello, I'm Mia. Today is Saturday and it's very cold, so I'm wearing my warm clothes. I'm wearing jeans, a purple jumper and a long black coat. I'm also wearing a red scarf and red gloves. My grandmother made them for me. My brother Jack is wearing shorts! He always wears shorts, even in winter. He's crazy, isn't he? We're going to the park to play in the snow. I usually go to the park on Saturdays, but I rarely see snow there.",
+qs:[
+ {q:"What day is it?",o:["Saturday","Sunday","Friday","Monday"],e:"“Today is Saturday”"},
+ {q:"What colour is Mia's jumper?",o:["purple","red","black","blue"],e:"“a purple jumper”"},
+ {q:"Who made her scarf and gloves?",o:["her grandmother","her mother","her brother","she did"],e:"“My grandmother made them for me.”"},
+ {q:"What is Jack wearing?",o:["shorts","a coat","jeans","a scarf"],e:"“My brother Jack is wearing shorts!”"},
+ {q:"Where are they going?",o:["to the park","to school","to the cinema","to their grandmother's house"],e:"“We're going to the park”"},
+ {q:"How often does Mia see snow in the park?",o:["rarely","always","often","never"],e:"“I rarely see snow there.”"}
+]},
+"en-meb3-speak":{s:"en",kind:"speak",title:"Speaking: my day & me (Theme 3)",sub:"4 speaking tasks for MEB Theme 3",tasks:[
+ {t:"My daily routine",p:"Talk about a school day: what you do in the morning, after school and in the evening. Use times.",ph:["I usually wake up at …","After school, I …","In the evening, I …","I go to bed at …"],m:"On school days I wake up at quarter to seven. I have a shower, get dressed and have breakfast. I go to school by bus. After school I usually do my homework and sometimes I play football with my friends. In the evening I have dinner with my family and I read a book. I go to bed at half past nine."},
+ {t:"How often?",p:"Say three things you always do, two things you sometimes do and one thing you never do.",ph:["I always …","I sometimes …","I never …, because …"],m:"I always brush my teeth before bed. I always help my mum set the table. I sometimes play video games and I sometimes go to the cinema. I never drink coffee, because I don't like it."},
+ {t:"What are you wearing?",p:"Describe your clothes today and your favourite clothes.",ph:["Today I'm wearing …","My favourite clothes are …","In winter I wear …"],m:"Today I'm wearing my school uniform: a white shirt, grey trousers and black shoes. My favourite clothes are my blue jeans and my football shirt. In winter I wear a coat, a scarf and gloves."},
+ {t:"My family",p:"Talk about two people in your family using his / her / their. Ask one question with a question tag.",ph:["My … is …. His / Her name is …","Their house is …","You have a brother, don't you?"],m:"My sister is eight. Her name is Ada and her hobby is painting. My grandparents live in Bursa. Their house is very big and it has a garden. You have a brother, don't you?"}
+]},
+"ex-en-meb3":{s:"en",kind:"exam",title:"English Practice Exam (MEB Themes 1–3)",sub:"School, classroom & personal life · open-ended · 100 points",mins:40,qs:[
+ {k:"Daily routine",text:`<div class="poster"><b>BURAK'S SATURDAY</b><small>08:30 get up · 09:00 have breakfast · 10:00 football practice · 13:00 have lunch · 15:00 visit grandma · 21:30 go to bed</small></div>`,parts:[
+  {q:"1.1 Write three sentences about Burak's Saturday. Use the simple present (he …).",pts:12,rub:[["Three correct facts from the poster",6],["Correct he/she -s form (gets, has, visits, goes)",6]],model:"Burak gets up at half past eight. He has breakfast at nine o'clock. He goes to bed at half past nine."},
+  {q:"1.2 Write a question about Burak's Saturday and its short answer.",pts:6,rub:[["Correct Does … ? question",3],["Correct short answer",3]],model:"Does Burak play football on Saturdays? Yes, he does."}]},
+ {k:"Frequency",text:"",parts:[
+  {q:"2. Write three sentences about yourself with always, sometimes and never.",pts:12,rub:[["Each adverb used in the right place (before the verb / after be)",9],["Sentences make sense",3]],model:"I always brush my teeth before bed. I sometimes watch cartoons. I never eat broccoli."}]},
+ {k:"Question tags",text:"",parts:[
+  {q:"3. Complete with question tags: a) You are eleven, ___? b) She doesn't like cats, ___? c) They play chess, ___? d) Your father is a doctor, ___?",pts:12,rub:[["a) aren't you",3],["b) does she",3],["c) don't they",3],["d) isn't he",3]],model:"a) aren't you? b) does she? c) don't they? d) isn't he?"}]},
+ {k:"Possessives",text:"",parts:[
+  {q:"4. Complete: a) I have a dog. ___ name is Karabaş. b) We are in 5-B. ___ teacher is Ms Yılmaz. c) This is Ece. ___ bag is pink. d) My uncle has a car. ___ car is red.",pts:12,rub:[["a) Its / His",3],["b) Our",3],["c) Her",3],["d) His",3]],model:"a) Its (or His) b) Our c) Her d) His"}]},
+ {k:"Body & clothes",text:"",parts:[
+  {q:"5. Write what you wear in winter (three clothes) and which body part each one is for.",pts:14,rub:[["Three correct winter clothes",6],["Correct body parts",6],["Correct spelling",2]],model:"I wear gloves on my hands, a scarf around my neck and boots on my feet."}]},
+ {k:"School & classroom",text:"",parts:[
+  {q:"6. Write two school rules (must / mustn't) and say what time your first lesson starts.",pts:12,rub:[["Two correct rules",8],["Correct time expression",4]],model:"We must wear our uniform. We mustn't run in the corridors. My first lesson starts at quarter past eight."}]},
+ {k:"Writing",text:"",parts:[
+  {q:"7. Write 5–6 sentences about your best friend: their routine, their clothes and what they like.",pts:20,rub:[["5–6 sentences on topic",6],["Simple present he/she correct",6],["At least one frequency adverb and one possessive adjective",4],["Spelling and capital letters",4]],model:"My best friend is Deniz. He lives near my house. He always gets up early and he walks to school. He usually wears jeans and a blue jacket. His favourite sport is basketball. He never eats fish."}]}
+]},
+// ---- Cambridge Units 3–4 ----
+"cam-money2":{s:"en",kind:"cards",title:"Money phrases & expressions",cards:[
+ {f:"How much is it? / How much does it cost?",b:"Ne kadar? / Fiyatı ne kadar?"},{f:"It's on sale.",b:"İndirimde."},{f:"It's a bargain!",b:"Kelepir!"},{f:"It's a waste of money.",b:"Para israfı."},
+ {f:"Can I pay by card?",b:"Kartla ödeyebilir miyim?"},{f:"Keep the change.",b:"Üstü kalsın."},{f:"I'm saving up for …",b:"… için para biriktiriyorum."},{f:"I can't afford it.",b:"Ona param yetmez."},
+ {f:"to be broke",b:"meteliksiz olmak"},{f:"to spend money on something",b:"bir şeye para harcamak"},{f:"to lend someone money",b:"birine borç vermek"},{f:"to borrow money from someone",b:"birinden borç almak"},
+ {f:"a price tag",b:"fiyat etiketi"},{f:"a piggy bank",b:"kumbara"},{f:"a budget",b:"bütçe"},{f:"a second-hand bike",b:"ikinci el bisiklet"},
+ {f:"Money doesn't grow on trees.",b:"Para ağaçta yetişmez (dikkatli harca)."},{f:"Can I try it on?",b:"Deneyebilir miyim? (giysi)"}
+]},
+"cam-quant-sort":{s:"en",kind:"sort",title:"too much or too many?",ask:"Which one goes with this word?",buckets:["too much","too many"],items:[
+ {t:"money",k:0,e:"Uncountable."},{t:"toys",k:1,e:"Countable plural."},{t:"sugar",k:0,e:"Uncountable."},{t:"people",k:1,e:"Countable plural."},
+ {t:"homework",k:0,e:"Uncountable (no -s)."},{t:"coins",k:1,e:"Countable plural."},{t:"time",k:0,e:"Uncountable."},{t:"sweets",k:1,e:"Countable plural."},
+ {t:"water",k:0,e:"Uncountable."},{t:"shops",k:1,e:"Countable plural."},{t:"noise",k:0,e:"Uncountable."},{t:"questions",k:1,e:"Countable plural."}
+]},
+"cam-forsince-sort":{s:"en",kind:"sort",title:"for or since?",ask:"I have lived here ___ …",buckets:["for (a period)","since (a starting point)"],items:[
+ {t:"three years",k:0,e:"A period of time."},{t:"2020",k:1,e:"A starting point."},{t:"Monday",k:1,e:"A starting point."},{t:"two weeks",k:0,e:"A period."},
+ {t:"I was six",k:1,e:"A starting point."},{t:"a long time",k:0,e:"A period."},{t:"last summer",k:1,e:"A starting point."},{t:"ten minutes",k:0,e:"A period."},
+ {t:"September",k:1,e:"A starting point."},{t:"ages",k:0,e:"A period (informal)."}
+]},
+"cam-pp2":{s:"en",kind:"quiz",title:"Present perfect or past simple?",
+notes:`<h3>Present perfect or past simple?</h3><table class="tbl"><tr><th>Present perfect</th><th>Past simple</th></tr>
+<tr><td>No time / unfinished time: <i>I've lost my wallet.</i></td><td>A finished time: <i>I lost my wallet <b>yesterday</b>.</i></td></tr>
+<tr><td>ever, never, just, already, yet, for, since</td><td>yesterday, last week, ago, in 2023, when I was five</td></tr>
+<tr><td><i>Have you ever been to London?</i></td><td><i>When did you go to London?</i></td></tr></table>`,
+qs:[
+ {q:"I ___ my phone last night.",o:["lost","have lost","have lose","losed"],e:"last night = finished time → past simple."},
+ {q:"Oh no! I ___ my phone. Can you help me find it?",o:["have lost","lost yesterday","lose","am losing"],e:"Result now → present perfect."},
+ {q:"___ you ever ___ a horse?",o:["Have / ridden","Did / ride","Have / rode","Do / ride"],e:"ever → present perfect."},
+ {q:"We ___ to Antalya two years ago.",o:["went","have gone","have been","go"],e:"ago → past simple."},
+ {q:"She ___ already ___ her homework.",o:["has / finished","have / finished","did / finish","has / finish"],e:"already → present perfect."},
+ {q:"When ___ you ___ your bike?",o:["did / buy","have / bought","do / bought","has / buy"],e:"When → past simple."},
+ {q:"I ___ this bag since my birthday.",o:["have had","had","have","am having"],e:"since → present perfect (have → had)."},
+ {q:"Which is correct?",o:["He has never eaten sushi.","He has never ate sushi.","He never has eat sushi.","He didn't never eat sushi."],e:"has + past participle (eaten)."}
+]},
+"cam-market-read":{s:"en",kind:"quiz",title:"Reading: At the street market",notes:`<div class="passage" lang="en">${P_MARKET}</div>`,qs:[
+ {p:P_MARKET,q:"Why do Mr and Mrs Kaya go to the street market?",o:["It is cheaper and the food is fresher.","It is near their house.","It is open every day.","Emre works there."],e:"“cheaper than the supermarket … fresher”"},
+ {p:P_MARKET,q:"Why didn't Mrs Kaya buy cherries?",o:["There weren't enough. They were sold out.","They were too expensive.","She doesn't like cherries.","She forgot."],e:"“there weren't enough. They were sold out!”"},
+ {p:P_MARKET,q:"How long has Emre saved his pocket money?",o:["for two months","since Saturday","for two years","for a week"],e:"“for two months”"},
+ {p:P_MARKET,q:"Which is true about the football shirt?",o:["It wasn't as expensive as the shirts in the shopping centre.","It was more expensive than in the shopping centre.","It was free.","It cost 200 lira."],e:"not as … as = cheaper."},
+ {p:P_MARKET,q:"Why did Emre get a discount?",o:["He paid in cash.","He was polite.","It was his birthday.","He bought two shirts."],e:"“because he paid in cash”"},
+ {p:P_MARKET,q:"Find a present perfect verb in the text.",o:["have bought","went","gave","were"],e:"have bought / has saved / has bought / has never been."}
+]},
+"cam-senses-read":{s:"en",kind:"quiz",title:"Reading: Our amazing senses",notes:`<div class="passage" lang="en">${P_SENSES}</div>`,qs:[
+ {p:P_SENSES,q:"How many senses do we have?",o:["five","four","six","three"],e:"sight, hearing, smell, taste, touch."},
+ {p:P_SENSES,q:"What does most of the work when we see?",o:["the brain","the eyes","the nose","the skin"],e:"“your brain does most of the work”"},
+ {p:P_SENSES,q:"Why does food taste boring when you have a cold?",o:["Your nose doesn't work well.","Your tongue is tired.","Your eyes are closed.","Food is cold."],e:"Taste and smell work together."},
+ {p:P_SENSES,q:"Which is the biggest organ?",o:["the skin","the brain","the nose","the ears"],e:"“Your skin is the biggest organ”"},
+ {p:P_SENSES,q:"“Your ears are smaller than your eyes.” What is “smaller than”?",o:["a comparative","a superlative","a sense verb","present perfect"],e:"adjective + -er + than."},
+ {p:P_SENSES,q:"When do your ears stop working?",o:["never, not even when you sleep","when you sleep","when you have a cold","at night"],e:"“they never stop working”"}
+]},
+"cam-think":{s:"en",kind:"match",title:"Thinking expressions",pairs:[["In my opinion, …","Bence, …"],["I'm not sure.","Emin değilim."],["I wonder if …","Acaba … mi, merak ediyorum."],["Let me think.","Bir düşüneyim."],["I've changed my mind.","Fikrimi değiştirdim."],["I agree.","Katılıyorum."],["I disagree.","Katılmıyorum."],["It seems to me that …","Bana öyle geliyor ki …"],["I guess …","Sanırım …"],["Good idea!","İyi fikir!"]]},
+"cam-sense-sort":{s:"en",kind:"sort",title:"Which sense verb?",ask:"Which verb fits best?",buckets:["looks","sounds","smells / tastes","feels"],items:[
+ {t:"The music … loud.",k:1,e:"Hearing."},{t:"This blanket … soft.",k:3,e:"Touch."},{t:"Your new haircut … great!",k:0,e:"Sight."},{t:"The cake … delicious.",k:2,e:"Taste / smell."},
+ {t:"That idea … fun!",k:1,e:"We use sound for ideas we hear."},{t:"The ice … cold.",k:3,e:"Touch."},{t:"The bin … horrible!",k:2,e:"Smell."},{t:"That cloud … like a dog.",k:0,e:"Sight + like."},
+ {t:"The lemon … sour.",k:2,e:"Taste."},{t:"The baby's skin … smooth.",k:3,e:"Touch."}
+]},
+"cam-comp-sort":{s:"en",kind:"sort",title:"How do we compare it?",ask:"How do you make the comparative?",buckets:["+ er","double + er","y → ier","more …","irregular"],items:[
+ {t:"tall",k:0,e:"taller"},{t:"big",k:1,e:"bigger"},{t:"happy",k:2,e:"happier"},{t:"beautiful",k:3,e:"more beautiful"},{t:"good",k:4,e:"better"},
+ {t:"fast",k:0,e:"faster"},{t:"hot",k:1,e:"hotter"},{t:"heavy",k:2,e:"heavier"},{t:"expensive",k:3,e:"more expensive"},{t:"bad",k:4,e:"worse"},{t:"thin",k:1,e:"thinner"},{t:"far",k:4,e:"farther / further"}
+]},
+"cam-u34-speed":{s:"en",kind:"speed",title:"Cambridge race: right or wrong?",how:"60 seconds! Is the sentence correct?",items:[
+ {q:"It's too expensive.",o:["Correct","Wrong"]},{q:"There are too much people.",o:["Wrong","Correct"]},{q:"I'm not enough old.",o:["Wrong","Correct"]},
+ {q:"I have saved 200 lira.",o:["Correct","Wrong"]},{q:"I have bought it yesterday.",o:["Wrong","Correct"]},{q:"She has never been to Rome.",o:["Correct","Wrong"]},
+ {q:"We've lived here since five years.",o:["Wrong","Correct"]},{q:"The brain is heavier than the heart.",o:["Correct","Wrong"]},{q:"This is the most big shop.",o:["Wrong","Correct"]},
+ {q:"My bag is as heavy as yours.",o:["Correct","Wrong"]},{q:"The soup smells well.",o:["Wrong","Correct"]},{q:"You look tired.",o:["Correct","Wrong"]},
+ {q:"It looks like a heart.",o:["Correct","Wrong"]},{q:"He is gooder than me.",o:["Wrong","Correct"]},{q:"Have you paid yet?",o:["Correct","Wrong"]},
+ {q:"There isn't enough money.",o:["Correct","Wrong"]}
+]},
+"cam-shop-dinle":{s:"en",kind:"listen",title:"Listening: At the sports shop",lang:"en-GB",
+text:"Shop assistant: Good morning! Can I help you? Leo: Yes, please. I'm looking for some trainers. Shop assistant: What size are you? Leo: I'm size thirty-six. How much are these blue ones? Shop assistant: They're eighty pounds. Leo: Oh, that's too expensive. I've only got fifty pounds. I've saved my pocket money since October. Shop assistant: No problem. These white ones are on sale. They're forty-five pounds. Leo: They look great! Can I try them on? Shop assistant: Of course. Leo: They feel really comfortable. I'll take them. Can I pay by card? Shop assistant: Sorry, only cash today. Leo: That's fine. Here's fifty pounds. Shop assistant: Thank you. Here's your change and your receipt.",
+qs:[
+ {q:"What is Leo looking for?",o:["trainers","a football","a T-shirt","boots"],e:"“I'm looking for some trainers.”"},
+ {q:"What size is Leo?",o:["36","38","35","46"],e:"“I'm size thirty-six.”"},
+ {q:"Why doesn't he buy the blue trainers?",o:["They're too expensive.","They're too small.","He doesn't like blue.","They're sold out."],e:"80 pounds, he has 50."},
+ {q:"How much are the white trainers?",o:["£45","£80","£50","£40"],e:"“They're forty-five pounds.”"},
+ {q:"How does Leo pay?",o:["in cash","by card","he doesn't pay","his mum pays"],e:"“only cash today”"},
+ {q:"How much change does he get?",o:["£5","£15","£10","nothing"],e:"50 − 45 = 5."}
+]},
+"cam-u34-speak":{s:"en",kind:"speak",title:"Speaking: money & the body (Units 3–4)",sub:"4 Cambridge speaking tasks",tasks:[
+ {t:"Pocket money",p:"Do you get pocket money? What do you spend it on? What are you saving up for?",ph:["I get … a week.","I usually spend it on …","I'm saving up for …","I've saved … since …"],m:"I get 100 lira a week. I usually spend some of it on snacks and comics, but I put the rest in my piggy bank. I'm saving up for a new bike. I've saved 900 lira since September, so I need 300 more."},
+ {t:"A great buy",p:"Tell me about something you have bought. Was it a bargain or too expensive?",ph:["I've bought …","It cost …","It was a bargain because …","It wasn't as … as …"],m:"Last month I bought a football from the market. It cost 150 lira. It was a bargain because in the shop it was 250 lira. It wasn't as shiny as the shop one, but it's really good."},
+ {t:"Compare two animals",p:"Compare two animals using comparatives, superlatives and (not) as … as.",ph:["A … is bigger / faster than a …","The … is the … of all.","A … isn't as … as a …"],m:"A cheetah is faster than a lion. In fact, the cheetah is the fastest land animal. A lion isn't as fast as a cheetah, but it's stronger. An elephant is the heaviest of them all."},
+ {t:"Your senses",p:"Describe your favourite food using sense verbs. Then give your opinion with a thinking expression.",ph:["It looks …","It smells …","It tastes …","In my opinion, …"],m:"My favourite food is my grandma's lahmacun. It looks thin and crispy. It smells amazing when it comes out of the oven, and it tastes spicy and delicious. In my opinion, it's the best food in the world!"}
+]},
+"ex-en-cam34":{s:"en",kind:"exam",title:"Cambridge English Practice Exam (Units 3–4)",sub:"Money & Mind and Body · open-ended · 100 points",mins:40,qs:[
+ {k:"too / enough",text:"",parts:[
+  {q:"1. Complete with too, too much, too many or enough: a) I can't lift this box. It's ___ heavy. b) There are ___ cars on this road. c) I haven't got ___ money for the cinema. d) Don't eat ___ chocolate!",pts:12,rub:[["a) too",3],["b) too many",3],["c) enough",3],["d) too much",3]],model:"a) too b) too many c) enough d) too much"}]},
+ {k:"Present perfect",text:"",parts:[
+  {q:"2. Write the verbs in the present perfect: a) I ___ (save) 300 lira. b) She ___ (never / be) to a big shopping centre. c) ___ you ___ (finish) yet? d) We ___ (buy) a new TV.",pts:12,rub:[["a) have saved",3],["b) has never been",3],["c) Have you finished",3],["d) have bought",3]],model:"a) have saved b) has never been c) Have you finished d) have bought"},
+  {q:"3. Write two sentences about things you have done and one thing you have never done.",pts:9,rub:[["Two correct have + past participle sentences",6],["Correct never sentence",3]],model:"I have been to İstanbul. I have read all the Harry Potter books. I have never eaten snails."}]},
+ {k:"Comparing",text:`<div class="tblwrap"><table class="tbl"><tr><th></th><th>Price</th><th>Weight</th></tr><tr><td>Bike A</td><td>3 000 TL</td><td>14 kg</td></tr><tr><td>Bike B</td><td>5 500 TL</td><td>11 kg</td></tr><tr><td>Bike C</td><td>3 000 TL</td><td>16 kg</td></tr></table></div>`,parts:[
+  {q:"4. Write four sentences about the bikes. Use a comparative, a superlative, as … as and not as … as.",pts:16,rub:[["Correct comparative (B is more expensive than A / lighter than)",4],["Correct superlative (B is the most expensive / lightest; C is the heaviest)",4],["Correct as … as (A is as expensive as C)",4],["Correct not as … as",4]],model:"Bike B is more expensive than Bike A. Bike C is the heaviest bike. Bike A is as expensive as Bike C. Bike A isn't as light as Bike B."}]},
+ {k:"Sense verbs",text:"",parts:[
+  {q:"5. Complete with look, sound, smell, taste or feel: a) This pillow ___ soft. b) Your plan ___ exciting! c) The bread ___ fresh. Mmm! d) You ___ happy today.",pts:12,rub:[["a) feels",3],["b) sounds",3],["c) smells / tastes",3],["d) look",3]],model:"a) feels b) sounds c) smells (or tastes) d) look"}]},
+ {k:"Body",text:"",parts:[
+  {q:"6. Name three organs inside your body and write what each one does.",pts:12,rub:[["Three correct organs",6],["Correct job for each",6]],model:"The heart pumps blood around the body. The lungs take in oxygen. The brain controls the body."}]},
+ {k:"Writing",text:"",parts:[
+  {q:"7. Write an email (6–8 sentences) to a friend about something you have saved up for and bought. Say how long you saved, how much it cost and give your opinion.",pts:27,rub:[["Email form (Hi …, Bye / See you)",3],["Content: what, how long, how much, opinion",8],["Present perfect + for / since used correctly",6],["A comparative or too / enough used",4],["Spelling, punctuation, capitals",6]],model:"Hi Ela,\nGuess what! I have bought a new tablet. I have saved my pocket money since June, so for about six months. It cost 4 000 lira. The shop price was too expensive, but I found a bargain online. It is faster and lighter than my old tablet. In my opinion, it was worth it!\nSee you soon,\nKuzey"}]}
+]},
+"cam-u34-mix2":{s:"en",kind:"quiz",title:"Cambridge Big Mix (all Units 3–4 quizzes)",mix:["cam-enough","cam-pp","cam-pp2","cam-shop-read","cam-market-read","cam-comp","cam-sense","cam-body-read","cam-senses-read"],n:20},
+"en-meb3-mix2":{s:"en",kind:"quiz",title:"MEB Big Mix (all Theme 1–3 quizzes)",mix:["en-meb","en-school","en-routine","en-freq","en-tag","en-body-quiz","en-zeynep-read"],n:20}
+});
+Object.assign(LESSONS,{
+"L-en-body":{s:"en",title:"Body parts & clothes",sub:"MEB Theme 3 · words, plurals, wear / put on",practice:["en-body","en-body-match","en-body-quiz","en-clothes-sort"],pages:[
+ {h:"From head to toe",html:`<p lang="en" style="font-size:17px;line-height:1.9">👤 head · hair · face · 👁️ eyes · 👂 ears · 👃 nose · 👄 mouth · 🦷 teeth<br>neck · shoulders · 💪 arms · elbows · ✋ hands · fingers · 🦵 legs · knees · 🦶 feet · toes</p><p>Irregular plurals: foot → <b>feet</b>, tooth → <b>teeth</b>.</p>`,
+ check:{q:"I have ten ___ on my feet.",o:["toes","fingers","knees","teeth"],e:"toes = ayak parmakları."}},
+ {h:"Clothes",html:`<div class="cards4"><div class="box"><b>☀️ Summer</b><p>T-shirt, shorts, sandals, sun hat, swimsuit</p></div><div class="box"><b>❄️ Winter</b><p>coat, jumper, scarf, gloves, boots, woolly hat</p></div><div class="box"><b>🏫 School</b><p>uniform, shirt, trousers / skirt, shoes, tie</p></div></div><p>Always plural: <b>trousers, jeans, shorts, pyjamas, glasses</b>.</p>`,
+ check:{q:"Which one do you wear in winter?",o:["gloves","sandals","shorts","a swimsuit"],e:"gloves keep your hands warm."}},
+ {h:"wear, put on, take off",html:`<p lang="en"><b>wear</b>: <i>I wear a uniform every day. · I'm wearing a red jumper today.</i><br><b>put on</b> (start wearing): <i>Put on your coat, it's cold!</i><br><b>take off</b>: <i>Take off your shoes, please.</i></p>`,
+ check:{q:"It's hot in here. I'm going to ___ my jumper.",o:["take off","put on","wear on","get dressed"],e:"take off = çıkarmak."}}]},
+"L-en-routine":{s:"en",title:"My day: routines & how often",sub:"MEB Theme 3 · simple present, adverbs of frequency, time",practice:["en-routine-cards","en-routine-match","en-day-order","en-sentence-order","en-zeynep-read","en-freq-type"],pages:[
+ {h:"A day in my life",html:`<p lang="en">🕖 I <b>wake up</b> at 7:00. I <b>have a shower</b> and <b>get dressed</b>. I <b>have breakfast</b> at 7:30.<br>🏫 I <b>go to school</b> at 8:00. I <b>have lunch</b> at 12:30.<br>🏠 I <b>come back home</b> at 4:00 and <b>do my homework</b>.<br>🌙 I <b>have dinner</b> at 7:00 and <b>go to bed</b> at 10:00.</p>`,
+ check:{q:"What do you do after you get up and before school?",o:["have breakfast","go to bed","have dinner","come back home"],e:"Morning routine."}},
+ {h:"he / she / it: add -s!",html:`<div class="tblwrap"><table class="tbl"><tr><th>I / you / we / they</th><th>he / she / it</th></tr><tr><td>wake up</td><td>wake<b>s</b> up</td></tr><tr><td>watch</td><td>watch<b>es</b></td></tr><tr><td>go / do</td><td>go<b>es</b> / do<b>es</b></td></tr><tr><td>study</td><td>stud<b>ies</b></td></tr><tr><td>have</td><td><b>has</b></td></tr></table></div><p>Negative: <b>doesn't</b> + verb (no -s!). Question: <b>Does</b> he … ?</p>`,
+ check:{q:"My sister ___ TV after dinner.",o:["watches","watch","watchs","watching"],e:"ch + es."}},
+ {h:"Where does the adverb go?",html:`<p lang="en">🟢 <b>Before</b> the main verb: <i>I <b>often</b> read. · She <b>never</b> eats meat.</i><br>🔵 <b>After</b> am / is / are: <i>He <b>is always</b> happy. · We <b>are sometimes</b> late.</i></p><p>Answer “How often?” with: <i>every day, once a week, twice a month, three times a year</i>.</p>`,
+ check:{q:"Choose the correct sentence.",o:["They are usually tired on Mondays.","They usually are tired on Mondays.","Usually they tired are on Mondays.","They are tired usually on Mondays usually."],e:"After be."}}]},
+"L-en-money":{s:"en",title:"Money, too / enough & present perfect",sub:"Cambridge Unit 3 · step by step",practice:["cam-money","cam-money2","cam-quant-sort","cam-forsince-sort","cam-pp2","cam-market-read","cam-shop-dinle"],pages:[
+ {h:"At the shop",html:`<p lang="en">👦 <i>Excuse me, how much is this T-shirt?</i><br>🧑‍💼 <i>It's 300 lira, but it's <b>on sale</b> today: 200 lira.</i><br>👦 <i>That's a <b>bargain</b>! Can I <b>try it on</b>?</i> … <i>Can I <b>pay by card</b>?</i><br>🧑‍💼 <i>Of course. Here's your <b>receipt</b>.</i></p>`,
+ check:{q:"Something that is very cheap and good is a…",o:["bargain","receipt","refund","customer"],e:"bargain = kelepir."}},
+ {h:"Countable or uncountable?",html:`<p><b>Countable</b> (1, 2, 3…): coins, toys, people, shops → <b>too many</b>, <b>how many</b>.<br><b>Uncountable</b> (no plural): money, time, sugar, homework, water → <b>too much</b>, <b>how much</b>.</p><p>Both: <b>enough</b> coins / <b>enough</b> money.</p>`,
+ check:{q:"How ___ money have you got?",o:["much","many","enough","too"],e:"money = uncountable."}},
+ {h:"for or since?",html:`<p><b>for</b> + a period: for two weeks, for a year, for ages.<br><b>since</b> + a starting point: since Monday, since 2024, since I was seven.</p><p class="ex">I've saved money <b>for</b> three months = I've saved money <b>since</b> September.</p>`,
+ check:{q:"She has had her phone ___ last year.",o:["since","for","ago","yet"],e:"last year = starting point."}},
+ {h:"Present perfect or past simple?",html:`<p>A finished time (yesterday, last week, ago, in 2023) → <b>past simple</b>: <i>I bought it yesterday.</i><br>No time, or ever / never / just / already / yet → <b>present perfect</b>: <i>I've just bought it!</i></p>`,
+ check:{q:"We ___ to the market last Saturday.",o:["went","have gone","have been","go"],e:"last Saturday → past simple."}}]},
+"L-en-mindbody":{s:"en",title:"Mind & body: compare and describe",sub:"Cambridge Unit 4 · organs, comparing, senses, opinions",practice:["cam-body-match","cam-comp-sort","cam-sense-sort","cam-think","cam-senses-read","cam-body-read"],pages:[
+ {h:"Inside your body",html:`<p lang="en">🧠 <b>brain</b> controls everything · ❤️ <b>heart</b> pumps blood · 🫁 <b>lungs</b> take in oxygen · 🦴 <b>skeleton</b> (206 bones) holds you up · 💪 <b>muscles</b> move bones · <b>stomach</b> breaks down food · <b>skin</b> protects you and feels things.</p>`,
+ check:{q:"Which organ pumps blood?",o:["heart","lungs","brain","stomach"],e:"The heart is a muscle that pumps blood."}},
+ {h:"Comparing step by step",html:`<ol><li>Short word? + <b>er</b> / <b>the …est</b>: fast → faster → the fastest</li><li>Ends in one vowel + consonant? Double it: big → bi<b>gg</b>er</li><li>Ends in -y? → <b>ier / iest</b>: happy → happier</li><li>Long word? <b>more / the most</b>: important → more important</li><li>Learn by heart: good → better → best · bad → worse → worst</li></ol>`,
+ check:{q:"Your heart is ___ than your fist? No, it's about the same size!",o:["bigger","more big","biggest","bigest"],e:"big → bigger."}},
+ {h:"Senses & opinions",html:`<p lang="en">It <b>looks</b> / <b>sounds</b> / <b>smells</b> / <b>tastes</b> / <b>feels</b> + adjective: <i>It smells good.</i><br>+ <b>like</b> + noun: <i>It sounds like a bird.</i></p><p lang="en">Giving opinions: <i>In my opinion, … · I think … · I'm not sure … · I agree / I disagree · I've changed my mind.</i></p>`,
+ check:{q:"“Let's go swimming!” – “That ___ fun!”",o:["sounds","sounds like","hears","is sound"],e:"sound + adjective."}}]}
+});
+
 // R2 = what the 2. yazılılar need: everything added in v3, plus older sets and lessons that are on these exams too.
 const R2=new Set([...Object.keys(SETS),...Object.keys(LESSONS)].filter(k=>!V2KEYS.has(k)).concat(["tr-okuma","tr-okuma2","tr-anlam","tr-dinle","tr-dinle2","L-tr-okuma",
  "fen-gas","fen-states-sort","L-fen-matter","din-duzen","din-duzen-sort","L-din-duzen","en-meb","en-school","en-time","en-school-words","en-dinle","ex-en-meb","en-speak","L-en-meb","L-en-school","en-review","en-meb-mix"]));
@@ -2785,10 +3039,12 @@ const DAYS=[
   {set: "tr-dinle", min: 8, desc: "Listening practice"}]},
  {d:"2027-01-08",note:"Türkçe done ✓ Weekend: review English and Sosyal.",tasks:[
   {set: "en-meb3-mix", min: 10, desc: "MEB Quick Mix (Themes 1–3)"},
-  {set: "en-body-match", min: 4, desc: "Body & clothes match"}]},
+  {set: "en-body-match", min: 4, desc: "Body & clothes match"},
+  {set: "en-meb3-speak", min: 10, desc: "🎤 English speaking practice (Theme 3)"}]},
  {d:"2027-01-09",note:"Review only. Sosyal practice exam today.",tasks:[
   {set: "ex-sos", min: 35, desc: "📝 Sosyal Bilgiler Deneme: 8 open questions"}]},
  {d:"2027-01-10",note:"Review only. Tomorrow: İngilizce at 09.20 and listening at 10.15.",tasks:[
+  {set: "ex-en-meb3", min: 35, desc: "📝 English Practice Exam (MEB Themes 1–3)"},
   {set: "en-meb3-mix", min: 10, desc: "MEB Quick Mix"},
   {set: "en-time", min: 5, desc: "Clock game"},
   {set: "en-tag", min: 6, desc: "Question tags"}]},
@@ -2801,6 +3057,7 @@ const DAYS=[
   {set: "cmat-mix", min: 10, desc: "Cambridge Maths Quick Mix"},
   {set: "cmat-tf", min: 3, desc: "Maths race"}]},
  {d:"2027-01-14",note:"Review only. Tomorrow: Cambridge English at 11.10. The last one!",tasks:[
+  {set: "ex-en-cam34", min: 35, desc: "📝 Cambridge English Practice Exam (Units 3–4)"},
   {set: "cam-u34-mix", min: 10, desc: "Cambridge Quick Mix"},
   {set: "cam-money-match", min: 3, desc: "Money words match"}]},
  {d:"2027-01-15",note:"Last exam day! A short warm-up at breakfast. Good luck! 🍀",tasks:[
@@ -3657,7 +3914,8 @@ function runSpeak(id){
 
 // ---------- start ----------
 renderNext();renderPlan();renderXP();updateRewardDot();
-if(!S.seenV31){S.seenV31=S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📅 Version 3.1: you now learn every topic before the first exam (by 3 January). Exam days are short reviews only."),600)}
+if(!S.seenV32){S.seenV32=S.seenV31=S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("🇬🇧 Version 3.2: you learn every topic before the first exam, and the English tab has 4 new lessons and 30 new practices!"),600)}
+else if(!S.seenV31){S.seenV31=S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📅 Version 3.1: you now learn every topic before the first exam (by 3 January). Exam days are short reviews only."),600)}
 else if(!S.seenV3){S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📚 Version 3: your plan for the 2nd exams (4–15 January) is ready! New: Matematik, Almanca, Fen, Sosyal, Cambridge Maths and the Türkçe speaking exam."),600)}
 else if(!S.seenV21){S.seenV21=true;S.seenV2=true;save();setTimeout(()=>toast("🇬🇧 Version 2.1: a new English tab with a word bank, grammar cheat sheet, Quick Mix and your mistakes to fix!"),600)}
 else if(!S.seenV2){S.seenV2=true;save();setTimeout(()=>toast("✨ Version 2: 15 new Cambridge English and Din Kültürü exercises in today’s plan!"),600)}
