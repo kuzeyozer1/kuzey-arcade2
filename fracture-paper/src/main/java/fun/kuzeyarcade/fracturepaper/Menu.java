@@ -154,7 +154,7 @@ public final class Menu {
         Gui g = new Gui(6, "<dark_gray>Kits");
         for (int i = 0; i < Kits.KITS.size() && i < 45; i++) {
             Kits.Kit k = Kits.KITS.get(i);
-            long wait = Kits.waitMs(p, k);
+            long wait = p.isOp() ? 0 : Kits.waitMs(p, k);
             List<String> lore = new ArrayList<>();
             lore.add("<dark_gray>" + k.category + " · " + (k.cooldown < 0 ? "once" : k.cooldown == 0 ? "no wait" : "every " + T.time(k.cooldown * 60_000L)));
             lore.addAll(Gui.wrap(k.desc));
@@ -168,6 +168,15 @@ public final class Menu {
             g.set(i, icon, c -> { String err = Kits.claim(c.p(), k.id); if (err != null) T.bad(c.p(), err); kits(c.p()); });
         }
         back(g, 45);
+        if (p.isOp()) {
+            boolean ev = Store.I.kitsForEveryone, rp = Store.I.kitsReplaceInventory;
+            g.set(51, Gui.icon(ev ? Material.LIME_DYE : Material.GRAY_DYE, 1, "<yellow><b>Kits for everyone",
+                    List.of("Off = only operators can claim kits.", "Ops never wait for cooldowns.", "", "Status: " + onOff(ev), "<yellow>Click to switch")),
+                    c -> { Store.I.kitsForEveryone = !Store.I.kitsForEveryone; Store.save(); kits(c.p()); });
+            g.set(52, Gui.icon(rp ? Material.LIME_DYE : Material.GRAY_DYE, 1, "<yellow><b>Kit replaces inventory",
+                    List.of("On = claiming a kit clears your", "inventory, armour and offhand first.", "", "Status: " + onOff(rp), "<yellow>Click to switch")),
+                    c -> { Store.I.kitsReplaceInventory = !Store.I.kitsReplaceInventory; Store.save(); kits(c.p()); });
+        }
         if (p.isOp()) g.set(53, Gui.icon(Material.WRITABLE_BOOK, "<yellow>Make your own kit", "Fill your inventory, then type", "<white>/kit create <name> <minutes>", "<white>/kit delete <name>"));
         g.fill(GLASS);
         g.show(p);

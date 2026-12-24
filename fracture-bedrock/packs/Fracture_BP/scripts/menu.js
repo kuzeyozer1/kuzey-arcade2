@@ -402,6 +402,7 @@ async function admin(p) {
     { text: "§lSMP Modes", icon: UI("gem_ember"), run: modes },
     { text: "§lPresets", icon: IT("nether_star"), run: presets },
     { text: "§lServer Plugins", icon: IT("redstone_dust"), run: plugins },
+    { text: "§lKit rules", icon: IT("iron_sword"), run: kitRules },
     { text: "§lManhunt runners", icon: IT("compass_item"), run: manhunt },
     { text: "Set spawn here", icon: IT("compass_item"), run: (q) => act(q, () => setSpawn(q), admin) },
     { text: "Give coins", icon: IT("gold_ingot"), run: async (q) => {
@@ -416,6 +417,13 @@ async function admin(p) {
       if (v) act(q, () => freeWeapon(ids[v[0]]), admin);
     } },
   ]);
+}
+async function kitRules(p) {
+  const g = G(), ev = g.kitsEveryone !== false, rp = g.kitsReplace !== false;
+  await list(p, "§lKit rules", "§7Operators never wait for kit cooldowns.", [
+    { text: `${ev ? "§a● " : "§8○ "}§lKits for everyone§r\n§8Off = only operators`, icon: IT("iron_sword"), run: (q) => { g.kitsEveryone = !ev; kitRules(q); } },
+    { text: `${rp ? "§a● " : "§8○ "}§lKit replaces inventory§r\n§8Clears inventory and armour first`, icon: IT("iron_chestplate"), run: (q) => { g.kitsReplace = !rp; kitRules(q); } },
+  ], admin);
 }
 async function modes(p) {
   await list(p, "§lSMP Modes", "§7Tap to switch. Modes can be mixed.", Object.entries(MODES).map(([id, m]) => ({

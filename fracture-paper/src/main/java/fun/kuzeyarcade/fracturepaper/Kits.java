@@ -144,8 +144,11 @@ public final class Kits {
         if (!Plugins.on(Plugins.Plugin.KITS)) return "Kits are turned off on this server.";
         Kit k = get(id);
         if (k == null) return "No kit called " + id + ". Try /kit";
+        if (!Store.I.kitsForEveryone && !p.isOp()) return "Kits are only for operators on this server.";
         long wait = waitMs(p, k);
         if (wait > 0 && !p.isOp()) return wait == Long.MAX_VALUE ? "You already claimed " + k.name + " (one time only)." : k.name + " is ready in " + T.time(wait) + ".";
+        // the kit replaces the whole inventory (armour and offhand too; the ender chest stays)
+        if (Store.I.kitsReplaceInventory) p.getInventory().clear();
         for (ItemStack s : k.random ? randomItems(6) : k.items) {
             ItemStack c = s.clone();
             EquipmentSlot slot = c.getType().getEquipmentSlot();

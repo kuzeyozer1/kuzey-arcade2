@@ -269,7 +269,11 @@ export function clanSay(c, msg) {
 }
 
 // ================================================================ kits
+// Kit rules: ops switch them in Admin → Kit rules. Missing = on.
+export const kitsForEveryone = () => G().kitsEveryone !== false;
+export const kitsReplace = () => G().kitsReplace !== false;
 export function kitWait(p, kit) {
+  if (isOp(p)) return 0; // operators never wait for kits
   if (kit.cd < 0) return profile(p).kitUsed[kit.id] ? Infinity : 0;
   return Math.max(0, (profile(p).kitUsed[kit.id] ?? 0) + kit.cd * 60000 - now());
 }
@@ -277,10 +281,12 @@ export function claimKit(p, id) {
   if (!pluginOn("kits")) return "Kits are turned off.";
   const kit = KITS.find((k) => k.id === id);
   if (!kit) return "There's no kit called " + id + ".";
+  if (!kitsForEveryone() && !isOp(p)) return "Kits are only for operators on this server.";
   const w = kitWait(p, kit);
   if (w === Infinity) return "You can only get the " + kit.name + " kit once.";
   if (w > 0) return kit.name + " kit is ready in " + fmtTime(w) + ".";
   profile(p).kitUsed[kit.id] = now();
+  if (kitsReplace()) clearAll(p); // the kit replaces the whole inventory (the ender chest stays)
   if (kit.random) for (let i = 0; i < kit.random; i++) give(p, randomItem());
   else grant(p, kit.items);
   equipArmor(p);
@@ -288,6 +294,12 @@ export function claimKit(p, id) {
   good(p, "Got the " + kit.name + " kit!");
   sound(p, "random.pop");
   return null;
+}
+function clearAll(p) {
+  const c = p.getComponent("minecraft:inventory").container;
+  for (let i = 0; i < c.size; i++) c.setItem(i, undefined);
+  const eq = p.getComponent("minecraft:equippable");
+  for (const s of ["Head", "Chest", "Legs", "Feet", "Offhand"]) try { eq.setEquipment(s, undefined); } catch {}
 }
 function equipArmor(p) {
   const slots = { helmet: "Head", chestplate: "Chest", leggings: "Legs", boots: "Feet" };
