@@ -120,11 +120,13 @@ header{padding-block:16px 6px;display:flex;align-items:center;gap:12px;flex-wrap
 .result .big{font-family:var(--display);font-size:64px;font-weight:700;color:var(--gold);line-height:1}
 .result p{font-size:18px}
 .card3d{perspective:1200px;margin:6px auto 16px;max-width:520px;cursor:pointer}
-.flip{position:relative;height:250px;transition:transform .45s;transform-style:preserve-3d}
+.flip{position:relative;display:grid;min-height:250px;transition:transform .45s;transform-style:preserve-3d}
 .flip.on{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;text-align:center;padding:20px;font-size:20px}
+.face{grid-area:1/1;min-width:0;overflow-wrap:anywhere;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;text-align:center;padding:20px;font-size:20px}
 .face.f{background:var(--panel-hi);border:2px solid var(--c);font-family:var(--display);font-size:30px;font-weight:600}
 .face.b{background:#fff8e8;color:#2a2340;transform:rotateY(180deg)}
+.face.long{font-size:16px;line-height:1.5;text-align:left;place-items:start;padding:18px}.face.long b{color:#6b4fe0}
+.face.f.mid{font-size:24px}
 .hint{text-align:center;font-size:14px;color:var(--mute);margin-bottom:12px}
 .center{justify-content:center}
 .play{display:grid;place-items:center;width:110px;height:110px;margin:10px auto;border-radius:50%;border:0;background:var(--c);color:#141033;font-size:44px;cursor:pointer}
@@ -3010,7 +3012,7 @@ function runCards(id,set){
       $("#ra").onclick=()=>runCards(id,set);$("#cl").onclick=closeSheet;return}
     const c=deck[0];
     body().innerHTML=`<div class="progress">Known ${known} of ${total} · ${deck.length} left</div>
-      <div class="card3d" id="cd" role="button" tabindex="0" aria-label="Flip card"><div class="flip" id="fl"><div class="face f">${esc(c.f)}</div><div class="face b">${c.b}</div></div></div>
+      <div class="card3d" id="cd" role="button" tabindex="0" aria-label="Flip card"><div class="flip" id="fl"><div class="face f${c.f.length>28?" mid":""}">${esc(c.f)}</div><div class="face b${strip(c.b).length>90?" long":""}">${c.b}</div></div></div>
       <p class="hint">Tap the card to flip it. Say the answer out loud first!</p>
       <div class="row center"><button class="btn quiet" id="ag">↻ Again later</button><button class="btn" id="kn">✓ I knew it</button></div>`;
     const flip=()=>$("#fl").classList.toggle("on");
