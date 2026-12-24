@@ -33,6 +33,7 @@ Build them yourself with `sh build.sh` (output in `dist/`).
 |---|---|
 | 12 SMP modes | Lifesteal, Last Life, One Heart, Gem Powers, Glitch Powers, Elemental SMP, Orbital Wars, Mace Wars, Bounty Hunters, Random Items, Manhunt, Trust Teams |
 | Economy | Coins, shop, daily reward streak, 3 daily quests, 12 achievements, bounties, leaderboards |
+| Kit rules | Admin → Kit rules: "Kits for everyone" (off = only operators) and "Kit replaces inventory" (on by default: inventory, armour and offhand are cleared first). Operators never wait for kit cooldowns. |
 | Plugins (toggle) | Land Claims, Clans, Auction House, Crates, Legendary Weapons, Vein Miner, Timber, Player Heads, Homes/TPA, Kits |
 | Items | 7 gems, Glitch Shard, Element Orb, Heart Crystal, Revive Beacon, Energy Shard, Reroll Token, Orbital Core, Crate Key, 6 legendary weapons |
 
