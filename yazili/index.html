@@ -352,7 +352,7 @@ details.notes summary{cursor:pointer}
   <header>
     <a class="brand" href="../" aria-label="Back to Kuzey Arcade">
       <img src="icons/icon-192.png" alt="">
-      <div><h1>Yazılı Planı <span class="ver" title="Version 3.0">v3.0</span></h1><p>Version 3.0 · 1. Dönem 2. Yazılılar · 5. sınıf</p></div>
+      <div><h1>Yazılı Planı <span class="ver" title="Version 3.1">v3.1</span></h1><p>Version 3.1 · 1. Dönem 2. Yazılılar · 5. sınıf</p></div>
     </a>
     <div class="next" id="next"></div>
     <div class="xp" id="xp"></div>
@@ -2656,164 +2656,154 @@ Object.assign(SETS,{
 // R2 = what the 2. yazılılar need: everything added in v3, plus older sets and lessons that are on these exams too.
 const R2=new Set([...Object.keys(SETS),...Object.keys(LESSONS)].filter(k=>!V2KEYS.has(k)).concat(["tr-okuma","tr-okuma2","tr-anlam","tr-dinle","tr-dinle2","L-tr-okuma",
  "fen-gas","fen-states-sort","L-fen-matter","din-duzen","din-duzen-sort","L-din-duzen","en-meb","en-school","en-time","en-school-words","en-dinle","ex-en-meb","en-speak","L-en-meb","L-en-school","en-review","en-meb-mix"]));
-// ---------- the plan for the 2. yazılılar: about 45–60 minutes a day ----------
+// ---------- the plan: everything learned by 3 January, then short reviews on exam days ----------
 const DAYS=[
- {d:"2026-12-24",note:"Day 1! Maths is the first exam (4 January), so start with numbers. Then pick your idiom for the Türkçe speaking exam.",tasks:[
-  {lesson:"L-mat-sayi",min:8,desc:"Bölükler, okuma, yazma, basamak değeri"},
-  {set:"mat-sayi",min:12,desc:"Read the notes, then the quiz"},
-  {set:"mat-basamak-type",min:5,desc:"Write the numbers yourself"},
-  {brk:1,min:5},
-  {set:"tr-deyim10",min:10,desc:"Read all 10 idioms and choose YOUR one for the speaking exam"},
-  {lesson:"L-fenm-ay",min:8,desc:"Fen: the Moon and its phases"}]},
- {d:"2026-12-25",note:"Maths word problems today, and your first German words.",tasks:[
-  {set:"mat-problem",min:15,desc:"Read the 4 steps, then solve"},
-  {set:"mat-tf",min:3,desc:"60-second Maths race"},
-  {brk:1,min:5},
-  {lesson:"L-de",min:8,desc:"Almanca: Das bin ich!"},
-  {set:"de-words",min:8,desc:"German flashcards"},
-  {set:"fenm-ay",min:10,desc:"Fen: the Moon quiz"}]},
- {d:"2026-12-26",note:"Saturday: geometry for Maths, and the Moon phases model.",tasks:[
-  {lesson:"L-mat-geo",min:10,desc:"Polygons, two circles and a triangle, perimeter"},
-  {set:"mat-geo",min:12,desc:"Çokgenler ve çemberle üçgen"},
-  {set:"mat-dikd",min:10,desc:"Dikdörtgenin çevresi"},
-  {brk:1,min:5},
-  {set:"fenm-evre",min:5,desc:"Put the phases in order"},
-  {set:"fenm-evre-quiz",min:8,desc:"The Moon phases model"},
-  {set:"tr-deyim10-match",min:5,desc:"Match the idioms"}]},
- {d:"2026-12-27",note:"Sunday: German verbs, Din lesson about namaz, a Maths mix.",tasks:[
-  {set:"de-satz",min:12,desc:"German questions and verb endings"},
-  {set:"de-match",min:5,desc:"German words match"},
-  {brk:1,min:5},
-  {lesson:"L-din-namaz",min:10,desc:"Din: namaz vakitleri, kılınışı"},
-  {set:"din-namaz",min:10,desc:"Namaz quiz"},
-  {set:"mat-mix",min:10,desc:"Maths Quick Mix"}]},
- {d:"2026-12-28",note:"Forces in Fen, the order of namaz, more German.",tasks:[
-  {lesson:"L-fenm-kuvvet",min:8,desc:"Kuvvet, kütle, ağırlık, sürtünme"},
-  {set:"fenm-kuvvet",min:10,desc:"Kuvvet, kütle ve ağırlık"},
-  {set:"fenm-kutle-sort",min:5,desc:"Kütle mi, ağırlık mı?"},
-  {brk:1,min:5},
-  {set:"din-namaz-order",min:6,desc:"Namazın kılınışını sırala"},
-  {set:"de-type",min:6,desc:"Type the German verbs"}]},
- {d:"2026-12-29",note:"Friction and cells for Fen, then what namaz gives us.",tasks:[
-  {set:"fenm-surtunme",min:10,desc:"Sürtünme: katı, sıvı, gaz ortam"},
-  {set:"fenm-surt-sort",min:5,desc:"Sürtünmeyi artırmak mı, azaltmak mı?"},
-  {lesson:"L-fenm-hucre",min:6,desc:"Bitki ve hayvan hücresi"},
-  {set:"fenm-hucre",min:10,desc:"Hücre quiz"},
-  {brk:1,min:5},
-  {set:"din-namaz-kazan",min:8,desc:"Namazın insana kazandırdıkları"}]},
- {d:"2026-12-30",note:"Practice exam day! Do the Maths deneme like the real thing (40 minutes), then score it with the answer key.",tasks:[
-  {set:"ex-mat",min:40,desc:"📝 Matematik Deneme: 7 open questions, then score yourself"},
-  {brk:1,min:5},
-  {set:"de-tf",min:3,desc:"60-second German race"},
-  {set:"fenm-hucre-sort",min:4,desc:"Bitki mi, ikisi de mi?"}]},
- {d:"2026-12-31",note:"Last day of the year 🎉 A shorter day: Din review and Türkçe figures of speech.",tasks:[
-  {set:"din-namaz-sort",min:5,desc:"Namazdan önce mi, içinde mi?"},
-  {set:"din-duzen",min:8,desc:"Evrendeki düzen ve Allah’ın birliği"},
-  {lesson:"L-tr-sanat",min:8,desc:"Söz sanatları ve hikâye unsurları"},
-  {set:"tr-sanat",min:8,desc:"Söz sanatları quiz"}]},
- {d:"2027-01-01",note:"Happy New Year! A light day: games only.",tasks:[
-  {set:"mat-tf",min:3,desc:"Maths race. Beat your best!"},
-  {set:"fenm-tf",min:3,desc:"Fen race"},
-  {set:"din-namaz-tf",min:3,desc:"Din race"},
-  {set:"de-match",min:4,desc:"German match. Can you do it under 45 seconds?"}]},
- {d:"2027-01-02",note:"Saturday: big review for Maths and German. Fix your mistakes!",tasks:[
-  {set:"mat-mix",min:12,desc:"Maths Quick Mix"},
-  {set:"mat-problem",min:12,desc:"Problems again: aim for 100%"},
-  {brk:1,min:5},
-  {set:"de-satz",min:10,desc:"German questions: aim for 100%"},
-  {set:"de-words",min:6,desc:"German flashcards one more time"},
-  {set:"fenm-mix",min:10,desc:"Fen Quick Mix"}]},
- {d:"2027-01-03",note:"Tomorrow: Matematik at 09.20. Review, then sleep early. You've got this!",tasks:[
-  {set:"mat-sayi",min:8,desc:"Numbers one more time"},
-  {set:"mat-geo",min:8,desc:"Polygons and circles"},
-  {set:"mat-dikd",min:6,desc:"Rectangles"},
-  {brk:1,min:5},
-  {set:"de-type",min:6,desc:"German verbs (exam on Tuesday)"},
-  {set:"mat-tf",min:3,desc:"Last Maths race"}]},
- {d:"2027-01-04",note:"Maths done ✓ Tomorrow: Almanca at 12.05. German first, then a bit of Din.",tasks:[
-  {set:"de-satz",min:10,desc:"German quiz"},
-  {set:"de-type",min:6,desc:"German verbs"},
-  {set:"de-tf",min:3,desc:"German race"},
-  {brk:1,min:5},
-  {set:"din-namaz",min:8,desc:"Din: namaz (exam on Wednesday)"}]},
- {d:"2027-01-05",note:"Tomorrow: Din Kültürü at 09.20. Do the practice exam, then review.",tasks:[
-  {set:"ex-din2",min:30,desc:"📝 Din Kültürü Deneme: 6 open questions"},
-  {set:"din-mix",min:8,desc:"Din Quick Mix"},
-  {set:"din-namaz-order",min:4,desc:"The order of namaz one more time"},
-  {brk:1,min:5},
-  {set:"fenm-ay",min:8,desc:"Fen warm-up (exam on Thursday)"}]},
- {d:"2027-01-06",note:"Tomorrow: Fen Bilimleri at 09.20. Practice exam, then fix weak topics.",tasks:[
-  {set:"ex-fenm",min:35,desc:"📝 Fen Bilimleri Deneme: 8 open questions"},
-  {brk:1,min:5},
-  {set:"fenm-mix",min:10,desc:"Fen Quick Mix"},
-  {set:"fenm-words",min:4,desc:"Match the science words"},
-  {set:"fenm-tf",min:3,desc:"Fen race"}]},
- {d:"2027-01-07",note:"Tomorrow: Türkçe at 09.20 and the listening exam at 10.15.",tasks:[
-  {lesson:"L-tr-okuma",min:6,desc:"How to answer reading and listening questions"},
-  {set:"tr-hikaye",min:10,desc:"Okuma: Yaralı serçe"},
-  {set:"tr-ankara",min:8,desc:"Okuma: Ankara Kalesi"},
-  {set:"tr-sanat-sort",min:5,desc:"Hangi söz sanatı?"},
-  {brk:1,min:5},
-  {set:"tr-dinle2",min:8,desc:"Listening practice, like the real exam"},
-  {set:"tr-yaratici",min:5,desc:"Creative writing tips"}]},
- {d:"2027-01-08",note:"Türkçe done ✓ Next week starts with English (MEB) on Monday. Practise your speaking idiom too.",tasks:[
-  {lesson:"L-en-meb3",min:8,desc:"Theme 3: routines, tags, possessives"},
-  {set:"en-routine",min:10,desc:"Daily routines & simple present"},
-  {set:"en-body",min:8,desc:"Body parts & clothes flashcards"},
-  {brk:1,min:5},
-  {lesson:"L-tr-konusma",min:5,desc:"Türkçe speaking exam: 4 steps"},
-  {set:"tr-konusma",min:10,desc:"🎤 Tell your idiom out loud and record yourself"}]},
- {d:"2027-01-09",note:"Saturday: English MEB and Sosyal Bilgiler.",tasks:[
-  {set:"en-freq",min:10,desc:"Adverbs of frequency & possessives"},
-  {set:"en-tag",min:8,desc:"Question tags"},
-  {set:"en-body-match",min:4,desc:"Body & clothes match"},
-  {brk:1,min:5},
-  {lesson:"L-sos",min:10,desc:"Sosyal: roller, afetler, komşular"},
-  {set:"sos-grup",min:8,desc:"Gruplar, roller, ilimiz"},
-  {set:"sos-komsu",min:8,desc:"Kara sınırı komşularımız"}]},
- {d:"2027-01-10",note:"Tomorrow: İngilizce at 09.20 and the listening exam at 10.15.",tasks:[
-  {set:"en-meb3-type",min:6,desc:"Type it: routines, tags, possessives"},
-  {set:"en-meb3-dinle",min:6,desc:"Listening: Can's busy day"},
-  {set:"en-meb3-mix",min:10,desc:"MEB Quick Mix (Themes 1–3)"},
-  {set:"en-time",min:5,desc:"Clock game"},
-  {brk:1,min:5},
-  {set:"sos-afet",min:8,desc:"Afetler ve farkındalık"},
-  {set:"sos-komsu-match",min:4,desc:"Countries and capitals"}]},
- {d:"2027-01-11",note:"Tomorrow: Sosyal Bilgiler at 09.20. Practice exam and review.",tasks:[
-  {set:"ex-sos",min:35,desc:"📝 Sosyal Bilgiler Deneme: 8 open questions"},
-  {set:"sos-afet-sort",min:5,desc:"Önce, sırasında, sonra"},
-  {set:"sos-miras",min:8,desc:"İlimizdeki ortak miras"},
-  {brk:1,min:5},
-  {set:"sos-tf",min:3,desc:"Sosyal race"}]},
- {d:"2027-01-12",note:"Tomorrow: Cambridge Science at 09.20.",tasks:[
-  {lesson:"L-fen-matter",min:6,desc:"States of matter & gases (from the 1st exam, it's on again)"},
-  {lesson:"L-fen-water",min:8,desc:"Water, evaporation, forces"},
-  {set:"fen-water",min:8,desc:"Properties of water"},
-  {set:"fen-evap",min:8,desc:"Evaporation and condensation"},
-  {brk:1,min:5},
-  {set:"fen-forces",min:8,desc:"Gravity, normal and applied forces"},
-  {set:"fen-sci2-mix",min:8,desc:"Cambridge Science Quick Mix"}]},
- {d:"2027-01-13",note:"Tomorrow: Cambridge Maths at 09.20.",tasks:[
-  {lesson:"L-cmat",min:10,desc:"Averages, data, probability"},
-  {set:"cmat-avg",min:8,desc:"Mode and median"},
-  {set:"cmat-data",min:8,desc:"Tables and graphs"},
-  {set:"cmat-prob",min:8,desc:"Probability"},
-  {brk:1,min:5},
-  {set:"cmat-prob-sort",min:4,desc:"Sort by likelihood"},
-  {set:"cmat-tf",min:3,desc:"Maths race"}]},
- {d:"2027-01-14",note:"Tomorrow: Cambridge English at 11.10. The last one!",tasks:[
-  {lesson:"L-en-cam34",min:8,desc:"Units 3–4 in one lesson"},
-  {set:"cam-money",min:6,desc:"Shopping & money words"},
-  {set:"cam-enough",min:8,desc:"too / enough"},
-  {set:"cam-pp",min:8,desc:"Present perfect"},
-  {brk:1,min:5},
-  {set:"cam-comp",min:8,desc:"Comparatives & superlatives"},
-  {set:"cam-sense",min:6,desc:"Sense verbs"},
-  {set:"cam-u34-mix",min:8,desc:"Cambridge Quick Mix"}]},
+ {d:"2026-12-24",note:"Day 1! All your learning is done before the first exam (4 January), so every day has 2–3 subjects. Today: numbers, idioms, the Moon and your first German words.",tasks:[
+  {lesson: "L-mat-sayi", min: 8, desc: "Bölükler, okuma, yazma, basamak değeri"},
+  {set: "mat-sayi", min: 12, desc: "Read the notes, then the quiz"},
+  {set: "mat-basamak-type", min: 5, desc: "Write the numbers yourself"},
+  {brk: 1, min: 5},
+  {set: "tr-deyim10", min: 10, desc: "Read all 10 idioms and choose YOUR one for the speaking exam"},
+  {lesson: "L-fenm-ay", min: 8, desc: "Fen: the Moon and its phases"},
+  {lesson: "L-de", min: 8, desc: "Almanca: Das bin ich!"},
+  {set: "de-words", min: 8, desc: "German flashcards"}]},
+ {d:"2026-12-25",note:"Maths problems and geometry, the Moon phases, German words.",tasks:[
+  {set: "mat-problem", min: 15, desc: "Read the 4 steps, then solve"},
+  {lesson: "L-mat-geo", min: 10, desc: "Polygons, two circles and a triangle, perimeter"},
+  {set: "mat-geo", min: 10, desc: "Çokgenler ve çemberle üçgen"},
+  {brk: 1, min: 5},
+  {set: "fenm-ay", min: 8, desc: "The Moon quiz"},
+  {set: "fenm-evre", min: 5, desc: "Put the phases in order"},
+  {set: "fenm-evre-quiz", min: 8, desc: "The Moon phases model"},
+  {set: "de-match", min: 5, desc: "German words match"},
+  {set: "tr-deyim10-match", min: 4, desc: "Match the 10 idioms"}]},
+ {d:"2026-12-26",note:"Saturday: finish Maths topics, German verbs, start Din (namaz).",tasks:[
+  {set: "mat-dikd", min: 10, desc: "Dikdörtgenin çevresi"},
+  {set: "mat-tf", min: 3, desc: "60-second Maths race"},
+  {set: "de-satz", min: 12, desc: "German questions and verb endings"},
+  {set: "de-type", min: 6, desc: "Type the German verbs"},
+  {brk: 1, min: 5},
+  {lesson: "L-din-namaz", min: 10, desc: "Din: namaz vakitleri, kılınışı"},
+  {set: "din-namaz", min: 10, desc: "Namaz quiz"},
+  {set: "din-namaz-order", min: 6, desc: "Namazın kılınışını sırala"}]},
+ {d:"2026-12-27",note:"Sunday: finish Din, forces in Fen, start Türkçe söz sanatları.",tasks:[
+  {set: "din-namaz-kazan", min: 8, desc: "Namazın insana kazandırdıkları"},
+  {set: "din-namaz-sort", min: 5, desc: "Namazdan önce mi, içinde mi?"},
+  {set: "din-duzen", min: 8, desc: "Evrendeki düzen ve Allah’ın birliği"},
+  {brk: 1, min: 5},
+  {lesson: "L-fenm-kuvvet", min: 8, desc: "Kuvvet, kütle, ağırlık, sürtünme"},
+  {set: "fenm-kuvvet", min: 10, desc: "Kuvvet, kütle ve ağırlık"},
+  {set: "fenm-kutle-sort", min: 5, desc: "Kütle mi, ağırlık mı?"},
+  {lesson: "L-tr-sanat", min: 8, desc: "Söz sanatları ve hikâye unsurları"},
+  {set: "tr-sanat", min: 8, desc: "Söz sanatları quiz"}]},
+ {d:"2026-12-28",note:"Finish Fen (friction and cells) and Türkçe reading.",tasks:[
+  {set: "fenm-surtunme", min: 10, desc: "Sürtünme: katı, sıvı, gaz ortam"},
+  {set: "fenm-surt-sort", min: 5, desc: "Sürtünmeyi artırmak mı, azaltmak mı?"},
+  {lesson: "L-fenm-hucre", min: 6, desc: "Bitki ve hayvan hücresi"},
+  {set: "fenm-hucre", min: 10, desc: "Hücre quiz"},
+  {set: "fenm-hucre-sort", min: 4, desc: "Bitki mi, ikisi de mi?"},
+  {brk: 1, min: 5},
+  {set: "tr-sanat-sort", min: 5, desc: "Hangi söz sanatı?"},
+  {set: "tr-hikaye", min: 10, desc: "Okuma: Yaralı serçe"},
+  {set: "tr-ankara", min: 8, desc: "Okuma: Ankara Kalesi"},
+  {set: "fenm-words", min: 4, desc: "Match the science words"}]},
+ {d:"2026-12-29",note:"Türkçe speaking and listening, then MEB English Theme 3.",tasks:[
+  {lesson: "L-tr-konusma", min: 5, desc: "Türkçe speaking exam: 4 steps"},
+  {set: "tr-konusma", min: 10, desc: "🎤 Tell your idiom out loud and record yourself"},
+  {lesson: "L-tr-okuma", min: 6, desc: "How to answer reading and listening questions"},
+  {set: "tr-dinle2", min: 8, desc: "Listening practice, like the real exam"},
+  {set: "tr-yaratici", min: 5, desc: "Creative writing tips"},
+  {brk: 1, min: 5},
+  {lesson: "L-en-meb3", min: 8, desc: "Theme 3: routines, tags, possessives"},
+  {set: "en-routine", min: 10, desc: "Daily routines & simple present"},
+  {set: "en-body", min: 8, desc: "Body parts & clothes flashcards"}]},
+ {d:"2026-12-30",note:"Finish MEB English, start Sosyal Bilgiler.",tasks:[
+  {set: "en-freq", min: 10, desc: "Adverbs of frequency & possessives"},
+  {set: "en-freq-sort", min: 4, desc: "How often? Sort the adverbs"},
+  {set: "en-tag", min: 8, desc: "Question tags"},
+  {set: "en-meb3-type", min: 6, desc: "Type it: routines, tags, possessives"},
+  {set: "en-meb3-dinle", min: 6, desc: "Listening: Can's busy day"},
+  {brk: 1, min: 5},
+  {lesson: "L-sos", min: 10, desc: "Sosyal: roller, afetler, komşular"},
+  {set: "sos-grup", min: 8, desc: "Gruplar, roller, ilimiz"},
+  {set: "sos-komsu", min: 8, desc: "Kara sınırı komşularımız"}]},
+ {d:"2026-12-31",note:"Last day of the year 🎉 Finish Sosyal, start Cambridge Science.",tasks:[
+  {set: "sos-afet", min: 8, desc: "Afetler ve farkındalık"},
+  {set: "sos-afet-sort", min: 5, desc: "Önce, sırasında, sonra"},
+  {set: "sos-miras", min: 8, desc: "İlimizdeki ortak miras"},
+  {set: "sos-komsu-match", min: 4, desc: "Countries and capitals"},
+  {brk: 1, min: 5},
+  {lesson: "L-fen-matter", min: 6, desc: "States of matter & gases (on this exam again)"},
+  {lesson: "L-fen-water", min: 8, desc: "Water, evaporation, forces"},
+  {set: "fen-water", min: 8, desc: "Properties of water"},
+  {set: "fen-evap", min: 8, desc: "Evaporation and condensation"}]},
+ {d:"2027-01-01",note:"Happy New Year! Finish Cambridge Science, then all of Cambridge Maths.",tasks:[
+  {set: "fen-evap-sort", min: 5, desc: "Evaporation or condensation?"},
+  {set: "fen-forces", min: 8, desc: "Gravity, normal and applied forces"},
+  {set: "fen-sci2-tf", min: 3, desc: "Science race"},
+  {brk: 1, min: 5},
+  {lesson: "L-cmat", min: 10, desc: "Averages, data, probability"},
+  {set: "cmat-avg", min: 8, desc: "Mode and median"},
+  {set: "cmat-data", min: 8, desc: "Tables and graphs"},
+  {set: "cmat-prob", min: 8, desc: "Probability"},
+  {set: "cmat-prob-sort", min: 4, desc: "Sort by likelihood"}]},
+ {d:"2027-01-02",note:"Saturday: all of Cambridge English Units 3–4.",tasks:[
+  {lesson: "L-en-cam34", min: 8, desc: "Units 3–4 in one lesson"},
+  {set: "cam-money", min: 6, desc: "Shopping & money words"},
+  {set: "cam-enough", min: 8, desc: "too / enough"},
+  {set: "cam-pp", min: 8, desc: "Present perfect"},
+  {set: "cam-pp-type", min: 4, desc: "Type it: present perfect"},
+  {brk: 1, min: 5},
+  {set: "cam-comp", min: 8, desc: "Comparatives & superlatives"},
+  {set: "cam-comp-type", min: 4, desc: "Type it: comparatives"},
+  {set: "cam-sense", min: 6, desc: "Sense verbs"},
+  {set: "cam-shop-read", min: 6, desc: "Reading: Elif goes shopping"},
+  {set: "cam-body-read", min: 6, desc: "Reading: How your body works"}]},
+ {d:"2027-01-03",note:"Everything is learned ✓ Tomorrow: Matematik at 09.20. Practice exam, then a German review. Sleep early!",tasks:[
+  {set: "ex-mat", min: 40, desc: "📝 Matematik Deneme: 7 open questions, then score yourself"},
+  {brk: 1, min: 5},
+  {set: "mat-mix", min: 10, desc: "Maths Quick Mix"},
+  {set: "de-tf", min: 3, desc: "60-second German race"},
+  {set: "de-satz", min: 8, desc: "German questions one more time"}]},
+ {d:"2027-01-04",note:"Maths done ✓ Exam days are review only. Tomorrow: Almanca at 12.05.",tasks:[
+  {set: "de-words", min: 6, desc: "German flashcards"},
+  {set: "de-type", min: 6, desc: "German verbs"},
+  {set: "de-match", min: 4, desc: "German match"}]},
+ {d:"2027-01-05",note:"Review only. Tomorrow: Din Kültürü at 09.20.",tasks:[
+  {set: "ex-din2", min: 30, desc: "📝 Din Kültürü Deneme: 6 open questions"},
+  {set: "din-mix", min: 8, desc: "Din Quick Mix"},
+  {set: "din-namaz-tf", min: 3, desc: "Din race"}]},
+ {d:"2027-01-06",note:"Review only. Tomorrow: Fen Bilimleri at 09.20.",tasks:[
+  {set: "ex-fenm", min: 35, desc: "📝 Fen Bilimleri Deneme: 8 open questions"},
+  {set: "fenm-mix", min: 10, desc: "Fen Quick Mix"},
+  {set: "fenm-tf", min: 3, desc: "Fen race"}]},
+ {d:"2027-01-07",note:"Review only. Tomorrow: Türkçe at 09.20 and listening at 10.15.",tasks:[
+  {set: "tr-deyim10-quiz", min: 6, desc: "Idioms quiz"},
+  {set: "tr-sanat-sort", min: 5, desc: "Hangi söz sanatı?"},
+  {set: "tr-dinle", min: 8, desc: "Listening practice"}]},
+ {d:"2027-01-08",note:"Türkçe done ✓ Weekend: review English and Sosyal.",tasks:[
+  {set: "en-meb3-mix", min: 10, desc: "MEB Quick Mix (Themes 1–3)"},
+  {set: "en-body-match", min: 4, desc: "Body & clothes match"}]},
+ {d:"2027-01-09",note:"Review only. Sosyal practice exam today.",tasks:[
+  {set: "ex-sos", min: 35, desc: "📝 Sosyal Bilgiler Deneme: 8 open questions"}]},
+ {d:"2027-01-10",note:"Review only. Tomorrow: İngilizce at 09.20 and listening at 10.15.",tasks:[
+  {set: "en-meb3-mix", min: 10, desc: "MEB Quick Mix"},
+  {set: "en-time", min: 5, desc: "Clock game"},
+  {set: "en-tag", min: 6, desc: "Question tags"}]},
+ {d:"2027-01-11",note:"Review only. Tomorrow: Sosyal Bilgiler at 09.20.",tasks:[
+  {set: "sos-mix", min: 10, desc: "Sosyal Quick Mix"},
+  {set: "sos-tf", min: 3, desc: "Sosyal race"}]},
+ {d:"2027-01-12",note:"Review only. Tomorrow: Cambridge Science at 09.20.",tasks:[
+  {set: "fen-sci2-mix", min: 10, desc: "Cambridge Science Quick Mix"}]},
+ {d:"2027-01-13",note:"Review only. Tomorrow: Cambridge Maths at 09.20.",tasks:[
+  {set: "cmat-mix", min: 10, desc: "Cambridge Maths Quick Mix"},
+  {set: "cmat-tf", min: 3, desc: "Maths race"}]},
+ {d:"2027-01-14",note:"Review only. Tomorrow: Cambridge English at 11.10. The last one!",tasks:[
+  {set: "cam-u34-mix", min: 10, desc: "Cambridge Quick Mix"},
+  {set: "cam-money-match", min: 3, desc: "Money words match"}]},
  {d:"2027-01-15",note:"Last exam day! A short warm-up at breakfast. Good luck! 🍀",tasks:[
-  {set:"cam-pp-type",min:4,desc:"Present perfect warm-up"},
-  {set:"cam-comp-type",min:4,desc:"Comparatives warm-up"},
-  {set:"cam-money-match",min:3,desc:"Money words match"}]}
+  {set: "cam-body-match", min: 3, desc: "Body words match"},
+  {set: "cam-pp-type", min: 4, desc: "Present perfect warm-up"}]}
 ];
 // Each task's id is its day plus what it is (2026-11-09#tr-okuma), never its position.
 // So new tasks can be added, moved or removed in an update and saved progress stays on the right task.
@@ -3665,7 +3655,8 @@ function runSpeak(id){
 
 // ---------- start ----------
 renderNext();renderPlan();renderXP();updateRewardDot();
-if(!S.seenV3){S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📚 Version 3: your plan for the 2nd exams (4–15 January) is ready! New: Matematik, Almanca, Fen, Sosyal, Cambridge Maths and the Türkçe speaking exam."),600)}
+if(!S.seenV31){S.seenV31=S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📅 Version 3.1: you now learn every topic before the first exam (by 3 January). Exam days are short reviews only."),600)}
+else if(!S.seenV3){S.seenV3=S.seenV21=S.seenV2=true;save();setTimeout(()=>toast("📚 Version 3: your plan for the 2nd exams (4–15 January) is ready! New: Matematik, Almanca, Fen, Sosyal, Cambridge Maths and the Türkçe speaking exam."),600)}
 else if(!S.seenV21){S.seenV21=true;S.seenV2=true;save();setTimeout(()=>toast("🇬🇧 Version 2.1: a new English tab with a word bank, grammar cheat sheet, Quick Mix and your mistakes to fix!"),600)}
 else if(!S.seenV2){S.seenV2=true;save();setTimeout(()=>toast("✨ Version 2: 15 new Cambridge English and Din Kültürü exercises in today’s plan!"),600)}
 setInterval(renderNext,60e3);
