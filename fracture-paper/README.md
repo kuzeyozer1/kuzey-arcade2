@@ -36,7 +36,9 @@ F can be turned off for yourself in the menu (Settings).
 - **Powers**: 7 gems, 6 glitches and 6 elements, each with two abilities and passives.
 - **Economy**: coins, a shop, daily rewards with a 7-day streak, 3 daily quests,
   12 achievements, bounties and leaderboards.
-- **18 kits** plus `/kit create <name>` for your own.
+- **18 kits** plus `/kit create <name>` for your own. Kit rules (ops, in the Kits menu or by command):
+  `/kit everyone on|off` (off = only ops can claim kits), `/kit replace on|off` (on by default: a kit clears your
+  inventory, armour and offhand first; the ender chest stays). Ops never wait for kit cooldowns.
 - **13 server plugins** an operator can switch on and off: Legendary Weapons, Land Claims,
   Clans, Auction House, Crates, Vein Miner, Timber, Player Heads, Dragon Egg Power, Sit,
   Portable Ender Chest, Kits, Homes & TPA.

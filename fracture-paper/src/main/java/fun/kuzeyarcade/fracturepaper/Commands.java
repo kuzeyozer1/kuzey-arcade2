@@ -104,6 +104,13 @@ public final class Commands implements TabExecutor {
             case "kit" -> {
                 if (a.length == 0) Menu.kits(p);
                 else if (a0.equals("create") && op && a.length >= 2) { String err = Kits.create(p, a[1], (int) num(a.length > 2 ? a[2] : "10", 10)); if (err == null) T.good(p, "Kit " + a[1] + " saved from your inventory."); else T.bad(p, err); }
+                else if ((a0.equals("everyone") || a0.equals("replace")) && op) {
+                    boolean everyone = a0.equals("everyone");
+                    boolean v = a.length > 1 ? a[1].equalsIgnoreCase("on") || a[1].equalsIgnoreCase("true") : !(everyone ? Store.I.kitsForEveryone : Store.I.kitsReplaceInventory);
+                    if (everyone) Store.I.kitsForEveryone = v; else Store.I.kitsReplaceInventory = v;
+                    Store.save();
+                    T.good(p, (everyone ? "Kits for everyone: " : "Kit replaces inventory: ") + (v ? "on" : "off"));
+                }
                 else if (a0.equals("delete") && op && a.length >= 2) { String err = Kits.delete(a[1]); if (err == null) T.good(p, "Kit deleted."); else T.bad(p, err); }
                 else out(p, Kits.claim(p, a[0]));
             }
@@ -239,7 +246,7 @@ public final class Commands implements TabExecutor {
             case "mode" -> { for (Modes.Mode m : Modes.Mode.values()) opts.add(m.name().toLowerCase(Locale.ROOT)); }
             case "preset" -> { for (Modes.Preset pr : Modes.PRESETS) opts.add(pr.id()); }
             case "plugin" -> { for (Plugins.Plugin pl : Plugins.Plugin.values()) opts.add(pl.name().toLowerCase(Locale.ROOT)); }
-            case "kit" -> { for (Kits.Kit k : Kits.KITS) opts.add(k.id); if (s.isOp()) { opts.add("create"); opts.add("delete"); } }
+            case "kit" -> { for (Kits.Kit k : Kits.KITS) opts.add(k.id); if (s.isOp()) { opts.add("create"); opts.add("delete"); opts.add("everyone"); opts.add("replace"); } }
             case "shop" -> { for (Economy.ShopItem i : Economy.SHOP) opts.add(i.id()); }
             case "claim" -> opts.addAll(List.of("map", "show", "trust", "untrust"));
             case "unclaim" -> opts.add("all");

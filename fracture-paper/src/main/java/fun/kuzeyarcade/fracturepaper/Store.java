@@ -29,6 +29,8 @@ public final class Store {
     public String eggHolder = "";
     public Set<String> runners = new HashSet<>();
     public String spawn = "";
+    /** Kit rules (ops switch them in the Kits menu or with /kit everyone|replace on|off). */
+    public boolean kitsForEveryone = true, kitsReplaceInventory = true;
 
     public Profile profile(Player p) {
         Profile pr = profile(p.getUniqueId());
