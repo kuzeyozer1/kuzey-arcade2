@@ -400,11 +400,11 @@ public final class UnstableBuilds {
         Build b = job.b;
         // Overworld chunks have to be made (generated) before we build in them. Ask for the next few ahead
         // so the game makes them in the background, and only build in chunks that are ready.
-        for (int c = b.nextChunk; c < Math.min(b.chunks, b.nextChunk + AHEAD); c++) force(w, job, c, true);
+        if (!oldForcedCleared) { oldForcedCleared = true; clearOldForced(w); }
+        for (int c = b.nextChunk; c < Math.min(b.chunks, b.nextChunk + AHEAD); c++) want(w, job, c);
         while (b.nextChunk < b.chunks && System.nanoTime() < end) {
             if (!ready(w, job, b.nextChunk)) break;
             pasteChunk(w, job, b.nextChunk);
-            force(w, job, b.nextChunk, false);
             b.nextChunk++;
             if (b.nextChunk % 200 == 0) save();
         }
@@ -420,19 +420,42 @@ public final class UnstableBuilds {
     }
 
     static final int AHEAD = 6;
-    static final Set<Long> FORCED = new HashSet<>();
+    static boolean oldForcedCleared;
     static int chunkX(Job job, int c) { return (job.b.ox + (c % job.chunksX) * 16) >> 4; }
     static int chunkZ(Job job, int c) { return (job.b.oz + (c / job.chunksX) * 16) >> 4; }
-    static void force(ServerWorld w, Job job, int c, boolean on) {
-        int x = chunkX(job, c), z = chunkZ(job, c);
-        long key = net.minecraft.util.math.ChunkPos.toLong(x, z);
-        if (on ? FORCED.add(key) : FORCED.remove(key)) w.setChunkForced(x, z, on);
+    /**
+     * Asks the game to make (generate) this chunk in the BACKGROUND. The ticket runs out by itself after a while
+     * (it is renewed every tick while we still need the chunk). Never use setChunkForced here: it makes the whole
+     * game wait until the chunk is generated, which froze the game for many seconds.
+     */
+    static void want(ServerWorld w, Job job, int c) {
+        int[] r = span(job, c);
+        for (int x = r[0]; x <= r[1]; x++) for (int z = r[2]; z <= r[3]; z++)
+            w.getChunkManager().addTicket(net.minecraft.server.world.ChunkTicketType.PORTAL, new net.minecraft.util.math.ChunkPos(x, z), 0); // 0 = loaded, but nothing moves or grows there
     }
-    static boolean ready(ServerWorld w, Job job, int c) { return w.isChunkLoaded(chunkX(job, c), chunkZ(job, c)); }
-    static void unforceAll(ServerWorld w) {
-        if (w != null) for (long k : FORCED) w.setChunkForced(net.minecraft.util.math.ChunkPos.getPackedX(k), net.minecraft.util.math.ChunkPos.getPackedZ(k), false);
-        FORCED.clear();
+    /** The build's 16x16 pieces don't line up with the game's chunks, so one piece (plus 1 block around it,
+     *  which chests look at) can touch up to 4 chunks: all of them must be ready. */
+    static int[] span(Job job, int c) {
+        int x = job.b.ox + (c % job.chunksX) * 16, z = job.b.oz + (c / job.chunksX) * 16;
+        return new int[]{(x - 1) >> 4, (x + 16) >> 4, (z - 1) >> 4, (z + 16) >> 4};
     }
+    static boolean ready(ServerWorld w, Job job, int c) {
+        int[] r = span(job, c);
+        for (int x = r[0]; x <= r[1]; x++) for (int z = r[2]; z <= r[3]; z++) if (w.getChunkManager().getWorldChunk(x, z) == null) return false; // really made (isChunkLoaded only means "on its way")
+        return true;
+    }
+    /** 2.4.0 forced chunks to stay loaded (and they are saved with the world): let them go again. */
+    static void clearOldForced(ServerWorld w) {
+        int n = 0;
+        for (long k : new java.util.ArrayList<>(w.getForcedChunks())) {
+            int x = net.minecraft.util.math.ChunkPos.getPackedX(k) << 4, z = net.minecraft.util.math.ChunkPos.getPackedZ(k) << 4;
+            for (Build b : S.builds) if (x >= b.ox - 16 && x < b.ox + b.sx + 16 && z >= b.oz - 16 && z < b.oz + b.sz + 16) {
+                w.setChunkForced(x >> 4, z >> 4, false); n++; break;
+            }
+        }
+        if (n > 0) FractureSMP.LOG.info("Let go of {} chunks that 2.4.0 kept loaded", n);
+    }
+    static void unforceAll(ServerWorld w) { }
 
     static final int FLAGS = Block.NOTIFY_LISTENERS | Block.FORCE_STATE | Block.SKIP_DROPS | Block.SKIP_BLOCK_ADDED_CALLBACK;
 
@@ -465,7 +488,9 @@ public final class UnstableBuilds {
                                 NbtCompound copy = t.copy();
                                 copy.putInt("x", m.getX()); copy.putInt("y", m.getY()); copy.putInt("z", m.getZ());
                                 be.read(NbtReadView.create(ErrorReporter.EMPTY, w.getRegistryManager(), copy));
-                                be.markDirty();
+                                // not be.markDirty(): that also wakes comparators next door, which can make the game
+                                // wait for the next (not yet made) chunk. Just mark this chunk to be saved.
+                                w.getWorldChunk(m).markNeedsSaving();
                             } catch (Exception ignored) { }
                         }
                     }

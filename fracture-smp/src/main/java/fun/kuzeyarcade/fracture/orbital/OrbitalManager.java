@@ -309,6 +309,16 @@ public final class OrbitalManager {
             while (m.getY() > w.getBottomY() && (w.getBlockState(m).isAir() || !w.getFluidState(m).isEmpty() || w.getBlockState(m).getCollisionShape(w, m).isEmpty())) m.move(0, -1, 0);
             return m.getY();
         }
+        /** Breaks the 3x3 column around the hole's bottom (not bedrock or other unbreakable blocks). */
+        void widen(int by) {
+            BlockPos.Mutable m = new BlockPos.Mutable();
+            for (int dy = -1; dy <= 2; dy++) for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                m.set(x + dx, by + dy, z + dz);
+                net.minecraft.block.BlockState st = w.getBlockState(m);
+                if (st.isAir() || st.getHardness(w, m) < 0 || st.getBlock().getBlastResistance() > 100) continue;
+                w.breakBlock(m, w.random.nextInt(4) == 0, owner);
+            }
+        }
         @Override public boolean tick() {
             t++;
             if (cur != null) {
@@ -320,7 +330,9 @@ public final class OrbitalManager {
                     int by = bottom();
                     if (curAge >= 8 || cur.getY() <= by + 1.2 || cur.isOnGround()) {
                         cur.discard();
-                        w.createExplosion(owner, x + 0.5, by - 0.2, z + 0.5, 4f, blocks(x, z) ? World.ExplosionSourceType.TNT : World.ExplosionSourceType.NONE);
+                        boolean b = blocks(x, z);
+                        w.createExplosion(owner, x + 0.5, by - 0.2, z + 0.5, 5f, b ? World.ExplosionSourceType.TNT : World.ExplosionSourceType.NONE);
+                        if (b) widen(by); // make the hole 3 blocks wide, so you can see (and fall down) it
                         w.spawnParticles(ParticleTypes.END_ROD, true, false, x + 0.5, by + 1, z + 0.5, 8, 0.2, 1.5, 0.2, 0.05);
                         cur = null;
                     }
