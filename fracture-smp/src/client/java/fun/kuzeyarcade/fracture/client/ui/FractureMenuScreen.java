@@ -38,7 +38,7 @@ import static fun.kuzeyarcade.fracture.client.MenuState.*;
  */
 public class FractureMenuScreen extends Screen {
     enum Tab {
-        HOME("Home", Items.NETHER_STAR), PROFILES("Profiles", Items.PLAYER_HEAD), KITS("Kits", Items.CHEST),
+        HOME("Home", Items.NETHER_STAR), STORY("Story", Items.WRITABLE_BOOK), PROFILES("Profiles", Items.PLAYER_HEAD), KITS("Kits", Items.CHEST),
         MODES("SMP Modes", Items.END_CRYSTAL), PLUGINS("Plugins", Items.BEACON), RECIPES("Recipes", Items.KNOWLEDGE_BOOK), BOTS("Bots", Items.ARMOR_STAND), ORBITALS("Orbitals", Items.FIREWORK_ROCKET),
         EVENTS("Events", Items.GOLDEN_SWORD), SHOP("Shop", Items.EMERALD), QUESTS("Daily & Quests", Items.CLOCK),
         BOUNTIES("Bounties", Items.TARGET), COSMETICS("Cosmetics", Items.FIREWORK_STAR), BOARDS("Leaderboards", Items.GOLD_INGOT),
@@ -258,6 +258,7 @@ public class FractureMenuScreen extends Screen {
             case BOARDS -> boards(c, now);
             case HOMES -> homes(c, now);
             case STRUCTURES -> structures(c, now);
+            case STORY -> story(c, now);
             case ADMIN -> admin(c, now);
             case PROFILES -> extra.profiles(c, now);
             case KITS -> {
@@ -981,6 +982,57 @@ public class FractureMenuScreen extends Screen {
     }
 
     // ================================================================== HOMES & TP
+
+    /** Story mode: pick who you are and play the chapters. */
+    void story(DrawContext c, long now) {
+        JsonObject st = obj("story");
+        title(c, "Unstable Story", cx + 4, cy + 2);
+        if (!st.has("chapters")) {
+            card(c, cx + 2, cy + 20, cw - 4, 40);
+            c.drawText(textRenderer, "Story mode is not on this server.", cx + 10, cy + 30, Ui.MUTED, false);
+            return;
+        }
+        boolean playing = bool(st, "playing");
+        c.drawText(textRenderer, Ui.trim(textRenderer, "You play as: " + str(st, "characterName", "you") + "   ·   Friends near you join when you press Play.", cw - 90), cx + 4, cy + 16, Ui.DIM, false);
+        if (playing) button(c, "stQuit", cx + cw - 64, cy, 60, 14, "Quit story", 2, true, () -> { send("story quit"); close(); });
+
+        // who you are
+        JsonArray chars = arr(st, "characters");
+        int top = cy + 30, bw = Math.max(40, (cw - 8) / Math.max(1, chars.size()) - 3);
+        String mine = str(st, "character", "me");
+        for (int i = 0; i < chars.size(); i++) {
+            JsonObject ch = chars.get(i).getAsJsonObject();
+            String id = str(ch, "id", "");
+            boolean sel = id.equals(mine);
+            button(c, "stC" + id, cx + 2 + i * (bw + 3), top, bw, 16, Ui.trim(textRenderer, str(ch, "name", id), bw - 6), sel ? 3 : 0, !playing,
+                () -> send("story character " + id));
+        }
+        for (int i = 0; i < chars.size(); i++) {
+            JsonObject ch = chars.get(i).getAsJsonObject();
+            if (str(ch, "id", "").equals(mine))
+                c.drawText(textRenderer, Ui.trim(textRenderer, str(ch, "about", ""), cw - 8), cx + 4, top + 20, Ui.GOLD, false);
+        }
+
+        // chapters
+        JsonArray list = arr(st, "chapters");
+        int ltop = top + 34, h = ch - (ltop - cy), rowH = 34, colW = (cw - 10) / 2;
+        int rows = (list.size() + 1) / 2;
+        int sc = scrollBegin(c, "story", cx, ltop, cw, h, rows * (rowH + 4));
+        for (int i = 0; i < list.size(); i++) {
+            JsonObject b = list.get(i).getAsJsonObject();
+            String id = str(b, "id", "");
+            int x = cx + 2 + (i % 2) * (colW + 6), y = ltop + (i / 2) * (rowH + 4) - sc;
+            if (y + rowH < ltop || y > ltop + h) continue;
+            boolean done = bool(b, "done"), open = bool(b, "open");
+            float hv = hov("stCh" + id, x, y, colW, rowH);
+            Ui.panel(c, x, y, colW, rowH, Ui.lerp(0x80181226, Ui.CARD_HI, hv), Ui.lerp(Ui.LINE, done ? Ui.GREEN : open ? Ui.CYAN : Ui.LINE, hv));
+            c.drawItem(new ItemStack(done ? Items.ENCHANTED_BOOK : open ? Items.WRITABLE_BOOK : Items.BOOK), x + 4, y + 4);
+            c.drawText(textRenderer, Ui.trim(textRenderer, (i + 1) + ". " + str(b, "title", id), colW - 80), x + 24, y + 5, open ? Ui.TEXT : Ui.MUTED, false);
+            c.drawText(textRenderer, Ui.trim(textRenderer, done ? "✔ Done · " + str(b, "arc", "") : open ? str(b, "arc", "") : "🔒 Finish the chapter before", colW - 80), x + 24, y + 18, done ? Ui.GREEN : open ? Ui.GOLD : Ui.MUTED, false);
+            if (open && !playing) button(c, "stP" + id, x + colW - 50, y + 4, 46, 16, done ? "Replay" : "Play", 3, true, () -> { send("story play " + id); close(); });
+        }
+        scrollEnd(c);
+    }
 
     /** Unstable SMP builds the server owner added: teleport in to visit, or raid them. */
     void structures(DrawContext c, long now) {
