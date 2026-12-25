@@ -87,6 +87,6 @@ public final class LagStopper {
     /** How much of each tick (in nanoseconds) structure building may use. */
     public static long pasteBudgetNs() {
         if (!on()) return 20_000_000L;
-        return level == 2 ? 0 : level == 1 ? 5_000_000L : 20_000_000L;
+        return level == 2 ? 0 : level == 1 ? 4_000_000L : 12_000_000L;
     }
 }

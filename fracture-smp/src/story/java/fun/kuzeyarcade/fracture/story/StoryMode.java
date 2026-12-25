@@ -127,7 +127,7 @@ public final class StoryMode {
         public Set<String> flags = new HashSet<>();
         public List<JsonElement> savedInv;     // the player's own inventory while they play as someone else
     }
-    public static class Saved { public Map<String, Progress> players = new HashMap<>(); }
+    public static class Saved { public Map<String, Progress> players = new HashMap<>(); public Map<String, int[]> arenas = new HashMap<>(); }
     static Saved DATA = new Saved();
 
     static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("fracture-smp").resolve("story.json"); }
@@ -251,12 +251,19 @@ public final class StoryMode {
             if (a != null) { ax = a[0]; ay = a[1]; az = a[2]; ayaw = (float) a[3]; return; }
             // no build (or not built yet): an open spot far out in the Overworld, one per chapter
             int n = CHAPTERS.indexOf(ch);
+            if (DATA.arenas == null) DATA.arenas = new HashMap<>();
+            int[] known = DATA.arenas.get(s(ch, "id", ""));
+            if (known != null) { // found before: no need to look again (looking makes new land, which is slow)
+                w.getChunk(known[0] >> 4, known[1] >> 4);
+                ax = known[0] + 0.5; az = known[1] + 0.5; ay = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, known[0], known[1]); ayaw = 0;
+                return;
+            }
             int x0 = 40_000 + n * 600, z0 = 40_000, x = x0, z = z0;
             // look around for dry land (not ocean or river)
             search:
-            for (int r = 0; r <= 1600; r += 64)
-                for (int k = 0; k < Math.max(1, r / 16); k++) {
-                    double ang = k * Math.PI * 2 / Math.max(1, r / 16);
+            for (int r = 0; r <= 1024; r += 128)
+                for (int k = 0; k < (r == 0 ? 1 : 8); k++) {
+                    double ang = k * Math.PI / 4;
                     int tx = x0 + (int) (Math.cos(ang) * r), tz = z0 + (int) (Math.sin(ang) * r);
                     w.getChunk(tx >> 4, tz >> 4);
                     int ty = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, tx, tz);
@@ -269,6 +276,8 @@ public final class StoryMode {
                     }
                     if (dry) { x = tx; z = tz; break search; }
                 }
+            DATA.arenas.put(s(ch, "id", ""), new int[]{x, z});
+            save();
             ax = x + 0.5; az = z + 0.5; ay = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z); ayaw = 0;
         }
 

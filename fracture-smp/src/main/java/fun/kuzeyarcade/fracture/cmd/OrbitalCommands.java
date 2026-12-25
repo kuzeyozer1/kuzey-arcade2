@@ -52,7 +52,8 @@ public final class OrbitalCommands {
                     .executes(c -> give(c, 1))
                     .then(argument("count", IntegerArgumentType.integer(1, 64)).executes(c -> give(c, IntegerArgumentType.getInteger(c, "count")))))))
             .then(literal("strike").requires(Msg::isOp).then(argument("pos", BlockPosArgumentType.blockPos())
-                .then(argument("type", StringArgumentType.word()).suggests(Cmd.suggest(OrbitalCommands::types)).executes(OrbitalCommands::strike))))
+                .then(argument("type", StringArgumentType.word()).suggests(Cmd.suggest(OrbitalCommands::types)).executes(OrbitalCommands::strike)
+                    .then(argument("shot", StringArgumentType.word()).suggests(Cmd.suggest(() -> List.of("stab", "nuke"))).executes(OrbitalCommands::strike)))))
             .then(literal("cooldown").requires(Msg::isOp).then(argument("seconds", IntegerArgumentType.integer(0, 3600)).executes(c -> {
                 Config.I.orbitalCooldownSeconds = IntegerArgumentType.getInteger(c, "seconds"); Config.save();
                 Msg.good(c.getSource(), "Orbital cooldown is now " + Config.I.orbitalCooldownSeconds + "s."); return 1; })))
@@ -116,6 +117,12 @@ public final class OrbitalCommands {
         OrbitalType t = OrbitalType.parse(Cmd.str(c, "type"));
         if (t == null) { Msg.bad(c.getSource(), "Unknown cannon"); return 0; }
         OrbitalSettings set = p == null ? new OrbitalSettings() : Data.I.orbital(p.getUuid());
+        try { // optional: /orbital strike <pos> orbital stab
+            String shot = Cmd.str(c, "shot");
+            set = set.copy();
+            String err = set.set("shot", shot);
+            if (err != null) { Msg.bad(c.getSource(), err); return 0; }
+        } catch (IllegalArgumentException noShot) { }
         String err = OrbitalManager.fire(c.getSource().getWorld(), p, t, set, Vec3d.ofCenter(pos), null, true);
         if (err != null) { Msg.bad(c.getSource(), err); return 0; }
         Msg.good(c.getSource(), t.title + " fired at " + pos.toShortString());
