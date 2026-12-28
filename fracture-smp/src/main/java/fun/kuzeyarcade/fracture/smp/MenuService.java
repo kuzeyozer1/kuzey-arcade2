@@ -58,7 +58,7 @@ public final class MenuService {
     public static void action(ServerPlayerEntity p, String command) {
         String c = command.startsWith("/") ? command.substring(1) : command;
         String root = c.split(" ")[0].toLowerCase();
-        Set<String> allowed = Set.of("bot", "orbital", "event", "home", "sethome", "delhome", "homes", "spawn", "setspawn", "back",
+        Set<String> allowed = Set.of("farlands", "underworld", "bot", "orbital", "event", "home", "sethome", "delhome", "homes", "spawn", "setspawn", "back",
             "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
             "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
             "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile",

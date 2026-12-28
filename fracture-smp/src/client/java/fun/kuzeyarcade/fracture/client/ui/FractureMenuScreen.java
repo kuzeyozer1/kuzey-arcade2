@@ -1040,9 +1040,13 @@ public class FractureMenuScreen extends Screen {
         JsonArray list = arr(st, "list");
         boolean op = bool(st, "op");
         title(c, "Structures (" + list.size() + ")", cx + 4, cy + 2);
-        String hint = "All builds are in the Overworld. Visit = they leave you alone unless you hit them. Raid = everyone fights you.";
+        String hint = "Builds are in the Overworld. Visit = they leave you alone unless you hit them. Raid = everyone fights you. Top right: go to the Far Lands or the Underworld.";
         c.drawText(textRenderer, Ui.trim(textRenderer, hint, cw - 8), cx + 4, cy + 16, Ui.DIM, false);
         if (op) button(c, "stScan", cx + cw - 64, cy, 60, 14, "Scan files", 0, true, () -> send("structures scan"));
+        // the two other worlds
+        int wx = cx + cw - (op ? 200 : 136);
+        button(c, "stFar", wx, cy, 64, 14, "Far Lands", 3, true, () -> { send("farlands"); close(); });
+        button(c, "stUnder", wx + 66, cy, 68, 14, "Underworld", 2, true, () -> { send("underworld"); close(); });
         int top = cy + 30, h = ch - 30;
         if (list.isEmpty()) {
             card(c, cx + 2, top, cw - 4, 60);

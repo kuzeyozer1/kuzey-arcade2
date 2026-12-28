@@ -217,6 +217,24 @@ Each known build gets its people, wearing that faction's Unstable kit:
 People appear when a player arrives and leave 2 minutes after the last player goes. If you arrive in a bad spot
 (for example on a roof), an op can stand somewhere better and run `/structures setspawn <build>`.
 
+## The Far Lands and the Underworld
+
+Two extra worlds, made for Fracture after the places in the Unstable SMP videos:
+
+- **The Far Lands** (`/farlands`, or the Far Lands button in the Structures tab): giant broken walls of land up to the
+  sky, thin slits, tunnels, floating slabs, flooded stripes and pink-and-cyan glitch areas. You arrive at a small camp.
+- **The Underworld** (`/underworld`): the dark world under the Nether, with soul valleys, crimson woods, dripstone
+  halls and black deeps. Fall into the void under the Nether's bedrock (an Orbital Stab shot can break the floor) and
+  you land here instead of dying. Deep in the Far Lands there is also the **Rift** (its coordinates are shown when you
+  arrive): step into its purple light to fall into the Underworld. Fall into the Underworld's own void and you wake up
+  at spawn.
+- Like in the videos, only the **Soul Keepers** (and ops) can break or place blocks in the Underworld. Their fortress
+  with its prison cells is in the middle; a ladder goes down to **the Forge**, where Halastair, the Mage of the Deep,
+  talks to you.
+- Settings (`config/fracture-smp.json`): `worldTravelForEveryone` (if false, only ops can use the commands) and
+  `underworldOnlySoulKeepersBuild`.
+- Story chapters 8 (The Far Lands) and 13 (The Underworld) are played in these worlds.
+
 ## Story mode
 
 Play the Unstable SMP storylines as 13 chapters, alone or with friends: press **J** (the Story tab in the menu) or type `/story`. Pick who you are with

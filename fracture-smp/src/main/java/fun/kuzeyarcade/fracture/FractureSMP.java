@@ -43,6 +43,7 @@ public class FractureSMP implements ModInitializer {
     public void onInitialize() {
         Config.load();
         Net.register();
+        fun.kuzeyarcade.fracture.world.Worlds.init();
         ModEntities.init();
         ModItems.init();
 
@@ -56,6 +57,7 @@ public class FractureSMP implements ModInitializer {
             fun.kuzeyarcade.fracture.cmd.PlayCommands.register(d);
             fun.kuzeyarcade.fracture.cmd.PluginCommands.register(d);
             fun.kuzeyarcade.fracture.world.UnstableBuilds.register(d);
+            fun.kuzeyarcade.fracture.world.Worlds.register(d);
         });
 
         // Story mode: start it if it is in this jar.
@@ -72,6 +74,7 @@ public class FractureSMP implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             fun.kuzeyarcade.fracture.bot.LagStopper.tick(server);
             fun.kuzeyarcade.fracture.world.UnstableBuilds.tick(server);
+            fun.kuzeyarcade.fracture.world.Worlds.tick(server);
             OrbitalManager.tick(server);
             Summons.tick();
             BotManager.tick(server);

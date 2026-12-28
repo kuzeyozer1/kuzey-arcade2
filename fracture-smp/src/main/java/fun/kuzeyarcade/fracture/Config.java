@@ -26,6 +26,12 @@ public class Config {
     /** Wardens from the Mob Cannon need operator. */
     public boolean wardenNeedsOp = true;
 
+    // ---- Far Lands and Underworld ----
+    /** If false, only operators can use /farlands and /underworld. */
+    public boolean worldTravelForEveryone = true;
+    /** Like in the videos: in the Underworld only the Soul Keepers (and ops) can break or place blocks. */
+    public boolean underworldOnlySoulKeepersBuild = true;
+
     // ---- Bots ----
     public boolean botsEnabled = true;
     public boolean botsForEveryone = true;
