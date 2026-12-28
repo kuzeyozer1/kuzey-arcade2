@@ -49,6 +49,34 @@ final class Arch {
         }
     }
 
+    /**
+     * Opens a flat ceiling at yCeil (between the walls x1..x2) so you see the pointed gable roof from inside, and adds
+     * stone ribs (pointed arches) every `every` blocks along Z, like the ceiling of a church.
+     */
+    static void vault(Draw d, int x1, int z1, int x2, int z2, int yCeil, int every, Block ribStairs, BlockState rib) {
+        for (int x = x1 + 1; x < x2; x++) for (int z = z1 + 1; z < z2; z++) d.set(x, yCeil, z, AIR);
+        for (int z = z1 + 2; z < z2 - 1; z += every) {
+            for (int k = 0; ; k++) {
+                int xa = x1 + 1 + k, xb = x2 - 1 - k, yy = yCeil + k;
+                if (xa > xb) break;
+                if (xa == xb) { d.set(xa, yy, z, rib); break; }
+                d.set(xa, yy, z, stairTop(ribStairs, Direction.WEST));
+                d.set(xb, yy, z, stairTop(ribStairs, Direction.EAST));
+            }
+            for (int h = 1; h <= 2; h++) { d.set(x1 + 1, yCeil - h, z, rib); d.set(x2 - 1, yCeil - h, z, rib); } // the ribs come down the walls a little
+        }
+    }
+
+    /** A chandelier: a chain hanging from the ceiling with a ring of lanterns. */
+    static void chandelier(Draw d, int x, int yTop, int z, int len, BlockState light) {
+        for (int i = 0; i < len; i++) d.set(x, yTop - i, z, Worlds.chain());
+        int y = yTop - len;
+        BlockState hang = light.getBlock().getDefaultState().with(LanternBlock.HANGING, true);
+        d.set(x, y, z, hang);
+        for (Direction dir : Direction.Type.HORIZONTAL) d.set(x + dir.getOffsetX(), y, z + dir.getOffsetZ(), hang);
+        for (Direction dir : Direction.Type.HORIZONTAL) d.set(x + dir.getOffsetX(), y + 1, z + dir.getOffsetZ(), Blocks.IRON_BARS.getDefaultState());
+    }
+
     /** A four-sided pyramid roof (like a hat on a square tower). */
     static void pyramid(Draw d, int x1, int z1, int x2, int z2, int y, Block stairs, BlockState top) {
         for (int k = 0; ; k++) {
