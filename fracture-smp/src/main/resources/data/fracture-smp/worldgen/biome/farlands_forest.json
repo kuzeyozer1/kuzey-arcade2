@@ -81,7 +81,9 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_pumpkin",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water"
+      "minecraft:patch_firefly_bush_near_water",
+      "fracture-smp:glitch_copy",
+      "fracture-smp:lakerek_path"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -30,7 +30,7 @@
     ],
     "minecraft:visual/fog_color": "#1f0508"
   },
-  "carvers": "minecraft:nether_cave",
+  "carvers": [],
   "downfall": 0.0,
   "effects": {
     "water_color": "#3f76e4"
@@ -65,7 +65,8 @@
       "minecraft:weeping_vines",
       "minecraft:crimson_fungi",
       "minecraft:crimson_forest_vegetation"
-    ]
+    ],
+    []
   ],
   "has_precipitation": false,
   "spawn_costs": {},

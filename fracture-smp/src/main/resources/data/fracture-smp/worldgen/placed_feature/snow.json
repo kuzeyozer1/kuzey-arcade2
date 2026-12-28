@@ -1,0 +1,8 @@
+{
+  "feature": "fracture-smp:snow",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -23,14 +23,14 @@
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
-          "type": "minecraft:white_ash"
+          "type": "minecraft:ash"
         },
-        "probability": 0.004
+        "probability": 0.00625
       }
     ],
     "minecraft:visual/fog_color": "#101014"
   },
-  "carvers": "minecraft:nether_cave",
+  "carvers": [],
   "downfall": 0.0,
   "effects": {
     "water_color": "#3f76e4"
@@ -44,19 +44,14 @@
     [],
     [],
     [],
+    [],
     [
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_large"
-    ],
-    [
-      "minecraft:patch_soul_fire",
-      "minecraft:glowstone_extra",
-      "minecraft:glowstone",
       "minecraft:dripstone_cluster",
-      "minecraft:pointed_dripstone"
+      "minecraft:pointed_dripstone",
+      "minecraft:glowstone_extra",
+      "minecraft:glowstone"
     ],
+    [],
     [],
     []
   ],

@@ -4,56 +4,34 @@
     "type": "minecraft:noise",
     "settings": "fracture-smp:farlands",
     "biome_source": {
-      "type": "minecraft:multi_noise",
+      "type": "fracture-smp:zones",
+      "world": "farlands",
       "biomes": [
-        {
-          "biome": "fracture-smp:farlands",
-          "parameters": {
-            "temperature": -0.3,
-            "humidity": -0.3,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "fracture-smp:farlands_forest",
-          "parameters": {
-            "temperature": -0.3,
-            "humidity": 0.4,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "fracture-smp:farlands",
-          "parameters": {
-            "temperature": 0.1,
-            "humidity": 0.0,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "fracture-smp:farlands_glitch",
-          "parameters": {
-            "temperature": 0.4,
-            "humidity": 0.2,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        }
+        "fracture-smp:farlands",
+        "fracture-smp:farlands_forest",
+        "fracture-smp:farlands_glitch",
+        "fracture-smp:flowery_plains",
+        "fracture-smp:red_plains",
+        "fracture-smp:spikelands",
+        "fracture-smp:wavy_lands",
+        "fracture-smp:farlands_cherry",
+        "fracture-smp:grass_hills",
+        "fracture-smp:midnight_forest",
+        "fracture-smp:rainbow_forest",
+        "fracture-smp:the_fabric",
+        "fracture-smp:skyscraper_lands",
+        "fracture-smp:ravager_desert",
+        "fracture-smp:gravel_lands",
+        "fracture-smp:sand_hills",
+        "fracture-smp:farlands_sand",
+        "fracture-smp:grass_chunks",
+        "fracture-smp:chunklands",
+        "fracture-smp:repeating_farlands",
+        "fracture-smp:floating_islands",
+        "fracture-smp:the_decay",
+        "fracture-smp:the_grid",
+        "fracture-smp:voidlands",
+        "fracture-smp:negative_farlands"
       ]
     }
   }

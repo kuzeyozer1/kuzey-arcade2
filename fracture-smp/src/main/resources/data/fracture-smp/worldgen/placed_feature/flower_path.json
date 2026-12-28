@@ -1,0 +1,8 @@
+{
+  "feature": "fracture-smp:flower_path",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

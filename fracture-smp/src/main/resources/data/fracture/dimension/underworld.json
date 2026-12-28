@@ -4,56 +4,27 @@
     "type": "minecraft:noise",
     "settings": "fracture-smp:underworld",
     "biome_source": {
-      "type": "minecraft:multi_noise",
+      "type": "fracture-smp:zones",
+      "world": "underworld",
       "biomes": [
-        {
-          "biome": "fracture-smp:underworld_souls",
-          "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "fracture-smp:underworld_crimson",
-          "parameters": {
-            "temperature": 0.4,
-            "humidity": 0.0,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "fracture-smp:underworld_dripstone",
-          "parameters": {
-            "temperature": -0.4,
-            "humidity": 0.3,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "fracture-smp:underworld_deep",
-          "parameters": {
-            "temperature": 0.0,
-            "humidity": -0.5,
-            "continentalness": 0.0,
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
-            "offset": 0.0
-          }
-        }
+        "fracture-smp:hall_of_statues",
+        "fracture-smp:the_paths",
+        "fracture-smp:soul_sand_valley",
+        "fracture-smp:flower_path",
+        "fracture-smp:crystal_wastelands",
+        "fracture-smp:snow_forest",
+        "fracture-smp:fire_wastelands",
+        "fracture-smp:fire_lake",
+        "fracture-smp:the_astral",
+        "fracture-smp:the_labyrinth",
+        "fracture-smp:blank_forest",
+        "fracture-smp:barren_wastelands",
+        "fracture-smp:underworld_crimson",
+        "fracture-smp:underworld_dripstone",
+        "fracture-smp:great_chasms",
+        "fracture-smp:hand_forest",
+        "fracture-smp:skull_wastes",
+        "fracture-smp:wither_rose_forest"
       ]
     }
   }

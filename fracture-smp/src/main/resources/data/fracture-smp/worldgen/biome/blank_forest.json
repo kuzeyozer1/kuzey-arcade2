@@ -23,14 +23,14 @@
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
-          "type": "minecraft:sculk_soul"
+          "type": "minecraft:white_ash"
         },
-        "probability": 0.001
+        "probability": 0.01
       }
     ],
-    "minecraft:visual/fog_color": "#050507"
+    "minecraft:visual/fog_color": "#e0e0e0"
   },
-  "carvers": "minecraft:nether_cave",
+  "carvers": [],
   "downfall": 0.0,
   "effects": {
     "water_color": "#3f76e4"
@@ -44,10 +44,13 @@
     [],
     [],
     [
-      "minecraft:patch_soul_fire",
-      "minecraft:glowstone_extra"
+      "minecraft:glowstone_extra",
+      "minecraft:glowstone"
     ],
     [],
+    [
+      "fracture-smp:blank_tree"
+    ],
     []
   ],
   "has_precipitation": false,
