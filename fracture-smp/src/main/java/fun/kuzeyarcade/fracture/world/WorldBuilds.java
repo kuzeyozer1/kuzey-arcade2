@@ -187,6 +187,41 @@ public final class WorldBuilds extends Feature<DefaultFeatureConfig> {
         return true;
     }
 
+    /**
+     * A gatehouse at the start of the maze (12 x 12): four towers with battlements and lanterns, an arched way
+     * through each side, and a courtyard with a lit well in the middle.
+     */
+    static void gate(Draw d, int x, int y, int z, int gx, int gz) {
+        BlockState stone = s(Blocks.STONE_BRICKS), trim = s(Blocks.CHISELED_STONE_BRICKS), moss = s(Blocks.MOSSY_STONE_BRICKS);
+        boolean bx = gx < 3 || gx > 8, bz = gz < 3 || gz > 8;
+        if (bx && bz) { // a corner tower
+            boolean core = (gx == 1 || gx == 10) && (gz == 1 || gz == 10);
+            for (int i = 0; i < 15; i++) d.set(x, y + i, z, i % 5 == 4 ? trim : (x + i + z) % 4 == 0 ? moss : stone);
+            if (core) { for (int i = 15; i < 18; i++) d.set(x, y + i, z, s(Blocks.STONE_BRICK_WALL)); d.set(x, y + 18, z, s(Blocks.LANTERN)); }
+            else if (((gx + gz) & 1) == 0) d.set(x, y + 15, z, stone);
+            return;
+        }
+        if (bx || bz) { // the walls between the towers, with a round arch through the middle
+            int a = bx ? gz : gx;
+            int open = (a == 3 || a == 8) ? 5 : (a == 4 || a == 7) ? 7 : 8;
+            for (int i = 0; i < 12; i++) d.set(x, y + i, z, i < open ? Blocks.AIR.getDefaultState() : i == 11 ? trim : (x + z + i) % 5 == 0 ? moss : stone);
+            if (open < 12) d.set(x, y + open, z, trim);
+            if ((a & 1) == 0) d.set(x, y + 12, z, stone);
+            return;
+        }
+        // the courtyard: a well with a lantern roof
+        for (int i = 0; i < 12; i++) d.set(x, y + i, z, Blocks.AIR.getDefaultState());
+        d.set(x, y - 1, z, s((gx + gz) % 2 == 0 ? Blocks.CHISELED_STONE_BRICKS : Blocks.POLISHED_ANDESITE));
+        boolean well = (gx == 5 || gx == 6) && (gz == 5 || gz == 6);
+        boolean ring = gx >= 4 && gx <= 7 && gz >= 4 && gz <= 7 && !well;
+        if (well) d.set(x, y - 1, z, s(Blocks.WATER));
+        if (ring) d.set(x, y, z, s(Blocks.STONE_BRICK_WALL));
+        if ((gx == 4 || gx == 7) && (gz == 4 || gz == 7)) { for (int i = 1; i <= 3; i++) d.set(x, y + i, z, s(Blocks.STONE_BRICK_WALL)); d.set(x, y + 4, z, s(Blocks.STONE_BRICK_SLAB)); }
+        if (ring && !((gx == 4 || gx == 7) && (gz == 4 || gz == 7))) d.set(x, y + 4, z, s(Blocks.STONE_BRICK_SLAB));
+        if (well) d.set(x, y + 4, z, s(Blocks.STONE_BRICK_SLAB));
+        if (gx == 5 && gz == 5) d.set(x, y + 3, z, Blocks.LANTERN.getDefaultState().with(net.minecraft.block.LanternBlock.HANGING, true));
+    }
+
     /** The Labyrinth: tall stone and mossy cobblestone walls, some covered in sculk, with gates. */
     static boolean labyrinth(Draw d, Random r, int x0, int z0) {
         final int C = 6; // one maze cell = 6 blocks (2 wall + 4 corridor)
@@ -198,17 +233,10 @@ public final class WorldBuilds extends Feature<DefaultFeatureConfig> {
             boolean carveWest = (Zones.hash(ix, iz, 0x1AB1L) & 1) == 0; // binary-tree maze: every cell opens west or north
             boolean wall = (lx < 2 && lz < 2) || (lx < 2 && !carveWest) || (lz < 2 && carveWest);
             // a big gate (the start of the maze) every 96 blocks
-            boolean gate = Math.floorMod(x, 96) < 6 && Math.floorMod(z, 96) < 6;
+            boolean gate = Math.floorMod(x, 96) < 12 && Math.floorMod(z, 96) < 12;
             boolean sculk = N.sample(x / 22.0, z / 22.0) > 0.45;
             d.set(x, y - 1, z, s(sculk ? Blocks.SCULK : (x + z) % 3 == 0 ? Blocks.MOSSY_STONE_BRICKS : Blocks.STONE_BRICKS));
-            if (gate) {
-                int gx = Math.floorMod(x, 96), gz = Math.floorMod(z, 96);
-                boolean pillar = (gx == 0 || gx == 5) && (gz == 0 || gz == 5);
-                if (pillar) for (int i = 0; i < 12; i++) d.set(x, y + i, z, s(Blocks.CHISELED_STONE_BRICKS));
-                else { for (int i = 0; i < 9; i++) d.set(x, y + i, z, s(Blocks.AIR)); d.set(x, y + 11, z, s(Blocks.STONE_BRICKS)); }
-                if (gx == 2 && gz == 2) d.roofLamp(x, y + 10, z);
-                continue;
-            }
+            if (gate) { gate(d, x, y, z, Math.floorMod(x, 96), Math.floorMod(z, 96)); continue; }
             if (!wall) continue;
             for (int i = 0; i < 9; i++) {
                 BlockState b;

@@ -222,6 +222,10 @@ People appear when a player arrives and leave 2 minutes after the last player go
 Two extra worlds, made for Fracture after the places in the Unstable SMP lore. All the shapes are our own builds (they
 use the same kinds of blocks and colours as the videos), nothing is copied from another mod.
 
+Since 2.6.1 the places have real shapes: round towers with pointed roofs, battlements, arches, buttresses, round
+windows and gable roofs (the helpers are in `world/Arch.java`). Worlds made with 2.6.0 keep their old builds; a new
+world, or a reset of the two dimensions, builds the new ones.
+
 **The Far Lands** (`/farlands`, or the Far Lands button in the Structures tab). Near the camp are the giant broken walls
 of land, with forest and glitch patches. Go south (+Z) and the land breaks more and more, one biome after another
 (about every 350 blocks): Flowery Plains, Red Plains (netherrack, crimson trees and a floating mineshaft with Farland
