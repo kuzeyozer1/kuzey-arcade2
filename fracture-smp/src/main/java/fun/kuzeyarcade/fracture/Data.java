@@ -50,6 +50,8 @@ public class Data {
     public Loc spawn = null;
     public Set<String> bannedItems = new TreeSet<>();
     public Map<String, Integer> enchantLimits = new TreeMap<>();
+    /** Far Lands / Underworld landmarks already built: name -> ground y. */
+    public Map<String, Integer> landmarks = new java.util.concurrent.ConcurrentHashMap<>();
     public List<Loc> outposts = Collections.synchronizedList(new ArrayList<>());
     public Map<String, Set<Integer>> discovered = new HashMap<>();
     public Map<String, OrbitalSettings> orbital = new HashMap<>();

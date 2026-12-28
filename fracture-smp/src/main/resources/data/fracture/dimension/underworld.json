@@ -1,0 +1,31 @@
+{
+  "type": "fracture-smp:underworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "fracture-smp:underworld",
+    "biome_source": {
+      "type": "fracture-smp:zones",
+      "world": "underworld",
+      "biomes": [
+        "fracture-smp:hall_of_statues",
+        "fracture-smp:the_paths",
+        "fracture-smp:soul_sand_valley",
+        "fracture-smp:flower_path",
+        "fracture-smp:crystal_wastelands",
+        "fracture-smp:snow_forest",
+        "fracture-smp:fire_wastelands",
+        "fracture-smp:fire_lake",
+        "fracture-smp:the_astral",
+        "fracture-smp:the_labyrinth",
+        "fracture-smp:blank_forest",
+        "fracture-smp:barren_wastelands",
+        "fracture-smp:underworld_crimson",
+        "fracture-smp:underworld_dripstone",
+        "fracture-smp:great_chasms",
+        "fracture-smp:hand_forest",
+        "fracture-smp:skull_wastes",
+        "fracture-smp:wither_rose_forest"
+      ]
+    }
+  }
+}

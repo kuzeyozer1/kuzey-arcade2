@@ -315,7 +315,11 @@ public final class OrbitalManager {
             for (int dy = -1; dy <= 2; dy++) for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                 m.set(x + dx, by + dy, z + dz);
                 net.minecraft.block.BlockState st = w.getBlockState(m);
-                if (st.isAir() || st.getHardness(w, m) < 0 || st.getBlock().getBlastResistance() > 100) continue;
+                if (st.isAir()) continue;
+                // the Nether's bedrock floor can be broken by a stab: under it is the Underworld
+                boolean netherFloor = w.getRegistryKey() == World.NETHER && st.isOf(net.minecraft.block.Blocks.BEDROCK) && m.getY() < w.getBottomY() + 6 && blocks(x, z);
+                if (netherFloor) { w.setBlockState(m, net.minecraft.block.Blocks.AIR.getDefaultState()); continue; }
+                if (st.getHardness(w, m) < 0 || st.getBlock().getBlastResistance() > 100) continue;
                 w.breakBlock(m, w.random.nextInt(4) == 0, owner);
             }
         }
@@ -342,7 +346,10 @@ public final class OrbitalManager {
             if (spawned >= count) return true;
             if (t % 2 != 0) return false;
             int by = bottom();
-            if (by <= w.getBottomY() + 1) return true; // drilled to the bottom of the world
+            if (by <= w.getBottomY() + 1) { // drilled to the bottom of the world
+                if (w.getRegistryKey() == World.NETHER && blocks(x, z)) widen(w.getBottomY() + 1);
+                return true;
+            }
             double y = Math.min(skyY(w, g, 30), by + 6);
             cur = tnt(w, x + 0.5, y, z + 0.5, new Vec3d(0, -1.6, 0), owner);
             curAge = 0;

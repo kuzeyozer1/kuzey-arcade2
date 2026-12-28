@@ -1399,7 +1399,7 @@
    "id": "ch8",
    "title": "The Far Lands",
    "arc": "Search for the Far Lands",
-   "at": "arena",
+   "at": "world:farlands",
    "about": "A lodestone compass points to a hidden city at the edge of the world.",
    "coins": 150,
    "steps": [
@@ -2289,7 +2289,7 @@
    "id": "ch13",
    "title": "The Underworld",
    "arc": "The Forge",
-   "at": "build:godofwar",
+   "at": "world:underworld",
    "about": "Through the portal lies the Underworld, the Forge, and the one who guards it.",
    "coins": 500,
    "steps": [

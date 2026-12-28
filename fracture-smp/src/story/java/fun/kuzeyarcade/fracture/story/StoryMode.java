@@ -249,6 +249,11 @@ public final class StoryMode {
             double[] a = at.startsWith("build:") ? UnstableBuilds.arrival(at.substring(6)) : null;
             w = server.getOverworld();
             if (a != null) { ax = a[0]; ay = a[1]; az = a[2]; ayaw = (float) a[3]; return; }
+            if (at.startsWith("world:")) { // played in the real Far Lands or Underworld
+                var key = at.equals("world:underworld") ? fun.kuzeyarcade.fracture.world.Worlds.UNDERWORLD : fun.kuzeyarcade.fracture.world.Worlds.FARLANDS;
+                double[] wa = fun.kuzeyarcade.fracture.world.Worlds.arrival(server, key);
+                if (wa != null) { w = server.getWorld(key); ax = wa[0]; ay = wa[1]; az = wa[2]; ayaw = (float) wa[3]; return; }
+            }
             // no build (or not built yet): an open spot far out in the Overworld, one per chapter
             int n = CHAPTERS.indexOf(ch);
             if (DATA.arenas == null) DATA.arenas = new HashMap<>();

@@ -217,6 +217,50 @@ Each known build gets its people, wearing that faction's Unstable kit:
 People appear when a player arrives and leave 2 minutes after the last player goes. If you arrive in a bad spot
 (for example on a roof), an op can stand somewhere better and run `/structures setspawn <build>`.
 
+## The Far Lands and the Underworld
+
+Two extra worlds, made for Fracture after the places in the Unstable SMP lore. All the shapes are our own builds (they
+use the same kinds of blocks and colours as the videos), nothing is copied from another mod.
+
+**The Far Lands** (`/farlands`, or the Far Lands button in the Structures tab). Near the camp are the giant broken walls
+of land, with forest and glitch patches. Go south (+Z) and the land breaks more and more, one biome after another
+(about every 350 blocks): Flowery Plains, Red Plains (netherrack, crimson trees and a floating mineshaft with Farland
+Zombies), Spikelands, Wavy Lands, Cherry Hills, Grass Hills, Midnight Forest, Rainbow Forest, The Fabric, Skyscraper
+Lands, Ravager Desert, Gravel Lands, Sand Hills, Sand, Grass Chunks, Chunklands, the Repeating Far Lands (with endless
+copies of Orbital Strike cannon arrays and dungeon spawners), Floating Islands, The Decay, The Grid and then the
+Voidlands. Behind the camp (-Z) are the upside-down Negative Far Lands. Places to find:
+
+- **Lakerek's Temple** (X 1300, Z 0, east along the old stone path): climb the grand staircase. Its guarded portal goes
+  to the Forge sector of the Underworld.
+- **The Far Lands Civilization** (Z 300): a city carved into the walls, with Warriors, Farmers and Builders districts
+  and TNT craters.
+- **PlanetLord's Base** (Wavy Lands), **the City of Gods** (Serpentbound's golden city in the Grass Hills, with NULL's
+  scars and an Echo of the Elder Guardian) and **the Zam Empire Echo** (a ghostly glass castle in the Midnight Forest).
+
+**The Underworld** (`/underworld`): the world under the Nether. Fall into the void under the Nether's bedrock (an
+Orbital Stab shot can break the floor) and you land here instead of dying. Fall into the Underworld's own void and you
+wake up at spawn. Only the **Soul Keepers** (bots in netherite with green trims), ops, and players holding a
+**Bound Soul** (`/underworld soul <player>`, ops only) can break or place blocks here.
+
+- Biomes: the Paths (the middle), Soul Sand Valley, the Great Chasms, Crystal Wastelands (green crystals), Flower Path,
+  the Snow Forest (giant pines, and motionless **Echoes** of your friends who died), Fire Wastelands and the Fire Lake
+  (lava, volcanoes and red crystals), the Labyrinth (a huge stone maze with gates), the Blank Forest, Barren Wastelands,
+  crimson woods, dripstone halls, the Hand Forest, the Skull Wastes, the Wither Rose Forest, and far to the west (X
+  -1500) **the Astral**: islands over the void under a black sky.
+- Places: the Soul Keepers' Keep (0, 0); **the Portal Hub** (0, -70): 20 signed portals to the important places;
+  **the Hall of Ten Statues** (0, 40): walk past the statues and the air turns red, then step into the End portal to
+  fall down **the Wormhole** through broken layers of the Overworld, Nether and End into **the Forge**, where Halastair
+  waits by the sealed Forge Core (a ladder takes you back up); **the Ritual Castle** (-160, 0) with hanging cages, six
+  trapped Withers under the roof and a gold block that makes the world stutter; **Respite** (170, 130) with a brewing
+  tower, a lava lake and the Deep Quarries; **the Graveyard** (160, -150) with broken bridges; **OathBinder's
+  Stronghold** (-150, -190), a life-sized chessboard with lava traps; and in the Astral **the Void Trials** (three
+  escape-room castles joined by glass bridges) leading to **the Citadel**, the Scholars' library at X -2000.
+- Settings (`config/fracture-smp.json`): `worldTravelForEveryone` (if false, only ops can use the commands) and
+  `underworldOnlySoulKeepersBuild`.
+- Story chapters 8 (The Far Lands) and 13 (The Underworld) are played in these worlds.
+- Updating from 2.5.0: the old Far Lands and Underworld chunks keep their old look. To get the new ones everywhere,
+  stop the server and delete `world/dimensions/fracture/` (only those two worlds are reset).
+
 ## Story mode
 
 Play the Unstable SMP storylines as 13 chapters, alone or with friends: press **J** (the Story tab in the menu) or type `/story`. Pick who you are with

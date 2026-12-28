@@ -1,0 +1,8 @@
+{
+  "feature": "fracture-smp:labyrinth",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
