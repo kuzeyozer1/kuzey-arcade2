@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kuzey Learn · Free study tools</title>
+<meta name="description" content="Free study tools for school: coding lessons, English practice, times tables, typing, flashcards, science explorers, a homework planner and a reader. No ads, no games.">
+<meta name="theme-color" content="#0f1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kuzey Learn">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0f1a2e;--panel:#16264a;--line:#24396a;--ink:#eef6ff;--mute:#9fb3d6;--mint:#5cf2b4;--sky:#3ec7ff;--sun:#ffd166;
+  --display:'Baloo 2',ui-rounded,system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1d3d6e 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:26px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:58px;height:58px;border-radius:16px}
+h1{font-family:var(--display);font-size:clamp(30px,8vw,46px);line-height:1;margin:0;
+  background:linear-gradient(170deg,#fff,var(--mint) 45%,var(--sky) 75%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mute);margin:4px 0 0}
+.lang{margin-left:auto;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.lang button{border:0;border-radius:9px;padding:6px 10px;background:none;color:var(--mute);font:700 13px var(--body);cursor:pointer}
+.lang button.on{background:var(--mint);color:#0b1a17}
+h2{font-family:var(--display);font-size:20px;margin:0 0 -8px;color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+a.card{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--sky);outline:none}
+.ic{font-size:28px;line-height:1;flex:none}
+.card b{display:block;font-family:var(--display);font-size:18px;line-height:1.2}
+.card span{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/icon-192.png" alt="">
+    <div><h1>Kuzey Learn</h1><p class="tag" data-t="tag">Free study tools for school. No ads, nothing to install.</p></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="tr">TR</button></div>
+  </header>
+  <main id="main"></main>
+  <footer data-t="foot">Made by Kuzey, a student, for classmates and anyone who likes learning. Your progress is saved on this device.</footer>
+</div>
+<script>
+const T = {
+  en:{tag:'Free study tools for school. No ads, nothing to install.',foot:'Made by Kuzey, a student, for classmates and anyone who likes learning. Your progress is saved on this device.'},
+  tr:{tag:'Okul için ücretsiz çalışma araçları. Reklam yok, kurulum yok.',foot:'Bir öğrenci olan Kuzey tarafından, sınıf arkadaşları ve öğrenmeyi seven herkes için yapıldı. İlerlemen bu cihazda kaydedilir.'}
+};
+const SECTIONS = [
+  {en:'Lessons',tr:'Dersler',items:[
+    ['learn/','💻','Learn to Code','Kodlamayı Öğren','HTML, CSS and JavaScript lessons with a live editor','Canlı editörle HTML, CSS ve JavaScript dersleri'],
+    ['english/','🧭','English Class','İngilizce Dersi','Vocabulary, reading and quizzes by unit','Ünite ünite kelime, okuma ve testler'],
+    ['sosyal.html','🗺️','Social Studies','Sosyal Bilgiler','Practice test for the 1st written exam','1. yazılı için deneme testi'],
+  ]},
+  {en:'Practice',tr:'Alıştırma',items:[
+    ['mathgym.html','✖️','Times Table Gym','Çarpım Tablosu','Train your times tables and watch your mastery grow','Çarpım tablosunu çalış, ustalığının artışını gör'],
+    ['typing.html','⌨️','Typing Trainer','Klavye Eğitimi','Learn to type faster and more accurately','Daha hızlı ve doğru yazmayı öğren'],
+    ['cards.html','🃏','Flashcards','Bilgi Kartları','Make your own cards and test yourself','Kendi kartlarını yap, kendini test et'],
+    ['codes.html','🔐','Secret Codes','Gizli Şifreler','Make and crack Caesar, Morse and binary codes','Sezar, Mors ve ikili kod yap ve çöz'],
+  ]},
+  {en:'Science & world',tr:'Fen ve dünya',items:[
+    ['elements.html','⚗️','Element Explorer','Element Kâşifi','The periodic table, element by element','Periyodik tablo, element element'],
+    ['space.html','🪐','Planet Lab','Gezegen Laboratuvarı','Compare the planets and your weight on each one','Gezegenleri ve her birindeki ağırlığını karşılaştır'],
+    ['flags.html','🏳️','World Flags','Dünya Bayrakları','Countries, capitals and flags','Ülkeler, başkentler ve bayraklar'],
+    ['convert.html','📏','Unit Converter','Birim Çevirici','Length, mass, temperature and more','Uzunluk, kütle, sıcaklık ve dahası'],
+  ]},
+  {en:'Reading',tr:'Okuma',items:[
+    ['reader/','📖','Kuzey Reader','Kuzey Okuyucu','97 free books: classics, adventure, myths and more','97 ücretsiz kitap: klasikler, macera, mitler ve dahası'],
+    ['bookclub/','📚','Book Club','Kitap Kulübü','Read together with friends and talk about it','Arkadaşlarınla birlikte oku ve konuş'],
+  ]},
+  {en:'Study helpers',tr:'Çalışma yardımcıları',items:[
+    ['planner.html','📝','Homework Planner','Ödev Planlayıcı','Keep track of homework and due dates','Ödevlerini ve teslim tarihlerini takip et'],
+    ['timer.html','⏱️','Study Timer','Çalışma Sayacı','Focus sessions with short breaks','Kısa molalı odak seansları'],
+    ['fll/','🤖','FLL Pit Crew','FLL Pit Crew','Team tool for FIRST LEGO League','FIRST LEGO League takım aracı'],
+  ]},
+];
+let lang = 'en';
+try { lang = localStorage.getItem('kuzey:learn:lang') || (/^tr/i.test(navigator.language) ? 'tr' : 'en'); } catch (e) {}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[lang][el.dataset.t]);
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  const tr = lang === 'tr';
+  document.getElementById('main').innerHTML = SECTIONS.map(s => `<h2>${esc(s[lang])}</h2><div class="grid" style="margin-top:22px">${
+    s.items.map(([href, ic, en, trn, den, dtr]) => `<a class="card" href="${href}"><div class="ic" aria-hidden="true">${ic}</div><div><b>${esc(tr ? trn : en)}</b><span>${esc(tr ? dtr : den)}</span></div></a>`).join('')
+  }</div>`).join('<div style="height:14px"></div>');
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('kuzey:learn:lang', lang); } catch (e) {} draw(); });
+draw();
+</script>
+</body>
+</html>
