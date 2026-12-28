@@ -6,3 +6,4 @@ reports/
 # Paid Unstable SMP builds: never commit them (they go only into a private server jar)
 *.litematic
 bundled_structures/
+_learn/
