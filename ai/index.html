@@ -290,9 +290,9 @@ const FAQ=[
  {k:['forgot password','reset password','lost pin','şifremi unuttum','şifre sıfırla','pin unut'],en:'If you forget your PIN, the owner can reset it. On the sign-in screen use "forgot password", and the owner will see your request on the Admin page.',tr:'PIN\'ini unutursan sahibi sıfırlayabilir. Giriş ekranında "şifremi unuttum"u kullan; sahibi isteğini Yönetici sayfasında görecek.'}
 ];
 function tryFAQ(s){
-  const q=' '+s.toLowerCase()+' ';
+  const q=' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ')+' '; // punctuation becomes spaces, so whole words can be found
   let best=null,bestScore=0;
-  for(const f of FAQ){let sc=0;for(const kw of f.k)if(q.includes(' '+kw+' ')||q.includes(kw))sc=Math.max(sc,kw.length);
+  for(const f of FAQ){let sc=0;for(const kw of f.k)if((' '+q+' ').includes(' '+kw+' ')||(kw.length>4&&q.includes(kw)))sc=Math.max(sc,kw.length); // short words must be whole words ("app" is not in "happens")
     if(sc>bestScore){bestScore=sc;best=f}}
   if(best&&bestScore>=3)return (TR?best.tr:best.en);
   return null;
@@ -456,7 +456,7 @@ function modelLabel(provider,model){
 }
 async function askAI(message){
   const hist=history.slice(0,-1).slice(-12); // prior turns (exclude current msg)
-  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),20000);
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),55000); // the AI can take 15-30 s on long answers
   try{
     const r=await fetch(AI_URL,{method:'POST',signal:ctrl.signal,
       headers:{'Content-Type':'application/json','apikey':AI_KEY,'Authorization':'Bearer '+AI_KEY},
