@@ -43,7 +43,7 @@ public final class LagStopper {
         int cap = !on() ? Integer.MAX_VALUE : Math.max(4, Config.I.lagMaxAwakeBots / (level == 2 ? 3 : level == 1 ? 2 : 1));
         int s = 0, a = 0, i = 0;
         for (BotEntity b : bots) {
-            b.overCap = i++ >= cap && b.mode != BotMode.FOLLOW && b.mode != BotMode.BUILD;
+            b.overCap = i++ >= cap && b.mode != BotMode.FOLLOW && b.mode != BotMode.BUILD && b.battle.isEmpty(); // battle bots all keep fighting
             if (b.asleep || b.overCap) s++; else a++;
         }
         sleeping = s; awake = a;

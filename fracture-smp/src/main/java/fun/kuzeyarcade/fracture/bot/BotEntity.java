@@ -70,6 +70,8 @@ public class BotEntity extends PathAwareEntity {
     public String botName = "Bot";
     /** A kit this bot wears (any Fracture or Unstable kit id), or "" for the weapon/armor settings. */
     public String kit = "";
+    /** In a /bot battle: the battle id, or "". Battle bots only fight the other team's bots. */
+    public String battle = "";
     /** Lag stopper: no player nearby, so this bot is not thinking. */
     public transient boolean asleep, overCap;
     private int repathIn;
@@ -77,6 +79,8 @@ public class BotEntity extends PathAwareEntity {
 
     private int attackCooldown, pearlCooldown = 40, strafeTicks, eatTicks, bowCharge, retargetIn, stuckTicks;
     private boolean strafeLeft, wantCrit, totemUsed;
+    /** Spear bots: ticks left in a lunge. */
+    private int lungeTicks, lungeCooldown;
     @Nullable private ItemStack heldBeforeEating;
     private Vec3d lastPos = Vec3d.ZERO;
 
@@ -196,6 +200,7 @@ public class BotEntity extends PathAwareEntity {
         if (e == null || !e.isAlive() || e.getEntityWorld() != this.getEntityWorld()) return false;
         if (e instanceof PlayerEntity p && (p.isCreative() || p.isSpectator())) return false;
         if (mode == BotMode.ATTACK && attackTarget != null) return e.getUuid().equals(attackTarget);
+        if (!battle.isEmpty() && e instanceof PlayerEntity p && this.getAttacker() != p) return false; // battle bots leave players alone unless hit
         if (isAlly(e)) return false;
         return this.squaredDistanceTo(e) < 48 * 48;
     }
@@ -211,12 +216,14 @@ public class BotEntity extends PathAwareEntity {
             return;
         }
         if (mode == BotMode.BUILD) return; // BuildTask drives us
+        if (!battle.isEmpty() && !Battles.active(battle)) { this.discard(); return; }
         if (!LagStopper.think(this, world)) {
             if (asleep || overCap) { this.getNavigation().stop(); this.setTarget(null); }
             return;
         }
         if (attackCooldown > 0) attackCooldown--;
         if (pearlCooldown > 0) pearlCooldown--;
+        if (lungeCooldown > 0) lungeCooldown--;
 
         if (eatTicks > 0) { tickEating(world); return; }
 
@@ -260,6 +267,7 @@ public class BotEntity extends PathAwareEntity {
                 if (attackTarget != null && world.getEntity(attackTarget) instanceof LivingEntity le && validTarget(le)) best = le;
             }
             case FIGHT -> {
+                if (!battle.isEmpty()) { best = Battles.nearestEnemy(this, world); break; }
                 for (PlayerEntity p : world.getPlayers()) {
                     if (!validTarget(p)) continue;
                     double d = this.squaredDistanceTo(p);
@@ -319,9 +327,28 @@ public class BotEntity extends PathAwareEntity {
         this.getLookControl().lookAt(t, 40f, 40f);
         double dist = this.distanceTo(t);
         boolean mace = this.getMainHandStack().isOf(Items.MACE);
+        boolean spear = isSpear();
+        double reach = spear ? 4.4 : 3.1;
+
+        // spear: lunge forward from a few blocks away and stab
+        if (spear) {
+            if (lungeTicks > 0) {
+                lungeTicks--;
+                if (dist <= reach + 0.6) { lungeTicks = 0; hit(world, t, true, false); return; }
+            } else if (dist > 3.6 && dist < 8 && lungeCooldown <= 0 && attackCooldown <= 0 && this.isOnGround() && this.canSee(t)) {
+                Vec3d dir = t.getEntityPos().subtract(this.getEntityPos()).multiply(1, 0, 1).normalize();
+                double power = switch (difficulty) { case EASY -> 0.8; case NORMAL -> 1.0; case HARD -> 1.2; case INSANE -> 1.35; };
+                this.setVelocity(dir.x * power, 0.28, dir.z * power);
+                this.velocityDirty = true;
+                lungeTicks = 10; lungeCooldown = 50 - difficulty.ordinal() * 8;
+                world.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, SoundCategory.HOSTILE, 0.8f, 1.4f);
+                world.spawnParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.2, this.getZ(), 6, 0.2, 0.05, 0.2, 0.02);
+                return;
+            }
+        }
 
         // chase: pearls when far away, sprint-jump when mid range
-        if (dist > 3.2) {
+        if (dist > reach + 0.1) {
             moveTo(t, dist > 8 ? 1.35 : 1.2);
             if (difficulty.pearls && dist > 14 && pearlCooldown <= 0 && this.canSee(t)) throwPearl(world, t);
             if (difficulty.strafe && dist > 5 && this.isOnGround() && this.random.nextInt(6) == 0) this.getJumpControl().setActive();
@@ -342,7 +369,13 @@ public class BotEntity extends PathAwareEntity {
         // crit (or mace smash): jump first, hit on the way down
         if (!wantCrit && this.isOnGround() && (mace || this.random.nextFloat() < difficulty.critChance)) {
             wantCrit = true;
-            if (mace) this.setVelocity(this.getVelocity().x, 0.95, this.getVelocity().z);
+            if (mace) {
+                // a wind charge at its feet launches it high for a big smash (hard+ jump higher)
+                double up = difficulty.ordinal() >= BotDifficulty.HARD.ordinal() ? 1.35 : 0.95;
+                this.setVelocity(this.getVelocity().x, up, this.getVelocity().z);
+                world.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENTITY_WIND_CHARGE_WIND_BURST.value(), SoundCategory.HOSTILE, 0.8f, 1f);
+                world.spawnParticles(ParticleTypes.GUST_EMITTER_SMALL, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
+            }
             else this.getJumpControl().setActive();
             return;
         }
@@ -354,11 +387,13 @@ public class BotEntity extends PathAwareEntity {
             }
             return;
         }
-        if (dist <= 3.1) hit(world, t, false, mace);
+        if (dist <= reach) hit(world, t, false, mace);
     }
 
+    boolean isSpear() { return this.getMainHandStack().getItem().toString().contains("spear"); }
+
     void hit(ServerWorld world, LivingEntity t, boolean crit, boolean mace) {
-        if (this.distanceTo(t) > 3.6) return;
+        if (this.distanceTo(t) > (isSpear() ? 5.0 : 3.6)) return;
         this.swingHand(Hand.MAIN_HAND);
         float dmg = (float) this.getAttributeValue(EntityAttributes.ATTACK_DAMAGE) * difficulty.damageMult;
         if (crit) dmg *= 1.5f;
@@ -492,6 +527,7 @@ public class BotEntity extends PathAwareEntity {
     protected void writeCustomData(WriteView view) {
         super.writeCustomData(view);
         view.putString("BotName", botName);
+        view.putString("Battle", battle);
         view.putString("Difficulty", difficulty.name());
         view.putString("Weapon", weapon);
         view.putString("Armor", armor);
@@ -514,6 +550,7 @@ public class BotEntity extends PathAwareEntity {
         BotDifficulty d = BotDifficulty.parse(view.getString("Difficulty", "NORMAL"));
         difficulty = d == null ? BotDifficulty.NORMAL : d;
         weapon = view.getString("Weapon", difficulty.weapon);
+        battle = view.getString("Battle", "");
         kit = view.getString("Kit", "");
         armor = view.getString("Armor", difficulty.armor);
         try { mode = BotMode.valueOf(view.getString("Mode", "FIGHT")); } catch (Exception e) { mode = BotMode.FIGHT; }

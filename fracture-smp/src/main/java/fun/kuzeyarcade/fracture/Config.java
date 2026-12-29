@@ -37,6 +37,8 @@ public class Config {
     public boolean botsForEveryone = true;
     public int botLimitPerPlayer = 3;
     public int botLimitTotal = 60;
+    /** /bot battle: the most bots on each side (battle bots don't count toward the limits above). */
+    public int battleMaxPerSide = 40;
 
     // ---- Server rules ----
     public boolean combatLogEnabled = true;
@@ -67,6 +69,14 @@ public class Config {
     public boolean kitsForEveryone = true;
     /** Claiming a kit clears your inventory first, so you get exactly the kit. */
     public boolean kitsReplaceInventory = true;
+
+    // ---- World Edit and staff tools (operators only) ----
+    public boolean worldEditEnabled = true;
+    /** The biggest edit allowed at once, so the server never freezes. */
+    public int worldEditMaxBlocks = 200000;
+    public boolean griefLogEnabled = true;
+    /** How many block changes the grief log keeps in memory (all of them are also written to grief-log.txt). */
+    public int griefLogMemory = 100000;
 
     // ---- Lag stopper ----
     /** Bots far from players sleep, bots re-plan paths less often, and everything slows down when the server is busy. */

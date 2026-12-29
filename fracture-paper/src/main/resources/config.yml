@@ -49,3 +49,13 @@ rules:
   - "No cheats, x-ray or duping."
   - "Claims are protected: don't grief around them."
   - "Have fun and fight fair!"
+
+# World Edit for ops: //wand, //set, //copy, //paste, //undo ...
+world-edit:
+  enabled: true
+  max-blocks: 200000
+
+# Records who placed and broke blocks, so ops can check and roll back grief (/grief).
+grief-log:
+  enabled: true
+  memory: 100000

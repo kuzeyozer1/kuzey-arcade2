@@ -58,6 +58,11 @@ public class Data {
     public Map<String, Long> lastStrike = new ConcurrentHashMap<>();
 
     public Map<String, fun.kuzeyarcade.fracture.smp.Profile> profiles = new HashMap<>();
+    /** Staff tools: muted players (uuid -> until, 0 = forever), why, vanished staff and staff mode. */
+    public Map<String, Long> mutes = new HashMap<>();
+    public Map<String, String> muteReasons = new HashMap<>();
+    public Set<String> vanished = new HashSet<>();
+    public Map<String, fun.kuzeyarcade.fracture.tools.Staff.StaffState> staffMode = new HashMap<>();
     public Map<String, Long> bounties = new HashMap<>();
     public Set<String> runners = new TreeSet<>();
 

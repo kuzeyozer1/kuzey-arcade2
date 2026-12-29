@@ -65,6 +65,7 @@ public final class Menu {
             g.set(33, Gui.glow(Gui.icon(Material.BEACON, "<aqua><b>Revive a player", "Use a Revive Beacon.", "", "<green>Click to open")), c -> revive(c.p()));
         g.set(34, Gui.icon(Material.COMPARATOR, "<gray><b>Settings", "F key powers: " + onOff(pr.fKey), "", "<green>Click to switch"), c -> { Profile x = Store.I.profile(c.p()); x.fKey = !x.fKey; main(c.p()); });
 
+        if (p.isOp()) g.set(43, Gui.icon(Material.SPYGLASS, "<aqua><b>Staff Tools", "Vanish, staff mode, mute, freeze,", "temp-ban, World Edit and the grief log.", "<gray>Only ops see this.", "", "<green>Click to open"), c -> Tools.menu(c.p()));
         g.set(49, Gui.icon(Material.BARRIER, "<red>Close"), c -> c.p().closeInventory());
         g.fill(GLASS);
         g.show(p);

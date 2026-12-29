@@ -44,6 +44,7 @@ Everything here is original: names, textures, structures and code.
 | Structures | Every Unstable SMP build the server owner added. **Visit** teleports you in (the people there leave you alone unless you hit them); **Raid** makes them all fight you. Ops: Scan files, Build |
 | Info & Rules | Server name, rules, active modes, how to earn coins, keys |
 | Settings | Your server settings (pop-ups, trail, kill effects, bounty alerts, private profile) and game settings (sounds, animations, power HUD) |
+| Staff (ops) | Players list with Mute 10m / Unmute, Freeze / Thaw, Kick and Ban 1 day (Kick and Ban ask twice). Vanish switch and Staff mode. World Edit: Wand, Undo, Redo, Clear. Grief log: "Who changed this block?" and "Changes near me". Army battles: 10 vs 10, 20 vs 20, Swords v Bows, Stop |
 | Admin (ops) | Every server switch and number (including Kits for everyone, Kit replaces inventory and the Lag stopper, with live tick time),  item bans (click an icon to unban), remove bots, place structures |
 
 ## Orbital cannons
@@ -113,6 +114,7 @@ Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottl
 /bot set <bot> difficulty|weapon|armor|skin|team|mode <value>
 /bot follow|guard|attack|freeze|unfreeze|tp|tpto|say|info|remove <bot>
 /bot duel [difficulty] [weapon]   /bot list   /bot removeall (op)
+/bot battle <per side> [red class] [blue class] [difficulty] (op)   /bot battle stop (op)
 /bot build <structure> [bots]     /bot build stop     /bot team join|leave
 /orbital link [cannon]   /orbital set <key> <value>
 /orbital give <player> <cannon> (op)  /orbital strike <pos> <cannon> (op)  /orbital toggle on|off (op)
@@ -137,6 +139,44 @@ Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottl
 ```
 
 Kits are saved in `config/fracture-smp/kits.json` (edit it, or use `/kit create`). The 18 built-in kits: Starter (once), Sword, Axe & Shield, Mace, Crystal, Netherite Pot, Potion PvP, UHC, Archer, Trident, Crossbow, Builder, Miner, Farmer, Orbital (daily), Bot Commander, Sky and Chaos (random items).
+
+## World Edit (ops)
+
+Get the wand with `//wand` (a wooden axe called Fracture Wand). Left-click a block for corner 1, right-click for
+corner 2; a purple outline shows the box while you hold the wand. `//pos1` and `//pos2` use where you stand.
+
+```
+//set <block>   //walls <block>   //outline <block>   //replace <from> <to>
+//sphere <block> <radius>   //hsphere <block> <radius>   (radius 1-40, around you)
+//copy   //cut   //paste [-a]   //rotate   (paste is placed relative to where you stood when you copied; -a skips air)
+//undo   //redo   (the last 15 changes)   //size   //desel
+```
+
+Chests, barrels and signs keep what's in them when you copy, paste or undo, and replacing a chest never spills its
+items. One change can be at most `worldEditMaxBlocks` blocks (200 000); `worldEditEnabled` turns it all off.
+
+## Staff tools (ops)
+
+```
+/mute <player> [10m|2h|7d] [reason]   /unmute <player>
+/tempban <player> <30m|1d|1w> [reason]      (uses the normal ban list, so /pardon works too; ops can't be banned)
+/freeze <player>       (again to let them go; frozen players can't move, break or place)
+/vanish [on|off]  /v   (players who aren't ops can't see you or find you in the tab list)
+/staff                 (vanish + spectator; /staff again puts your game mode and position back)   /staff list
+/grief here | near [radius] | player <name> | rollback <name> <minutes> [radius]
+```
+
+The grief log keeps the newest `griefLogMemory` changes (100 000) in memory and writes every change to
+`config/fracture-smp/grief-log.txt`. Rollback goes newest first: blocks the player placed are removed if they're still
+there, and blocks they broke come back if the spot is still empty.
+
+## Army battles (ops)
+
+`/bot battle <per side 1-100> [red class] [blue class] [difficulty]` spawns a Red and a Blue army 16 blocks in front of
+you. Classes: `sword`, `archer`, `mace`, `spear`, `axe`, `knight`, `mixed`. A boss bar shows the score; the battle ends
+when one side is gone or after 6 minutes, and `/bot battle stop` ends it early. Battle bots leave players alone unless
+a player hits them. `battleMaxPerSide` (40) caps the size. Bots with spears lunge at you from a few blocks away; hard
+and insane bots with maces jump with a wind burst before they smash.
 
 ## Your own structures
 

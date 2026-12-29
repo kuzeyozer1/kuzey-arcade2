@@ -27,7 +27,7 @@ public final class BotManager {
     public static final List<String> SKINS = List.of("auto", "steve", "alex", "ari", "efe", "kai", "makena", "noor", "sunny", "zuri",
         "fracture_crimson", "fracture_void", "fracture_neon", "fracture_knight");
     public static final List<String> WEAPONS = List.of("iron_sword", "diamond_sword", "netherite_sword", "iron_axe", "diamond_axe",
-        "netherite_axe", "mace", "trident", "bow", "crossbow", "stone_sword", "wooden_sword", "none");
+        "netherite_axe", "mace", "trident", "iron_spear", "diamond_spear", "netherite_spear", "bow", "crossbow", "stone_sword", "wooden_sword", "none");
     public static final List<String> ARMORS = List.of("none", "leather", "chain", "iron", "gold", "diamond", "netherite");
 
     private static final Map<String, BotEntity> LOADED = new LinkedHashMap<>();

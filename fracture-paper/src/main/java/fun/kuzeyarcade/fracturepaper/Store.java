@@ -29,6 +29,15 @@ public final class Store {
     public String eggHolder = "";
     public Set<String> runners = new HashSet<>();
     public String spawn = "";
+    /** Staff tools: mute end times (0 = until /unmute), vanished ops, and where staff mode started. */
+    public Map<String, Long> mutes = new HashMap<>();
+    public Set<String> vanished = new HashSet<>();
+    public Map<String, StaffState> staffMode = new HashMap<>();
+    public static final class StaffState {
+        public String mode = "SURVIVAL", back = "";
+        public StaffState() {}
+        public StaffState(String mode, String back) { this.mode = mode; this.back = back; }
+    }
     /** Kit rules (ops switch them in the Kits menu or with /kit everyone|replace on|off). */
     public boolean kitsForEveryone = true, kitsReplaceInventory = true;
 
