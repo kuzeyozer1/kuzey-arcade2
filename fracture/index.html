@@ -3,236 +3,369 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#120d1c">
-<title>Fracture SMP mod · Kuzey Arcade</title>
-<meta name="description" content="Fracture SMP: a free Fabric mod for Minecraft Java 1.21.11 with orbital cannons, PvP bots, 12 SMP modes, kits, coins and a big control menu.">
+<meta name="theme-color" content="#0e0a18">
+<title>Fracture SMP: the free SMP toolbox for Minecraft · Kuzey Arcade</title>
+<meta name="description" content="Fracture SMP is free: 12 SMP modes, orbital cannons, PvP bots, 680+ kits, story mode, the Far Lands and the Underworld, as a Fabric mod, a Paper plugin and a Bedrock add-on.">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <style>
-:root{--bg:#120d1c;--card:#1e1630;--card2:#2a1f44;--line:#3a2d55;--ink:#f3eeff;--dim:#b9aecf;--mute:#7d7299;--purple:#b04cff;--red:#ff3b6b;--cyan:#57e8ff;--gold:#ffd23f;--green:#5cf2b4;color-scheme:dark}
+:root{--bg:#0e0a18;--card:#191229;--card2:#22183a;--line:#33264f;--ink:#f4efff;--dim:#bcb1d3;--mute:#7f7499;--pur:#b04cff;--mag:#ff3b8d;--cyan:#57e8ff;--gold:#ffd23f;--green:#5cf2b4;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a1460 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding:env(safe-area-inset-top,0) 0 calc(48px + env(safe-area-inset-bottom,0))}
-main{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0))}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
 a{color:var(--cyan)}
-.back{display:inline-block;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--card);text-decoration:none;font-weight:700}
-h1{font-size:clamp(34px,8vw,60px);line-height:1;margin:22px 0 4px;letter-spacing:.02em;font-weight:900;
-  background:linear-gradient(90deg,var(--purple),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{color:var(--dim);margin:0 0 6px;font-size:1.08rem}
-.ver{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--dim);margin:4px 6px 0 0}
-.ver b{color:var(--green)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn.main{background:linear-gradient(135deg,#7a2bc8,#c0306a);border-color:var(--purple);box-shadow:0 6px 24px #b04cff55}
+code{background:#0004;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+kbd{background:var(--card2);border:1px solid var(--pur);border-radius:6px;padding:1px 7px;font-weight:800}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0))}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0e0a18e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;height:54px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{color:var(--dim);text-decoration:none;font-weight:700;font-size:.92rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav .logo{color:var(--ink);font-weight:900;letter-spacing:.04em;margin-right:auto}
+nav .dl{background:linear-gradient(135deg,#7a2bc8,#c0306a);color:#fff}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 40px;text-align:center;
+  background:radial-gradient(ellipse 70% 60% at 50% 0%,#4a1677 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 85% 30%,#ff3b8d33,transparent 70%)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,#ffffff06 60px 62px);pointer-events:none}
+.badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 14px;font-weight:800;font-size:.85rem;letter-spacing:.05em}
+h1{margin:16px 0 6px;font-size:clamp(46px,11vw,104px);line-height:1;font-weight:950;letter-spacing:.02em;text-shadow:0 6px 40px #b04cff66}
+h1 span{display:inline-block;transform:skewX(-8deg);padding:0 .08em;
+  background:linear-gradient(100deg,#d58bff 0%,var(--pur) 35%,var(--mag) 75%,#ff9b5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lead{max-width:720px;margin:0 auto;color:var(--dim);font-size:clamp(1rem,2.6vw,1.2rem)}
+.lead b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.main{background:linear-gradient(135deg,#7a2bc8,#c0306a);border-color:var(--pur);box-shadow:0 8px 28px #b04cff55}
 .btn:hover{filter:brightness(1.15)}
+.ip{font-family:ui-monospace,Menlo,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.84rem;color:var(--dim)}
+.chip b{color:var(--green)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin:10px 0 0}
+.stat{padding:18px 10px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stat b{display:block;font-size:clamp(28px,5vw,38px);font-weight:950;line-height:1;background:linear-gradient(180deg,#fff,#d6b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--dim);font-size:.85rem}
+/* sections */
+section{padding:56px 0 0}
+.eyebrow{color:var(--gold);font-weight:900;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+h2{margin:4px 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.1;font-weight:900}
+.sub{color:var(--dim);margin:0 0 20px;max-width:760px}
 .small{color:var(--mute);font-size:.88rem}
-h2{font-size:1.35rem;margin:38px 0 12px;display:flex;align-items:center;gap:10px}
-h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.card h3{margin:0 0 4px;font-size:1.02rem}
-.card p{margin:0;color:var(--dim);font-size:.93rem}
-.card .k{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:1080/620;object-fit:cover;background:#000}
-.shots figcaption{padding:8px 12px;color:var(--dim);font-size:.9rem}
-.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.group h3{margin:0 0 6px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.group li{margin:.3em 0;color:var(--dim)}
-.group li b{color:var(--ink)}
-ol li,ul li{margin:.35em 0}
-code{background:#0003;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
-.cmds{columns:2 260px;column-gap:20px;padding-left:18px;color:var(--dim)}
-.cmds code{color:var(--ink)}
-.note{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;color:var(--dim)}
-.fan{font-size:11px;opacity:.65;margin:30px 0 0;text-align:center;line-height:1.4}
-kbd{background:var(--card2);border:1px solid var(--purple);border-radius:6px;padding:1px 7px;font-weight:800;color:var(--ink)}
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;margin-bottom:12px}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font:inherit;font-weight:800;font-size:.9rem}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#7a2bc8,#c0306a);border-color:var(--pur);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+/* platforms */
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.plat.best{border-color:var(--pur);box-shadow:0 0 0 1px var(--pur) inset,0 10px 40px #b04cff22}
+.plat h3{margin:0;font-size:1.3rem}
+.plat .who{color:var(--gold);font-weight:800;font-size:.85rem}
+.plat ul{margin:0;padding-left:18px;color:var(--dim);font-size:.93rem}
+.plat ol{margin:0;padding-left:20px;color:var(--dim);font-size:.9rem}
+.plat .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.plat .btn{padding:10px 16px;font-size:.92rem}
+/* modes */
+.mode{display:grid;grid-template-columns:1fr 1fr;min-height:260px}
+.mode .art{display:flex;align-items:center;justify-content:center;font-size:110px;background:radial-gradient(circle at 50% 50%,var(--mc,#b04cff)44,transparent 65%),var(--card2);border-right:1px solid var(--line)}
+.mode .txt{padding:24px}
+.mode .grp{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mc,#b04cff)}
+.mode h3{margin:4px 0 8px;font-size:1.6rem}
+.mode p{color:var(--dim);margin:0 0 10px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+/* tour */
+.tour img{display:block;width:100%;height:auto;aspect-ratio:1080/620;object-fit:cover;background:#000}
+.tour .cap{padding:12px 16px;color:var(--dim)}
+.tour .cap b{color:var(--ink)}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+details.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;transition:border-color .2s}
+details.feat[open]{border-color:var(--pur);background:var(--card2)}
+details.feat summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+details.feat summary::-webkit-details-marker{display:none}
+.feat .ic{font-size:26px;line-height:1}
+.feat .k{font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.feat h3{margin:0;font-size:1.02rem}
+.feat .one{color:var(--dim);font-size:.9rem;margin:2px 0 0}
+.feat .more{padding:0 16px 14px 54px;color:var(--dim);font-size:.9rem}
+.feat .plus{margin-left:auto;color:var(--mute);font-weight:900;transition:transform .2s}
+.feat[open] .plus{transform:rotate(45deg);color:var(--pur)}
+/* worlds */
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.world{border-radius:18px;padding:20px;border:1px solid var(--line);min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.world h3{margin:0 0 6px;font-size:1.25rem}
+.world p{margin:0;color:#e8defa;font-size:.92rem}
+.w1{background:linear-gradient(180deg,#0000 20%,#0e0a18 95%),linear-gradient(135deg,#3f7d3a,#8a5a2b 50%,#d14a8a)}
+.w2{background:linear-gradient(180deg,#0000 20%,#0e0a18 95%),linear-gradient(135deg,#1a1440,#3a1a5a 50%,#57e8ff55)}
+.w3{background:linear-gradient(180deg,#0000 20%,#0e0a18 95%),linear-gradient(135deg,#5a2a10,#b0402a 50%,#ffd23f88)}
+.w4{background:linear-gradient(180deg,#0000 20%,#0e0a18 95%),linear-gradient(135deg,#2a2f55,#7a2bc8 60%,#ff3b8d)}
+/* weapons */
+.weps{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.wep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.wep img{width:56px;height:56px;image-rendering:pixelated}
+.wep h3{margin:6px 0 2px;font-size:.98rem}
+.wep p{margin:0;color:var(--dim);font-size:.84rem}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;font-size:.93rem}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th{color:var(--dim);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.cmp td:not(:first-child){text-align:center}
+.y{color:var(--green);font-weight:900}.n{color:var(--mute)}
+.scroll{overflow-x:auto}
+/* faq / log */
+.faq details,.log details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+.faq summary,.log summary{cursor:pointer;padding:13px 16px;font-weight:800}
+.faq details>div,.log details>div{padding:0 16px 14px;color:var(--dim)}
+.cmds{columns:2 260px;column-gap:20px;padding-left:18px;color:var(--dim);margin:0}
+.cmds li{margin:.35em 0}.cmds code{color:var(--ink)}
+.items{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#ffffff08;border-radius:12px;padding:8px;margin-top:12px}
+.items img{width:40px;height:40px;image-rendering:pixelated}
+footer{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;white-space:nowrap;max-width:92vw;background:var(--green);color:#062;font-weight:900;padding:10px 18px;border-radius:999px;transition:transform .25s,opacity .25s,visibility .25s;z-index:30}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media (max-width:640px){
+  .mode{grid-template-columns:1fr}.mode .art{min-height:130px;font-size:80px;border-right:0;border-bottom:1px solid var(--line)}
+  .hero{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../">← Kuzey Arcade</a>
+<nav><div class="wrap">
+  <a class="logo" href="../" title="Back to Kuzey Arcade">← ⚡ FRACTURE</a>
+  <a href="#play">Play</a><a href="#modes">Modes</a><a href="#tour">Menu</a><a href="#features">Features</a><a href="#worlds">Worlds</a><a href="#faq">FAQ</a>
+  <a class="dl" href="#download">Download</a>
+</div></nav>
 
-<h1>⚡ FRACTURE SMP</h1>
-<p class="tag">A free Minecraft mod that turns any world into a wild SMP: orbital cannons, PvP bots, 12 SMP modes, 11 server plugins, legendary weapons, a recipe journal, kits, coins and a giant control menu.</p>
-<span class="ver">Minecraft Java <b>1.21.11</b></span><span class="ver">Fabric</span><span class="ver">Version <b>2.6.2</b></span><span class="ver">Single player + servers</span><span class="ver">Paper plugin</span><span class="ver">Bedrock add-on</span>
+<header class="hero"><div class="wrap">
+  <span class="badge">100% FREE · VERSION 2.6.2</span>
+  <h1><span>FRACTURE SMP</span></h1>
+  <p class="lead">The whole SMP toolbox, free. <b>12 SMP modes</b>, <b>orbital cannons</b>, <b>PvP bots</b>, <b>680+ kits</b>, a <b>13-chapter story mode</b>, the <b>Far Lands</b> and the <b>Underworld</b>, all run from one big in-game menu.</p>
+  <div class="cta">
+    <a class="btn main" href="#download">⬇ Download free</a>
+    <button class="btn" id="copyip" type="button">⛏️ Play now: <span class="ip">fracture2.mcsh.gg</span></button>
+  </div>
+  <div class="chips"><span class="chip">Java <b>1.21.11</b></span><span class="chip">Fabric mod</span><span class="chip">Paper plugin</span><span class="chip">Bedrock add-on</span><span class="chip">Single player + servers</span></div>
+</div></header>
 
-<p class="note" style="margin-top:18px">⛏️ <b>Play it now on our server:</b> <code>fracture2.mcsh.gg</code> (Minecraft Java, no mods needed). <a href="../server/">Server page →</a></p>
-<div class="cta">
-  <a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-smp-latest/fracture-smp-2.6.2.jar">⬇ Download the mod (.jar)</a>
-  <a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/tag/fracture-smp-latest">All downloads</a>
-  <a class="btn" href="https://fabricmc.net/use/installer/">Get Fabric</a>
-  <a class="btn" href="https://modrinth.com/mod/fabric-api">Get Fabric API</a>
-</div>
-<p class="small">The jar is built automatically from the code in this site's GitHub, so it is always the newest version.</p>
-
-<h2>🧩 New: Paper plugin (no mods needed)</h2>
-<p class="tag" style="margin-top:-4px">Run Fracture SMP on a <b>Paper 1.21.11</b> server and players join with <b>normal Minecraft</b>. All 12 modes, gem/glitch/element powers, kits, coins, shop, quests, bounties, land claims, clans, auction house, crates, legendary weapons, the recipe journal and orbital strikes — in chest menus. Type <code>/fracture</code> for the menu; use powers with <kbd>F</kbd> and <kbd>Sneak</kbd>+<kbd>F</kbd>.</p>
-<div class="cta">
-  <a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-paper-latest/fracture-paper-1.0.0.jar">⬇ Download the plugin (.jar)</a>
-  <a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/tag/fracture-paper-latest">Plugin downloads</a>
-  <a class="btn" href="https://papermc.io/downloads/paper">Get Paper</a>
-</div>
-<p class="small">Put the jar in your server's <code>plugins</code> folder and restart. Custom textures, the M menu, PvP bots and cannon blocks are only in the mod.</p>
-<div class="shots">
-  <figure><img src="plugin-menu.webp" alt="Plugin main menu" loading="lazy" width="1080" height="608"><figcaption>/fracture opens the main menu</figcaption></figure>
-  <figure><img src="plugin-modes.webp" alt="Plugin modes menu" loading="lazy" width="1080" height="608"><figcaption>Switch modes or pick a preset</figcaption></figure>
-  <figure><img src="plugin-crate.webp" alt="Plugin crate spinner" loading="lazy" width="1080" height="608"><figcaption>Crates spin in a chest menu</figcaption></figure>
-  <figure><img src="plugin-orbital.webp" alt="Orbital strike crater" loading="lazy" width="1080" height="608"><figcaption>An Orbital Core strike</figcaption></figure>
+<main class="wrap">
+<div class="stats">
+  <div class="stat"><b>12</b><span>SMP modes</span></div>
+  <div class="stat"><b>7</b><span>orbital cannons</span></div>
+  <div class="stat"><b>680+</b><span>kits</span></div>
+  <div class="stat"><b>19</b><span>menu tabs</span></div>
+  <div class="stat"><b>13</b><span>story chapters</span></div>
+  <div class="stat"><b>$0</b><span>forever</span></div>
 </div>
 
-<h2>📱 New: Fracture SMP for Bedrock (iPad, phone, Xbox)</h2>
-<p class="tag" style="margin-top:-4px">Fracture SMP as a <b>Bedrock add-on</b>, so friends on <b>iPad, iPhone, Android and Windows</b> can play together (Xbox and other consoles can join it as a LAN game on the same Wi-Fi). All 12 modes, gem/glitch/element powers, 18 kits, coins, shop, quests, bounties, land claims, clans, auction house, crates, 6 legendary weapons and orbital strikes, in phone-friendly menus. Use the <b>Fracture Menu</b> book (or type <code>/fm</code>); use your power item for ability 1 and <b>sneak + use</b> for ability 2.</p>
-<div class="cta">
-  <a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-bedrock-latest/Fracture-Bedrock-Server.zip">⬇ Bedrock server (.zip)</a>
-  <a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-bedrock-latest/Fracture-SMP.mcaddon">⬇ Add-on only (.mcaddon)</a>
-  <a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/tag/fracture-bedrock-latest">Bedrock downloads</a>
-</div>
-<p class="small"><b>Server zip:</b> unzip it on a Windows PC, double-click <code>start.bat</code> and follow <code>README - HOW TO USE.txt</code>; friends join from the Servers tab. <b>.mcaddon:</b> open it on your device to import it, then turn on both Fracture packs in a world's settings (works in single player and worlds you host). The Bedrock version has no bots or cannon blocks; it has the same modes and plugins as the Paper plugin.</p>
-<div style="background:#ffffff0d;border-radius:12px;padding:8px;text-align:center"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/menu.png" alt="menu" title="menu" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_ember.png" alt="gem ember" title="gem ember" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_gale.png" alt="gem gale" title="gem gale" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_vital.png" alt="gem vital" title="gem vital" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_stone.png" alt="gem stone" title="gem stone" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_tide.png" alt="gem tide" title="gem tide" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_fortune.png" alt="gem fortune" title="gem fortune" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/gem_shadow.png" alt="gem shadow" title="gem shadow" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/glitch_shard.png" alt="glitch shard" title="glitch shard" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/element_orb.png" alt="element orb" title="element orb" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/heart_crystal.png" alt="heart crystal" title="heart crystal" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/revive_beacon.png" alt="revive beacon" title="revive beacon" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/energy_shard.png" alt="energy shard" title="energy shard" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/orbital_core.png" alt="orbital core" title="orbital core" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/crate_key.png" alt="crate key" title="crate key" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/stormcaller.png" alt="stormcaller" title="stormcaller" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/frostbite.png" alt="frostbite" title="frostbite" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/voidreaver.png" alt="voidreaver" title="voidreaver" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/sunforge.png" alt="sunforge" title="sunforge" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/tidecaller.png" alt="tidecaller" title="tidecaller" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"><img src="../fracture-bedrock/packs/Fracture_RP/textures/fracture/shadowfang.png" alt="shadowfang" title="shadowfang" width="48" height="48" style="image-rendering:pixelated;margin:3px" loading="lazy"></div>
+<section id="play">
+  <div class="eyebrow">Play it right now</div>
+  <h2>Jump on our server</h2>
+  <p class="sub">No mods needed: open Minecraft Java, go to <b>Multiplayer → Add Server</b>, and type <code>fracture2.mcsh.gg</code>. The server sleeps when nobody is on, so if it doesn't answer, try again in a minute. <a href="../server/">Server page →</a></p>
+</section>
 
-<h2>New in 2.6</h2>
-<p class="tag" style="margin-top:-4px"><b>2.6.1: real castle shapes.</b> All the Underworld and Far Lands places were rebuilt with round towers and pointed roofs, battlements, arches, buttresses and big round windows: the Keep, the Portal Hub cathedral, the Hall of Ten Statues, the Forge, the Ritual Castle with its red towers and spire, Respite, the Graveyard chapel, OathBinder's walled chessboard (with real chess pieces), the Void Trials, the Citadel, Lakerek's Temple, the Civilization castle, PlanetLord's cabin, the City of Gods temple, the Zam Echo and the Labyrinth gatehouse. <b>2.6.2:</b> the Portal Hub and the Hall have tall pointed ceilings with hanging lanterns inside, the Underworld ruins are broken chapels with fallen towers, the Far Lands camp has tents, a campfire and a lookout, and the PvP arena, watchtower and Orbital Outpost builds got real shapes too.</p>
-<p class="tag" style="margin-top:-4px"><b>All the Far Lands and Underworld biomes and places.</b> Go south in the Far Lands and the land breaks more and more: Flowery Plains, Red Plains, Spikelands, Wavy Lands, Midnight and Rainbow Forests, The Fabric, Skyscraper Lands, Ravager Desert, Gravel Lands, Floating Islands, The Decay, The Grid and the Voidlands (21 biomes in all, plus the upside-down Negative Far Lands). Find Lakerek's Temple and its portal to the Forge, the Far Lands Civilization, the City of Gods, PlanetLord's Base and the Zam Empire Echo. The Underworld now has 18 biomes, like the Labyrinth, the Snow Forest with its Echoes, the Fire Lake with volcanoes, the Hand Forest, the Skull Wastes and the Astral. Visit the 20-Portal Hub, the Hall of Ten Statues and the Wormhole that drops you down to Halastair at the Forge, the Ritual Castle, Respite, the Graveyard, OathBinder's chessboard, the Void Trials and the Citadel. Ops can give a <b>Bound Soul</b> (<code>/underworld soul</code>) so a player can build there.</p>
+<section id="modes">
+  <div class="eyebrow">SMP modes</div>
+  <h2>12 modes. Mix any of them.</h2>
+  <p class="sub">Admins switch each mode on or off in the menu, and several can run at the same time. Tap a mode to see what it does.</p>
+  <div class="tabs" role="tablist" id="modeTabs"></div>
+  <div class="panel mode" id="modePanel" role="tabpanel"><div class="art" id="modeArt"></div><div class="txt"><div class="grp" id="modeGrp"></div><h3 id="modeName"></h3><p id="modeDesc"></p><p class="small" id="modeHow"></p></div></div>
+  <p class="small" style="margin-top:12px">One-click presets:</p>
+  <div class="presets"><span class="chip">Classic Lifesteal</span><span class="chip">Gem SMP</span><span class="chip">Chaos SMP</span><span class="chip">Elemental Wars</span><span class="chip">Hardcore</span><span class="chip">Plain Survival</span></div>
+</section>
 
-<h2>New in 2.5</h2>
-<p class="tag" style="margin-top:-4px"><b>The Far Lands</b>: a whole new world where Minecraft "breaks", with giant walls of land up to the sky, thin slits and tunnels, floating slabs, flooded stripes and strange glitch areas with the wrong colours. Type <code>/farlands</code> or press the Far Lands button in the Structures tab. <b>The Underworld</b>: the dark world under the Nether, with soul valleys, crimson woods and dripstone halls. Like in the videos, you get there by falling into the void under the Nether (an Orbital Stab shot can break the Nether's bedrock floor) or by stepping into the Rift in the Far Lands. Only the Soul Keepers can break or place blocks there. Their fortress is in the middle, and Halastair, the Mage of the Deep, waits in the Forge below it. Story chapters 8 and 13 now happen in these worlds. <b>Less lag</b>: the server no longer freezes while the Unstable builds are made, and Stab shots dig a wide, deep hole.</p>
+<section id="tour">
+  <div class="eyebrow">The control menu</div>
+  <h2>Everything from one menu</h2>
+  <p class="sub">Press <kbd>M</kbd> in the mod (or type <code>/fracture</code> in the plugin, <code>/fm</code> on Bedrock). There are 19 tabs. These are real screenshots: tap through them.</p>
+  <div class="tabs" role="tablist" id="tourTabs"></div>
+  <figure class="panel tour" style="margin:0"><img id="tourImg" alt="" width="1080" height="620"><figcaption class="cap" id="tourCap"></figcaption></figure>
+</section>
 
-<h2>New in 2.4</h2>
-<p class="tag" style="margin-top:-4px"><b>Story mode</b>: press <b>J</b> (or type <code>/story</code>) to play the Unstable SMP storylines as 13 chapters, alone or with friends. Pick who you are (yourself, Wemmbu, FlameFrags, Spoke, ParrotX2, Eggchan or JumperWho), talk, do quests, make choices that change later chapters and fight bosses. In story fights you get knocked out instead of dying, so you never lose items. <b>Stab shots fixed</b>: the Orbital cannon's Stab shot now drills a deep hole straight down (before, it only went about 2 blocks deep). <b>Unstable structures in the Overworld</b>: builds now go in the normal world at fixed coordinates (from X 10000, Z 10000), so you can walk or fly there too. Visit and Raid teleport you straight in, and the Structures tab shows each build's coordinates.</p>
+<section id="features">
+  <div class="eyebrow">What's inside</div>
+  <h2>Built for players and server owners</h2>
+  <p class="sub">Tap any card for the details. Admins can switch the server plugins off one by one in the <b>Plugins</b> tab.</p>
+  <div class="feats" id="feats"></div>
+</section>
 
-<h2>New in 2.3</h2>
-<p class="tag" style="margin-top:-4px"><b>Lag stopper</b>: bots far from players rest, only the 30 bots nearest to players think at once, they plan paths less often, and when the server is busy everything slows down to keep it smooth. <b>Bots wear kits</b>: pick any kit in the Bots tab. <b>Kit settings</b>: admins can make kits ops-only, ops never wait for cooldowns, and claiming a kit replaces your whole inventory. These kit rules are in the Paper plugin and the Bedrock add-on too.</p>
+<section id="weapons">
+  <div class="eyebrow">One of each per server</div>
+  <h2>Legendary weapons</h2>
+  <p class="sub">Six unbreakable weapons. Each can be forged only <b>once per server</b> with <code>/forge</code>, so whoever holds one becomes everyone's target. They drop when you die.</p>
+  <div class="weps" id="weps"></div>
+</section>
 
-<h2>New in 2.2</h2>
-<p class="tag" style="margin-top:-4px"><b>664 Unstable kits</b> in the Kits tab (★ Unstable), and a new <b>Structures</b> tab: server owners add Unstable SMP builds (.litematic files in <code>config/fracture-smp/structures/</code>) and players teleport in to Visit or Raid them. Each build has its faction's bots in their kits, plus their leader.</p>
+<section id="worlds">
+  <div class="eyebrow">Go exploring</div>
+  <h2>New worlds and a story</h2>
+  <div class="worlds">
+    <div class="world w1"><h3>🧱 The Far Lands</h3><p>Where Minecraft "breaks": walls of land up to the sky, floating slabs and glitch areas. 21 biomes, from Flowery Plains to the Voidlands, plus Lakerek's Temple, the City of Gods and the Zam Empire Echo. <code>/farlands</code></p></div>
+    <div class="world w2"><h3>💀 The Underworld</h3><p>The dark world under the Nether, with 18 biomes. Visit the 20-Portal Hub, the Hall of Ten Statues and the Citadel, and meet Halastair at the Forge. Fall through the Nether's floor to get there.</p></div>
+    <div class="world w3"><h3>🏰 Unstable builds</h3><p>Server owners add Unstable SMP builds and players <b>Visit</b> or <b>Raid</b> them. Each build has its faction's bots, wearing their kits, plus their leader.</p></div>
+    <div class="world w4"><h3>📖 Story mode</h3><p>Press <kbd>J</kbd> to play the Unstable SMP storylines as 13 chapters, alone or with friends. Pick a character, do quests and make choices that change later chapters. You get knocked out instead of dying, so you never lose items.</p></div>
+  </div>
+</section>
 
-<h2>New in 2.1</h2>
-<p class="tag" style="margin-top:-4px">Real server plugins, six legendary weapons, a Recipe Journal with 17 special recipes, crates with a prize spinner and one-click mode presets.</p>
-<div class="shots">
-  <figure><img src="claims.webp" alt="Land claims map" loading="lazy" width="1080" height="620"><figcaption>Land Claims: click the map to claim chunks</figcaption></figure>
-  <figure><img src="crate-spin.webp" alt="Crate prize spinner" loading="lazy" width="1080" height="620"><figcaption>Crates: the prize reel spins and lands on your win</figcaption></figure>
-  <figure><img src="forge.webp" alt="Legendary Forge" loading="lazy" width="1080" height="620"><figcaption>Legendary Forge: one of each weapon per server</figcaption></figure>
-  <figure><img src="recipes.webp" alt="Recipe Journal" loading="lazy" width="1080" height="620"><figcaption>Recipe Journal: every special recipe in a 3×3 grid</figcaption></figure>
-  <figure><img src="clans.webp" alt="Clans" loading="lazy" width="1080" height="620"><figcaption>Clans with coloured chat tags and a clan bank</figcaption></figure>
-  <figure><img src="stormcaller.webp" alt="Stormcaller calling lightning" loading="lazy" width="1080" height="608"><figcaption>Stormcaller's Thunderstorm in action</figcaption></figure>
-</div>
+<section id="download">
+  <div class="eyebrow">Download, free</div>
+  <h2>Pick your Minecraft</h2>
+  <p class="sub">All three are built automatically from this site's code on GitHub, so you always get the newest version.</p>
+  <div class="plats">
+    <div class="plat best">
+      <div class="who">⭐ Everything · Java</div>
+      <h3>Fabric mod</h3>
+      <ul><li>The full thing: custom textures, the <kbd>M</kbd> menu, PvP bots, cannon blocks, story mode and the new worlds</li><li>Single player and servers</li></ul>
+      <ol><li>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> for <b>1.21.11</b> (Java 21).</li><li>Put <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> and the Fracture jar in your <code>mods</code> folder.</li><li>Start the game and press <kbd>M</kbd>. On a server, the server and every player need both jars.</li></ol>
+      <div class="btns"><a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-smp-latest/fracture-smp-2.6.2.jar">⬇ Mod (.jar)</a><a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/tag/fracture-smp-latest">All files</a></div>
+    </div>
+    <div class="plat">
+      <div class="who">🖥️ Servers · players need no mods</div>
+      <h3>Paper plugin</h3>
+      <ul><li>All 12 modes, powers, kits, coins, shop, quests, bounties, claims, clans, auction house, crates, legendary weapons and orbital strikes, in chest menus</li><li>Powers: <kbd>F</kbd> and <kbd>Sneak</kbd>+<kbd>F</kbd></li><li>No custom textures, bots or cannon blocks</li></ul>
+      <ol><li>Get a <a href="https://papermc.io/downloads/paper">Paper 1.21.11</a> server.</li><li>Put the jar in <code>plugins</code> and restart.</li><li>Type <code>/fracture</code>.</li></ol>
+      <div class="btns"><a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-paper-latest/fracture-paper-1.0.0.jar">⬇ Plugin (.jar)</a><a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/tag/fracture-paper-latest">All files</a></div>
+    </div>
+    <div class="plat">
+      <div class="who">📱 iPad, phone, Windows, Xbox (LAN)</div>
+      <h3>Bedrock add-on</h3>
+      <ul><li>All 12 modes, powers, 18 kits, coins, shop, quests, bounties, claims, clans, auction house, crates, 6 legendary weapons and orbital strikes</li><li>Open the <b>Fracture Menu</b> book or type <code>/fm</code></li><li>No bots or cannon blocks</li></ul>
+      <ol><li><b>.mcaddon:</b> open it on your device, then turn on both Fracture packs in a world's settings.</li><li><b>Server zip:</b> unzip on a Windows PC, run <code>start.bat</code> and follow the README.</li></ol>
+      <div class="btns"><a class="btn main" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-bedrock-latest/Fracture-SMP.mcaddon">⬇ Add-on</a><a class="btn" href="https://github.com/kuzeyozer1/kuzey-arcade2/releases/download/fracture-bedrock-latest/Fracture-Bedrock-Server.zip">⬇ Server zip</a></div>
+    </div>
+  </div>
+  <div class="panel scroll" style="margin-top:14px">
+    <table class="cmp">
+      <tr><th>Feature</th><th>Mod</th><th>Paper</th><th>Bedrock</th></tr>
+      <tr><td>12 SMP modes and presets</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Kits, coins, shop, quests, bounties</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Claims, clans, auction house, crates</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Legendary weapons, orbital strikes</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>PvP bots</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Story mode, Far Lands, Underworld</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Custom textures and the M menu</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Players need to install anything</td><td>Yes</td><td class="y">No</td><td>Add-on</td></tr>
+    </table>
+  </div>
+</section>
 
-<h2>Screenshots</h2>
-<div class="shots">
-  <figure><img src="kits.webp" alt="Kits tab with 18 kits" loading="lazy" width="1080" height="620"><figcaption>Kits: 18 ready-made kits, 664 Unstable kits, plus your own</figcaption></figure>
-  <figure><img src="modes.webp" alt="SMP modes tab" loading="lazy" width="1080" height="620"><figcaption>SMP Modes: quick presets or mix your own</figcaption></figure>
-  <figure><img src="shop.webp" alt="Coin shop" loading="lazy" width="1080" height="620"><figcaption>Coin shop</figcaption></figure>
-  <figure><img src="quests.webp" alt="Daily rewards and quests" loading="lazy" width="1080" height="620"><figcaption>Daily rewards, quests and achievements</figcaption></figure>
-  <figure><img src="cosmetics.webp" alt="Cosmetics" loading="lazy" width="1080" height="620"><figcaption>Cosmetics: trails, kill effects, titles, chat colours</figcaption></figure>
-  <figure><img src="profiles.webp" alt="Player profiles" loading="lazy" width="1080" height="620"><figcaption>Player profiles with trust, TP and bounties</figcaption></figure>
-</div>
+<section id="commands">
+  <div class="eyebrow">Handy</div>
+  <h2>Useful commands</h2>
+  <ul class="cmds">
+    <li><code>/kit</code> · <code>/kit &lt;name&gt;</code></li>
+    <li><code>/shop</code> · <code>/daily</code> · <code>/quests</code></li>
+    <li><code>/coins</code> · <code>/pay &lt;player&gt; &lt;amount&gt;</code></li>
+    <li><code>/bounty &lt;player&gt; &lt;amount&gt;</code></li>
+    <li><code>/withdraw</code> · <code>/revive &lt;player&gt;</code></li>
+    <li><code>/trust &lt;player&gt;</code> · <code>/untrust</code></li>
+    <li><code>/element &lt;fire|water|…&gt;</code> · <code>/power</code></li>
+    <li><code>/bot summon &lt;name&gt; hard</code> · <code>/bot duel</code></li>
+    <li><code>/manhunt bots 2</code> (solo practice)</li>
+    <li><code>/orbital link</code> (then use a fishing rod)</li>
+    <li><code>/claim</code> · <code>/unclaim</code> · <code>/claim show</code></li>
+    <li><code>/clan create &lt;name&gt; &lt;TAG&gt;</code> · <code>/clan invite</code></li>
+    <li><code>/ah sell &lt;price&gt;</code> · <code>/crate</code> · <code>/crate free</code></li>
+    <li><code>/forge &lt;weapon&gt;</code> · <code>/journal</code> · <code>/sit</code> · <code>/ec</code></li>
+    <li><code>/story</code> · <code>/farlands</code> · <code>/underworld</code></li>
+    <li>Admins: <code>/mode on LIFESTEAL</code> · <code>/preset gems</code></li>
+    <li>Admins: <code>/plugin off TIMBER</code> · <code>/kit create &lt;name&gt; &lt;minutes&gt;</code></li>
+    <li><code>/fracture help</code> for everything else</li>
+  </ul>
+</section>
 
-<h2>How to install</h2>
-<ol>
-  <li>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> for Minecraft <b>1.21.11</b> (Java 21).</li>
-  <li>Download <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for 1.21.11.</li>
-  <li>Put <b>Fabric API</b> and the <b>Fracture SMP jar</b> in your <code>mods</code> folder.</li>
-  <li>On a server: put both jars in the server's <code>mods</code> folder <b>and</b> in every player's game.</li>
-  <li>Start the game and press <kbd>M</kbd> to open the menu.</li>
-</ol>
+<section id="faq" class="faq">
+  <div class="eyebrow">Questions</div>
+  <h2>FAQ</h2>
+  <details><summary>Is it really free?</summary><div>Yes. Every version is free to download and use, on your own world or your own server. There is no licence key.</div></details>
+  <details><summary>Which one should I download?</summary><div>On a computer with Minecraft Java, get the <b>Fabric mod</b>: it has everything. Running a server where friends join with normal Minecraft? Use the <b>Paper plugin</b>. On an iPad, phone or Windows Bedrock, use the <b>Bedrock add-on</b>.</div></details>
+  <details><summary>Does it work in single player?</summary><div>Yes. Most modes work alone: bots fight you, hunter bots chase you in Manhunt, and you still earn coins, quests and achievements. Story mode works alone or with friends.</div></details>
+  <details><summary>Do my friends need the mod to join?</summary><div>With the Fabric mod, yes: the server and every player need Fabric API and the Fracture jar. With the Paper plugin, no: they join with normal Minecraft. Our server <code>fracture2.mcsh.gg</code> needs no mods.</div></details>
+  <details><summary>Which Minecraft version?</summary><div>Java <b>1.21.11</b> (Fabric Loader, Java 21) for the mod, Paper 1.21.11 for the plugin, and current Bedrock for the add-on.</div></details>
+  <details><summary>What happens when I claim a kit?</summary><div>A kit replaces your whole inventory, armour and offhand too (your ender chest stays). Operators never have to wait for kit cooldowns.</div></details>
+  <details><summary>Are the Unstable SMP builds included?</summary><div>No. The public mod has no builds in it. Server owners who have the builds add their own <code>.litematic</code> files, and the Structures tab then lets players visit or raid them.</div></details>
+  <details><summary>The game says something went wrong. What do I do?</summary><div>Make sure the mod, Fabric API and Minecraft are all for 1.21.11, then try again with only those two mods. If it still breaks, ask the Helper on the arcade.</div></details>
+</section>
 
-<h2>The 12 SMP modes</h2>
-<p class="small" style="margin-top:-4px">Admins switch each one on or off in the menu, or pick a one-click preset: Classic Lifesteal, Gem SMP, Chaos SMP, Elemental Wars, Hardcore or Plain Survival.</p>
-<div class="modes">
-  <div class="group"><h3>♥ Hearts &amp; lives</h3><ul>
-    <li><b>Lifesteal</b>: kill to steal a heart, die to lose one. At 0 you are out until a Revive Beacon brings you back. Turn hearts into items with /withdraw.</li>
-    <li><b>Last Life</b>: 3 lives. Your name goes green, yellow, then red.</li>
-    <li><b>One Heart</b>: everyone has a single heart.</li></ul></div>
-  <div class="group"><h3>✦ Powers</h3><ul>
-    <li><b>Gem Powers</b>: 7 gems (Ember, Gale, Vital, Stone, Tide, Fortune, Shadow). Lose energy when you die.</li>
-    <li><b>Glitch Powers</b>: a random glitch like Blink, Lag Spike or Clone, rerolled over time.</li>
-    <li><b>Elemental SMP</b>: pick Fire, Water, Earth, Air, Lightning or Ice.</li>
-    <li>Use powers with <kbd>R</kbd> and <kbd>V</kbd>.</li></ul></div>
-  <div class="group"><h3>⚔ PvP chaos</h3><ul>
-    <li><b>Orbital Wars</b>: everyone can fire orbital cannons, at half the cooldown.</li>
-    <li><b>Mace Wars</b>: maces and wind charges for all. Mace kills pay double.</li>
-    <li><b>Bounty Hunters</b>: you get a secret target. Hunt them for big coins.</li></ul></div>
-  <div class="group"><h3>🎉 Party games</h3><ul>
-    <li><b>Random Items</b>: a random item drops into everyone's inventory on a timer.</li>
-    <li><b>Manhunt</b>: runners race to the dragon while hunters (or hunter bots) chase them.</li>
-    <li><b>Trust Teams</b>: players who trust each other can't hurt each other.</li></ul></div>
-</div>
+<section id="news" class="log">
+  <div class="eyebrow">Updates</div>
+  <h2>What's new</h2>
+  <details open><summary>2.6: real castle shapes, every Far Lands and Underworld biome</summary><div><b>2.6.2:</b> the Portal Hub and the Hall have tall pointed ceilings with hanging lanterns, the Underworld ruins are broken chapels with fallen towers, the Far Lands camp has tents, a campfire and a lookout, and the PvP arena, watchtower and Orbital Outpost builds got real shapes. <b>2.6.1:</b> all the Underworld and Far Lands places were rebuilt with round towers, pointed roofs, battlements, arches and big round windows. <b>2.6.0:</b> 21 Far Lands biomes (plus the upside-down Negative Far Lands) and 18 Underworld biomes, with all their places. Ops can give a <b>Bound Soul</b> (<code>/underworld soul</code>) so a player can build in the Underworld.</div></details>
+  <details><summary>2.5: the Far Lands and the Underworld</summary><div>Two new worlds. Get to the Underworld by falling into the void under the Nether (an Orbital Stab shot can break the Nether's floor) or through the Rift in the Far Lands. Only the Soul Keepers can build there. Story chapters 8 and 13 happen in these worlds. Less lag while Unstable builds are made.</div></details>
+  <details><summary>2.4: story mode</summary><div>13 chapters of the Unstable SMP storylines (<kbd>J</kbd> or <code>/story</code>). Stab shots drill a deep hole straight down. Unstable builds are placed in the Overworld from X 10000, Z 10000.</div></details>
+  <details><summary>2.3: lag stopper and kit settings</summary><div>Far-away bots rest and only the 30 nearest bots think at once. Bots can wear any kit. Kits can be ops-only, ops never wait for cooldowns, and claiming a kit replaces your whole inventory.</div></details>
+  <details><summary>2.2: 664 Unstable kits and Structures</summary><div>The ★ Unstable kit group and the Structures tab for visiting and raiding Unstable SMP builds.</div></details>
+  <details><summary>2.1: server plugins and legendary weapons</summary><div>Real server plugins, six legendary weapons, a Recipe Journal with 17 special recipes, crates with a prize spinner and one-click presets.</div></details>
+  <div class="items" id="items"></div>
+</section>
 
-<h2>11 server plugins</h2>
-<p class="small" style="margin-top:-4px">The features real survival servers run as plugins, built in. Admins can switch each one off in the Plugins tab.</p>
-<div class="grid">
-  <div class="card"><span class="k">Protection</span><h3>Land Claims</h3><p>Claim chunks so nobody else can break, build, open chests or hurt your animals. 9 free chunks, buy more with coins. Trusted players and clanmates are allowed in.</p></div>
-  <div class="card"><span class="k">Social</span><h3>Clans</h3><p>Start a clan with a coloured [TAG] in chat, invite friends, share a clan bank. Clanmates can't hurt each other.</p></div>
-  <div class="card"><span class="k">Economy</span><h3>Auction House</h3><p>Sell the item in your hand for coins. Buyers can pay even while you're offline.</p></div>
-  <div class="card"><span class="k">Economy</span><h3>Crates</h3><p>Common, Rare and Legendary crates with a spinning prize reel. A free Common key every day.</p></div>
-  <div class="card"><span class="k">Gear</span><h3>Legendary Weapons</h3><p>Six one-of-a-kind weapons. Each can be forged only once per server, so the holder becomes everyone's target.</p></div>
-  <div class="card"><span class="k">Quality of life</span><h3>Vein Miner &amp; Timber</h3><p>Sneak-mine a whole ore vein at once, and chop a whole tree with one log. Builds are safe: Timber only fells real trees.</p></div>
-  <div class="card"><span class="k">PvP</span><h3>Player Heads &amp; Dragon Egg</h3><p>Kills drop the victim's head as a trophy. Whoever carries the Dragon Egg gets Strength, Regeneration and +4 hearts, but glows.</p></div>
-  <div class="card"><span class="k">Quality of life</span><h3>Sit &amp; Ender Chest</h3><p>/sit anywhere or right-click a stair to sit on it. Open your ender chest anywhere with /ec.</p></div>
-</div>
-
-<h2>Legendary weapons</h2>
-<div class="grid">
-  <div class="card"><h3>⚡ Stormcaller</h3><p>Calls 4 lightning bolts where you look. Hits can strike lightning.</p></div>
-  <div class="card"><h3>❄ Frostbite Edge</h3><p>Freezes everyone around you. Hits slow and freeze.</p></div>
-  <div class="card"><h3>◆ Voidreaver</h3><p>Teleports you 14 blocks. Every hit heals you.</p></div>
-  <div class="card"><h3>🔥 Sunforge Hammer</h3><p>Slams the ground, launching and burning enemies.</p></div>
-  <div class="card"><h3>🌊 Tidecaller</h3><p>Rushes forward and blasts enemies away. Swim like a dolphin.</p></div>
-  <div class="card"><h3>🌑 Shadowfang</h3><p>Turns you invisible and fast. Backstabs deal +5 damage.</p></div>
-</div>
-<p class="small">All six are unbreakable and drop when you die. The ingredients are in the Recipe Journal; forge one with <code>/forge</code>.</p>
-
-<h2>Everything inside</h2>
-<div class="grid">
-  <div class="card"><span class="k">7 cannons</span><h3>Orbital cannons</h3><p>Orbital (Stab and Nuke shots), Radar with 5 formations, Mob drop, Void Pearl hunters, 360 Pearl, Portal Barrage and Portal Stasis.</p></div>
-  <div class="card"><span class="k">Bots</span><h3>PvP bots with any name</h3><p>4 difficulties, any weapon and armour, skins, teams, squads, duels and bots that build structures.</p></div>
-  <div class="card"><span class="k">680+ kits</span><h3>Kits</h3><p>18 PvP, Ranged, Survival and Fun kits, plus <b>664 Unstable kits</b> (LAW, Cindercrest, Mafia &amp; Null, Prison Break, PvP and more) under <b>★ Unstable</b> in the Kits tab. Admins save new kits straight from their inventory.</p></div>
-  <div class="card"><span class="k">New</span><h3>Unstable structures</h3><p>Server owners can add Unstable SMP builds (<b>.litematic</b> files). Open <b>M → Structures</b> to teleport in: LAW, Cindercrest, Null, the prison and more, each with its own bots in their faction kits and their leader. Press <b>Raid</b> to fight them all.</p></div>
-  <div class="card"><span class="k">Coins ◆</span><h3>Coins and shop</h3><p>Earn coins from kills, events, duels, quests and the 7-day daily reward. Spend them in a 22-item shop.</p></div>
-  <div class="card"><span class="k">Quests</span><h3>Quests and achievements</h3><p>3 new quests every day and 15 achievements that unlock secret cosmetics.</p></div>
-  <div class="card"><span class="k">Bounties</span><h3>Bounties</h3><p>Put coins on someone's head. Kill streaks of 3+ get a bounty on their own.</p></div>
-  <div class="card"><span class="k">38 cosmetics</span><h3>Cosmetics</h3><p>Particle trails, kill effects, chat titles and chat colours, including rainbow.</p></div>
-  <div class="card"><span class="k">Menu</span><h3>19-tab control menu</h3><p>Home, Profiles, Kits, SMP Modes, Plugins, Recipes, Bots, Orbitals, Events, Shop, Daily &amp; Quests, Bounties, Cosmetics, Leaderboards, Homes, Structures, Info, Settings and Admin.</p></div>
-  <div class="card"><span class="k">Server</span><h3>Events, homes and rules</h3><p>Server events, homes, TPA, spawn, combat logging rules, leaderboards and a full admin panel.</p></div>
-</div>
-
-<h2>New items</h2>
-<div class="grid">
-  <div class="card"><h3>Recipe Journal</h3><p>Every new player gets one. It shows all 25 of the mod's recipes, including 17 special ones (like the old Notch apple, Tridents, Saddles, Elytra and Chainmail) and the Legendary Forge.</p></div>
-  <div class="card"><h3>Reroll Token</h3><p>Right-click for a new gem, element or glitch. Craft: amethyst, emerald blocks and an Energy Shard.</p></div>
-  <div class="card"><h3>Heart Crystal</h3><p>Right-click for +1 max heart in Lifesteal. Craft: gold blocks, diamonds and a Totem of Undying.</p></div>
-  <div class="card"><h3>Revive Beacon</h3><p>Brings an eliminated player back. Craft: Heart Crystals, Totems and a Beacon.</p></div>
-  <div class="card"><h3>Energy Shard</h3><p>Gives your gem +1 energy. Craft: amethyst, emeralds and a diamond.</p></div>
-  <div class="card"><h3>7 Gems</h3><p>Carry your gem to use its powers. Kills give your gem energy, deaths take it away.</p></div>
-</div>
-
-<h2>Useful commands</h2>
-<ul class="cmds">
-  <li><code>/kit</code> · <code>/kit &lt;name&gt;</code></li>
-  <li><code>/shop</code> · <code>/daily</code> · <code>/quests</code></li>
-  <li><code>/coins</code> · <code>/pay &lt;player&gt; &lt;amount&gt;</code></li>
-  <li><code>/bounty &lt;player&gt; &lt;amount&gt;</code></li>
-  <li><code>/withdraw</code> · <code>/revive &lt;player&gt;</code></li>
-  <li><code>/trust &lt;player&gt;</code> · <code>/untrust</code></li>
-  <li><code>/element &lt;fire|water|…&gt;</code> · <code>/power</code></li>
-  <li><code>/manhunt bots 2</code> (solo practice)</li>
-  <li><code>/bot summon &lt;name&gt; hard</code> · <code>/bot duel</code></li>
-  <li><code>/orbital link</code> (then use a fishing rod)</li>
-  <li>Admins: <code>/mode on LIFESTEAL</code> · <code>/kit create &lt;name&gt; &lt;minutes&gt;</code></li>
-  <li><code>/claim</code> · <code>/unclaim</code> · <code>/claim show</code></li>
-  <li><code>/clan create &lt;name&gt; &lt;TAG&gt;</code> · <code>/clan invite</code></li>
-  <li><code>/ah sell &lt;price&gt;</code> · <code>/crate</code> · <code>/crate free</code></li>
-  <li><code>/forge &lt;weapon&gt;</code> · <code>/journal</code> · <code>/sit</code> · <code>/ec</code></li>
-  <li>Admins: <code>/plugin off TIMBER</code> · <code>/preset gems</code></li>
-  <li><code>/fracture help</code> for everything else</li>
-</ul>
-
-<p class="note">Playing alone? Most modes still work in single player: bots fight you, the hunter bots chase you in Manhunt, and you still earn coins, quests and achievements.</p>
-
-<p class="fan">Fracture SMP is an original fan-made mod. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p>
+<footer>Fracture SMP is an original fan-made project by Kuzey Arcade. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</footer>
 </main>
+<div class="toast" id="toast">Copied! Paste it in Add Server</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function tabs(box,list,show){
+  list.forEach((it,i)=>{const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.textContent=it.tab;
+    b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');show(it);};box.appendChild(b);});
+  box.children[0].click();
+}
+const MODES=[
+ {tab:'♥ Lifesteal',ic:'❤️',g:'Hearts & lives',c:'#ff3b6b',d:'Kill a player to steal a heart, die to lose one. At 0 hearts you are out until someone brings you back with a Revive Beacon.',h:'Turn spare hearts into items with /withdraw. Heart Crystals give +1 max heart.'},
+ {tab:'Last Life',ic:'🟢',g:'Hearts & lives',c:'#5cf2b4',d:'Everyone gets 3 lives. Your name goes green, then yellow, then red, so everyone can see who is close to being out.',h:'Great for a short, tense season.'},
+ {tab:'One Heart',ic:'💔',g:'Hearts & lives',c:'#ff3b6b',d:'Everyone has a single heart. One hit can end you, so play carefully.',h:'Mix it with Gem Powers for chaos.'},
+ {tab:'💎 Gems',ic:'💎',g:'Powers',c:'#57e8ff',d:'Carry one of 7 gems (Ember, Gale, Vital, Stone, Tide, Fortune, Shadow) to use its powers. Kills give your gem energy, deaths take it away.',h:'Powers: R and V in the mod, F and Sneak+F in the plugin. Reroll Tokens give you a new gem.'},
+ {tab:'Glitch',ic:'👾',g:'Powers',c:'#b04cff',d:'You get a random glitch power like Blink, Lag Spike or Clone, and it is rerolled over time.',h:'Nobody keeps the same power for long.'},
+ {tab:'Elemental',ic:'🔥',g:'Powers',c:'#ff9b5c',d:'Pick an element: Fire, Water, Earth, Air, Lightning or Ice, each with its own abilities.',h:'/element fire (or water, earth…) to choose.'},
+ {tab:'🛰️ Orbital Wars',ic:'🛰️',g:'PvP chaos',c:'#ffd23f',d:'Everyone can fire orbital cannons, at half the cooldown. Stab shots drill deep holes and Nuke shots leave craters.',h:'/orbital link, then use a fishing rod to aim.'},
+ {tab:'Mace Wars',ic:'🔨',g:'PvP chaos',c:'#ffd23f',d:'Everyone gets maces and wind charges. Mace kills pay double coins.',h:'Fly high, slam hard.'},
+ {tab:'Bounty Hunters',ic:'🎯',g:'PvP chaos',c:'#ff3b8d',d:'You get a secret target. Hunt them down for big coins, while someone else is hunting you.',h:'Kill streaks of 3+ get a bounty on their own.'},
+ {tab:'🎲 Random Items',ic:'🎲',g:'Party games',c:'#5cf2b4',d:'A random item drops into everyone\'s inventory on a timer. Could be a diamond, could be dirt.',h:'Fun for quick games with friends.'},
+ {tab:'Manhunt',ic:'🏃',g:'Party games',c:'#57e8ff',d:'Runners race to beat the dragon while hunters chase them. Playing alone? Hunter bots chase you instead.',h:'/manhunt bots 2 for solo practice.'},
+ {tab:'Trust Teams',ic:'🤝',g:'Party games',c:'#5cf2b4',d:'Players who trust each other can\'t hurt each other, so you build alliances (and maybe break them).',h:'/trust <player> and /untrust.'}];
+tabs($('modeTabs'),MODES,m=>{$('modeArt').textContent=m.ic;$('modePanel').style.setProperty('--mc',m.c);$('modeGrp').textContent=m.g;$('modeName').textContent=m.tab.replace(/^[^A-Za-z]+/,'');$('modeDesc').textContent=m.d;$('modeHow').textContent=m.h;});
+const TOUR=[
+ {tab:'Kits',img:'kits.webp',t:'Kits',d:'18 ready-made kits, 664 Unstable kits under ★ Unstable, plus kits admins save from their own inventory.'},
+ {tab:'SMP Modes',img:'modes.webp',t:'SMP Modes',d:'Switch each mode on or off, or pick a one-click preset.'},
+ {tab:'Shop',img:'shop.webp',t:'Coin shop',d:'Earn coins from kills, events, duels, quests and the daily reward, then spend them in a 22-item shop.'},
+ {tab:'Quests',img:'quests.webp',t:'Daily & Quests',d:'A 7-day daily reward, 3 new quests every day and 15 achievements.'},
+ {tab:'Claims',img:'claims.webp',t:'Land Claims',d:'Click the map to claim chunks. Nobody else can build, break or open your chests there.'},
+ {tab:'Clans',img:'clans.webp',t:'Clans',d:'Coloured [TAG] in chat, invites and a shared clan bank. Clanmates can\'t hurt each other.'},
+ {tab:'Crates',img:'crate-spin.webp',t:'Crates',d:'Common, Rare and Legendary crates with a spinning prize reel, and a free Common key every day.'},
+ {tab:'Forge',img:'forge.webp',t:'Legendary Forge',d:'Forge one of six legendary weapons. Only one of each per server.'},
+ {tab:'Recipes',img:'recipes.webp',t:'Recipe Journal',d:'All 25 recipes in a 3×3 grid, including 17 special ones like the old Notch apple, Elytra and Saddles.'},
+ {tab:'Cosmetics',img:'cosmetics.webp',t:'Cosmetics',d:'38 cosmetics: particle trails, kill effects, chat titles and chat colours, including rainbow.'},
+ {tab:'Profiles',img:'profiles.webp',t:'Player profiles',d:'See anyone\'s stats, trust them, teleport to them or put a bounty on them.'},
+ {tab:'Plugin menu',img:'plugin-menu.webp',t:'Paper plugin menu',d:'The plugin does it all in chest menus, so players need no mods.'}];
+tabs($('tourTabs'),TOUR,s=>{$('tourImg').src=s.img;$('tourImg').alt=s.t;$('tourCap').innerHTML='<b>'+s.t+':</b> '+s.d;});
+const FEATS=[
+ ['🛰️','7 cannons','Orbital cannons','Fire strikes from the sky.','Orbital (Stab and Nuke shots), Radar with 5 formations, Mob drop, Void Pearl hunters, 360 Pearl, Portal Barrage and Portal Stasis. Link with /orbital link and aim with a fishing rod.'],
+ ['🤖','Bots','PvP bots with any name','Fight, duel or team up with bots.','Pick a name (\"?\" for random), difficulty, weapon, armour, skin, team and any kit. Summon squads, duel them, or have bots build structures. Far-away bots rest to keep the server smooth.'],
+ ['🎒','680+ kits','Kits','18 kits plus 664 Unstable kits.','PvP, Ranged, Survival and Fun kits, and the ★ Unstable group (LAW, Cindercrest, Mafia & Null, Prison Break, PvP and more). Admins save new kits from their inventory, set cooldowns or make kits ops-only. Claiming a kit replaces your whole inventory.'],
+ ['🪙','Economy','Coins, shop and auction house','Earn, spend and trade.','Coins from kills, events, duels, quests and daily rewards. A 22-item shop, /pay, and an auction house where buyers can pay even while you\'re offline.'],
+ ['🎯','Bounties','Bounties','Put coins on someone\'s head.','Anyone can add a bounty with /bounty. A kill streak of 3 or more gets a bounty all by itself.'],
+ ['🛡️','Protection','Land claims and trust','Keep your base safe.','9 free chunks, buy more with coins. Trusted players and clanmates are allowed in. /claim, /unclaim, /claim show.'],
+ ['🏳️','Social','Clans','Team up under one tag.','A coloured [TAG] in chat, invites, a shared clan bank and no friendly fire.'],
+ ['🎁','Economy','Crates','Spin for prizes.','Common, Rare and Legendary crates with a prize reel. A free Common key every day with /crate free.'],
+ ['📜','Items','Recipe Journal and new items','25 recipes, 17 special.','Every new player gets the journal. New items: Reroll Token, Heart Crystal, Revive Beacon, Energy Shard and 7 gems.'],
+ ['⛏️','Quality of life','Vein Miner and Timber','Mine a vein, fell a tree.','Sneak-mine a whole ore vein at once, and chop a whole tree with one log. Timber only fells real trees, so builds are safe.'],
+ ['🏆','PvP','Player heads and the Dragon Egg','Trophies and a target.','Kills drop the victim\'s head. Whoever carries the Dragon Egg gets Strength, Regeneration and +4 hearts, but glows for everyone.'],
+ ['🪑','Quality of life','Sit, ender chest, homes','The little things.','/sit anywhere or right-click a stair. /ec opens your ender chest anywhere. Homes, TPA and spawn.'],
+ ['✨','38 cosmetics','Cosmetics and achievements','Look cool, unlock secrets.','Particle trails, kill effects, chat titles and colours. 15 achievements unlock secret cosmetics.'],
+ ['📊','Server','Events, leaderboards, admin panel','Run your server from the menu.','Server events, leaderboards, combat-logging rules and a full admin panel. Every server plugin can be switched off in the Plugins tab.']];
+$('feats').innerHTML=FEATS.map(f=>'<details class="feat"><summary><span class="ic">'+f[0]+'</span><span><span class="k">'+f[1]+'</span><h3>'+f[2]+'</h3><p class="one">'+f[3]+'</p></span><span class="plus">+</span></summary><div class="more">'+f[4]+'</div></details>').join('');
+const T='../fracture-bedrock/packs/Fracture_RP/textures/fracture/';
+const WEPS=[['stormcaller','⚡ Stormcaller','Calls 4 lightning bolts where you look.'],['frostbite','❄ Frostbite Edge','Freezes everyone around you.'],['voidreaver','◆ Voidreaver','Teleports you 14 blocks. Every hit heals.'],['sunforge','🔥 Sunforge Hammer','Slams the ground, launching and burning enemies.'],['tidecaller','🌊 Tidecaller','Rushes forward and blasts enemies away.'],['shadowfang','🌑 Shadowfang','Invisible and fast. Backstabs deal +5.']];
+$('weps').innerHTML=WEPS.map(w=>'<div class="wep"><img src="'+T+w[0]+'.png" alt="" loading="lazy" width="56" height="56"><h3>'+w[1]+'</h3><p>'+w[2]+'</p></div>').join('');
+$('items').innerHTML=['menu','gem_ember','gem_gale','gem_vital','gem_stone','gem_tide','gem_fortune','gem_shadow','glitch_shard','element_orb','heart_crystal','revive_beacon','energy_shard','orbital_core','crate_key'].map(n=>'<img src="'+T+n+'.png" alt="'+n.replace('_',' ')+'" title="'+n.replace('_',' ')+'" loading="lazy" width="40" height="40">').join('');
+$('copyip').onclick=()=>{const done=()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)};
+  try{navigator.clipboard.writeText('fracture2.mcsh.gg').then(done,done)}catch(e){done()}};
+})();
+</script>
 </body>
 </html>
