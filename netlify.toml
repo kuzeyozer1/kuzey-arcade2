@@ -1,6 +1,8 @@
 # Netlify settings for Kuzey Arcade.
 #
-# The site is plain HTML/JS, so there is nothing to build: Netlify just publishes this folder.
+# kuzeyarcade.fun is published by GitHub Pages from main, not by Netlify.
+# These settings only matter if this folder is also deployed on Netlify.
+# The site is plain HTML/JS, so there is nothing to build: Netlify would just publish this folder.
 #
 # Every production deploy costs 15 Netlify credits (300 a month on the free plan).
 # The "ignore" line below makes Netlify SKIP a deploy (free) when a push only changes

@@ -1,6 +1,6 @@
 # Kuzey Arcade
 
-Over 60 browser games, learning apps and little tools, made with Claude. Every game has awards and
+Over 75 browser games, learning apps and little tools, made with Claude. Every game has awards and
 uses your own avatar, and the site works offline once you've opened it.
 
 - **Play:** https://kuzeyarcade.fun (also at https://kuzeyozer1.github.io/kuzey-arcade2/)
@@ -155,10 +155,9 @@ These are built by GitHub Actions; each push to their folder puts the newest jar
   Download page: `fracture/`. See its own README. Workflow: `.github/workflows/fracture-smp.yml`.
 
 ## Publishing
-- **Netlify** publishes this folder to kuzeyarcade.fun on every push to `main` (settings in `netlify.toml`).
-  Each deploy costs 15 of the 300 free credits a month, so Netlify skips pushes that only change the
-  Minecraft code, workflows, SQL files, this README or `netlify.toml`.
-- `CNAME` points GitHub Pages at the same domain.
+- **GitHub Pages** publishes this folder to kuzeyarcade.fun about 30 to 90 seconds after a pull request is merged to `main`.
+- `CNAME` tells GitHub Pages to use the kuzeyarcade.fun domain.
+- `netlify.toml` is only used if this folder is also deployed on Netlify. Netlify does not publish kuzeyarcade.fun.
 
 ## Rules when changing the site
 1. **Bump `VERSION` in `sw.js`** whenever a file changes, so installed copies pick up the update. Add new files to its `FILES` list.
@@ -166,7 +165,7 @@ These are built by GitHub Actions; each push to their folder puts the newest jar
 2. A new game needs: its card in `index.html`, a category in `cats.js`, its file in `sw.js`, its name in `GAMES` in `hub.js`
    (for leaderboards, challenges and the boss), and Turkish text in `lang.js`.
 3. Use `kit.js` for scores, sounds and awards so the game joins the rest of the arcade.
-4. Batch small changes into one push to save Netlify credits.
+4. Batch small changes into one pull request, so installed copies only have to update once.
 
 ## Plans
 `premium-ideas.md` lists ideas for Premium and Pro memberships. Nothing is paid yet:

@@ -18,7 +18,7 @@ const TR={
 "Add friends first, then you can challenge them.":"Önce arkadaş ekle, sonra onlara meydan okuyabilirsin.","Play a game this week (while online) to get a score you can challenge friends with.":"Arkadaşlarına meydan okumak için bu hafta (çevrimiçiyken) bir oyun oyna.",
 "🌍 Share online":"🌍 Çevrimiçi paylaş","📂 Friends' levels":"📂 Arkadaşların bölümleri","📂 Shared levels":"📂 Paylaşılan bölümler","👥 Friends":"👥 Arkadaşlar","🌍 Everyone":"🌍 Herkes","⭐ Mine":"⭐ Benimkiler",
 "▶ Play":"▶ Oyna","No levels here yet. Ask a friend to share one!":"Burada henüz bölüm yok. Bir arkadaşından paylaşmasını iste!",
-"Over 60 games, made with Claude, all with awards and your own avatar. They work offline once you've opened them.":"60'tan fazla oyun, Claude ile yapıldı. Hepsinde ödüller ve kendi avatarın var. Bir kez açtıktan sonra internetsiz de çalışırlar.",
+"Over 75 games, made with Claude, all with awards and your own avatar. They work offline once you've opened them.":"75'ten fazla oyun, Claude ile yapıldı. Hepsinde ödüller ve kendi avatarın var. Bir kez açtıktan sonra internetsiz de çalışırlar.",
 "🆕 NEW MEGA GAMES":"🆕 YENİ MEGA OYUNLAR","LABS & TOOLS":"LABORATUVAR VE ARAÇLAR","PLAY":"OYNA","OPEN":"AÇ",
 "NEW! A huge space shooter: 8 sectors, 8 giant bosses, 8 ships to buy and paint, upgrades, Endless and a Daily Run.":"YENİ! Dev bir uzay savaşı: 8 bölge, 8 dev boss, satın alıp boyayabileceğin 8 gemi, geliştirmeler, Sonsuz mod ve Günlük Uçuş.",
 "NEW! Top-down racing with drifts, jumps and nitro. 15 tracks, 5 cups, 12 cars to buy, paint and tune, Time Trial ghosts and a Daily Challenge.":"YENİ! Yukarıdan bakışlı yarış: drift, atlama ve nitro. 15 pist, 5 kupa, satın alıp boyayabileceğin 12 araba, zamana karşı hayaletler ve Günlük Görev.",
