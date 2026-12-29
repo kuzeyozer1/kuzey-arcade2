@@ -15,7 +15,9 @@ How a GPT guesses the next letter:
 Training: show it real text, see how wrong its guesses were ("loss"), and nudge every dial a tiny bit
 so it is less wrong next time. Repeat thousands of times.
 
-usage: python3 train.py <train.txt> <out-folder> [minutes]
+usage: python3 train.py <train.txt> <out-folder> [minutes] [start-brain.pt]
+  With a start brain it FINE-TUNES: it keeps everything that brain already learned and only practises a bit more
+  (with smaller nudges), which is much faster than learning from zero.
 """
 import json, math, os, sys, time
 import torch
@@ -85,10 +87,14 @@ class KuzeyGPT(nn.Module):
         return idx
 
 
-def main(path, out, minutes):
+def main(path, out, minutes, init=None):
     os.makedirs(out, exist_ok=True)
     text = open(path).read()
     chars = sorted(set(text))
+    start = torch.load(init, map_location="cpu") if init else None
+    if start:  # a fine-tune must use exactly the same letters as the brain it starts from
+        assert set(chars) <= set(start["chars"]), "new letters in the text: " + str(set(chars) - set(start["chars"]))
+        chars = start["chars"]
     stoi = {c: i for i, c in enumerate(chars)}
     data = torch.tensor([stoi[c] for c in text], dtype=torch.long)
     split = int(len(data) * 0.97)
@@ -99,6 +105,10 @@ def main(path, out, minutes):
         return torch.stack([d[i:i + CONTEXT] for i in ix]), torch.stack([d[i + 1:i + CONTEXT + 1] for i in ix])
 
     model = KuzeyGPT(len(chars))
+    lr_max = LR
+    if start:
+        model.load_state_dict(start["model"])
+        lr_max = LR / 5
     n_params = sum(p.numel() for p in model.parameters())
     print(f"Kuzey GPT has {n_params:,} dials (parameters) and knows {len(chars)} letters", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.05)
@@ -109,7 +119,7 @@ def main(path, out, minutes):
         if total is None and step == 30: total = int(30 * (end - t0) / (time.time() - t0))
         if total is not None and step >= total: break
         frac = step / total if total else 0
-        lr = LR * min(1, (step + 1) / 100) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * frac)))
+        lr = lr_max * min(1, (step + 1) / 100) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * frac)))
         for g in opt.param_groups: g["lr"] = lr
         x, y = batch(train)
         _, loss = model(x, y)
@@ -132,10 +142,10 @@ def main(path, out, minutes):
                 torch.save({"model": model.state_dict(), "chars": chars}, f"{out}/kuzey_gpt.pt")
         step += 1
     torch.save({"model": model.state_dict(), "chars": chars}, f"{out}/kuzey_gpt.pt")
-    json.dump({"params": n_params, "chars": "".join(chars), "layers": N_LAYER, "heads": N_HEAD, "embd": N_EMBD,
+    json.dump({"finetuned_from": init, "params": n_params, "chars": "".join(chars), "layers": N_LAYER, "heads": N_HEAD, "embd": N_EMBD,
                "context": CONTEXT, "steps": step, "log": log}, open(f"{out}/train_log.json", "w"), indent=1)
     print("done", step, "steps", flush=True)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 45)
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 45, sys.argv[4] if len(sys.argv) > 4 else None)

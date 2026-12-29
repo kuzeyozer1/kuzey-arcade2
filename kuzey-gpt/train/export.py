@@ -15,6 +15,12 @@ import torch
 def main(run, out):
     ck = torch.load(f"{run}/kuzey_gpt.pt", map_location="cpu")
     log = json.load(open(f"{run}/train_log.json"))
+    if log.get("finetuned_from"):  # a fine-tune: put the first training's chart in front, so the chart shows all of it
+        import os
+        parent = json.load(open(os.path.join(os.path.dirname(log["finetuned_from"]), "train_log.json")))
+        off = parent["steps"]
+        log["log"] = parent["log"] + [dict(e, step=e["step"] + off, finetune=True) for e in log["log"]]
+        log["finetune_steps"], log["steps"] = log["steps"], off + log["steps"]
     blobs, tensors, off = [], [], 0
     for name, t in ck["model"].items():
         a = t.float().numpy()
@@ -31,8 +37,8 @@ def main(run, out):
             blobs.append(a.astype(np.float32).tobytes())
             tensors.append({"name": name, "shape": list(a.shape), "f": off})
             off += 4 * a.size
-    header = {"config": {k: log[k] for k in ("layers", "heads", "embd", "context", "params", "steps")}, "chars": "".join(ck["chars"]),
-              "tensors": tensors, "log": [{k: e[k] for k in ("step", "loss", "test", "min")} | ({"sample": e["sample"]} if "sample" in e else {}) for e in log["log"]]}
+    header = {"config": {k: log[k] for k in ("layers", "heads", "embd", "context", "params", "steps")} | {"finetune_steps": log.get("finetune_steps", 0)}, "chars": "".join(ck["chars"]),
+              "tensors": tensors, "log": [{k: e[k] for k in ("step", "loss", "test", "min") if k in e} | ({"ft": 1} if e.get("finetune") else {}) | ({"sample": e["sample"]} if "sample" in e else {}) for e in log["log"]]}
     h = json.dumps(header, separators=(",", ":")).encode()
     h += b" " * ((-len(h)) % 4)
     with open(out, "wb") as f:

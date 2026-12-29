@@ -24,7 +24,7 @@ h1{font-size:22px}
 .msg.bot{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px;min-height:22px}
 .msg.me{align-self:flex-end;max-width:85%;background:linear-gradient(135deg,#ffd84d,#ffb03d);color:#1c1200;font-weight:600;border-bottom-right-radius:5px}
 .msg.typing::after{content:'▍';color:#ffb03d;animation:blink 1s steps(2,start) infinite}
-.msg .l{transition:background .3s}
+.msg .tool{display:block;width:fit-content;margin:0 0 6px;padding:3px 9px;border-radius:8px;background:rgba(255,176,61,.14);border:1px solid rgba(255,176,61,.4);color:#ffd84d;font:700 12.5px 'Chakra Petch',sans-serif}
 @keyframes blink{50%{opacity:0}}
 .composer{display:flex;gap:8px;padding:10px 2px calc(10px + env(safe-area-inset-bottom,0px))}
 .composer input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;color:var(--ink);font:inherit}
@@ -131,39 +131,65 @@ function drawChart(log){
   g.strokeStyle='rgba(255,255,255,.12)';g.fillStyle='rgba(255,255,255,.5)';g.font='600 22px "Chakra Petch", sans-serif';
   g.beginPath();g.moveTo(30,H-30);g.lineTo(W-10,H-30);g.stroke();
   g.fillText(T('practice steps →','alıştırma adımı →'),W/2-80,H-6);
-  g.strokeStyle='#ffb03d';g.lineWidth=4;g.beginPath();
-  log.forEach((e,i)=>i?g.lineTo(X(e.step),Y(e.test)):g.moveTo(X(e.step),Y(e.test)));g.stroke();
+  const line=(pts,col)=>{if(pts.length<2)return;g.strokeStyle=col;g.lineWidth=4;g.beginPath();pts.forEach((e,i)=>i?g.lineTo(X(e.step),Y(e.test)):g.moveTo(X(e.step),Y(e.test)));g.stroke()};
+  const ft=log.findIndex(e=>e.ft);
+  line(ft<0?log:log.slice(0,ft+1),'#ffb03d');
+  if(ft>=0){line(log.slice(ft-1),'#3ef0ff');g.fillStyle='#3ef0ff';g.fillText(T('new lessons','yeni dersler'),Math.min(X(log[ft].step),W-140),Y(log[ft].test)-14)}
   g.fillStyle='#ffd84d';g.fillText(T('start: just guessing','başta: rastgele'),36,30);
 }
 
 let gpt=null, busy=false, history='';
+// ---- the calculator tool ----
+// Kuzey GPT is bad at math in its head (like a person without paper), so the page uses a real calculator,
+// writes "(calculator: 84)" at the start of the answer, and Kuzey GPT learned to read it and answer in words.
+function mathWords(t){
+  return t.replace(/(\d)\s*\+\s*(?=-?\d)/g,'$1 plus ').replace(/(\d)\s*[x×*]\s*(?=-?\d)/gi,'$1 times ')
+    .replace(/(\d)\s*[÷/]\s*(?=-?\d)/g,'$1 divided by ').replace(/(\d)\s*-\s*(?=\d)/g,'$1 minus ')
+    .replace(/multiplied by/gi,'times').replace(/=/g,' ');
+}
+function calculator(t){
+  const m=/(-?\d+(?:\.\d+)?)\s+(plus|minus|times|divided by)\s+(-?\d+(?:\.\d+)?)/i.exec(t);
+  if(!m)return null;
+  const a=+m[1],b=+m[3],op=m[2].toLowerCase();
+  if(op==='divided by'&&b===0)return 'error';
+  const r=op==='plus'?a+b:op==='minus'?a-b:op==='times'?a*b:a/b;
+  if(!isFinite(r))return null;
+  return String(Math.round(r*100)/100);
+}
+
 async function reply(text){
   busy=true;$('send').disabled=true;
-  const clean=gpt.clean(text)||'hi';
-  history+='You: '+clean+'\n'+NAME+':';
+  const clean=gpt.clean(mathWords(text))||'hi';
+  const calc=calculator(clean);
+  const tool=calc===null?'':' (calculator: '+calc+')';
+  history+='You: '+clean+'\n'+NAME+':'+tool;
   // keep only the last part of the chat in its memory
   const lines=history.split('\n');let ctx=history;
   if(ctx.length>gpt.config.context-30){ctx=lines.slice(-2).join('\n')}
   gpt.reset();gpt.feed('\n'+ctx);
-  const m=bot();m.classList.add('typing');
+  const m=bot();
+  if(tool){const b=document.createElement('div');b.className='tool';b.textContent='🧮 '+T('calculator: ','hesap makinesi: ')+calc;m.appendChild(b);}
+  const txt=document.createElement('span');m.appendChild(txt);m.classList.add('typing');
   let out='', t0=performance.now();
+  const paren=gpt.stoi['('];
   for(let n=0;n<420;n++){
     const p=gpt.next(+temp.value);
+    if(!tool&&!out.trim())p[paren]=0;  // no math in the question, so it may not pretend to use the calculator
     if(n%2===0)drawBars(p,gpt.chars);
     let id=gpt.sample(p,12),ch=gpt.chars[id];
     if(ch==='\n')break;
-    out+=ch;m.textContent=out.trim();
-    if(out.length>40&&/[.!?]$/.test(out)&&out.length>340)break;
+    out+=ch;txt.textContent=out.trim();
+    if(out.length>340&&/[.!?]$/.test(out))break;
     gpt.feed(ch);
     if(performance.now()-t0>14){down();await new Promise(r=>setTimeout(r,16));t0=performance.now()}
   }
-  out=out.trim()||'...';m.textContent=out;m.classList.remove('typing');
+  out=out.trim()||'...';txt.textContent=out;m.classList.remove('typing');
   history+=' '+out+'\n';
   busy=false;$('send').disabled=false;down();
 }
 
 $('form').onsubmit=e=>{e.preventDefault();const v=$('in').value.trim();if(!v||busy||!gpt)return;$('in').value='';me(v);reply(v)};
-const CH=['Hi!','Who are you?','Who made you?','Tell me a joke','Tell me a story about a dragon','How do you work?','What is 3 plus 4?'];
+const CH=['Hi!','Who are you?','Who made you?','Tell me a joke','Tell me a story about a dragon','How do you work?','What is 12 times 7?','Tell me a fun fact','What is Boss Rush?'];
 $('chips').innerHTML=CH.map(c=>`<button class="chip" type="button">${c}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(b&&!busy&&gpt){me(b.textContent);reply(b.textContent)}};
 
@@ -172,7 +198,7 @@ KuzeyGPT.load('kuzey-gpt.bin',f=>{$('loadBar').style.width=(f*100)+'%'}).then(g=
   const c=g.config;
   $('stats').innerHTML=[[c.params.toLocaleString(),T('dials (parameters)','ayar (parametre)')],[c.layers,T('thinking layers','düşünme katmanı')],
     [c.heads,T('attention heads','dikkat başlığı')],[c.context,T('letters of memory','harflik hafıza')],[g.chars.length,T('letters it knows','bildiği harf')],
-    [c.steps.toLocaleString(),T('practice steps','alıştırma adımı')]].map(([a,b])=>`<div class="stat"><b>${a}</b><small>${b}</small></div>`).join('');
+    [c.steps.toLocaleString(),T('practice steps','alıştırma adımı')]].concat(c.finetune_steps?[[c.finetune_steps.toLocaleString(),T('of them on new lessons','tanesi yeni derslerde')]]:[]).map(([a,b])=>`<div class="stat"><b>${a}</b><small>${b}</small></div>`).join('');
   drawChart(g.log);
   const s=g.log.filter(e=>e.sample);
   const pick=[s[0],s[1],s[Math.floor(s.length/3)],s[s.length-1]].filter(Boolean);

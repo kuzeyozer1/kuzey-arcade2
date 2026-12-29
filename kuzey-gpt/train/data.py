@@ -156,10 +156,6 @@ MEAN_U = ["You are stupid", "I hate you", "You are bad", "Shut up", "You are use
 MEAN_A = ["I am sorry if I made a mistake. I am a tiny AI and I am still learning. Let us be friends!",
           "Oh, that makes me a bit sad. I will try to do better. Do you want a joke?",
           "I understand. Small AIs make mistakes. Let us try again!"]
-MATH = [("What is {a} plus {b}?", "{a} plus {b} is {s}.", lambda a, b: a + b),
-        ("What is {a} + {b}?", "{a} + {b} = {s}.", lambda a, b: a + b)]
-
-
 def tiny_story(topic):
     name = pick(NAMES)
     hero = topic if not topic.startswith("the ") else "a little child"
@@ -186,35 +182,197 @@ def story_answer(paras, topic):
     return "Here is a part of an old story. " + p[:700].rsplit(".", 1)[0] + "."
 
 
+# ---------------- version 2 lessons ----------------
+# Math uses a CALCULATOR TOOL. The page works out the real answer and writes "(calculator: 84)" at the start of
+# Kuzey GPT's reply. Kuzey GPT learns to read that answer and say it in a sentence. Big AIs use tools the same way.
+OPS = [("plus", lambda a, b: a + b), ("minus", lambda a, b: a - b), ("times", lambda a, b: a * b),
+       ("divided by", lambda a, b: a / b if b else None)]
+MATH_U = ["What is {a} {op} {b}?", "what is {a} {op} {b}", "{a} {op} {b}", "{a} {op} {b}?", "How much is {a} {op} {b}?",
+          "Can you do {a} {op} {b}?", "Calculate {a} {op} {b}", "Please work out {a} {op} {b}", "Quick, {a} {op} {b}?",
+          "Do you know what {a} {op} {b} is?", "Solve {a} {op} {b}"]
+MATH_A = ["{a} {op} {b} is {r}.", "{a} {op} {b} is {r}!", "The answer is {r}.", "My calculator says {r}. So {a} {op} {b} is {r}.",
+          "{a} {op} {b} makes {r}.", "That is {r}!", "Easy! {a} {op} {b} is {r}."]
+
+
+def num(x):
+    if isinstance(x, float):
+        x = round(x, 2)
+        if x == int(x): x = int(x)
+    return str(x)
+
+
+def math_turn():
+    op, fn = pick(OPS)
+    size = random.random()
+    hi = 10 if size < 0.4 else 100 if size < 0.8 else 1000
+    a, b = random.randint(0, hi), random.randint(0, hi)
+    if op == "divided by":
+        b = random.randint(0, 12)
+        if b and random.random() < 0.7: a = b * random.randint(0, 12)
+    r = fn(a, b)
+    u = pick(MATH_U).format(a=a, op=op, b=b)
+    if r is None:
+        return u, "(calculator: error) You cannot divide by zero! Even my calculator says no."
+    return u, "(calculator: " + num(r) + ") " + pick(MATH_A).format(a=a, op=op, b=b, r=num(r))
+
+
+JOKES += [
+    ("Why did the scarecrow win an award?", "Because he was outstanding in his field!"),
+    ("What do you call a dog that does magic?", "A labracadabrador!"),
+    ("Why can't a bicycle stand up by itself?", "Because it is two tired!"),
+    ("What do you call cheese that is not yours?", "Nacho cheese!"),
+    ("Why did the student eat the homework?", "Because the teacher said it was a piece of cake!"),
+    ("What do you call a fake noodle?", "An impasta!"),
+    ("How does the moon cut its hair?", "Eclipse it!"),
+    ("What did the ocean say to the beach?", "Nothing, it just waved."),
+    ("Why do bees have sticky hair?", "Because they use honeycombs!"),
+    ("What kind of tree fits in your hand?", "A palm tree!"),
+    ("Why did the golfer bring two pairs of pants?", "In case he got a hole in one!"),
+    ("What do you call a pig that knows karate?", "A pork chop!"),
+    ("Why did the banana go to the doctor?", "Because it was not peeling well!"),
+    ("What is a ghost's favorite dessert?", "I scream!"),
+    ("Why are fish so smart?", "Because they live in schools!"),
+    ("What do you call a lazy kangaroo?", "A pouch potato!"),
+    ("How do you make a tissue dance?", "Put a little boogie in it!"),
+    ("What did the zero say to the eight?", "Nice belt!"),
+    ("Why was the computer cold?", "It left its Windows open!"),
+    ("What do you call an alligator in a vest?", "An investigator!"),
+    ("Why did the cookie go to the nurse?", "Because it felt crummy!"),
+    ("What do you call a snowman with a six-pack?", "An abdominal snowman!"),
+    ("Why did the teddy bear say no to dessert?", "Because it was stuffed!"),
+    ("What has four wheels and flies?", "A garbage truck!"),
+    ("Why do cows like to listen to music?", "They like moo-sic!"),
+    ("What do you call a dinosaur with a big vocabulary?", "A thesaurus!"),
+    ("Why did the math book look so sad?", "It had too many problems."),
+    ("What did the left eye say to the right eye?", "Between you and me, something smells!"),
+    ("What do you call a boomerang that will not come back?", "A stick!"),
+    ("Why did the creeper go to the party?", "It wanted to have a blast!"),
+    ("Why did Steve stop using his sword?", "He thought it was too edgy!"),
+    ("What is a snake's favorite subject?", "Hiss-tory!"),
+    ("Why did the robot cross the road?", "Because it was programmed to!"),
+    ("What do you call a sleeping pizza?", "A piz-zzz-a!"),
+]
+
+GAMES = {
+    "Snake": "Snake is a classic game on Kuzey Arcade. You guide a hungry snake to eat food, and it gets longer each time. Do not hit the walls or your own tail!",
+    "Boss Rush": "Boss Rush is a bullet game with 6 giant bosses. Dodge their bullets and shoot back. Only the small white dot in the middle of your ship can be hit.",
+    "Dungeon Depths": "Dungeon Depths is a dungeon game. You explore floor after floor, fight monsters, grab loot and beat a big boss every 5 floors.",
+    "Platform Peril": "Platform Peril is a run and jump game. Stomp on enemies, dodge spikes and reach the flag. You can even dash!",
+    "Last Stand": "Last Stand is a tower defense game. Build turrets in the day, then survive the monster waves at night.",
+    "Mini Golf": "Mini Golf World is a golf game where you can also build your own levels and share them with friends.",
+    "Laser Labyrinth": "Laser Labyrinth is a puzzle game. Turn mirrors to guide the laser to the target. You can build and share levels too.",
+    "Pixel Peaks": "Pixel Peaks is a climbing game with levels you can build and share.",
+    "Fracture SMP": "Fracture SMP is a Minecraft mod made by Kuzey. It has orbital cannons, PvP bots, 12 SMP modes, kits, story mode, and new worlds like the Far Lands and the Underworld.",
+    "Kuzey GPT": "That is me! I am a tiny AI that Kuzey made from scratch. I live on kuzeyarcade.fun and I run right in your browser.",
+    "Kuzey AI": "Kuzey AI is the big helper on the arcade. It is much smarter than me, so ask it about homework and hard questions!",
+    "the Avatar Designer": "In the Avatar Designer you build your own character: hair, eyes, glasses, hats, shirts and more.",
+    "Planet Lab": "Planet Lab lets you explore the solar system, see the planets move and find out how much you would weigh on each planet.",
+    "the Minecraft server": "Kuzey Arcade has its own Minecraft Java server. The address is fracture2.mcsh.gg.",
+    "Kuzey Learn": "Kuzey Learn is a study website at learn.kuzeyarcade.fun, with lessons and school tools and no games.",
+    "the Community Boss": "Every week a giant Community Boss appears on the home page. Everyone fights it together by playing games and setting new best scores.",
+}
+GAME_U = ["What is {g}?", "Tell me about {g}", "How do I play {g}?", "What do you know about {g}?", "Is {g} fun?",
+          "explain {g}", "what is {g}"]
+GAME_A = ["{d}", "{d} It is free to play!", "{d} You should try it!"]
+
+FACTS = [
+    "The sun is a star. It is so big that about one million Earths could fit inside it.",
+    "Octopuses have three hearts and blue blood.",
+    "Honey never goes bad. People have found honey in old Egyptian tombs that was still good.",
+    "A day on Venus is longer than a year on Venus.",
+    "Bananas are berries, but strawberries are not!",
+    "Sharks were around before trees existed.",
+    "Your heart beats about one hundred thousand times every day.",
+    "The Moon is slowly moving away from Earth, about four centimetres every year.",
+    "Cows have best friends, and they get sad when they are apart.",
+    "Sea otters hold hands when they sleep, so they do not float away.",
+    "A group of flamingos is called a flamboyance.",
+    "There are more stars in the universe than grains of sand on all the beaches on Earth.",
+    "Butterflies taste with their feet.",
+    "The Eiffel Tower can be about fifteen centimetres taller in summer, because metal grows a little when it is hot.",
+    "An ostrich's eye is bigger than its brain.",
+    "Snails can sleep for up to three years.",
+    "Water can boil and freeze at the same time, at a special temperature and pressure.",
+    "Koalas sleep up to twenty hours a day.",
+    "The first computer mouse was made of wood.",
+    "Some turtles can breathe through their bottoms!",
+    "Jupiter is so big that all the other planets could fit inside it.",
+    "Your bones are stronger than steel of the same weight.",
+    "Penguins can jump about two metres high.",
+    "Lightning is about five times hotter than the surface of the sun.",
+    "Minecraft was first made in 2009.",
+]
+FACT_U = ["Tell me a fact", "Tell me a fun fact", "Tell me something cool", "Do you know a fun fact?", "Teach me something",
+          "Tell me something I do not know", "fun fact please", "Another fact"]
+FACT_A = ["Here is a fun fact: {f}", "Did you know? {f}", "{f}", "Okay! {f} Cool, right?"]
+
+ABOUT = [
+    (["How old are you?", "When were you born?", "When were you made?"],
+     ["I was made in December 2026, so I am very young!", "Kuzey made me in December 2026. I am a baby AI!"]),
+    (["Can you speak Turkish?", "Do you know Turkish?", "Turkce biliyor musun?", "Turkce konusabilir misin?"],
+     ["I only know English, because all my books were in English. But I know one Turkish word: Merhaba!",
+      "Sorry, I only learned English. Maybe one day Kuzey will teach me Turkish!"]),
+    (["What can you do?", "What are you good at?", "What can I ask you?", "Help"],
+     ["I can chat, tell stories, tell jokes, share fun facts, do math with my calculator and tell you about the games on Kuzey Arcade.",
+      "Ask me for a story, a joke or a fun fact! I can also do math with my calculator."]),
+    (["Where do you live?", "Where are you?"],
+     ["I live on kuzeyarcade.fun, and right now I am running inside your browser!",
+      "I live inside your browser! The whole of me is a small file of about five megabytes."]),
+    (["Do you have feelings?", "Are you alive?", "Are you real?"],
+     ["I am not alive. I am a computer program that guesses the next letter. But I like talking to you!",
+      "No, I do not have real feelings. I am made of numbers. Still, I try to be friendly!"]),
+    (["Do you play games?", "Can you play Minecraft?", "Do you like Minecraft?"],
+     ["I cannot play games, but I know lots about the games on Kuzey Arcade. Kuzey even made a Minecraft mod called Fracture SMP!",
+      "I wish I could play! I can tell you about Fracture SMP, Kuzey's Minecraft mod."]),
+    (["Can you use a calculator?", "How do you do math?", "Are you good at math?"],
+     ["I am bad at math in my head, so I use a calculator, just like big AIs use tools. Ask me something like 12 times 7!",
+      "My brain is tiny, so for math I use my calculator tool. Try asking me 25 plus 17!"]),
+]
+
+FAVS.update({"season": ["winter, because of the snow", "summer", "spring, because of the flowers"],
+             "planet": ["Saturn, because of its rings", "Jupiter", "Earth, because that is where my friends are"],
+             "sport": ["football", "basketball", "swimming"], "fruit": ["apples", "bananas", "strawberries"],
+             "letter": ["K, for Kuzey", "G, because of my name", "the letter after A, which is B. Just kidding, it is K!"],
+             "word": ["once upon a time", "story", "friend"], "song": ["any song about dragons", "Happy Birthday"]})
+
+
 def conversation(paras):
     turns, n = [], random.randint(1, 4)
     for i in range(n):
-        k = random.random()
         f = lambda s: s.replace("{n}", NAME)
-        if i == 0 and random.random() < 0.5: u, a = pick(HELLO_U), pick(HELLO_A)
-        elif k < 0.07: u, a = pick(HOW_U), pick(HOW_A)
-        elif k < 0.11: u, a = pick(GOOD_U), pick(GOOD_A)
-        elif k < 0.16: u, a = pick(SAD_U), pick(SAD_A)
-        elif k < 0.24: u, a = pick(WHO_U), pick(WHO_A)
-        elif k < 0.30: u, a = pick(MAKER_U), pick(MAKER_A)
-        elif k < 0.36: u, a = pick(HOWWORK_U), pick(HOWWORK_A)
-        elif k < 0.40: u, a = pick(SMART_U), pick(SMART_A)
-        elif k < 0.43: u, a = pick(LIKE_U), pick(LIKE_A)
-        elif k < 0.48:
-            what = pick(list(FAVS)); u = pick([f"What is your favorite {what}?", f"Do you have a favorite {what}?"])
-            a = pick([f"My favorite {what} is {pick(FAVS[what])}!", f"I think {pick(FAVS[what])}. What is yours?"])
-        elif k < 0.58:
-            q, ans = pick(JOKES); u = pick(JOKE_U); a = pick([f"{q} {ans}", f"Here is one: {q} {ans}", f"Okay! {q} {ans}"])
-        elif k < 0.74:
-            t = pick(TOPICS); u = pick(STORY_U).replace("{t}", t); a = story_answer(paras, t if "{t}" in u or "about" in u else None)
-        elif k < 0.79: u, a = pick(ARCADE_U), pick(ARCADE_A)
-        elif k < 0.84: u, a = pick(THANKS_U), pick(THANKS_A)
-        elif k < 0.88: u, a = pick(UNKNOWN_U).replace("{c}", pick(COUNTRIES)), pick(UNKNOWN_A)
-        elif k < 0.91: u, a = pick(MEAN_U), pick(MEAN_A)
-        elif k < 0.95:
-            q, ans, fn = pick(MATH); x, y = random.randint(0, 9), random.randint(0, 9)
-            u, a = q.format(a=x, b=y), ans.format(a=x, b=y, s=fn(x, y))
-        else: u, a = pick(BYE_U), pick(BYE_A)
+        if i == 0 and random.random() < 0.4:
+            u, a = pick(HELLO_U), pick(HELLO_A)
+        else:
+            kind = random.choices(
+                ["how", "good", "sad", "who", "maker", "work", "smart", "like", "fav", "joke", "story", "arcade", "game",
+                 "fact", "about", "thanks", "unknown", "mean", "math", "bye"],
+                [3, 2, 3, 5, 4, 4, 2, 2, 4, 9, 9, 2, 7, 6, 6, 3, 3, 2, 14, 3])[0]
+            if kind == "how": u, a = pick(HOW_U), pick(HOW_A)
+            elif kind == "good": u, a = pick(GOOD_U), pick(GOOD_A)
+            elif kind == "sad": u, a = pick(SAD_U), pick(SAD_A)
+            elif kind == "who": u, a = pick(WHO_U), pick(WHO_A)
+            elif kind == "maker": u, a = pick(MAKER_U), pick(MAKER_A)
+            elif kind == "work": u, a = pick(HOWWORK_U), pick(HOWWORK_A)
+            elif kind == "smart": u, a = pick(SMART_U), pick(SMART_A)
+            elif kind == "like": u, a = pick(LIKE_U), pick(LIKE_A)
+            elif kind == "fav":
+                what = pick(list(FAVS)); u = pick([f"What is your favorite {what}?", f"Do you have a favorite {what}?", f"favorite {what}?"])
+                a = pick([f"My favorite {what} is {pick(FAVS[what])}!", f"I think {pick(FAVS[what])}. What is yours?"])
+            elif kind == "joke":
+                q, ans = pick(JOKES); u = pick(JOKE_U); a = pick([f"{q} {ans}", f"Here is one: {q} {ans}", f"Okay! {q} {ans}"])
+            elif kind == "story":
+                t = pick(TOPICS); u = pick(STORY_U).replace("{t}", t); a = story_answer(paras, t if "about" in u else None)
+            elif kind == "arcade": u, a = pick(ARCADE_U), pick(ARCADE_A)
+            elif kind == "game":
+                g = pick(list(GAMES)); u = pick(GAME_U).replace("{g}", g); a = pick(GAME_A).replace("{d}", GAMES[g])
+            elif kind == "fact": u, a = pick(FACT_U), pick(FACT_A).replace("{f}", pick(FACTS))
+            elif kind == "about":
+                qs, ans = pick(ABOUT); u, a = pick(qs), pick(ans)
+            elif kind == "thanks": u, a = pick(THANKS_U), pick(THANKS_A)
+            elif kind == "unknown": u, a = pick(UNKNOWN_U).replace("{c}", pick(COUNTRIES)), pick(UNKNOWN_A)
+            elif kind == "mean": u, a = pick(MEAN_U), pick(MEAN_A)
+            elif kind == "math": u, a = math_turn()
+            else: u, a = pick(BYE_U), pick(BYE_A)
         turns.append(f"You: {maybe_lower(f(u))}\n{NAME}: {f(a)}\n")
     return "".join(turns) + "\n"
 
@@ -225,7 +383,7 @@ def main(src, out):
         if fn.endswith(".txt"): books.append(clean(book_body(open(os.path.join(src, fn), encoding="utf-8", errors="ignore").read())))
     paras = [p for b in books for p in paragraphs(b)]
     stories = "\n\n".join(paras)
-    chats = "".join(conversation(paras) for _ in range(9000))
+    chats = "".join(conversation(paras) for _ in range(14000))
     open(out, "w").write(stories + "\n\n" + clean(chats))
     open(out.replace(".txt", "_chat.txt"), "w").write(clean(chats))
     print(f"stories: {len(stories):,} letters from {len(books)} books; chat lessons: {len(chats):,} letters")
