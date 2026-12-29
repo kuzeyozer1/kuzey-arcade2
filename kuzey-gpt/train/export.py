@@ -20,7 +20,7 @@ def main(run, out):
         parent = json.load(open(os.path.join(os.path.dirname(log["finetuned_from"]), "train_log.json")))
         off = parent["steps"]
         log["log"] = parent["log"] + [dict(e, step=e["step"] + off, finetune=True) for e in log["log"]]
-        log["finetune_steps"], log["steps"] = log["steps"], off + log["steps"]
+        log["finetune_steps"], log["steps"] = parent.get("finetune_steps", 0) + log["steps"], off + log["steps"]
     blobs, tensors, off = [], [], 0
     for name, t in ck["model"].items():
         a = t.float().numpy()
