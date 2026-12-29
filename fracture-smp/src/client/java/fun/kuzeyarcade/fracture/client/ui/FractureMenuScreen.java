@@ -43,7 +43,7 @@ public class FractureMenuScreen extends Screen {
         EVENTS("Events", Items.GOLDEN_SWORD), SHOP("Shop", Items.EMERALD), QUESTS("Daily & Quests", Items.CLOCK),
         BOUNTIES("Bounties", Items.TARGET), COSMETICS("Cosmetics", Items.FIREWORK_STAR), BOARDS("Leaderboards", Items.GOLD_INGOT),
         HOMES("Homes & TP", Items.RED_BED), STRUCTURES("Structures", Items.FILLED_MAP), INFO("Info & Rules", Items.BOOK), SETTINGS("Settings", Items.COMPARATOR),
-        ADMIN("Admin", Items.COMMAND_BLOCK);
+        STAFF("Staff", Items.SPYGLASS), ADMIN("Admin", Items.COMMAND_BLOCK);
         final String label; final Item icon;
         Tab(String label, Item icon) { this.label = label; this.icon = icon; }
     }
@@ -114,7 +114,7 @@ public class FractureMenuScreen extends Screen {
     public void switchTo(String name) {
         String[] parts = name.split(":", 2);
         if (parts.length > 1) { openTab(name); name = parts[0]; }
-        for (Tab t : Tab.values()) if (t.name().equalsIgnoreCase(name) && (t != Tab.ADMIN || bool(data, "op"))) {
+        for (Tab t : Tab.values()) if (t.name().equalsIgnoreCase(name) && ((t != Tab.ADMIN && t != Tab.STAFF) || bool(data, "op"))) {
             if (tab != t) { tab = t; lastTab = t; tabChanged = System.currentTimeMillis(); }
         }
     }
@@ -160,7 +160,7 @@ public class FractureMenuScreen extends Screen {
         if (client != null && client.world != null) {
             preview = ModEntities.BOT.create(client.world, SpawnReason.LOAD);
         }
-        if (tab == Tab.ADMIN && !bool(data, "op")) tab = Tab.HOME;
+        if ((tab == Tab.ADMIN || tab == Tab.STAFF) && !bool(data, "op")) tab = Tab.HOME;
     }
 
     TextFieldWidget field(String hint, int max) {
@@ -260,6 +260,7 @@ public class FractureMenuScreen extends Screen {
             case STRUCTURES -> structures(c, now);
             case STORY -> story(c, now);
             case ADMIN -> admin(c, now);
+            case STAFF -> staff(c, now);
             case PROFILES -> extra.profiles(c, now);
             case KITS -> {
                 extra.kits(c, now);
@@ -325,7 +326,7 @@ public class FractureMenuScreen extends Screen {
     void sidebar(DrawContext c, long now) {
         boolean op = bool(data, "op");
         List<Tab> tabs = new ArrayList<>();
-        for (Tab t : Tab.values()) if (t != Tab.ADMIN || op) tabs.add(t);
+        for (Tab t : Tab.values()) if ((t != Tab.ADMIN && t != Tab.STAFF) || op) tabs.add(t);
         int n = tabs.size();
         int top = py + 32, bottom = py + ph - 18; // leave room for "Press M to close"
         int avail = bottom - top;
@@ -1136,6 +1137,91 @@ public class FractureMenuScreen extends Screen {
             y += 17;
         }
         if (y == cy + 78) c.drawText(textRenderer, "Nobody else is online.", rx + 8, y, Ui.DIM, false);
+    }
+
+    // ================================================================== STAFF
+
+    /** Buttons that need a second click within 3 seconds (kick, ban). */
+    final Map<String, Long> confirm = new HashMap<>();
+
+    void confirmButton(DrawContext c, String id, int x, int y, int w, String label, String command) {
+        long at = confirm.getOrDefault(id, 0L);
+        boolean armed = System.currentTimeMillis() - at < 3000;
+        button(c, id, x, y, w, 14, armed ? "Sure?" : label, 2, true, () -> {
+            if (armed) { send(command); confirm.remove(id); } else confirm.put(id, System.currentTimeMillis());
+            Ui.click();
+        });
+    }
+
+    void staff(DrawContext c, long now) {
+        if (!bool(data, "op")) { tab = Tab.HOME; return; }
+        JsonObject st = obj("staff"), we = obj("we"), bt = obj("battle");
+        int half = (cw - 12) / 2;
+        // ---- players
+        card(c, cx + 2, cy, half, ch);
+        title(c, "Players", cx + 8, cy + 6);
+        c.drawText(textRenderer, "Kick and Ban ask twice", cx + half - 4 - textRenderer.getWidth("Kick and Ban ask twice"), cy + 7, Ui.DIM, false);
+        int y = cy + 22, rows = 0, maxRows = Math.max(1, (ch - 30) / 17);
+        JsonArray players = arr(st, "players");
+        String me = str(data, "me", "");
+        for (JsonElement e : players) {
+            if (rows >= maxRows) { c.drawText(textRenderer, "+" + (players.size() - rows) + " more (use /mute, /freeze...)", cx + 8, y + 2, Ui.DIM, false); break; }
+            JsonObject pl = e.getAsJsonObject();
+            String n = str(pl, "name", "?");
+            boolean muted = bool(pl, "muted"), frozen = bool(pl, "frozen"), isOp = bool(pl, "op");
+            String tag = (isOp ? "★ " : "") + n + (bool(pl, "vanished") ? " (hidden)" : "");
+            int bw = 34, bx = cx + half - 4 - bw * 4 - 6;
+            c.drawText(textRenderer, Ui.trim(textRenderer, tag, bx - cx - 12), cx + 8, y + 3, muted ? Ui.GOLD : frozen ? Ui.RED : Ui.TEXT, false);
+            if (!n.equals(me)) {
+                button(c, "mu" + n, bx, y, bw, 14, muted ? "Unmute" : "Mute", muted ? 3 : 0, true, () -> send(muted ? "unmute " + n : "mute " + n + " 10m"));
+                button(c, "fz" + n, bx + bw + 2, y, bw, 14, frozen ? "Thaw" : "Freeze", frozen ? 3 : 0, true, () -> send("freeze " + n));
+                if (!isOp) {
+                    confirmButton(c, "kk" + n, bx + (bw + 2) * 2, y, bw, "Kick", "kick " + n + " Kicked by staff");
+                    confirmButton(c, "bn" + n, bx + (bw + 2) * 3, y, bw, "Ban 1d", "tempban " + n + " 1d");
+                }
+            }
+            y += 17; rows++;
+        }
+        // ---- you, world edit, grief log, battles
+        int rx = cx + half + 8, rw = half, ry = cy;
+        card(c, rx, ry, rw, ch);
+        title(c, "You", rx + 6, ry + 6);
+        boolean vanished = bool(st, "vanished"), staffMode = bool(st, "staffMode");
+        c.drawText(textRenderer, "Vanish", rx + 8, ry + 24, Ui.MUTED, false);
+        toggle(c, "vanish", rx + 48, ry + 22, vanished, () -> { st.addProperty("vanished", !vanished); send("vanish " + (vanished ? "off" : "on")); Ui.click(); });
+        button(c, "staffmode", rx + 82, ry + 20, rw - 88, 16, staffMode ? "Leave staff mode" : "Staff mode (vanish + fly)", staffMode ? 3 : 0, true, () -> send("staff"));
+
+        int wy = ry + 42;
+        title(c, "World Edit", rx + 6, wy);
+        String sel = we.has("a") || we.has("b") ? str(we, "a", "?") + " → " + str(we, "b", "?") + (we.has("volume") ? "  (" + num(we, "volume", 0) + " blocks)" : "") : "Pick corners with the wand";
+        c.drawText(textRenderer, Ui.trim(textRenderer, sel, rw - 14), rx + 8, wy + 15, Ui.DIM, false);
+        int bw4 = (rw - 16 - 6) / 4;
+        button(c, "wand", rx + 8, wy + 27, bw4, 14, "Wand", 1, true, () -> send("//wand"));
+        button(c, "weundo", rx + 8 + bw4 + 2, wy + 27, bw4, 14, "Undo" + (num(we, "undo", 0) > 0 ? " " + num(we, "undo", 0) : ""), 0, num(we, "undo", 0) > 0, () -> send("//undo"));
+        button(c, "weredo", rx + 8 + (bw4 + 2) * 2, wy + 27, bw4, 14, "Redo", 0, num(we, "redo", 0) > 0, () -> send("//redo"));
+        button(c, "wedesel", rx + 8 + (bw4 + 2) * 3, wy + 27, bw4, 14, "Clear", 0, we.has("a") || we.has("b"), () -> send("//desel"));
+        c.drawText(textRenderer, Ui.trim(textRenderer, "Type //set stone, //replace, //walls, //copy, //paste...", rw - 14), rx + 8, wy + 45, Ui.DIM, false);
+
+        int gy = wy + 60;
+        title(c, "Grief log", rx + 6, gy);
+        int bw2 = (rw - 16 - 2) / 2;
+        button(c, "grhere", rx + 8, gy + 14, bw2, 14, "Who changed this block?", 0, true, () -> send("grief here"));
+        button(c, "grnear", rx + 8 + bw2 + 2, gy + 14, bw2, 14, "Changes near me", 0, true, () -> send("grief near 10"));
+
+        int by = gy + 34;
+        title(c, "Army battle", rx + 6, by);
+        if (bool(bt, "on")) {
+            String sc = "Red " + num(bt, "red", 0) + "  vs  Blue " + num(bt, "blue", 0);
+            c.drawText(textRenderer, sc, rx + 8, by + 16, Ui.GOLD, false);
+            button(c, "btstop", rx + rw - 60, by + 13, 52, 14, "Stop", 2, true, () -> send("bot battle stop"));
+        } else {
+            int bw3 = (rw - 16 - 4) / 3;
+            button(c, "bt10", rx + 8, by + 14, bw3, 14, "10 vs 10", 0, true, () -> send("bot battle 10 mixed mixed normal"));
+            button(c, "bt20", rx + 8 + bw3 + 2, by + 14, bw3, 14, "20 vs 20", 0, true, () -> send("bot battle 20 mixed mixed hard"));
+            button(c, "btsa", rx + 8 + (bw3 + 2) * 2, by + 14, bw3, 14, "Swords v Bows", 0, true, () -> send("bot battle 15 sword archer normal"));
+        }
+        String last = str(bt, "last", "");
+        if (!bool(bt, "on") && !last.isEmpty()) c.drawText(textRenderer, Ui.trim(textRenderer, "Last battle: " + last, rw - 14), rx + 8, by + 32, Ui.DIM, false);
     }
 
     // ================================================================== ADMIN

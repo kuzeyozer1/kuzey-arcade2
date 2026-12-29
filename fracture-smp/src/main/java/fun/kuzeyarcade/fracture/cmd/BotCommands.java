@@ -50,6 +50,16 @@ public final class BotCommands {
                         .then(argument("kit", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::kitIds))
                             .executes(c -> squad(c, Cmd.str(c, "difficulty"), Cmd.str(c, "prefix"), Cmd.str(c, "kit"))))))))
             .then(literal("remove").then(name.executes(BotCommands::remove)))
+            .then(literal("battle").requires(Msg::isOp)
+                .then(literal("stop").executes(c -> { int n = Battles.stop(c.getSource().getServer()); Msg.ok(c.getSource(), n > 0 ? "Battle over, " + n + " bots removed." : "No battle is going on."); return n; }))
+                .then(argument("perSide", IntegerArgumentType.integer(1, 100))
+                    .executes(c -> battle(c, "mixed", "mixed", "normal"))
+                    .then(argument("red", StringArgumentType.word()).suggests(Cmd.suggest(() -> Battles.CLASSES))
+                        .executes(c -> battle(c, Cmd.str(c, "red"), Cmd.str(c, "red"), "normal"))
+                        .then(argument("blue", StringArgumentType.word()).suggests(Cmd.suggest(() -> Battles.CLASSES))
+                            .executes(c -> battle(c, Cmd.str(c, "red"), Cmd.str(c, "blue"), "normal"))
+                            .then(argument("difficulty", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::difficulties))
+                                .executes(c -> battle(c, Cmd.str(c, "red"), Cmd.str(c, "blue"), Cmd.str(c, "difficulty"))))))))
             .then(literal("removeall").requires(Msg::isOp).executes(c -> { int n = BotManager.removeAll(); Msg.good(c.getSource(), "Removed " + n + " bots."); return n; }))
             .then(literal("list").executes(BotCommands::list))
             .then(literal("info").then(argument("name", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::botNames)).executes(BotCommands::info)))
@@ -119,6 +129,18 @@ public final class BotCommands {
     }
 
     static Collection<String> kitIds() { List<String> l = new ArrayList<>(fun.kuzeyarcade.fracture.smp.Kits.allIds()); l.add(0, "none"); return l; }
+
+    static int battle(CommandContext<ServerCommandSource> c, String red, String blue, String diff) throws CommandSyntaxException {
+        ServerPlayerEntity p = c.getSource().getPlayerOrThrow();
+        red = red.toLowerCase(); blue = blue.toLowerCase();
+        if (!Battles.CLASSES.contains(red) || !Battles.CLASSES.contains(blue)) { Msg.bad(c.getSource(), "Armies: " + String.join(", ", Battles.CLASSES)); return 0; }
+        BotDifficulty d = BotDifficulty.parse(diff);
+        if (d == null) { Msg.bad(c.getSource(), "Difficulty: easy, normal, hard or insane"); return 0; }
+        int n = IntegerArgumentType.getInteger(c, "perSide");
+        if (n > fun.kuzeyarcade.fracture.Config.I.battleMaxPerSide) Msg.ok(c.getSource(), "The most per side is " + fun.kuzeyarcade.fracture.Config.I.battleMaxPerSide + " (battleMaxPerSide in the config).");
+        Msg.ok(c.getSource(), Battles.start(p, n, red, blue, d));
+        return 1;
+    }
 
     static int summon(CommandContext<ServerCommandSource> c, String diff) { return summon(c, diff, ""); }
     static int squad(CommandContext<ServerCommandSource> c, String diff, String prefix) { return squad(c, diff, prefix, ""); }

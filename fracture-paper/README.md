@@ -59,6 +59,15 @@ Operators: `/mode <mode> [on|off]` `/preset <name>` `/plugin <name> [on|off]`
 `/coins give|take|set <player> <amount>` `/manhunt <runner>` `/fgive <item> [player]`
 `/setspawn` `/legendary free <weapon>` `/fracture reload|save`
 
+Staff (ops): `/mute <player> [10m|2h|7d] [reason]` `/unmute` `/tempban <player> <1d> [reason]` `/freeze <player>`
+`/vanish` (`/v`) `/staff` (vanish + spectator, and back where you started) `/grief here|near|player <name>|rollback <name> <minutes>`.
+The **Staff Tools** button in `/fracture` (ops only) has vanish, staff mode, the wand, undo/redo, the grief log and
+a head for every player: left-click mutes for 10 minutes, right-click freezes, shift-click bans for a day.
+
+World Edit (ops): `//wand` (left-click and right-click two corners) `//pos1` `//pos2` `//set <block>` `//walls`
+`//outline` `//replace <from> <to>` `//sphere <block> <r>` `//hsphere` `//copy` `//cut` `//paste [-a]` `//rotate`
+`//undo` `//redo` `//size` `//desel`. Chests keep their items. Change the limit in `config.yml` (`world-edit.max-blocks`).
+
 ## Differences from the mod
 
 The Fabric mod can add new textures and its own screens; a plain-Minecraft plugin can't. So:
@@ -66,7 +75,7 @@ The Fabric mod can add new textures and its own screens; a plain-Minecraft plugi
 - Menus are chest menus instead of the M screen.
 - Abilities use F / Sneak+F instead of R / V.
 - Special items are vanilla items with a glint and a custom name.
-- The named PvP bots and the 7 orbital cannon blocks are only in the mod.
+- The named PvP bots, army battles and the 7 orbital cannon blocks are only in the mod.
 
 ## Build
 

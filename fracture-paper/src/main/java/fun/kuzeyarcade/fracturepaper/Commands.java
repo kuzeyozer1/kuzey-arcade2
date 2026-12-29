@@ -1,6 +1,7 @@
 package fun.kuzeyarcade.fracturepaper;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -21,6 +22,13 @@ public final class Commands implements TabExecutor {
         String a0 = a.length > 0 ? a[0].toLowerCase(Locale.ROOT) : "";
         Player p = s instanceof Player pl ? pl : null;
         boolean op = s.isOp();
+
+        // staff tools work from the console too; World Edit needs a player
+        if (Set.of("mute", "unmute", "tempban", "freeze", "vanish", "staff").contains(c)) return Tools.staff(s, c, a);
+        if (c.startsWith("/") || c.equals("grief")) {
+            if (p == null) { T.bad(s, "Only players can use this."); return true; }
+            return c.equals("grief") ? Tools.grief(p, a) : Tools.worldEdit(p, c, a);
+        }
 
         // console-friendly op commands first
         switch (c) {
@@ -260,6 +268,12 @@ public final class Commands implements TabExecutor {
             case "manhunt" -> opts.addAll(List.of("runner", "remove", "clear"));
             case "fgive" -> { opts.addAll(Items.IDS); for (Powers.Power g : Powers.GEMS) opts.add("gem_" + g.id()); for (Legendary.Weapon w : Legendary.Weapon.values()) opts.add(w.id()); }
             case "fracture" -> { if (s.isOp()) opts.addAll(List.of("reload", "save")); }
+            case "mute", "unmute", "tempban", "freeze" -> opts.addAll(online);
+            case "vanish" -> opts.addAll(List.of("on", "off"));
+            case "staff" -> opts.add("list");
+            case "grief" -> opts.addAll(List.of("here", "near", "player", "rollback"));
+            case "/set", "/walls", "/outline", "/replace", "/sphere", "/hsphere" -> { for (Material m : Material.values()) if (m.isBlock() && !m.isLegacy()) opts.add(m.name().toLowerCase(Locale.ROOT)); }
+            case "/paste" -> opts.add("-a");
             case "home", "delhome" -> { if (s instanceof Player p) opts.addAll(Store.I.profile(p).homes.keySet()); }
             case "pay", "bounty", "trust", "untrust", "tpa", "revive" -> opts.addAll(online);
             default -> {}
@@ -272,6 +286,11 @@ public final class Commands implements TabExecutor {
             case "crate_open" -> {}
             case "legendary" -> { for (Legendary.Weapon w : Legendary.Weapon.values()) opts.add(w.id()); }
             case "fgive" -> opts.addAll(online);
+            case "mute" -> opts.addAll(List.of("10m", "1h", "1d"));
+            case "tempban" -> opts.addAll(List.of("30m", "1d", "7d"));
+            case "grief" -> { if (a[0].equalsIgnoreCase("player") || a[0].equalsIgnoreCase("rollback")) opts.addAll(online); }
+            case "/replace" -> { for (Material m : Material.values()) if (m.isBlock() && !m.isLegacy()) opts.add(m.name().toLowerCase(Locale.ROOT)); }
+            case "/sphere", "/hsphere" -> opts.addAll(List.of("5", "10", "20"));
             default -> {}
         }
         else if (a.length == 3 && c.equals("crate") && a[0].equalsIgnoreCase("give")) opts.addAll(List.of("common", "rare", "legendary"));

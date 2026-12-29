@@ -62,11 +62,14 @@ public final class MenuService {
             "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
             "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
             "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile",
-            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures", "story");
+            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures", "story",
+            // staff tab (each command checks for op itself)
+            "mute", "unmute", "kick", "tempban", "freeze", "vanish", "staff", "grief", "/wand", "/undo", "/redo", "/desel");
         if (!allowed.contains(root)) return;
         if (root.equals("menuclose")) { closed(p); return; }
         MinecraftServer server = p.getEntityWorld().getServer();
-        server.getCommandManager().parseAndExecute(p.getCommandSource(), c);
+        // parseAndExecute strips one leading slash, so World Edit's "/wand" needs its slash doubled
+        server.getCommandManager().parseAndExecute(p.getCommandSource(), c.startsWith("/") ? "/" + c : c);
         send(p, "", false);
     }
 
@@ -184,6 +187,9 @@ public final class MenuService {
             m.put("banned", Data.I.bannedItems);
             m.put("enchantLimits", Data.I.enchantLimits);
             m.put("activeStrikes", OrbitalManager.activeStrikes());
+            m.put("staff", fun.kuzeyarcade.fracture.tools.Staff.info(p));
+            m.put("we", fun.kuzeyarcade.fracture.tools.WorldEdit.info(p));
+            m.put("battle", fun.kuzeyarcade.fracture.bot.Battles.info());
         }
         return m;
     }

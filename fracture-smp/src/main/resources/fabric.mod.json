@@ -12,6 +12,7 @@
     "main": ["fun.kuzeyarcade.fracture.FractureSMP"],
     "client": ["fun.kuzeyarcade.fracture.client.FractureClient"]
   },
+  "mixins": ["fracture-smp.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.11",

@@ -11,7 +11,9 @@ public final class FracturePlugin extends JavaPlugin {
 
     static final String[] COMMANDS = {"fracture", "mode", "preset", "plugin", "kit", "shop", "daily", "quests", "coins", "pay", "bounty", "ability", "powers",
         "withdraw", "revive", "trust", "untrust", "claim", "unclaim", "clan", "cc", "ah", "crate", "forge", "legendary", "journal", "ec", "sit",
-        "sethome", "home", "delhome", "homes", "spawn", "setspawn", "tpa", "tpaccept", "tpdeny", "manhunt", "fgive"};
+        "sethome", "home", "delhome", "homes", "spawn", "setspawn", "tpa", "tpaccept", "tpdeny", "manhunt", "fgive",
+        "mute", "unmute", "tempban", "freeze", "vanish", "staff", "grief",
+        "/wand", "/pos1", "/pos2", "/desel", "/size", "/set", "/walls", "/outline", "/replace", "/sphere", "/hsphere", "/copy", "/cut", "/paste", "/rotate", "/undo", "/redo"};
 
     @Override
     public void onEnable() {
@@ -30,6 +32,7 @@ public final class FracturePlugin extends JavaPlugin {
         pm.registerEvents(new Legendary(), this);
         pm.registerEvents(new Gameplay(), this);
         pm.registerEvents(new Recipes(), this);
+        pm.registerEvents(new Tools(), this);
 
         Commands cmds = new Commands();
         for (String c : COMMANDS) {
@@ -44,12 +47,14 @@ public final class FracturePlugin extends JavaPlugin {
         sch.runTaskTimer(this, () -> { Legendary.scan(); Gameplay.eggScan(); }, 40, 40);
         sch.runTaskTimer(this, Auction::expire, 1200, 1200);
         sch.runTaskTimer(this, Store::save, 6000, 6000);
+        sch.runTaskTimer(this, Tools::flush, 200, 200);
 
         for (var p : Bukkit.getOnlinePlayers()) { Modes.setup(p); Clans.refresh(p); }
+        Tools.refresh();
         getLogger().info("Fracture SMP ready: " + Modes.Mode.values().length + " modes, " + Plugins.Plugin.values().length + " plugins, "
             + Kits.KITS.size() + " kits, " + Recipes.DEFS.size() + " recipes. Active modes: " + Store.I.modes);
     }
 
     @Override
-    public void onDisable() { Store.save(); }
+    public void onDisable() { Tools.flush(); Store.save(); }
 }

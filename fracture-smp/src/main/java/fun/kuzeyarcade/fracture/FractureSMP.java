@@ -51,6 +51,9 @@ public class FractureSMP implements ModInitializer {
             RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(MOD_ID, "orbital_outpost")));
 
         CommandRegistrationCallback.EVENT.register((d, access, env) -> {
+            fun.kuzeyarcade.fracture.tools.WorldEdit.register(d, access);
+            fun.kuzeyarcade.fracture.tools.Staff.register(d);
+            fun.kuzeyarcade.fracture.tools.GriefLog.register(d);
             BotCommands.register(d);
             OrbitalCommands.register(d);
             SmpCommands.register(d);
@@ -68,7 +71,7 @@ public class FractureSMP implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.smp.Kits::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.world.UnstableBuilds::load);
-        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { fun.kuzeyarcade.fracture.world.UnstableBuilds.stop(); Data.save(); Events.stop(null); });
+        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { fun.kuzeyarcade.fracture.tools.GriefLog.flush(); fun.kuzeyarcade.fracture.bot.Battles.stop(s); fun.kuzeyarcade.fracture.world.UnstableBuilds.stop(); Data.save(); Events.stop(null); });
         ServerLifecycleEvents.AFTER_SAVE.register((s, flush, force) -> Data.save());
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -91,6 +94,10 @@ public class FractureSMP implements ModInitializer {
             Auction.tick(server);
             Legendary.tick(server);
             Gameplay.tick(server);
+            fun.kuzeyarcade.fracture.tools.WorldEdit.tick(server);
+            fun.kuzeyarcade.fracture.bot.Battles.tick(server);
+            fun.kuzeyarcade.fracture.tools.Staff.tick(server);
+            fun.kuzeyarcade.fracture.tools.GriefLog.tick(server);
         });
 
         ServerEntityEvents.ENTITY_LOAD.register((e, w) -> { fun.kuzeyarcade.fracture.world.UnstableBuilds.onLoad(e); if (e.isRemoved()) return; BotManager.onLoad(e); Gameplay.onLoad(e); });
@@ -139,10 +146,23 @@ public class FractureSMP implements ModInitializer {
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, be) -> {
             if (player instanceof ServerPlayerEntity p) { Data.I.profile(p).blocksMined++; fun.kuzeyarcade.fracture.smp.Economy.progress(p, "mine", 1); }
             Gameplay.afterBreak(world, player, pos, state);
+            fun.kuzeyarcade.fracture.tools.GriefLog.broke(player, world, pos, state);
         });
 
         // land claims: protect blocks, containers, animals, frames and armor stands
-        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, be) -> Claims.guard(player, world, pos));
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, be) -> Claims.guard(player, world, pos) && !fun.kuzeyarcade.fracture.tools.Staff.frozen(player));
+        // World Edit wand: left-click = corner 1, right-click = corner 2. Frozen players can't break or use anything.
+        net.fabricmc.fabric.api.event.player.AttackBlockCallback.EVENT.register((player, world, hand, pos, dir) -> {
+            if (!world.isClient() && fun.kuzeyarcade.fracture.tools.Staff.frozen(player)) return ActionResult.FAIL;
+            return fun.kuzeyarcade.fracture.tools.WorldEdit.attackBlock(player, world, hand, pos);
+        });
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (!world.isClient() && fun.kuzeyarcade.fracture.tools.Staff.frozen(player)) return ActionResult.FAIL;
+            return fun.kuzeyarcade.fracture.tools.WorldEdit.useBlock(player, world, hand, hit.getBlockPos());
+        });
+        // muted players can't chat
+        net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((msg, sender, params) -> fun.kuzeyarcade.fracture.tools.Staff.allowChat(sender));
+        net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_COMMAND_MESSAGE.register((msg, src, params) -> src.getPlayer() == null || fun.kuzeyarcade.fracture.tools.Staff.allowChat(src.getPlayer()));
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register(Gameplay::useBlock);
         net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) ->
             !world.isClient() && !Claims.guardEntity(player, entity) ? ActionResult.FAIL : ActionResult.PASS);
@@ -155,6 +175,7 @@ public class FractureSMP implements ModInitializer {
             fun.kuzeyarcade.fracture.smp.Economy.ensureQuests(handler.player);
             fun.kuzeyarcade.fracture.smp.Economy.checkAchievements(handler.player);
             Recipes.onJoin(handler.player);
+            fun.kuzeyarcade.fracture.tools.Staff.onJoin(handler.player, server);
         });
         net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent.EVENT.register(net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent.STYLING_PHASE,
             fun.kuzeyarcade.fracture.smp.Economy::decorateChat);
@@ -176,6 +197,8 @@ public class FractureSMP implements ModInitializer {
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             CombatTag.onLeave(handler.player);
+            fun.kuzeyarcade.fracture.tools.Staff.onLeave(handler.player);
+            fun.kuzeyarcade.fracture.tools.WorldEdit.forget(handler.player);
             MenuService.closed(handler.player);
         });
 
