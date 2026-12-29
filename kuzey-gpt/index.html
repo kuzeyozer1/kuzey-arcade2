@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>Kuzey GPT · Kuzey Arcade</title>
+<meta name="description" content="Kuzey GPT: a tiny AI made from scratch by Kuzey. It runs right inside your browser.">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../hubpages.css">
+<style>
+h1{font-size:22px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1100px;margin:0 auto}
+@media(max-width:860px){.lay{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 130px);min-height:420px}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 16px}
+.brow{display:flex;gap:9px;align-items:flex-start;max-width:93%}
+.ava{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;font:900 12px 'Orbitron',sans-serif;color:#120926;
+  background:linear-gradient(135deg,#ffd84d,#ff7a3d);box-shadow:0 0 12px rgba(255,170,60,.45)}
+.msg{padding:11px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;line-height:1.5}
+.msg.bot{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px;min-height:22px}
+.msg.me{align-self:flex-end;max-width:85%;background:linear-gradient(135deg,#ffd84d,#ffb03d);color:#1c1200;font-weight:600;border-bottom-right-radius:5px}
+.msg.typing::after{content:'▍';color:#ffb03d;animation:blink 1s steps(2,start) infinite}
+.msg .l{transition:background .3s}
+@keyframes blink{50%{opacity:0}}
+.composer{display:flex;gap:8px;padding:10px 2px calc(10px + env(safe-area-inset-bottom,0px))}
+.composer input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;color:var(--ink);font:inherit}
+.composer input:focus{outline:none;border-color:#ffb03d}
+.composer button{border:0;border-radius:14px;padding:0 18px;font-weight:800;background:#ffb03d;color:#1c1200;cursor:pointer;font-size:16px}
+.composer button:disabled{opacity:.5}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:2px 2px 4px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.chip:hover{border-color:#ffb03d}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.card h3{margin:0 0 8px;font:700 14px 'Orbitron',sans-serif;color:#ffd84d;letter-spacing:.03em}
+.card p{margin:0 0 6px;color:var(--mute);font-size:13.5px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:8px;font:600 13px 'Chakra Petch',monospace;margin:4px 0}
+.bar b{width:34px;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:2px 0;color:var(--ink);font-family:monospace;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#ffb03d,#ff5d8f);transition:width .15s}
+.bar span{color:var(--mute);min-width:38px;text-align:right}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--panel2);border-radius:10px;padding:7px 9px}
+.stat b{display:block;font:900 16px 'Orbitron',sans-serif;color:var(--ink)}
+.stat small{color:var(--mute);font-size:11.5px}
+canvas{width:100%;height:130px;display:block}
+.row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.row input[type=range]{flex:1;accent-color:#ffb03d}
+.load{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,6,20,.86);z-index:9;font:700 15px 'Chakra Petch',sans-serif}
+.load div{width:260px;text-align:center}
+.load .pb{height:10px;border-radius:5px;background:var(--panel2);margin-top:10px;overflow:hidden}
+.load .pb i{display:block;height:100%;width:0;background:#ffb03d}
+.samples{font:12.5px/1.4 monospace;color:var(--mute);max-height:200px;overflow:auto}
+.samples div{margin-bottom:7px}.samples b{color:#ffd84d}
+.hint{color:var(--mute);font-size:12.5px;margin:0 2px 6px}
+</style>
+</head>
+<body>
+<div class="load" id="load"><div><span id="loadTxt">Waking up Kuzey GPT…</span><div class="pb"><i id="loadBar"></i></div></div></div>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Arcade</a><h1>🧠 Kuzey GPT</h1><span id="langSw" class="langsw"></span></div>
+  <p class="hint" id="sub"></p>
+  <div class="lay">
+    <div class="chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="form" autocomplete="off">
+        <input id="in" maxlength="160">
+        <button type="submit" id="send">➤</button>
+      </form>
+    </div>
+    <div class="side">
+      <div class="card"><h3 id="hThink"></h3><p id="pThink"></p><div id="bars"></div></div>
+      <div class="card"><h3 id="hTemp"></h3>
+        <div class="row"><span id="tCareful"></span><input type="range" id="temp" min="0.2" max="1.5" step="0.05" value="0.7"><span id="tWild"></span></div>
+        <p id="tVal" style="margin-top:6px"></p></div>
+      <div class="card"><h3 id="hBrain"></h3><div class="stats" id="stats"></div></div>
+      <div class="card"><h3 id="hTrain"></h3><p id="pTrain"></p><canvas id="chart" width="600" height="260"></canvas>
+        <div class="samples" id="samples"></div></div>
+      <div class="card"><h3 id="hHow"></h3><p id="pHow"></p></div>
+    </div>
+  </div>
+</div>
+<script>window.KUZEY_SYNC_ONLY=true</script><script src="../lang.js" defer></script>
+<script src="gpt.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let LANG='en';try{LANG=JSON.parse(localStorage.getItem('kuzey:lang'))||'en'}catch(e){}
+const TR=LANG==='tr', T=(en,tr)=>TR?tr:en;
+document.documentElement.lang=LANG;
+const NAME='Kuzey GPT';
+
+$('sub').textContent=T('A tiny AI that Kuzey made from scratch and trained on old story books. It runs right here in your browser, with no internet. It only speaks English, and it is small, so it sometimes says silly things!',
+  'Kuzey\'in sıfırdan yaptığı ve eski hikaye kitaplarıyla eğittiği minik bir yapay zeka. Tamamen senin tarayıcında, internetsiz çalışır. Sadece İngilizce konuşur ve küçük olduğu için bazen saçma şeyler söyler!');
+$('in').placeholder=T('Say something to Kuzey GPT (in English)…','Kuzey GPT\'ye bir şey yaz (İngilizce)…');
+$('hThink').textContent=T('What it is thinking','Ne düşünüyor');
+$('pThink').textContent=T('Kuzey GPT writes one letter at a time. These are its top guesses for the next letter:','Kuzey GPT her seferinde bir harf yazar. Sıradaki harf için en iyi tahminleri:');
+$('hTemp').textContent=T('Creativity','Yaratıcılık');
+$('tCareful').textContent=T('careful','dikkatli');$('tWild').textContent=T('wild','çılgın');
+$('hBrain').textContent=T('Its brain','Beyni');
+$('hTrain').textContent=T('How it learned','Nasıl öğrendi');
+$('pTrain').textContent=T('The line shows how wrong its guesses were during training. Lower is better!','Çizgi, eğitim sırasında tahminlerinin ne kadar yanlış olduğunu gösterir. Düşük olması daha iyi!');
+$('hHow').textContent=T('How does it work?','Nasıl çalışır?');
+$('pHow').innerHTML=T('Kuzey GPT is a <b>GPT</b> (Generative Pre-trained Transformer), the same kind of AI as the big chatbots, just much smaller. It read about 6 million letters of fairy tales and chat lessons. For each letter it guessed what came next, and every wrong guess moved its dials a tiny bit. Now, when you type, it keeps guessing the next letter until its answer is finished. Its code is in the <code>kuzey-gpt</code> folder of the arcade.',
+  'Kuzey GPT bir <b>GPT</b>\'dir (Üretken Ön-eğitimli Dönüştürücü). Büyük sohbet botlarıyla aynı türden bir yapay zeka, sadece çok daha küçük. Yaklaşık 6 milyon harflik masal ve sohbet dersi okudu. Her harfte sıradakini tahmin etti ve her yanlış tahmin ayarlarını biraz değiştirdi. Şimdi sen yazınca, cevabı bitene kadar sıradaki harfi tahmin etmeye devam ediyor. Kodu sitenin <code>kuzey-gpt</code> klasöründe.');
+
+const temp=$('temp');
+const showT=()=>{$('tVal').textContent=T('Temperature ','Sıcaklık ')+(+temp.value).toFixed(2)+' · '+(temp.value<0.5?T('it picks only its safest guesses','sadece en güvenli tahminleri seçer'):temp.value<1?T('a good mix','iyi bir karışım'):T('it takes big chances (more silly!)','büyük riskler alır (daha komik!)'))};
+temp.oninput=showT;showT();
+
+const msgs=$('msgs');
+const down=()=>{msgs.scrollTop=msgs.scrollHeight};
+function me(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;msgs.appendChild(d);down()}
+function bot(){const r=document.createElement('div');r.className='brow';r.innerHTML='<div class="ava">KG</div>';
+  const m=document.createElement('div');m.className='msg bot';r.appendChild(m);msgs.appendChild(r);down();return m}
+
+const show=c=>c===' '?'␣':c==='\n'?'⏎':c;
+function drawBars(p,chars){
+  const idx=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]).slice(0,6);
+  $('bars').innerHTML=idx.map(i=>`<div class="bar"><b>${show(chars[i]).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</b><i style="width:${Math.max(2,p[i]*190)}px"></i><span>${(p[i]*100).toFixed(0)}%</span></div>`).join('');
+}
+
+function drawChart(log){
+  const cv=$('chart'),g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
+  const ys=log.map(e=>e.test),max=Math.max(...ys),min=Math.min(...ys),last=log[log.length-1].step||1;
+  const X=s=>30+s/last*(W-40),Y=v=>10+(max-v)/(max-min||1)*(H-40);
+  g.strokeStyle='rgba(255,255,255,.12)';g.fillStyle='rgba(255,255,255,.5)';g.font='600 22px "Chakra Petch", sans-serif';
+  g.beginPath();g.moveTo(30,H-30);g.lineTo(W-10,H-30);g.stroke();
+  g.fillText(T('practice steps →','alıştırma adımı →'),W/2-80,H-6);
+  g.strokeStyle='#ffb03d';g.lineWidth=4;g.beginPath();
+  log.forEach((e,i)=>i?g.lineTo(X(e.step),Y(e.test)):g.moveTo(X(e.step),Y(e.test)));g.stroke();
+  g.fillStyle='#ffd84d';g.fillText(T('start: just guessing','başta: rastgele'),36,30);
+}
+
+let gpt=null, busy=false, history='';
+async function reply(text){
+  busy=true;$('send').disabled=true;
+  const clean=gpt.clean(text)||'hi';
+  history+='You: '+clean+'\n'+NAME+':';
+  // keep only the last part of the chat in its memory
+  const lines=history.split('\n');let ctx=history;
+  if(ctx.length>gpt.config.context-30){ctx=lines.slice(-2).join('\n')}
+  gpt.reset();gpt.feed('\n'+ctx);
+  const m=bot();m.classList.add('typing');
+  let out='', t0=performance.now();
+  for(let n=0;n<420;n++){
+    const p=gpt.next(+temp.value);
+    if(n%2===0)drawBars(p,gpt.chars);
+    let id=gpt.sample(p,12),ch=gpt.chars[id];
+    if(ch==='\n')break;
+    out+=ch;m.textContent=out.trim();
+    if(out.length>40&&/[.!?]$/.test(out)&&out.length>340)break;
+    gpt.feed(ch);
+    if(performance.now()-t0>14){down();await new Promise(r=>setTimeout(r,16));t0=performance.now()}
+  }
+  out=out.trim()||'...';m.textContent=out;m.classList.remove('typing');
+  history+=' '+out+'\n';
+  busy=false;$('send').disabled=false;down();
+}
+
+$('form').onsubmit=e=>{e.preventDefault();const v=$('in').value.trim();if(!v||busy||!gpt)return;$('in').value='';me(v);reply(v)};
+const CH=['Hi!','Who are you?','Who made you?','Tell me a joke','Tell me a story about a dragon','How do you work?','What is 3 plus 4?'];
+$('chips').innerHTML=CH.map(c=>`<button class="chip" type="button">${c}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b&&!busy&&gpt){me(b.textContent);reply(b.textContent)}};
+
+KuzeyGPT.load('kuzey-gpt.bin',f=>{$('loadBar').style.width=(f*100)+'%'}).then(g=>{
+  gpt=g;$('load').remove();
+  const c=g.config;
+  $('stats').innerHTML=[[c.params.toLocaleString(),T('dials (parameters)','ayar (parametre)')],[c.layers,T('thinking layers','düşünme katmanı')],
+    [c.heads,T('attention heads','dikkat başlığı')],[c.context,T('letters of memory','harflik hafıza')],[g.chars.length,T('letters it knows','bildiği harf')],
+    [c.steps.toLocaleString(),T('practice steps','alıştırma adımı')]].map(([a,b])=>`<div class="stat"><b>${a}</b><small>${b}</small></div>`).join('');
+  drawChart(g.log);
+  const s=g.log.filter(e=>e.sample);
+  const pick=[s[0],s[1],s[Math.floor(s.length/3)],s[s.length-1]].filter(Boolean);
+  $('samples').innerHTML=pick.map(e=>`<div><b>${T('After','')} ${e.step.toLocaleString()} ${T('steps:','adımdan sonra:')}</b> ${e.sample.replace(/[&<>]/g,'').split('\n').slice(1,3).join(' / ')}</div>`).join('');
+  const m=bot();m.textContent=T('Hi! I am Kuzey GPT, a tiny AI made by Kuzey. I only know English, and I am still learning. Say hi, or ask me for a story!','Hi! I am Kuzey GPT, a tiny AI made by Kuzey. I only know English, and I am still learning. Say hi, or ask me for a story!');
+}).catch(e=>{$('loadTxt').textContent=T('Could not load Kuzey GPT. Try again later.','Kuzey GPT yüklenemedi. Sonra tekrar dene.')});
+})();
+</script>
+</body>
+</html>
