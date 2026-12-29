@@ -230,10 +230,11 @@ final class Landmarks {
         Arch.tower(d, x2, fy, z1, 2, H + 4, wall, trim, roof, null);
         // a spire on the middle of the roof
         int ry = fy + H + 1 + 13;
-        for (int h = -6; h <= 3; h++) d.box(X - 1, ry + h, Z - 2, X + 1, ry + h, Z, h == 3 ? trim : wall);
+        for (int h = 0; h <= 3; h++) d.box(X - 1, ry + h, Z - 2, X + 1, ry + h, Z, h == 3 ? trim : wall);
         Arch.cone(d, X, ry + 4, Z - 1, 2.4, 9, roof);
         d.set(X, ry + 13, Z - 1, s(Blocks.SOUL_LANTERN));
-        for (int z = z1 + 3; z < z2; z += 6) { d.roofLamp(X - 4, fy + H - 1, z); d.roofLamp(X + 4, fy + H - 1, z); }
+        Arch.vault(d, x1, z1, x2, z2, fy + H, 4, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, trim);
+        for (int z = z1 + 4; z < z2 - 2; z += 8) Arch.chandelier(d, X, fy + H + 11, z, 7, s(Blocks.SOUL_LANTERN));
         // the portals with their signs
         for (int i = 0; i < Worlds.HUB.length; i++) {
             int[] g = hubGate(i, X, fy + 1, Z);
@@ -286,6 +287,7 @@ final class Landmarks {
         d.room(X - 8, fy, z1, X + 8, fy + H, z2, wall, s(Blocks.POLISHED_DEEPSLATE), s(Blocks.DEEPSLATE_TILES));
         for (int x = X - 8; x <= X + 8; x++) for (int z = z1; z <= z2; z++) if (Math.abs(x - X) == 8 || z == z1 || z == z2) d.set(x, fy + H, z, trim);
         Arch.gable(d, X - 8, z1, X + 8, z2, fy + H + 1, Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILE_SLAB, wall, false);
+        Arch.vault(d, X - 8, z1, X + 8, z2, fy + H, 7, Blocks.DEEPSLATE_BRICK_STAIRS, trim);
         for (int z = z1 + 1; z < z2; z++) d.set(X, fy, z, s(Blocks.CRIMSON_PLANKS)); // a red carpet of planks down the middle
         // buttresses and tall red windows along both sides
         for (int z = z1 + 4; z < z2 - 2; z += 7) {
@@ -307,7 +309,7 @@ final class Landmarks {
             int sx = west ? X - 5 : X + 5, sz = z1 + 8 + (i / 2) * 14;
             statue(d, sx, fy + 1, sz, west ? Direction.EAST : Direction.WEST, i == 5);
             if (i == 5) sign(w, d, sx - 2, fy + 1, sz, Direction.WEST, "Commander Underscore?");
-            d.roofLamp(sx, fy + H - 1, sz);
+            if (west) Arch.chandelier(d, X, fy + H + 7, sz, 5, s(Blocks.SOUL_LANTERN));
         }
         // the End portal room at the end
         int pz = z2 - 6;

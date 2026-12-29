@@ -7,6 +7,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.LadderBlock;
 import net.minecraft.block.LanternBlock;
+import net.minecraft.block.StairsBlock;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtHelper;
 import net.minecraft.nbt.NbtIo;
@@ -129,17 +130,19 @@ public class Schematic {
         BlockState[] floor = {Blocks.DEEPSLATE_TILES.getDefaultState(), Blocks.CRACKED_DEEPSLATE_TILES.getDefaultState(), Blocks.POLISHED_DEEPSLATE.getDefaultState()};
         BlockState wall = Blocks.DEEPSLATE_BRICKS.getDefaultState();
         BlockState cracked = Blocks.CRACKED_DEEPSLATE_BRICKS.getDefaultState();
-        for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
+        for (int x = -7; x <= 7; x++) for (int z = -7; z <= 7; z++) {
+            double d = Math.sqrt(x * x + z * z);
+            if (d > 7.2) continue;
             s.put(x, -1, z, Blocks.COBBLED_DEEPSLATE.getDefaultState());
             s.put(x, 0, z, floor[r.nextInt(floor.length)]);
-            boolean edge = Math.abs(x) == 6 || Math.abs(z) == 6;
-            if (edge) {
-                int h = 1 + r.nextInt(3); // ruined walls
-                if (Math.abs(x) == 6 && Math.abs(z) == 6) h = 5;
-                for (int y = 1; y <= h; y++) s.put(x, y, z, r.nextInt(4) == 0 ? cracked : wall);
-                if (Math.abs(x) == 6 && Math.abs(z) == 6) s.put(x, 6, z, Blocks.SOUL_LANTERN.getDefaultState().with(LanternBlock.HANGING, false));
-            } else {
-                for (int y = 1; y <= 7; y++) s.put(x, y, z, Blocks.AIR.getDefaultState());
+            for (int y = 1; y <= 7; y++) s.put(x, y, z, Blocks.AIR.getDefaultState());
+            if (d > 6.2) { // a round, broken wall with buttresses
+                double ang = Math.toDegrees(Math.atan2(z, x)) + 360;
+                boolean pillar = ang % 45 < 9;
+                int h = pillar ? 5 : 1 + r.nextInt(3);
+                if (Math.abs(x) <= 1 && z < 0) h = 0; // the way in
+                for (int y = 1; y <= h; y++) s.put(x, y, z, pillar && y == h ? Blocks.CHISELED_DEEPSLATE.getDefaultState() : r.nextInt(4) == 0 ? cracked : wall);
+                if (pillar && h == 5 && r.nextInt(3) == 0) s.put(x, 6, z, Blocks.SOUL_LANTERN.getDefaultState());
             }
         }
         // the uplink: a dish on a pillar, with a beam of end rods
@@ -165,41 +168,90 @@ public class Schematic {
         return s;
     }
 
+    /** A round stone arena: a sand floor, a low wall, rows of seats, an outer wall with arches and four towers with red roofs. */
     static Schematic arena() {
         Schematic s = new Schematic("pvp_arena");
-        int R = 15;
-        for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) {
-            boolean edge = Math.abs(x) == R || Math.abs(z) == R;
-            boolean stripe = x == 0 || z == 0;
-            s.put(x, 0, z, edge ? Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState() : stripe ? Blocks.CRIMSON_PLANKS.getDefaultState() : ((x + z) % 2 == 0 ? Blocks.SMOOTH_STONE.getDefaultState() : Blocks.STONE_BRICKS.getDefaultState()));
-            if (edge) {
-                for (int y = 1; y <= 3; y++) s.put(x, y, z, y == 3 ? Blocks.SEA_LANTERN.getDefaultState() : Blocks.TINTED_GLASS.getDefaultState());
-            } else for (int y = 1; y <= 6; y++) s.put(x, y, z, Blocks.AIR.getDefaultState());
+        BlockState bricks = Blocks.STONE_BRICKS.getDefaultState(), trim = Blocks.CHISELED_STONE_BRICKS.getDefaultState(), moss = Blocks.MOSSY_STONE_BRICKS.getDefaultState();
+        for (int x = -19; x <= 19; x++) for (int z = -19; z <= 19; z++) {
+            double d = Math.sqrt(x * x + z * z);
+            if (d > 19) continue;
+            s.put(x, 0, z, d <= 11.5 ? ((x * x + z * z) % 7 == 0 ? Blocks.SMOOTH_SANDSTONE.getDefaultState() : Blocks.SAND.getDefaultState()) : bricks);
+            boolean gate = Math.abs(x) <= 2 && Math.abs(z) >= 12;
+            for (int y = 1; y <= 12; y++) s.put(x, y, z, Blocks.AIR.getDefaultState());
+            if (d <= 11.5) continue;
+            if (d <= 12.5) { if (!gate) for (int y = 1; y <= 3; y++) s.put(x, y, z, y == 3 ? trim : bricks); continue; }
+            if (d <= 17.5) { // seats: each row one step higher, the tall side away from the middle
+                if (gate) continue;
+                int row = (int) (d - 12.5);
+                for (int y = 1; y <= row; y++) s.put(x, y, z, bricks);
+                Direction f = Math.abs(x) >= Math.abs(z) ? (x > 0 ? Direction.EAST : Direction.WEST) : (z > 0 ? Direction.SOUTH : Direction.NORTH);
+                s.put(x, row + 1, z, Blocks.STONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, f));
+                continue;
+            }
+            double ang = Math.toDegrees(Math.atan2(z, x)) + 360;
+            boolean arch = ang % 15 < 6;
+            for (int y = 1; y <= 11; y++) {
+                if ((arch || gate) && y <= 4) continue;
+                s.put(x, y, z, y == 6 || y == 11 ? trim : (x + z + y) % 5 == 0 ? moss : bricks);
+            }
+            if ((int) ang % 6 < 3) s.put(x, 12, z, bricks);
         }
+        for (int a = 45; a < 360; a += 90) { // towers
+            int tx = (int) Math.round(Math.cos(Math.toRadians(a)) * 18), tz = (int) Math.round(Math.sin(Math.toRadians(a)) * 18);
+            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+                double d = Math.sqrt(x * x + z * z);
+                if (d > 3.2) continue;
+                for (int y = 1; y <= 16; y++) s.put(tx + x, y, tz + z, y == 16 ? trim : d > 2.2 ? ((y % 5 == 3 && (x == 0 || z == 0)) ? Blocks.IRON_BARS.getDefaultState() : bricks) : Blocks.AIR.getDefaultState());
+            }
+            for (int k = 0; k < 9; k++) {
+                double r = 3.8 * (1 - k / 9.0) + 0.3;
+                for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) if (Math.sqrt(x * x + z * z) <= r) s.put(tx + x, 17 + k, tz + z, Blocks.RED_NETHER_BRICKS.getDefaultState());
+            }
+            s.put(tx, 26, tz, Blocks.SPRUCE_FENCE.getDefaultState());
+            s.put(tx, 27, tz, (a == 45 || a == 315 ? Blocks.RED_BANNER : Blocks.BLUE_BANNER).getDefaultState());
+        }
+        for (int a = 0; a < 360; a += 45) {
+            int lx = (int) Math.round(Math.cos(Math.toRadians(a)) * 11), lz = (int) Math.round(Math.sin(Math.toRadians(a)) * 11);
+            s.put(lx, 1, lz, Blocks.STONE_BRICK_WALL.getDefaultState()); s.put(lx, 2, lz, Blocks.LANTERN.getDefaultState());
+        }
+        s.put(0, 4, -12, Blocks.RED_BANNER.getDefaultState()); s.put(0, 4, 12, Blocks.BLUE_BANNER.getDefaultState());
         s.put(0, 0, 0, Blocks.GOLD_BLOCK.getDefaultState());
         return s;
     }
 
+    /** A wooden watchtower: log corners, a lookout with a railing that sticks out, and a pointed roof. */
     static Schematic watchtower() {
         Schematic s = new Schematic("watchtower");
-        for (int y = 0; y <= 12; y++) {
-            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
-                boolean edge = Math.abs(x) == 2 || Math.abs(z) == 2;
-                boolean corner = Math.abs(x) == 2 && Math.abs(z) == 2;
-                if (y == 0 || y == 12) s.put(x, y, z, Blocks.SPRUCE_PLANKS.getDefaultState());
-                else if (corner) s.put(x, y, z, Blocks.STRIPPED_SPRUCE_LOG.getDefaultState());
-                else if (edge && y % 4 == 0) s.put(x, y, z, Blocks.SPRUCE_PLANKS.getDefaultState());
+        BlockState log = Blocks.STRIPPED_SPRUCE_LOG.getDefaultState(), plank = Blocks.SPRUCE_PLANKS.getDefaultState();
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) s.put(x, 0, z, Blocks.COBBLESTONE.getDefaultState());
+        for (int y = 1; y <= 11; y++) {
+            for (int[] c : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) s.put(c[0], y, c[1], log);
+            if (y % 4 == 0) for (int k = -1; k <= 1; k++) { // cross beams
+                s.put(k, y, -2, plank); s.put(k, y, 2, plank); s.put(-2, y, k, plank); s.put(2, y, k, plank);
             }
         }
+        for (int[] c : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) for (int y = 1; y <= 3; y++) s.put(c[0], y, c[1], Blocks.SPRUCE_FENCE.getDefaultState()); // legs that spread out at the bottom
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) { // the lookout floor sticks out one block
+            s.put(x, 12, z, plank);
+            if (Math.abs(x) == 3 || Math.abs(z) == 3) s.put(x, 13, z, Blocks.SPRUCE_FENCE.getDefaultState());
+        }
+        for (int[] c : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) for (int y = 13; y <= 15; y++) s.put(c[0], y, c[1], log);
+        for (int k = 0; k < 4; k++) { // pyramid roof
+            int r = 4 - k;
+            for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+                if (Math.abs(x) != r && Math.abs(z) != r) continue;
+                Direction f = Math.abs(x) == r ? (x > 0 ? Direction.WEST : Direction.EAST) : (z > 0 ? Direction.NORTH : Direction.SOUTH);
+                s.put(x, 16 + k, z, Blocks.DARK_OAK_STAIRS.getDefaultState().with(StairsBlock.FACING, f));
+            }
+        }
+        s.put(0, 20, 0, Blocks.DARK_OAK_PLANKS.getDefaultState());
+        s.put(0, 21, 0, Blocks.LIGHTNING_ROD.getDefaultState());
         for (int y = 1; y <= 12; y++) {
-            s.put(0, y, 1, Blocks.SPRUCE_PLANKS.getDefaultState());
+            s.put(0, y, 1, plank);
             s.put(0, y, 0, Blocks.LADDER.getDefaultState().with(LadderBlock.FACING, Direction.NORTH));
         }
         s.put(0, 12, 0, Blocks.AIR.getDefaultState());
-        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)
-            if (Math.abs(x) == 2 || Math.abs(z) == 2) s.put(x, 13, z, Blocks.SPRUCE_FENCE.getDefaultState());
-        s.put(2, 14, 2, Blocks.LANTERN.getDefaultState());
-        s.put(-2, 14, -2, Blocks.LANTERN.getDefaultState());
+        s.put(0, 15, 0, Blocks.LANTERN.getDefaultState().with(LanternBlock.HANGING, true));
         return s;
     }
 }

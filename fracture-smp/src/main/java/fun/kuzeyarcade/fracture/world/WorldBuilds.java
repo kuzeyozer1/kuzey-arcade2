@@ -255,23 +255,58 @@ public final class WorldBuilds extends Feature<DefaultFeatureConfig> {
     }
 
     /** Broken blackstone ruins with a loot chest. */
+    /** A ruined Soul Keeper chapel: broken walls with pointed windows, a round end, a fallen tower and old columns. */
     static boolean ruin(Draw d, Random r, int cx, int cz) {
         int y = uFloor(d, cx, cz);
         if (y == NO) return false;
-        int hx = 4 + r.nextInt(4), hz = 4 + r.nextInt(4);
-        for (int x = -hx; x <= hx; x++) for (int z = -hz; z <= hz; z++) {
-            boolean edge = Math.abs(x) == hx || Math.abs(z) == hz;
+        int hx = 4 + r.nextInt(2), hz = 6 + r.nextInt(3);
+        java.util.function.Supplier<BlockState> brick = () -> s(r.nextInt(5) == 0 ? Blocks.GILDED_BLACKSTONE : r.nextInt(3) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS);
+        // the floor, the long walls and the round end (apse) at +Z
+        for (int x = -hx - 1; x <= hx + 1; x++) for (int z = -hz; z <= hz + hx; z++) {
+            boolean inNave = Math.abs(x) <= hx && z <= hz, inApse = z > hz && x * x + (z - hz) * (z - hz) <= hx * hx;
+            if (!inNave && !inApse) continue;
             d.foundation(cx + x, y - 1, cz + z, s(Blocks.BLACKSTONE), 6);
             d.set(cx + x, y - 1, cz + z, s(r.nextInt(4) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS));
-            if (!edge) continue;
-            int h = Math.max(0, (int) (5 + 3 * N.sample((cx + x) / 4.0, (cz + z) / 4.0)) - r.nextInt(3));
+            boolean wallNave = inNave && (Math.abs(x) == hx || z == -hz);
+            boolean wallApse = inApse && x * x + (z - hz) * (z - hz) > (hx - 1) * (hx - 1);
+            if (!wallNave && !wallApse) continue;
+            int h = Math.max(1, (int) (6 + 4 * N.sample((cx + x) / 5.0, (cz + z) / 5.0)) - r.nextInt(2));
             for (int i = 0; i < h; i++) {
-                if (x == 0 && Math.abs(z) == hz && i < 3) continue; // doorway
-                d.set(cx + x, y + i, cz + z, s(r.nextInt(5) == 0 ? Blocks.GILDED_BLACKSTONE : r.nextInt(3) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS));
+                boolean door = z == -hz && Math.abs(x) <= 1 && i < 4;
+                boolean window = Math.abs(x) == hx && Math.floorMod(z, 3) == 0 && z > -hz + 1 && z < hz && i >= 2 && i <= 4;
+                if (door || window) continue;
+                d.set(cx + x, y + i, cz + z, brick.get());
+            }
+            // pointed tops over the windows
+            if (Math.abs(x) == hx && Math.floorMod(z, 3) == 0 && z > -hz + 1 && z < hz && h > 5) {
+                d.set(cx + x, y + 5, cz + z, s(Blocks.CHISELED_POLISHED_BLACKSTONE));
+                d.set(cx + x, y + 4, cz + z - 1, net.minecraft.block.Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.NORTH).with(StairsBlock.HALF, net.minecraft.block.enums.BlockHalf.TOP));
+                d.set(cx + x, y + 4, cz + z + 1, net.minecraft.block.Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.SOUTH).with(StairsBlock.HALF, net.minecraft.block.enums.BlockHalf.TOP));
             }
         }
-        d.set(cx, y, cz + 1, s(Blocks.SOUL_LANTERN));
-        chest(d, r, cx + 1, y, cz, LootTables.BASTION_OTHER_CHEST);
+        // a pointed arch over the door
+        for (int a = -1; a <= 1; a++) d.set(cx + a, y + 4, cz - hz, a == 0 ? s(Blocks.CHISELED_POLISHED_BLACKSTONE)
+                : net.minecraft.block.Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, a < 0 ? Direction.WEST : Direction.EAST).with(StairsBlock.HALF, net.minecraft.block.enums.BlockHalf.TOP));
+        // the broken round tower on the front corner
+        int tx = cx - hx, tz = cz - hz, th = 8 + r.nextInt(7);
+        for (int i = 0; i < th; i++) for (int a = -2; a <= 2; a++) for (int b = -2; b <= 2; b++) {
+            double dd = Math.sqrt(a * a + b * b);
+            if (dd > 2.4 || dd < 1.3) continue;
+            if (i > th - 4 && r.nextInt(3) == 0) continue; // the broken top
+            if (i % 5 == 3 && (a == 0 || b == 0)) continue; // slits
+            d.set(tx + a, y + i, tz + b, brick.get());
+        }
+        // rows of old columns, some fallen
+        for (int z = -hz + 3; z < hz; z += 4) for (int sx : new int[]{-hx + 2, hx - 2}) {
+            int h = 1 + r.nextInt(5);
+            d.set(cx + sx, y, cz + z, s(Blocks.CHISELED_POLISHED_BLACKSTONE));
+            for (int i = 1; i < h; i++) d.set(cx + sx, y + i, cz + z, s(Blocks.POLISHED_BLACKSTONE));
+            if (h <= 2 && r.nextBoolean()) for (int k = 1; k <= 3; k++) d.set(cx + sx + (sx < 0 ? k : -k), y, cz + z, s(Blocks.POLISHED_BASALT).with(PillarBlock.AXIS, Direction.Axis.X));
+        }
+        // the altar in the round end
+        d.set(cx, y, cz + hz + 1, s(Blocks.CHISELED_POLISHED_BLACKSTONE));
+        d.set(cx, y + 1, cz + hz + 1, s(Blocks.SOUL_LANTERN));
+        chest(d, r, cx + 1, y, cz + hz, LootTables.BASTION_OTHER_CHEST);
         return true;
     }
 
@@ -669,12 +704,25 @@ public final class WorldBuilds extends Feature<DefaultFeatureConfig> {
         int h = 8 + r.nextInt(14);
         for (int i = 0; i < h; i++) for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++)
             if (Math.abs(a) + Math.abs(b) < 2 || r.nextInt(3) > 0) d.set(cx + a, y + i, cz + b, s(i % 4 == 0 ? Blocks.CHISELED_SANDSTONE : r.nextInt(5) == 0 ? Blocks.SMOOTH_SANDSTONE : Blocks.CUT_SANDSTONE));
-        // ravager head: a block snout, horns and red eyes
+        // a stone ravager head: wide skull, long snout with a mossy nose, red eyes, a jaw and big curved horns
         int t = y + h;
-        d.box(cx - 2, t, cz - 2, cx + 2, t + 3, cz + 2, Blocks.STONE_BRICKS);
-        d.box(cx - 1, t, cz + 3, cx + 1, t + 1, cz + 4, Blocks.MOSSY_STONE_BRICKS);
-        d.set(cx - 1, t + 2, cz + 3, Blocks.REDSTONE_BLOCK); d.set(cx + 1, t + 2, cz + 3, Blocks.REDSTONE_BLOCK);
-        for (int i = 0; i < 3; i++) { d.set(cx - 3, t + 3 + i, cz - 1, Blocks.BONE_BLOCK); d.set(cx + 3, t + 3 + i, cz - 1, Blocks.BONE_BLOCK); }
+        d.box(cx - 2, t - 1, cz - 2, cx + 2, t - 1, cz + 2, Blocks.CHISELED_SANDSTONE);
+        d.box(cx - 2, t, cz - 2, cx + 2, t + 3, cz + 1, Blocks.STONE_BRICKS);
+        d.box(cx - 1, t + 1, cz + 2, cx + 1, t + 3, cz + 4, Blocks.STONE_BRICKS);
+        d.box(cx - 1, t + 1, cz + 5, cx + 1, t + 2, cz + 5, Blocks.MOSSY_STONE_BRICKS);
+        for (int a = -1; a <= 1; a++) d.set(cx + a, t + 3, cz + 5, net.minecraft.block.Blocks.STONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.NORTH));
+        for (int a = -1; a <= 1; a++) d.set(cx + a, t, cz + 3 + (a == 0 ? 1 : 0), net.minecraft.block.Blocks.STONE_BRICK_SLAB.getDefaultState().with(net.minecraft.block.SlabBlock.TYPE, net.minecraft.block.enums.SlabType.TOP));
+        d.set(cx - 1, t, cz + 5, s(Blocks.BONE_BLOCK)); d.set(cx + 1, t, cz + 5, s(Blocks.BONE_BLOCK)); // tusks
+        d.set(cx - 2, t + 2, cz + 2, s(Blocks.REDSTONE_BLOCK)); d.set(cx + 2, t + 2, cz + 2, s(Blocks.REDSTONE_BLOCK));
+        d.set(cx - 2, t + 3, cz + 2, net.minecraft.block.Blocks.STONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.EAST).with(StairsBlock.HALF, net.minecraft.block.enums.BlockHalf.TOP));
+        d.set(cx + 2, t + 3, cz + 2, net.minecraft.block.Blocks.STONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.WEST).with(StairsBlock.HALF, net.minecraft.block.enums.BlockHalf.TOP));
+        for (int sgn : new int[]{-1, 1}) { // horns: out to the side, then up and forward
+            d.set(cx + 3 * sgn, t + 3, cz - 1, s(Blocks.BONE_BLOCK).with(PillarBlock.AXIS, Direction.Axis.X));
+            d.set(cx + 4 * sgn, t + 3, cz - 1, s(Blocks.BONE_BLOCK).with(PillarBlock.AXIS, Direction.Axis.X));
+            d.set(cx + 4 * sgn, t + 4, cz - 1, s(Blocks.BONE_BLOCK));
+            d.set(cx + 4 * sgn, t + 5, cz, s(Blocks.BONE_BLOCK));
+            d.set(cx + 4 * sgn, t + 6, cz + 1, s(Blocks.BONE_BLOCK));
+        }
         return true;
     }
 

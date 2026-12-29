@@ -15,6 +15,10 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.Block;
+import net.minecraft.block.LanternBlock;
+import net.minecraft.block.LadderBlock;
+import net.minecraft.block.PillarBlock;
 import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.NbtComponent;
@@ -373,12 +377,60 @@ public final class Worlds {
         campAt = g != null ? g : farGround(w, 0, 0);
         final int X = campAt.getX(), Z = campAt.getZ(), y = campAt.getY();
         Draw d = new Draw(w);
-        if (!d.get(X, y - 1, Z).isOf(Blocks.STONE_BRICKS)) {
-            d.box(X - 3, y - 1, Z - 3, X + 3, y - 1, Z + 3, Blocks.STONE_BRICKS);
-            d.clear(X - 3, y, Z - 3, X + 3, y + 3, Z + 3);
-            for (int[] c : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) { d.set(X + c[0], y, Z + c[1], Blocks.STONE_BRICK_WALL); d.set(X + c[0], y + 1, Z + c[1], Blocks.LANTERN); }
-        }
+        if (!d.get(X, y - 1, Z).isOf(Blocks.STONE_BRICKS)) buildCamp(w, d, X, y, Z);
         return campAt;
+    }
+
+    /** The Far Lands camp: a round stone square with a campfire and log benches, two tents, a lookout and a signpost. */
+    static void buildCamp(ServerWorld w, Draw d, int X, int y, int Z) {
+        for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++) {
+            double dd = Math.sqrt(dx * dx + dz * dz);
+            if (dd > 7.4) continue;
+            d.foundation(X + dx, y - 2, Z + dz, Blocks.COBBLESTONE.getDefaultState(), 6);
+            d.set(X + dx, y - 1, Z + dz, dd < 1 ? Blocks.STONE_BRICKS : dd > 6.4 ? Blocks.MOSSY_COBBLESTONE : (dx + dz) % 3 == 0 ? Blocks.COBBLESTONE : Blocks.STONE_BRICKS);
+            for (int h = 0; h < 7; h++) d.set(X + dx, y + h, Z + dz, Blocks.AIR);
+        }
+        // campfire with log benches (south of where you arrive)
+        int fz = Z + 3;
+        d.set(X, y, fz, Blocks.CAMPFIRE);
+        d.set(X, y - 1, fz, Blocks.COBBLESTONE);
+        for (int a = -1; a <= 1; a++) {
+            d.set(X + a, y, fz + 2, Blocks.SPRUCE_LOG.getDefaultState().with(PillarBlock.AXIS, net.minecraft.util.math.Direction.Axis.X));
+            d.set(X - 2, y, fz + a, Blocks.SPRUCE_LOG.getDefaultState().with(PillarBlock.AXIS, net.minecraft.util.math.Direction.Axis.Z));
+            d.set(X + 2, y, fz + a, Blocks.SPRUCE_LOG.getDefaultState().with(PillarBlock.AXIS, net.minecraft.util.math.Direction.Axis.Z));
+        }
+        // two tents (white and red wool A-frames)
+        for (int[] t : new int[][]{{-5, -2, 0}, {5, -2, 1}}) {
+            int tx = X + t[0], tz = Z + t[1];
+            Block wool = t[2] == 0 ? Blocks.WHITE_WOOL : Blocks.RED_WOOL;
+            for (int dz = 0; dz <= 3; dz++) for (int h = 0; h <= 2; h++) {
+                d.set(tx - (2 - h), y + h, tz + dz, wool);
+                d.set(tx + (2 - h), y + h, tz + dz, wool);
+                if (dz == 0 && h < 2) for (int a = -(1 - h); a <= 1 - h; a++) if (a != 0 || h > 0) d.set(tx + a, y + h, tz, wool); // back wall
+            }
+            for (int dz = 0; dz <= 3; dz++) d.set(tx, y + 3, tz + dz, Blocks.SPRUCE_FENCE);
+            d.set(tx, y, tz + 1, t[2] == 0 ? Blocks.WHITE_BED : Blocks.RED_BED);
+            d.set(tx, y + 2, tz + 4, Blocks.LANTERN.getDefaultState().with(LanternBlock.HANGING, true));
+            d.set(tx, y + 3, tz + 4, Blocks.SPRUCE_FENCE);
+        }
+        // a little wooden lookout with a roof
+        int lx = X - 4, lz = Z + 5;
+        for (int[] c : new int[][]{{-1, -1}, {1, -1}, {-1, 1}, {1, 1}}) for (int h = 0; h < 5; h++) d.set(lx + c[0], y + h, lz + c[1], Blocks.SPRUCE_LOG);
+        d.box(lx - 1, y + 4, lz - 1, lx + 1, y + 4, lz + 1, Blocks.SPRUCE_PLANKS);
+        for (int h = 0; h < 4; h++) d.set(lx, y + h, lz + 2, Blocks.LADDER.getDefaultState().with(LadderBlock.FACING, net.minecraft.util.math.Direction.SOUTH));
+        d.set(lx, y + 4, lz + 1, Blocks.AIR);
+        Arch.pyramid(d, lx - 1, lz - 1, lx + 1, lz + 1, y + 7, Blocks.SPRUCE_STAIRS, Blocks.SPRUCE_PLANKS.getDefaultState());
+        for (int[] c : new int[][]{{-1, -1}, {1, -1}, {-1, 1}, {1, 1}}) for (int h = 5; h < 7; h++) d.set(lx + c[0], y + h, lz + c[1], Blocks.SPRUCE_FENCE);
+        // lantern posts around the square and a signpost to the temple
+        for (int i = 0; i < 6; i++) {
+            double a = i * Math.PI / 3 + 0.3;
+            int px = X + (int) Math.round(Math.cos(a) * 6.5), pz = Z + (int) Math.round(Math.sin(a) * 6.5);
+            if (!d.air(px, y, pz)) continue;
+            d.set(px, y, pz, Blocks.SPRUCE_FENCE); d.set(px, y + 1, pz, Blocks.SPRUCE_FENCE); d.set(px, y + 2, pz, Blocks.LANTERN);
+        }
+        d.set(X + 3, y, Z - 3, Blocks.SPRUCE_FENCE); d.set(X + 3, y + 1, Z - 3, Blocks.SPRUCE_FENCE);
+        Landmarks.sign(w, d, X + 4, y + 1, Z - 3, net.minecraft.util.math.Direction.EAST, "Lakerek's Temple ->");
+        d.set(X + 2, y, Z - 5, Blocks.BARREL); d.set(X + 3, y, Z - 5, Blocks.CRAFTING_TABLE); d.set(X + 1, y, Z - 5, Blocks.CHEST);
     }
 
     // ------------------------------------------------------------------ people
