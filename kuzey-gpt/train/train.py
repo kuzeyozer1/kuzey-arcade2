@@ -108,7 +108,7 @@ def main(path, out, minutes, init=None):
     lr_max = LR
     if start:
         model.load_state_dict(start["model"])
-        lr_max = LR / 5
+        lr_max = LR / float(os.environ.get("KGPT_LR_DIV", "5"))  # smaller nudges, so it keeps what it knows
     n_params = sum(p.numel() for p in model.parameters())
     print(f"Kuzey GPT has {n_params:,} dials (parameters) and knows {len(chars)} letters", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.05)
