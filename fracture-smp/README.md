@@ -316,4 +316,19 @@ Join. In a story fight you are knocked out instead of dying (no items lost); if 
 starts again. Chapters happen at the Unstable builds when the server has them; without the builds they happen at
 open spots out in the Overworld.
 
+### Fight Simulator
+
+Replay 23 big Unstable SMP fights: `/simulate` (or the **Fight Simulator** switch in the Story tab). There are 1v1
+duels (Wemmbu vs FlameFrags, the Tournament Final, Jaden_MAN, Eggchan, Lakerek, JamatoP vs Spoke...), boss fights
+(the Warden, the Chungies, NULL Wraiths, Clown Pierce, Mistrul, TheGodOfWar) and army battles with waves (2 vs 1000,
+the LAW HQ, Prison Breakout, Fort Feather, the Zam Invasion, the Mafia Raid, Purgatory).
+
+- `/simulate play <fight>` opens a lobby in chat. Click **[Pick]** to choose your side and fighter; other players get
+  a **[Join]** button and can take the other fighters, even on the other side. Bots play everyone nobody picked.
+- The host picks Easy, Normal, Hard or Insane and presses **[START]**. Bosses fight one level harder.
+- You get the fighter's kit; your own items, XP and place come back after (also if you log out or the server stops).
+  You are knocked out instead of dying, and there is no friendly fire on your side.
+- Win to earn stars (1 on Easy, 2 on Normal, 3 on Hard or Insane) and 40 coins for each new star. 10 minutes per
+  fight, up to 3 fights at once on a server.
+
 The story is in `src/story/`. Build without it with `./gradlew build -PnoStory`.

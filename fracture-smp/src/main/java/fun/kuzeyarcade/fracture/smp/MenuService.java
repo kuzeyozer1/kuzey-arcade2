@@ -62,7 +62,7 @@ public final class MenuService {
             "tpa", "tpahere", "tpaccept", "tpdeny", "stats", "leaderboard", "smp", "fracture", "menuclose",
             "kit", "coins", "pay", "shop", "daily", "quests", "bounty", "mode", "hearts", "lives", "withdraw", "revive",
             "ability", "power", "element", "gem", "glitch", "trust", "untrust", "manhunt", "cosmetic", "setting", "profile",
-            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures", "story",
+            "plugin", "preset", "claim", "unclaim", "clan", "ah", "crate", "forge", "legendary", "sit", "ec", "journal", "structures", "story", "simulate",
             // staff tab (each command checks for op itself)
             "mute", "unmute", "kick", "tempban", "freeze", "vanish", "staff", "grief", "/wand", "/undo", "/redo", "/desel");
         if (!allowed.contains(root)) return;

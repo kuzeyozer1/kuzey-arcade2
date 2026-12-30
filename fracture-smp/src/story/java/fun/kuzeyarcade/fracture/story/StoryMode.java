@@ -92,6 +92,7 @@ public final class StoryMode {
         for (JsonElement e : BOOK.getAsJsonArray("characters")) CHARACTERS.put(e.getAsJsonObject().get("id").getAsString(), e.getAsJsonObject());
         for (JsonElement e : BOOK.getAsJsonArray("chapters")) CHAPTERS.add(e.getAsJsonObject());
         FractureSMP.LOG.info("Story mode: {} chapters, {} characters", CHAPTERS.size(), CHARACTERS.size());
+        Simulator.init();
 
         CommandRegistrationCallback.EVENT.register((d, a, env) -> register(d));
         ServerLifecycleEvents.SERVER_STARTED.register(StoryMode::load);
@@ -101,6 +102,7 @@ public final class StoryMode {
         // in a story you never really die: you are knocked out (no items lost) and watch until the fight ends
         ServerLivingEntityEvents.ALLOW_DEATH.register((e, src, amount) -> {
             if (!(e instanceof ServerPlayerEntity p)) return true;
+            if (Simulator.knockOut(p)) return false;
             Session s = of(p);
             if (s == null) return true;
             s.knockedOut(p);
@@ -126,6 +128,8 @@ public final class StoryMode {
         public List<String> done = new ArrayList<>();
         public Set<String> flags = new HashSet<>();
         public List<JsonElement> savedInv;     // the player's own inventory while they play as someone else
+        public Map<String, Integer> stars = new HashMap<>(); // best stars in each simulator fight
+        public fun.kuzeyarcade.fracture.Data.Loc backTo;      // where to send them back if they left the game mid-fight
     }
     public static class Saved { public Map<String, Progress> players = new HashMap<>(); public Map<String, int[]> arenas = new HashMap<>(); }
     static Saved DATA = new Saved();
@@ -149,6 +153,7 @@ public final class StoryMode {
         save();
     }
     static void restoreInventory(ServerPlayerEntity p) {
+        fun.kuzeyarcade.fracture.smp.CombatTag.clear(p); // the fight was not real: logging out now must not kill you
         Progress pr = prog(p);
         if (pr.savedInv == null) return;
         p.getInventory().clear();
@@ -158,7 +163,10 @@ public final class StoryMode {
         save();
     }
     static void restoreIfNeeded(ServerPlayerEntity p) {
-        if (of(p) == null && prog(p).savedInv != null) { restoreInventory(p); p.sendMessage(Msg.ok("Story mode: your own items are back."), false); }
+        if (of(p) != null || Simulator.of(p) != null) return;
+        Progress pr = prog(p);
+        if (pr.savedInv != null) { restoreInventory(p); p.sendMessage(Msg.ok("Story mode: your own items are back."), false); }
+        if (pr.backTo != null) { fun.kuzeyarcade.fracture.Data.Loc l = pr.backTo; pr.backTo = null; save(); fun.kuzeyarcade.fracture.smp.Teleports.now(p, l, "where you were"); }
     }
 
     // ------------------------------------------------------------ helpers
@@ -188,6 +196,48 @@ public final class StoryMode {
     static final Set<UUID> OURS = new HashSet<>();
     static final List<Session> SESSIONS = new ArrayList<>();
     static Session of(ServerPlayerEntity p) { for (Session s : SESSIONS) if (s.members.contains(p.getUuid())) return s; return null; }
+
+    /** Where a chapter (or fight) happens: its build, its world, or an open spot far out in the Overworld (number n). */
+    record Spot(ServerWorld w, double x, double y, double z, float yaw) {}
+    static Spot spot(MinecraftServer server, JsonObject ch, int n) {
+        String at = s(ch, "at", "arena");
+        double[] a = at.startsWith("build:") ? UnstableBuilds.arrival(at.substring(6)) : null;
+        ServerWorld w = server.getOverworld();
+        if (a != null) return new Spot(w, a[0], a[1], a[2], (float) a[3]);
+        if (at.startsWith("world:")) { // played in the real Far Lands or Underworld
+            var key = at.equals("world:underworld") ? fun.kuzeyarcade.fracture.world.Worlds.UNDERWORLD : fun.kuzeyarcade.fracture.world.Worlds.FARLANDS;
+            double[] wa = fun.kuzeyarcade.fracture.world.Worlds.arrival(server, key);
+            if (wa != null) return new Spot(server.getWorld(key), wa[0], wa[1], wa[2], (float) wa[3]);
+        }
+        // no build (or not built yet): an open spot far out in the Overworld, one per chapter
+        if (DATA.arenas == null) DATA.arenas = new HashMap<>();
+        int[] known = DATA.arenas.get(s(ch, "id", ""));
+        if (known != null) { // found before: no need to look again (looking makes new land, which is slow)
+            w.getChunk(known[0] >> 4, known[1] >> 4);
+            return new Spot(w, known[0] + 0.5, w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, known[0], known[1]), known[1] + 0.5, 0);
+        }
+        int x0 = 40_000 + n * 600, z0 = 40_000, x = x0, z = z0;
+        // look around for dry land (not ocean or river)
+        search:
+        for (int r = 0; r <= 1024; r += 128)
+            for (int k = 0; k < (r == 0 ? 1 : 8); k++) {
+                double ang = k * Math.PI / 4;
+                int tx = x0 + (int) (Math.cos(ang) * r), tz = z0 + (int) (Math.sin(ang) * r);
+                w.getChunk(tx >> 4, tz >> 4);
+                int ty = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, tx, tz);
+                BlockPos below = new BlockPos(tx, ty - 1, tz);
+                if (!w.getBlockState(below).getFluidState().isEmpty() || ty < w.getSeaLevel()) continue;
+                boolean dry = true; // the ground around the middle must be dry too
+                for (int[] o : new int[][]{{12, 0}, {-12, 0}, {0, 12}, {0, -12}}) {
+                    int oy = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, tx + o[0], tz + o[1]);
+                    if (!w.getBlockState(new BlockPos(tx + o[0], oy - 1, tz + o[1])).getFluidState().isEmpty()) { dry = false; break; }
+                }
+                if (dry) { x = tx; z = tz; break search; }
+            }
+        DATA.arenas.put(s(ch, "id", ""), new int[]{x, z});
+        save();
+        return new Spot(w, x + 0.5, w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z), z + 0.5, 0);
+    }
 
     // ------------------------------------------------------------ one playing party
 
@@ -245,45 +295,8 @@ public final class StoryMode {
         // ---- place
 
         void place() {
-            String at = s(ch, "at", "arena");
-            double[] a = at.startsWith("build:") ? UnstableBuilds.arrival(at.substring(6)) : null;
-            w = server.getOverworld();
-            if (a != null) { ax = a[0]; ay = a[1]; az = a[2]; ayaw = (float) a[3]; return; }
-            if (at.startsWith("world:")) { // played in the real Far Lands or Underworld
-                var key = at.equals("world:underworld") ? fun.kuzeyarcade.fracture.world.Worlds.UNDERWORLD : fun.kuzeyarcade.fracture.world.Worlds.FARLANDS;
-                double[] wa = fun.kuzeyarcade.fracture.world.Worlds.arrival(server, key);
-                if (wa != null) { w = server.getWorld(key); ax = wa[0]; ay = wa[1]; az = wa[2]; ayaw = (float) wa[3]; return; }
-            }
-            // no build (or not built yet): an open spot far out in the Overworld, one per chapter
-            int n = CHAPTERS.indexOf(ch);
-            if (DATA.arenas == null) DATA.arenas = new HashMap<>();
-            int[] known = DATA.arenas.get(s(ch, "id", ""));
-            if (known != null) { // found before: no need to look again (looking makes new land, which is slow)
-                w.getChunk(known[0] >> 4, known[1] >> 4);
-                ax = known[0] + 0.5; az = known[1] + 0.5; ay = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, known[0], known[1]); ayaw = 0;
-                return;
-            }
-            int x0 = 40_000 + n * 600, z0 = 40_000, x = x0, z = z0;
-            // look around for dry land (not ocean or river)
-            search:
-            for (int r = 0; r <= 1024; r += 128)
-                for (int k = 0; k < (r == 0 ? 1 : 8); k++) {
-                    double ang = k * Math.PI / 4;
-                    int tx = x0 + (int) (Math.cos(ang) * r), tz = z0 + (int) (Math.sin(ang) * r);
-                    w.getChunk(tx >> 4, tz >> 4);
-                    int ty = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, tx, tz);
-                    BlockPos below = new BlockPos(tx, ty - 1, tz);
-                    if (!w.getBlockState(below).getFluidState().isEmpty() || ty < w.getSeaLevel()) continue;
-                    boolean dry = true; // the ground around the middle must be dry too
-                    for (int[] o : new int[][]{{12, 0}, {-12, 0}, {0, 12}, {0, -12}}) {
-                        int oy = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, tx + o[0], tz + o[1]);
-                        if (!w.getBlockState(new BlockPos(tx + o[0], oy - 1, tz + o[1])).getFluidState().isEmpty()) { dry = false; break; }
-                    }
-                    if (dry) { x = tx; z = tz; break search; }
-                }
-            DATA.arenas.put(s(ch, "id", ""), new int[]{x, z});
-            save();
-            ax = x + 0.5; az = z + 0.5; ay = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z); ayaw = 0;
+            Spot sp = spot(server, ch, CHAPTERS.indexOf(ch));
+            w = sp.w(); ax = sp.x(); ay = sp.y(); az = sp.z(); ayaw = sp.yaw();
         }
 
         Vec3d point(JsonObject st) {
@@ -693,7 +706,7 @@ public final class StoryMode {
                 ServerPlayerEntity other = c.getSource().getServer().getPlayerManager().getPlayer(StringArgumentType.getString(c, "player"));
                 Session s = other == null ? null : of(other);
                 if (s == null) { Msg.bad(c.getSource(), "That player is not playing a story."); return 0; }
-                if (of(p) != null) { Msg.bad(c.getSource(), "You are already in a story."); return 0; }
+                if (of(p) != null || Simulator.of(p) != null) { Msg.bad(c.getSource(), "You are already in a story or a fight."); return 0; }
                 s.join(p); return 1;
             })))
             .then(literal("quit").executes(c -> {
@@ -716,11 +729,12 @@ public final class StoryMode {
         JsonObject ch = chapter(id);
         if (ch == null) { p.sendMessage(Msg.bad("No chapter called " + id), false); return 0; }
         if (of(p) != null) { p.sendMessage(Msg.bad("You are already in a story. /story quit to stop."), false); return 0; }
+        if (Simulator.of(p) != null) { p.sendMessage(Msg.bad("You are in a simulator fight. /simulate leave first."), false); return 0; }
         if (!unlocked(p, CHAPTERS.indexOf(ch))) { p.sendMessage(Msg.bad("Finish the chapter before this one first."), false); return 0; }
         Session s = new Session(p.getEntityWorld().getServer(), ch, p);
         // friends standing near you come along
         for (ServerPlayerEntity o : p.getEntityWorld().getServer().getPlayerManager().getPlayerList())
-            if (o != p && of(o) == null && o.getEntityWorld() == p.getEntityWorld() && o.squaredDistanceTo(p) < 24 * 24 && !o.isSpectator()) s.members.add(o.getUuid());
+            if (o != p && of(o) == null && Simulator.of(o) == null && o.getEntityWorld() == p.getEntityWorld() && o.squaredDistanceTo(p) < 24 * 24 && !o.isSpectator()) s.members.add(o.getUuid());
         SESSIONS.add(s);
         s.start();
         // tell everyone else they can join
@@ -773,6 +787,8 @@ public final class StoryMode {
         }
         m.put("chapters", chs);
         m.put("playing", of(p) != null);
+        m.put("fights", Simulator.menuData(p));
+        m.put("inFight", Simulator.of(p) != null);
         return m;
     }
 }

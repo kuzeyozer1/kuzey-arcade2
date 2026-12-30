@@ -1,0 +1,197 @@
+{
+  "about": "Fight Simulator: replay the big fights of the Unstable SMP. Pick a side and who you are; friends can take the other fighters and bots play everyone nobody picked. Kuzey's own versions, made for Fracture.",
+  "fights": [
+    {
+      "id": "flame_rematch", "title": "Wemmbu vs FlameFrags", "arc": "1v1 duels",
+      "about": "The first rematch: the survivor against the best PvP player on the server.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu1stRematch", "Wemmbu2"]}]},
+        {"name": "FlameFrags", "color": "red", "fighters": [{"name": "FlameFrags", "kit": ["Flame1stRematch", "FlameFrags"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "tournament_final", "title": "The Tournament Final", "arc": "1v1 duels",
+      "about": "The Unstable tournament comes down to two players in one arena.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["WemmbuAJTournament"]}]},
+        {"name": "FlameFrags", "color": "red", "fighters": [{"name": "FlameFrags", "kit": ["FlameAJTournament"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "jaden_wemmbu", "title": "Jaden_MAN vs Wemmbu", "arc": "1v1 duels",
+      "about": "Jaden_MAN's first fight against Wemmbu.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu2", "Wemmbu1stRematch"]}]},
+        {"name": "Jaden_MAN", "color": "orange", "fighters": [{"name": "Jaden_MAN", "kit": ["JadenManfirstfight", "Jaden_MAN"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "egg_wemmbu", "title": "Eggchan vs Wemmbu", "arc": "1v1 duels",
+      "about": "Best friends, one fight. Who wins?",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu2"]}]},
+        {"name": "Eggchan", "color": "yellow", "fighters": [{"name": "Eggchan", "kit": ["eggchan"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "lakerek_wemmbu", "title": "Lakerek vs Wemmbu", "arc": "1v1 duels",
+      "about": "Out in the Far Lands, Lakerek wants Wemmbu gone.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["wemmbufarlands", "Wemmbu2"]}]},
+        {"name": "Lakerek", "color": "purple", "fighters": [{"name": "Lakerek", "kit": ["Lakerek"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "jamato_spoke", "title": "JamatoP vs Spoke", "arc": "1v1 duels",
+      "about": "Two NULL secrets, one winner.",
+      "sides": [
+        {"name": "Spoke", "color": "green", "fighters": [{"name": "Spoke", "kit": ["Spoke", "Spoke99Accuracy"]}]},
+        {"name": "JamatoP", "color": "purple", "fighters": [{"name": "JamatoP", "kit": ["jamatoP", "jamato"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "shoe_wemmbu", "title": "ShoeBilly vs Wemmbu", "arc": "1v1 duels",
+      "about": "Cindercrest's ShoeBilly takes on Wemmbu.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu2"]}]},
+        {"name": "ShoeBilly", "color": "orange", "fighters": [{"name": "ShoeBilly", "kit": ["ShoeBilly_CinderCrest", "Shoe_Billy"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "theo_shoe", "title": "Theo vs ShoeBilly", "arc": "1v1 duels",
+      "about": "Theo against ShoeBilly in a straight fight.",
+      "sides": [
+        {"name": "Theo", "color": "green", "fighters": [{"name": "Theo", "kit": ["RealTheo_2", "TheoBot"]}]},
+        {"name": "ShoeBilly", "color": "orange", "fighters": [{"name": "ShoeBilly", "kit": ["Shoe_Billy", "ShoeBilly_CinderCrest"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "spoke_leow", "title": "Spoke vs Leow0k", "arc": "1v1 duels",
+      "about": "Spoke and Leow0k settle it.",
+      "sides": [
+        {"name": "Spoke", "color": "green", "fighters": [{"name": "Spoke", "kit": ["Spoke"]}]},
+        {"name": "Leow0k", "color": "yellow", "fighters": [{"name": "Leow0k", "kit": ["leow0k"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "arachnid_wemmbu", "title": "Wemmbu vs Arachn1d", "arc": "1v1 duels",
+      "about": "Deep in the caves, Wemmbu meets Arachn1d.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["WemmbuArachn1d", "Arachnid_Wemmbu"]}]},
+        {"name": "Arachn1d", "color": "purple", "fighters": [{"name": "Arachn1d", "kit": ["Arachn1dArachn1d"], "boss": true}]}
+      ]
+    },
+    {
+      "id": "warden_wemmbu", "title": "Warden vs Wemmbu", "arc": "Boss fights",
+      "about": "The Warden Chungus wakes up. Wemmbu has to stop it.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu2"]}]},
+        {"name": "Warden", "color": "purple", "fighters": [{"name": "WardenChungus", "kit": ["wardenchungus"], "boss": true, "hp": 60}]}
+      ]
+    },
+    {
+      "id": "chungies", "title": "Wemmbu vs the Chungies", "arc": "Boss fights",
+      "about": "One Wemmbu, a whole cave full of Chungies.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["WemmbuArachn1d", "Wemmbu2"]}, {"name": "Eggchan", "kit": ["eggchan"]}]},
+        {"name": "Chungies", "color": "orange", "fighters": [{"name": "Chungie", "kit": ["Cave_Chungy", "Cave_Chungy_2", "Cave_Chungy_3"], "n": 6}]}
+      ]
+    },
+    {
+      "id": "null_wraiths", "title": "Wemmbu vs the NULL Wraiths", "arc": "Boss fights",
+      "about": "Green wraiths come out of the dark.",
+      "sides": [
+        {"name": "Wemmbu", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["wemmbunull", "Wemmbu2"]}, {"name": "JumperWho", "kit": ["JumperWhoNULL", "JumperWho"]}]},
+        {"name": "Wraiths", "color": "green", "fighters": [{"name": "Wraith", "kit": ["greenwraith", "greenwraith_2"], "n": 3}, {"name": "MiniWraith", "kit": ["Mini-Wraith"], "n": 3}]}
+      ]
+    },
+    {
+      "id": "flame_clown", "title": "FlameFrags vs Clown Pierce", "arc": "Boss fights",
+      "about": "Clown Pierce and his clowns against FlameFrags.",
+      "sides": [
+        {"name": "FlameFrags", "color": "red", "fighters": [{"name": "FlameFrags", "kit": ["FlameFrags"]}]},
+        {"name": "Clowns", "color": "yellow", "fighters": [{"name": "ClownPierce", "kit": ["ClownPierce"], "boss": true, "hp": 40}, {"name": "Clown", "kit": ["clownsoldier"], "n": 4}]}
+      ]
+    },
+    {
+      "id": "mist", "title": "FlameFrags vs Mistrul", "arc": "Boss fights",
+      "about": "FlameFrags walks into the Mist Civilization.",
+      "sides": [
+        {"name": "FlameFrags", "color": "red", "fighters": [{"name": "FlameFrags", "kit": ["FlameFrags"]}, {"name": "Wemmbu", "kit": ["WemmbuMist", "Wemmbu2"]}]},
+        {"name": "Mist", "color": "white", "fighters": [{"name": "Mistrul", "kit": ["Mistrult"], "boss": true, "hp": 40}, {"name": "MistGuard", "kit": ["People_Mist", "People_Mist_2", "People_Mist_3"], "n": 5}]}
+      ]
+    },
+    {
+      "id": "god_of_war", "title": "TheGodOfWar", "arc": "Boss fights",
+      "about": "The God of War and his spirits. Bring friends.",
+      "sides": [
+        {"name": "Heroes", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["WemmbuEndOfTheNewestVid", "Wemmbu2"]}, {"name": "FlameFrags", "kit": ["FlameFrags"]}, {"name": "Spoke", "kit": ["Spoke"]}]},
+        {"name": "God of War", "color": "red", "fighters": [{"name": "TheGodOfWar", "kit": ["theg0dofwar"], "boss": true, "hp": 80}, {"name": "WarSpirit", "kit": ["GoWBot"], "n": 3}]}
+      ]
+    },
+    {
+      "id": "two_v_1000", "title": "2 vs 1000", "arc": "Army battles",
+      "about": "Wemmbu and FlameFrags against the whole LAW army, wave after wave.",
+      "sides": [
+        {"name": "Wemmbu & Flame", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["WemmbuPost2v1000", "Wemmbu2"]}, {"name": "FlameFrags", "kit": ["FlamePost2v1000", "FlameFrags"]}]},
+        {"name": "The LAW", "color": "blue", "fighters": [{"name": "LAWSoldier", "kit": ["Lawparrotarmy", "Lawparrotarmy_2"], "n": 8}],
+          "waves": [
+            [{"name": "LAWSoldier", "kit": ["Lawparrotarmy_3", "Law20"], "n": 8}, {"name": "LAWArcher", "kit": ["Bow"], "n": 3}],
+            [{"name": "LAWElite", "kit": ["CMLawDiamond", "LettuceKv1000"], "n": 4}, {"name": "LettuceK", "kit": ["LettuceKv1000", "LettuceK"], "boss": true, "hp": 40}]
+          ]}
+      ]
+    },
+    {
+      "id": "law_hq", "title": "The LAW HQ fight", "arc": "Army battles",
+      "about": "Storm the LAW HQ and beat LettuceK's elite.",
+      "sides": [
+        {"name": "Raiders", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu2"]}, {"name": "FlameFrags", "kit": ["FlameFrags"]}, {"name": "Spoke", "kit": ["Spoke"]}]},
+        {"name": "The LAW", "color": "blue", "fighters": [{"name": "LAWSoldier", "kit": ["lawsoliderHQ", "lawsoliderHQ_2"], "n": 6}],
+          "waves": [[{"name": "LAWElite", "kit": ["CMLawDiamond"], "n": 2}, {"name": "LettuceK", "kit": ["LettuceK"], "boss": true, "hp": 40}]]}
+      ]
+    },
+    {
+      "id": "prison_break", "title": "Prison Breakout", "arc": "Army battles",
+      "about": "Break out of Capital City Prison past the guards and Warden SargeLAW.",
+      "sides": [
+        {"name": "Prisoners", "color": "orange", "fighters": [{"name": "Wemmbu", "kit": ["PrisonbreakWemmbu"]}, {"name": "Spoke", "kit": ["PrisonbreakSpokeIsHere"]}, {"name": "JumperWho", "kit": ["PrisonbreakJumperWho"]}, {"name": "FlameFrags", "kit": ["PrisonbreakFlameFrags"]}]},
+        {"name": "Prison guards", "color": "blue", "fighters": [{"name": "PrisonGuard", "kit": ["PrisonBreakLawPrisonLawmen", "PrisonbreakLawHQLawmen"], "n": 6}],
+          "waves": [[{"name": "SargeLAW", "kit": ["PrisonBreakSargeLAWPrison", "SargeLAW"], "boss": true, "hp": 40}, {"name": "PrisonGuard", "kit": ["PrisonbreakLawHQLawmen"], "n": 3}]]}
+      ]
+    },
+    {
+      "id": "cindercrest", "title": "The Battle of Fort Feather", "arc": "Army battles",
+      "about": "Cindercrest defends Fort Feather against a LAW attack. Pick a side!",
+      "sides": [
+        {"name": "Cindercrest", "color": "orange", "fighters": [{"name": "ShoeBilly", "kit": ["ShoeBilly_CinderCrest"]}, {"name": "FlameFrags", "kit": ["Flamefrags_CinderCrest", "FlameFrags"]}, {"name": "CinderSoldier", "kit": ["Cindercrest_Soldier", "Cindercrest_Soldier_2"], "n": 6}]},
+        {"name": "The LAW", "color": "blue", "fighters": [{"name": "SargeLAW", "kit": ["SargeLAW", "SargeLawBot"], "boss": true}, {"name": "LAWSoldier", "kit": ["lawsoliderHQ", "lawsoliderHQ_2", "Law20"], "n": 7}]}
+      ]
+    },
+    {
+      "id": "zam_invasion", "title": "The Zam Invasion", "arc": "Army battles",
+      "about": "Prince Zam's empire marches. Hold the line.",
+      "sides": [
+        {"name": "Defenders", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["Wemmbu2"]}, {"name": "Spoke", "kit": ["spokezam", "Spoke"]}]},
+        {"name": "Zam's Empire", "color": "yellow", "fighters": [{"name": "ZamGuard", "kit": ["zamempire"], "n": 6}],
+          "waves": [[{"name": "PrinceZam", "kit": ["PrinceZam", "PrisonBreakPrinceZamBot"], "boss": true, "hp": 40}, {"name": "ZamGuard", "kit": ["zamempire"], "n": 3}]]}
+      ]
+    },
+    {
+      "id": "mafia", "title": "The Mafia Raid", "arc": "Army battles",
+      "about": "The Mafia comes for Wemmbu and FlameFrags in the mesa.",
+      "sides": [
+        {"name": "Wemmbu & Flame", "color": "aqua", "fighters": [{"name": "Wemmbu", "kit": ["WemmbuMesaMafia", "Wemmbu2"]}, {"name": "FlameFrags", "kit": ["FlameMafiaMesa", "FlameFrags"]}]},
+        {"name": "The Mafia", "color": "purple", "fighters": [{"name": "Mafia", "kit": ["mafia", "mafiairon", "mafiadia"], "n": 6}, {"name": "MafiaCop", "kit": ["mafiacop"], "n": 2}]}
+      ]
+    },
+    {
+      "id": "purgatory", "title": "Purgatory Finale", "arc": "Army battles",
+      "about": "Spoke's last stand in Purgatory against the NULL army and Jamato.",
+      "sides": [
+        {"name": "Spoke's side", "color": "green", "fighters": [{"name": "Spoke", "kit": ["spokepurgatory", "Spoke"]}, {"name": "Wemmbu", "kit": ["wemmbunull", "Wemmbu2"]}, {"name": "JumperWho", "kit": ["JumperWhoNULL"]}]},
+        {"name": "NULL", "color": "purple", "fighters": [{"name": "NullGuard", "kit": ["NullSolider", "NullArmy"], "n": 6}],
+          "waves": [[{"name": "Jamato", "kit": ["NullJamatoP", "jamato"], "boss": true, "hp": 40}, {"name": "NullSoldier", "kit": ["NullSpokeArmy"], "n": 4}]]}
+      ]
+    }
+  ]
+}
