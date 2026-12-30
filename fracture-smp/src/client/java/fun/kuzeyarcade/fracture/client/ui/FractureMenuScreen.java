@@ -52,6 +52,8 @@ public class FractureMenuScreen extends Screen {
     /** The kit picked for new bots ("" = use Weapon/Armor), and whether the Kits tab is picking one right now. */
     static String botKit = "", botKitName = "", botKitIcon = "";
     static boolean pickKitForBot = false;
+    /** Story tab: show the Fight Simulator instead of the chapters. */
+    static boolean storyFights = false;
     Tab tab = lastTab;
     final long opened = System.currentTimeMillis();
     long tabChanged = System.currentTimeMillis();
@@ -994,6 +996,11 @@ public class FractureMenuScreen extends Screen {
             return;
         }
         boolean playing = bool(st, "playing");
+        // Chapters | Fights switch (the Fight Simulator)
+        int px = cx + 4 + textRenderer.getWidth("Unstable Story") + 14;
+        px += pill(c, "stTabC", px, cy, "Chapters", !storyFights, Ui.CYAN, () -> storyFights = false) + 4;
+        pill(c, "stTabF", px, cy, "⚔ Fight Simulator", storyFights, Ui.GOLD, () -> storyFights = true);
+        if (storyFights) { fights(c, st, playing); return; }
         c.drawText(textRenderer, Ui.trim(textRenderer, "You play as: " + str(st, "characterName", "you") + "   ·   Friends near you join when you press Play.", cw - 90), cx + 4, cy + 16, Ui.DIM, false);
         if (playing) button(c, "stQuit", cx + cw - 64, cy, 60, 14, "Quit story", 2, true, () -> { send("story quit"); close(); });
 
@@ -1031,6 +1038,42 @@ public class FractureMenuScreen extends Screen {
             c.drawText(textRenderer, Ui.trim(textRenderer, (i + 1) + ". " + str(b, "title", id), colW - 80), x + 24, y + 5, open ? Ui.TEXT : Ui.MUTED, false);
             c.drawText(textRenderer, Ui.trim(textRenderer, done ? "✔ Done · " + str(b, "arc", "") : open ? str(b, "arc", "") : "🔒 Finish the chapter before", colW - 80), x + 24, y + 18, done ? Ui.GREEN : open ? Ui.GOLD : Ui.MUTED, false);
             if (open && !playing) button(c, "stP" + id, x + colW - 50, y + 4, 46, 16, done ? "Replay" : "Play", 3, true, () -> { send("story play " + id); close(); });
+        }
+        scrollEnd(c);
+    }
+
+    /** The Fight Simulator: replay the big Unstable fights. Play opens a lobby in chat where you pick your side and fighter. */
+    void fights(DrawContext c, JsonObject st, boolean playing) {
+        JsonArray list = arr(st, "fights");
+        boolean inFight = bool(st, "inFight");
+        if (list.isEmpty()) { card(c, cx + 2, cy + 20, cw - 4, 40); c.drawText(textRenderer, "The Fight Simulator is not on this server.", cx + 10, cy + 30, Ui.MUTED, false); return; }
+        int got = 0;
+        for (int i = 0; i < list.size(); i++) got += num(list.get(i).getAsJsonObject(), "stars", 0);
+        String total = "★ " + got + "/" + list.size() * 3;
+        int tw = textRenderer.getWidth(total);
+        c.drawText(textRenderer, total, cx + cw - 4 - tw, cy + 18, Ui.GOLD, false);
+        c.drawText(textRenderer, Ui.trim(textRenderer, "Play as anyone. Friends take the other fighters, bots play the rest.", cw - 16 - tw), cx + 4, cy + 18, Ui.DIM, false);
+        if (inFight) button(c, "fiLeave", cx + cw - 70, cy - 1, 66, 14, "Leave fight", 2, true, () -> { send("simulate leave"); close(); });
+        int ltop = cy + 32, h = ch - (ltop - cy), rowH = 34, colW = (cw - 10) / 2;
+        int rows = (list.size() + 1) / 2;
+        int sc = scrollBegin(c, "fights", cx, ltop, cw, h, rows * (rowH + 4));
+        for (int i = 0; i < list.size(); i++) {
+            JsonObject b = list.get(i).getAsJsonObject();
+            String id = str(b, "id", "");
+            int x = cx + 2 + (i % 2) * (colW + 6), y = ltop + (i / 2) * (rowH + 4) - sc;
+            if (y + rowH < ltop || y > ltop + h) continue;
+            int stars = num(b, "stars", 0);
+            String arc = str(b, "arc", "");
+            float hv = hov("fi" + id, x, y, colW, rowH);
+            Ui.panel(c, x, y, colW, rowH, Ui.lerp(0x80181226, Ui.CARD_HI, hv), Ui.lerp(Ui.LINE, stars == 3 ? Ui.GOLD : stars > 0 ? Ui.GREEN : Ui.CYAN, hv));
+            c.drawItem(new ItemStack(arc.startsWith("Army") ? Items.WHITE_BANNER : arc.startsWith("Boss") ? Items.WITHER_SKELETON_SKULL : Items.IRON_SWORD), x + 4, y + 4);
+            c.drawText(textRenderer, Ui.trim(textRenderer, str(b, "title", id), colW - 80), x + 24, y + 5, Ui.TEXT, false);
+            c.drawText(textRenderer, "★".repeat(stars), x + 24, y + 18, Ui.GOLD, false);
+            c.drawText(textRenderer, "☆".repeat(3 - stars), x + 24 + textRenderer.getWidth("★".repeat(stars)), y + 18, Ui.MUTED, false);
+            String title = str(b, "title", id), vs = str(b, "vs", "");
+            String sub = title.contains(" vs ") ? arc : vs; // a duel's title already says who fights
+            c.drawText(textRenderer, Ui.trim(textRenderer, sub, colW - 112), x + 58, y + 18, Ui.MUTED, false);
+            if (!playing && !inFight) button(c, "fiP" + id, x + colW - 50, y + 4, 46, 16, "Play", 3, true, () -> { send("simulate play " + id); close(); });
         }
         scrollEnd(c);
     }
