@@ -1,0 +1,152 @@
+{
+  "players": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": {
+      "character": "me",
+      "done": [],
+      "flags": [],
+      "stars": {
+        "egg_wemmbu": 2,
+        "two_v_1000": 2,
+        "jamato_spoke": 2,
+        "great_sea": 2,
+        "duel_at_spawn": 2,
+        "wemmbu_spoke_end": 2,
+        "theo_oroboros": 2,
+        "parrot_wifies": 2,
+        "boosfer_bandits": 2,
+        "six_day_battle": 2,
+        "nether_invasion": 2,
+        "highwater": 2,
+        "square_civ": 2,
+        "stasis_chambers": 2,
+        "royal_betrayal": 2,
+        "capital_gates": 2,
+        "highwater_lighthouse": 2,
+        "newtopia": 2,
+        "end_civ_siege": 2,
+        "farlands_civ": 2,
+        "spawn_prison": 2,
+        "great_farm_war": 2,
+        "arachnid_backstab": 2
+      }
+    }
+  },
+  "arenas": {
+    "sim_flame_rematch": [
+      100000,
+      40000
+    ],
+    "sim_egg_wemmbu": [
+      101800,
+      40000
+    ],
+    "sim_two_v_1000": [
+      109600,
+      40000
+    ],
+    "sim_tournament_final": [
+      100600,
+      40000
+    ],
+    "sim_spoke_leow": [
+      104800,
+      40000
+    ],
+    "sim_theo_shoe": [
+      104200,
+      40000
+    ],
+    "ch1": [
+      40000,
+      40000
+    ],
+    "sim_jamato_spoke": [
+      103000,
+      40000
+    ],
+    "sim_mafia": [
+      112728,
+      40000
+    ],
+    "sim_great_sea": [
+      117656,
+      40000
+    ],
+    "sim_duel_at_spawn": [
+      106000,
+      40000
+    ],
+    "sim_wemmbu_spoke_end": [
+      106600,
+      40000
+    ],
+    "sim_theo_oroboros": [
+      107200,
+      40000
+    ],
+    "sim_parrot_wifies": [
+      107928,
+      40000
+    ],
+    "sim_capital_gates": [
+      116712,
+      40000
+    ],
+    "sim_boosfer_bandits": [
+      116672,
+      40000
+    ],
+    "sim_six_day_battle": [
+      118000,
+      40000
+    ],
+    "sim_nether_invasion": [
+      118600,
+      40128
+    ],
+    "sim_highwater": [
+      119200,
+      40000
+    ],
+    "sim_highwater_lighthouse": [
+      120071,
+      40271
+    ],
+    "sim_newtopia": [
+      120219,
+      40181
+    ],
+    "sim_end_civ_siege": [
+      121000,
+      40000
+    ],
+    "sim_square_civ": [
+      121510,
+      39910
+    ],
+    "sim_farlands_civ": [
+      122200,
+      40000
+    ],
+    "sim_spawn_prison": [
+      122288,
+      40000
+    ],
+    "sim_stasis_chambers": [
+      123581,
+      40181
+    ],
+    "sim_great_farm_war": [
+      124000,
+      40256
+    ],
+    "sim_royal_betrayal": [
+      124728,
+      40000
+    ],
+    "sim_arachnid_backstab": [
+      125200,
+      40000
+    ]
+  }
+}

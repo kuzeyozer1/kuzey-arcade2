@@ -1,0 +1,454 @@
+{
+  "homes": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": {}
+  },
+  "backs": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": {
+      "dim": "minecraft:overworld",
+      "x": -6.21112963678107,
+      "y": 55.0,
+      "z": -26.69999998807907,
+      "yaw": 61.35001,
+      "pitch": 24.600004
+    }
+  },
+  "stats": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": {
+      "name": "Tester",
+      "kills": 0,
+      "deaths": 0,
+      "botKills": 0,
+      "strikes": 0,
+      "eventsWon": 0,
+      "botsSummoned": 55
+    }
+  },
+  "bannedItems": [],
+  "enchantLimits": {},
+  "landmarks": {},
+  "outposts": [
+    {
+      "dim": "minecraft:overworld",
+      "x": 99944.0,
+      "y": 66.0,
+      "z": 39992.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 100072.0,
+      "y": 82.0,
+      "z": 39880.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 99832.0,
+      "y": 64.0,
+      "z": 39784.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 101736.0,
+      "y": 102.0,
+      "z": 40104.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 101656.0,
+      "y": 77.0,
+      "z": 40072.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 109656.0,
+      "y": 70.0,
+      "z": 39992.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 109416.0,
+      "y": 69.0,
+      "z": 40072.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 104200.0,
+      "y": 116.0,
+      "z": 39992.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 104216.0,
+      "y": 111.0,
+      "z": 39944.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 102936.0,
+      "y": 64.0,
+      "z": 39960.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 117720.0,
+      "y": 88.0,
+      "z": 39928.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 117576.0,
+      "y": 63.0,
+      "z": 40040.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 117624.0,
+      "y": 64.0,
+      "z": 40136.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 117672.0,
+      "y": 80.0,
+      "z": 39800.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 106008.0,
+      "y": 80.0,
+      "z": 40040.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 106488.0,
+      "y": 110.0,
+      "z": 39880.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 107128.0,
+      "y": 63.0,
+      "z": 40104.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 116760.0,
+      "y": 68.0,
+      "z": 39992.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 117928.0,
+      "y": 71.0,
+      "z": 39864.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 118088.0,
+      "y": 65.0,
+      "z": 40152.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 118488.0,
+      "y": 69.0,
+      "z": 40136.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 118472.0,
+      "y": 64.0,
+      "z": 39944.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 119144.0,
+      "y": 68.0,
+      "z": 39976.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 119160.0,
+      "y": 65.0,
+      "z": 39896.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121000.0,
+      "y": 65.0,
+      "z": 39912.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121400.0,
+      "y": 65.0,
+      "z": 39800.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121384.0,
+      "y": 72.0,
+      "z": 39976.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121640.0,
+      "y": 75.0,
+      "z": 39768.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121640.0,
+      "y": 69.0,
+      "z": 39864.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121544.0,
+      "y": 64.0,
+      "z": 39704.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 121320.0,
+      "y": 76.0,
+      "z": 39768.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 122392.0,
+      "y": 71.0,
+      "z": 40088.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 122456.0,
+      "y": 69.0,
+      "z": 39784.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 123960.0,
+      "y": 69.0,
+      "z": 40232.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 123928.0,
+      "y": 67.0,
+      "z": 40392.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 123848.0,
+      "y": 74.0,
+      "z": 40200.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 124168.0,
+      "y": 71.0,
+      "z": 40312.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 124648.0,
+      "y": 64.0,
+      "z": 40120.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 125144.0,
+      "y": 64.0,
+      "z": 40072.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "dim": "minecraft:overworld",
+      "x": 122504.0,
+      "y": 65.0,
+      "z": 39944.0,
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  ],
+  "discovered": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": [
+      7,
+      33
+    ]
+  },
+  "orbital": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": {
+      "selected": "ORBITAL",
+      "shot": "NUKE",
+      "stabDepth": 24,
+      "nukeRings": 5,
+      "radarPattern": "RINGS",
+      "radarRadius": 16,
+      "mob": "zombie",
+      "mobCount": 6,
+      "expanded": false,
+      "portals": 4,
+      "portalBlockDamage": true,
+      "breakPortals": true,
+      "stasisGuards": true,
+      "guardCount": 3
+    }
+  },
+  "lastStrike": {},
+  "profiles": {
+    "f3d28cb0-7225-3cb1-baeb-2dadd2be89ae": {
+      "name": "Tester",
+      "coins": 2100,
+      "coinsEarned": 2000,
+      "kitUsed": {},
+      "dailyStreak": 0,
+      "lastDaily": 0,
+      "questDay": "2026-12-30",
+      "quests": [
+        {
+          "id": "summon",
+          "progress": 3,
+          "goal": 3,
+          "reward": 40,
+          "claimed": true
+        },
+        {
+          "id": "walk",
+          "progress": 1410,
+          "goal": 1500,
+          "reward": 60,
+          "claimed": false
+        },
+        {
+          "id": "strike",
+          "progress": 0,
+          "goal": 1,
+          "reward": 80,
+          "claimed": false
+        }
+      ],
+      "questsDone": 1,
+      "achievements": [],
+      "owned": [],
+      "trail": "",
+      "killEffect": "",
+      "title": "",
+      "chatColor": "",
+      "settings": {},
+      "hearts": 10,
+      "lives": 3,
+      "eliminated": false,
+      "gem": "",
+      "gemEnergy": 3,
+      "glitch": "",
+      "glitchRolled": 0,
+      "element": "",
+      "powerSource": "",
+      "cooldowns": {},
+      "trusts": [],
+      "bountyTarget": "",
+      "streak": 0,
+      "bestStreak": 0,
+      "extraClaims": 0,
+      "crateKeys": {},
+      "lastFreeKey": 0,
+      "crateSeq": 0,
+      "lastCrate": "",
+      "lastCrateIndex": 0,
+      "gotJournal": true,
+      "blocksMined": 0,
+      "mobKills": 0,
+      "walked": 1917.6225365620344
+    }
+  },
+  "mutes": {},
+  "muteReasons": {},
+  "vanished": [],
+  "staffMode": {},
+  "bounties": {},
+  "runners": [],
+  "claims": {},
+  "clans": {},
+  "auctions": [],
+  "auctionSeq": 0,
+  "legendary": {},
+  "eggHolder": ""
+}

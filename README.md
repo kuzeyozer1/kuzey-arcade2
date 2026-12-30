@@ -150,9 +150,9 @@ These are built by GitHub Actions; each push to their folder puts the newest jar
   Prison and a daily prize wheel. Needs Java 21. Workflow: `.github/workflows/kuzeycraft.yml`.
 - `unstable-freeplay/`: **Unstable SMP: Free Play**, a fan-made Fabric mod for Minecraft 1.21.11 with factions, jail,
   coins and shops, bosses and quests, and (1.1) jobs, daily rewards, homes, server events and leaderboards. See its own README. Workflow: `.github/workflows/unstable-freeplay.yml`.
-- `fracture-smp/`: **Fracture SMP**, an original Fabric mod for Minecraft 1.21.11 with 7 orbital cannons, PvP bots
-  with any name, 12 SMP modes, 18 kits, coins, quests, bounties, cosmetics, events, homes/TPA and a 16-tab control menu (press M).
-  Download page: `fracture/`. See its own README. Workflow: `.github/workflows/fracture-smp.yml`.
+- **Fracture SMP** (the Fabric mod, the Paper plugin and the Bedrock add-on) moved to the private repo
+  `kuzeyozer1/fracture-private` on 30 December 2026. Its website is fracture.kuzeyarcade.fun (repo `kuzeyozer1/Fracture`);
+  `fracture/` here only forwards there.
 
 ## Publishing
 - **GitHub Pages** publishes this folder to kuzeyarcade.fun about 30 to 90 seconds after a pull request is merged to `main`.

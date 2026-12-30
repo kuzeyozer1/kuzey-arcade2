@@ -1,0 +1,16 @@
+{
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-29 17:14:47 +0000"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:snowy_plains": "2026-12-29 18:01:19 +0000",
+      "minecraft:lush_caves": "2026-12-29 17:14:48 +0000"
+    },
+    "done": false
+  },
+  "DataVersion": 4671
+}
