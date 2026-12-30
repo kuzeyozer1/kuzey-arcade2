@@ -5,6 +5,7 @@ import fun.kuzeyarcade.fracture.bot.BotEntity;
 import net.minecraft.client.render.entity.BipedEntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.feature.ArmorFeatureRenderer;
+import net.minecraft.client.render.entity.feature.ElytraFeatureRenderer;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.EquipmentModelData;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
@@ -25,6 +26,7 @@ public class BotEntityRenderer extends BipedEntityRenderer<BotEntity, PlayerEnti
         this.addFeature(new ArmorFeatureRenderer<>(this,
             EquipmentModelData.mapToEntityModel(EntityModelLayers.PLAYER_EQUIPMENT, ctx.getEntityModels(), root -> new PlayerEntityModel(root, false)),
             ctx.getEquipmentRenderer()));
+        this.addFeature(new ElytraFeatureRenderer<>(this, ctx.getEntityModels(), ctx.getEquipmentRenderer()));
     }
 
     public static Identifier textureFor(String skin, String name) {

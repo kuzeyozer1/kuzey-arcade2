@@ -111,7 +111,7 @@ Enchanted Golden Apple (8 gold blocks + apple), Trident, Saddle, Name Tag, Bottl
 ```
 /menu  /fracture help
 /bot summon <any name> [easy|normal|hard|insane] [kit]   /bot squad <n> [difficulty] [prefix] [kit]   /bot set <bot> kit <kit|none>
-/bot set <bot> difficulty|weapon|armor|skin|team|mode <value>
+/bot set <bot> difficulty|weapon|armor|skin|team|mode|style <value>   /bot styles   /bot debug true|false (op)
 /bot follow|guard|attack|freeze|unfreeze|tp|tpto|say|info|remove <bot>
 /bot duel [difficulty] [weapon]   /bot list   /bot removeall (op)
 /bot battle <per side> [red class] [blue class] [difficulty] (op)   /bot battle stop (op)
@@ -173,10 +173,36 @@ there, and blocks they broke come back if the spot is still empty.
 ## Army battles (ops)
 
 `/bot battle <per side 1-100> [red class] [blue class] [difficulty]` spawns a Red and a Blue army 16 blocks in front of
-you. Classes: `sword`, `archer`, `mace`, `spear`, `axe`, `knight`, `mixed`. A boss bar shows the score; the battle ends
+you. Classes: `sword`, `archer`, `mace`, `spear`, `axe`, `knight`, `elytra` (elytra mace), `mixed`. A boss bar shows the score; the battle ends
 when one side is gone or after 6 minutes, and `/bot battle stop` ends it early. Battle bots leave players alone unless
 a player hits them. `battleMaxPerSide` (40) caps the size. Bots with spears lunge at you from a few blocks away; hard
 and insane bots with maces jump with a wind burst before they smash.
+
+## Bot playstyles
+
+Every bot has a playstyle. `/bot set <bot> style <style>` picks one and `/bot styles` lists them. `/bot info <bot>`
+shows the style and what the bot fights with.
+
+| Style | What the bot does |
+|---|---|
+| `auto` (default) | Uses whatever its kit has: a kit with an elytra, a mace and rockets (like most Wemmbu and ShoeBilly kits) makes an elytra mace bot, a kit with a shield makes a shield bot, and so on |
+| `elytra_mace` | Puts on an elytra, rockets up above you, dives, takes the elytra off just above you and smashes you with a mace |
+| `wind_glider` | Launches itself with a wind charge, glides and smashes (no rockets) |
+| `wind_bully` | Throws wind charges that knock you into the air |
+| `shield` | Raises a shield when your hit is charged or you draw a bow, then lowers it to hit back |
+| `shield_breaker` | Switches to an axe when you block and disables your shield |
+| `combo` | W-taps for extra knockback and hits you again while you are in the air |
+| `trident` | Throws tridents from range, and riptides in water or rain |
+| `potions` | Splashes healing, strength and speed on itself and throws harming and slowness at you |
+| `cobweb` | Traps you in a cobweb and crits you; cuts its own way out of webs |
+| `water_clutch` | Places water before landing from a big fall and puts out fire (not in the Nether) |
+| `pearl_escape` | Pearls away when it is low, heals, then fights again |
+| `everything` | All of the above (except the wind glider) |
+
+A style adds the items it needs; the kit's own items are used first. Harder bots fly higher, aim better, block more
+often and wait less between moves. Cobwebs and water the bots place disappear again by themselves. Thrown tridents
+can't be picked up. A bot whose smash misses still takes fall damage, but less (it lands as if it fell 6.5 blocks).
+`/bot debug true` (ops) writes every move the bots make to the server log.
 
 ## Your own structures
 

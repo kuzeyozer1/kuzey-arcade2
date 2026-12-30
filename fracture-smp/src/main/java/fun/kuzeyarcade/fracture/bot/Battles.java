@@ -31,7 +31,7 @@ import java.util.*;
 public final class Battles {
     private Battles() {}
 
-    public static final List<String> CLASSES = List.of("sword", "archer", "mace", "spear", "axe", "knight", "mixed");
+    public static final List<String> CLASSES = List.of("sword", "archer", "mace", "spear", "axe", "knight", "elytra", "mixed");
 
     static final class Battle {
         final String id;
@@ -104,14 +104,16 @@ public final class Battles {
 
     static String pickMixed(Random r) {
         int n = r.nextInt(10);
-        return n < 4 ? "sword" : n < 7 ? "archer" : n < 9 ? "spear" : "mace";
+        return n < 4 ? "sword" : n < 6 ? "archer" : n < 8 ? "spear" : n < 9 ? "mace" : "elytra";
     }
 
     /** Weapon and armour for a class (stronger metal for harder bots). */
     static void gear(BotEntity bot, String cls, BotDifficulty d) {
         String metal = switch (d) { case EASY -> "iron"; case NORMAL -> "iron"; case HARD -> "diamond"; case INSANE -> "netherite"; };
         bot.kit = "";
+        bot.style = cls.equals("elytra") ? BotStyle.ELYTRA_MACE : BotStyle.AUTO;
         switch (cls) {
+            case "elytra" -> { bot.weapon = metal + "_sword"; bot.armor = metal; }
             case "archer" -> { bot.weapon = "bow"; bot.armor = d == BotDifficulty.INSANE ? "diamond" : "chain"; }
             case "mace" -> { bot.weapon = "mace"; bot.armor = metal; }
             case "spear" -> { bot.weapon = metal + "_spear"; bot.armor = d == BotDifficulty.EASY ? "chain" : "iron"; }
