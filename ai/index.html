@@ -55,6 +55,7 @@ h1{font-size:22px}
 <div class="wrap">
   <div class="top"><a class="back" href="../">← Arcade</a><h1>✦ Kuzey AI <span class="aistat"><i></i>online</span></h1><span id="langSw" class="langsw"></span></div>
   <p class="hint" id="sub"></p>
+  <p class="hint" style="margin:-4px 0 8px"><a id="repLink" href="../?report=1" style="color:#ffd23f;font-weight:700">🐞 Found a bug or have an idea? Tell Kuzey</a></p>
   <div class="chatwrap">
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="chips" id="chips"></div>
@@ -71,6 +72,7 @@ const $=id=>document.getElementById(id);
 let LANG='en';try{LANG=JSON.parse(localStorage.getItem('kuzey:lang'))||'en'}catch(e){}
 const TR=LANG==='tr';
 const T=(en,tr)=>TR?tr:en;
+{const r=$('repLink'),m=/\/([a-z0-9-]+)\.html/.exec(document.referrer||'');if(r){if(TR)r.textContent='🐞 Hata mı buldun, fikrin mi var? Kuzey\'e yaz';if(m&&document.referrer.indexOf(location.origin)===0)r.href='../?report=1&from='+m[1]}}
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 /* ---------------- UI ---------------- */

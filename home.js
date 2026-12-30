@@ -18,7 +18,7 @@ function hash(s){ let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0
 /* ---------------- featured banner ---------------- */
 let slides = [], at = 0, timer = null, bossData = null;
 function gameOfWeek(){
-  const cards = [...document.querySelectorAll('#mega a.game')]; if (!cards.length) return null;
+  const cards = window.KZ_MEGA || [...document.querySelectorAll('#mega a.game')]; if (!cards.length) return null; // KZ_MEGA keeps the order even when some are favourites
   const a = cards[hash('gotw' + weekKey()) % cards.length];
   return { href:a.getAttribute('href'), title:a.querySelector('h2').textContent, text:a.querySelector('p').textContent.replace(/^(NEW|UPDATED|BIG UPDATE)!\s*/, ''),
     acc:getComputedStyle(a).getPropertyValue('--acc').trim() || '#3ef0ff', canvas:a.querySelector('canvas') };
