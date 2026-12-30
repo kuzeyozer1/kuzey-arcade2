@@ -144,14 +144,16 @@ const css=`
 .kveh button{border:2px solid #2c2468;background:#0b0820;color:#fff;border-radius:12px;padding:8px;cursor:pointer;font:600 13px 'Chakra Petch',sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px}
 .kveh button.on{border-color:#ffd23f}.kveh button[disabled]{opacity:.4;cursor:default}
 .kveh canvas{width:90px;height:54px}
-#kitHelper{position:fixed;z-index:60;display:flex;align-items:center;gap:6px;text-decoration:none;
-  right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+#kitFabs{position:fixed;z-index:60;display:flex;align-items:center;gap:6px;
+  right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#kitHelper,#kitBug{display:flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;
   background:rgba(15,10,40,.82);border:1.5px solid #3ef0ff;color:#ecebff;border-radius:999px;
   padding:7px 12px;font:800 13px 'Chakra Petch',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#kitHelper .kh-i{font-size:16px}
-#kitHelper:hover{border-color:#fff;transform:translateY(-1px)}
-@media (pointer:coarse){#kitHelper{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto}}
-@media (max-width:430px){#kitHelper .kh-t{display:none}#kitHelper{padding:9px;gap:0}#kitHelper .kh-i{font-size:18px}}`;
+#kitBug{padding:7px 9px;border-color:#ffd23f}
+#kitHelper .kh-i,#kitBug .kh-i{font-size:16px}
+#kitHelper:hover,#kitBug:hover{border-color:#fff;transform:translateY(-1px)}
+@media (pointer:coarse){#kitFabs{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto}#kitBug{display:none}}
+@media (max-width:430px){#kitHelper .kh-t{display:none}#kitHelper,#kitBug{padding:9px;gap:0}#kitHelper .kh-i,#kitBug .kh-i{font-size:18px}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 let toastQ=[],toastOn=false;
 const ui={
@@ -197,7 +199,13 @@ function addHelperFab(){
   const a=document.createElement('a');a.id='kitHelper';a.href='/ai/';
   a.title=tr?'Yardımcıya sor':'Ask the Helper';a.setAttribute('aria-label',a.title);
   a.innerHTML='<span class="kh-i">🤖</span><span class="kh-t">'+(tr?'Yardımcı':'Helper')+'</span>';
-  document.body.appendChild(a);
+  /* 🐞 next to it: report a bug or send an idea to Kuzey (the form lives in hub.js) */
+  const b=document.createElement('button');b.id='kitBug';b.type='button';
+  b.title=tr?'Hata bildir / fikir gönder':'Report a bug or send an idea';b.setAttribute('aria-label',b.title);
+  b.innerHTML='<span class="kh-i">🐞</span>';
+  b.onclick=()=>{if(window.KZ&&KZ.report)KZ.report('bug');else location.href='/?report=1'};
+  const box=document.createElement('div');box.id='kitFabs';box.append(b,a);
+  document.body.appendChild(box);
 }
 if(document.body)addHelperFab();else addEventListener('DOMContentLoaded',addHelperFab);
 /* a shared title screen for every game that uses the arcade menu layout (#sMenu with a .btn.main):

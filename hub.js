@@ -41,7 +41,8 @@ async function rpc(fn, args = {}){
 }
 const ERRS = { kz_not_friends:'You can only do that with friends.', kz_slow_down:'Slow down a little!', kz_too_big:'That is too big to share.',
   kz_gallery_full:'Your gallery is full (40). Delete an old one first.', kz_not_found:'Not found, or it is not shared with you.', kz_not_admin:'This page is only for the arcade owner.',
-  kz_no_score:'Play that game this week first, so you have a score to send.', kz_levels_full:'You have shared 30 levels. Delete an old one first.', kz_bad_score:'That score is too high to be real.' };
+  kz_no_score:'Play that game this week first, so you have a score to send.', kz_levels_full:'You have shared 30 levels. Delete an old one first.', kz_bad_score:'That score is too high to be real.',
+  kz_report_short:'Please write a little more (at least 5 letters).', kz_bad_report:'Pick bug or idea.', kz_reports_busy:'Lots of reports right now. Try again in a while, or log in first.' };
 
 /* ---------------- activity: which pages, how long (for challenges and the parent page) ---------------- */
 function days(){ return get(H+'days', {}); }
@@ -487,6 +488,8 @@ function noteText(n){
   if (n.kind === 'chal') return `⚔️ <b>${who}</b> challenges you: beat <b>${d.score}</b> in ${esc(GAMES[d.game] || d.game)}! <a class="kz-btn" style="padding:2px 10px" href="${BASE}${esc(d.game)}.html">Play</a>`;
   if (n.kind === 'chal_won') return `⚔️ <b>${who}</b> beat your challenge in ${esc(GAMES[d.game] || d.game)}: <b>${d.score}</b> vs your ${d.yours}. Rematch?`;
   if (n.kind === 'lvlstar') return `<b>${who}</b> gave a ⭐ to your level “${esc(d.title)}”`;
+  if (n.kind === 'report') return `${d.kind === 'idea' ? '💡 New idea' : '🐞 New bug report'} from <b>${d.by ? who : 'a guest'}</b>${d.page ? ` <small style="opacity:.7">(${esc(d.page)})</small>` : ''}: “${esc(d.msg)}” <button class="kz-btn" data-reports style="padding:2px 10px">Open</button>`;
+  if (n.kind === 'report_reply') return `📨 <b>${who}</b> read your ${d.kind === 'idea' ? 'idea' : 'bug report'} “${esc(d.msg)}”: <b>${esc(REPLIES[d.code] || REPLIES[0])}</b>`;
   if (n.kind === 'boss') return `${esc(d.em)} The Community Boss <b>${esc(d.name)}</b> is beaten! You helped: +60 🪙 and a badge.`;
   return esc(n.kind);
 }
@@ -495,6 +498,69 @@ async function sendMsg(to, code){
   const D = days(), t = today(); (D[t] || (D[t] = { pages:{}, sec:{} })).msg = 1; set(H+'days', D); checkDaily();
 }
 async function friends(){ const all = await rpc('kz_people', { p_search:'' }); const f = all.filter(p => p.rel === 'friend'); set(H+'friends', f.length); return f; }
+
+/* ---------------- bug reports and ideas (they go to the arcade owner, the 'kuzey' account) ---------------- */
+const REPLIES = ['Thanks! 🙏', 'Fixed it! ✅', 'Working on it 🔧', 'Great idea! 💡'];
+const isKuzey = () => { const c = online(); return !!(c && String(c.user || '').toLowerCase() === 'kuzey'); };
+async function sendReport(kind, msg, page){
+  const c = online(), device = (innerWidth + 'x' + innerHeight + ' ' + (matchMedia('(pointer:coarse)').matches ? 'touch' : 'mouse') + ' ' + navigator.userAgent).slice(0, 160);
+  let r; try { r = await fetch(URLS.url + '/rest/v1/rpc/kz_report_send', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:URLS.key },
+    body:JSON.stringify({ p_token:c ? c.token : '', p_kind:kind, p_msg:msg, p_page:page, p_device:device }) }); }
+  catch(e){ throw new Error('No internet right now.'); }
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || ('Server error ' + r.status));
+  if (j && j.error) throw new Error(ERRS[j.error] || j.error);
+  return j;
+}
+function openReport(kind, from){
+  if (document.getElementById('kzReport')) return;
+  const tr = get('kuzey:lang', 'en') === 'tr', page = (GAME_HERE && GAMES[GAME_HERE]) || (from && /^[a-z0-9-]{1,30}$/.test(from) ? (GAMES[from] || from + '.html') : '') || (PATH === '/' ? (tr ? 'Ana sayfa' : 'Home page') : PATH);
+  const p = document.createElement('div'); p.className = 'kz-panel'; p.id = 'kzReport';
+  p.innerHTML = `<div class="kz-box" role="dialog" aria-modal="true" aria-labelledby="kzRpT"><div class="kz-row" style="justify-content:space-between;align-items:center"><h3 id="kzRpT">${tr ? '📨 Kuzey\'e yaz' : '📨 Tell Kuzey'}</h3><button class="kz-btn" data-x>${tr ? 'Kapat' : 'Close'}</button></div>
+    <div class="kz-row kz-rpk" role="radiogroup"><button class="kz-btn" data-k="bug" role="radio">🐞 ${tr ? 'Hata buldum' : 'I found a bug'}</button><button class="kz-btn" data-k="idea" role="radio">💡 ${tr ? 'Bir fikrim var' : 'I have an idea'}</button></div>
+    <p class="kz-rph" style="margin:10px 0 6px;font-size:14px;opacity:.85"></p>
+    <textarea id="kzRpMsg" maxlength="600" rows="5" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #2c2468;background:#0b0820;color:#ecebff;padding:10px;font:15px/1.4 system-ui,sans-serif;resize:vertical"></textarea>
+    <div class="kz-row" style="justify-content:space-between;align-items:center;margin-top:6px"><small style="opacity:.65">${tr ? 'Sayfa' : 'Page'}: ${esc(page)} · <span id="kzRpN">0</span>/600</small><button class="kz-btn" id="kzRpGo" style="border-color:#5cf2b4">${tr ? 'Gönder' : 'Send to Kuzey'} ➤</button></div>
+    <p style="font-size:12.5px;opacity:.7;margin:10px 0 0">${tr ? 'Sadece Kuzey okur. Adını, şifreni, adresini veya telefonunu yazma.' : 'Only Kuzey reads this. Don\'t write your real name, password, address or phone number.'}${online() ? '' : (tr ? ' Giriş yaparsan Kuzey sana cevap verebilir.' : ' Log in (☁️) if you want Kuzey to be able to answer you.')}</p>
+    <p class="kz-err" id="kzRpE" aria-live="polite"></p></div>`;
+  document.body.appendChild(p);
+  const ta = p.querySelector('#kzRpMsg'), go = p.querySelector('#kzRpGo'), E = p.querySelector('#kzRpE');
+  const hint = { bug:tr ? 'Ne oldu? Ne yaptığında oldu? (örnek: "Boss Rush\'ta 3. bosta oyun donuyor")' : 'What went wrong, and what were you doing? (like "Boss Rush freezes on the 3rd boss")',
+    idea:tr ? 'Arcade\'i nasıl daha iyi yapalım? Yeni oyun, yeni özellik, her şey olur!' : 'How can the arcade get better? A new game, a feature, anything!' };
+  let k = kind === 'idea' ? 'idea' : 'bug';
+  const pick = v => { k = v; p.querySelectorAll('[data-k]').forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-checked', on); b.style.borderColor = on ? '#3ef0ff' : ''; b.style.background = on ? '#2d2470' : ''; });
+    p.querySelector('.kz-rph').textContent = hint[k]; ta.placeholder = hint[k]; };
+  p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k)); pick(k);
+  ta.oninput = () => { p.querySelector('#kzRpN').textContent = ta.value.length; E.textContent = ''; };
+  const close = () => { p.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', onKey);
+  p.onclick = e => { if (e.target === p || e.target.dataset.x !== undefined) close(); };
+  go.onclick = async () => {
+    const msg = ta.value.trim(); if (msg.length < 5) { E.textContent = ERRS.kz_report_short; ta.focus(); return; }
+    go.disabled = true; go.textContent = '…';
+    try { await sendReport(k, msg, page); close(); toast(tr ? '📨 Kuzey\'e gönderildi, teşekkürler!' : '📨 Sent to Kuzey. Thank you!', online() ? (tr ? 'Cevabı 🔔 bildirimlerde göreceksin.' : 'You will see his answer in 🔔 notifications.') : ''); }
+    catch(e){ E.textContent = e.message; go.disabled = false; go.textContent = tr ? 'Gönder' : 'Send to Kuzey'; }
+  };
+  setTimeout(() => ta.focus(), 30);
+}
+/* Kuzey's own inbox of reports, inside the bell panel */
+async function reportInbox(box, all){
+  box.innerHTML = 'Loading…';
+  let r; try { r = await rpc('kz_reports_get', { p_all:!!all }); } catch(e){ box.textContent = e.message; return; }
+  const when = t => new Date(t).toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+  box.innerHTML = `<div class="kz-row" style="justify-content:space-between;align-items:center"><span>${r.open} open</span><button class="kz-btn" data-all>${all ? 'Only open ones' : 'Show done ones too'}</button></div>` +
+    (r.reports.length ? r.reports.map(x => `<div class="kz-n ${x.status === 'new' ? 'new' : ''}" data-id="${x.id}">
+      <div>${x.kind === 'idea' ? '💡' : '🐞'} <b>${x.by ? esc(x.by.avatar) + ' ' + esc(x.by.name) + ' <small style="opacity:.6">@' + esc(x.by.username) + '</small>' : 'Guest'}</b> · ${esc(x.page)}</div>
+      <div style="white-space:pre-wrap;margin:4px 0">${esc(x.msg)}</div><time title="${esc(x.device)}">${when(x.at)}${x.status === 'done' ? ' · done' + (x.reply != null ? ' · replied “' + esc(REPLIES[x.reply]) + '”' : '') : ''}</time>
+      ${x.status === 'new' ? `<div class="kz-row" style="margin-top:6px">${x.by ? REPLIES.map((t, i) => `<button class="kz-btn" data-r="${i}">${esc(t)}</button>`).join('') : ''}<button class="kz-btn" data-r="">✔ Done${x.by ? ' (no reply)' : ''}</button></div>` : ''}</div>`).join('')
+      : '<p>No reports here. 🎉</p>');
+  box.querySelector('[data-all]').onclick = () => reportInbox(box, !all);
+  box.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+    const id = +b.closest('[data-id]').dataset.id; b.disabled = true;
+    try { await rpc('kz_report_mark', { p_id:id, p_reply:b.dataset.r === '' ? null : +b.dataset.r }); toast(b.dataset.r === '' ? 'Marked as done' : 'Answer sent: ' + REPLIES[+b.dataset.r]); reportInbox(box, all); }
+    catch(e){ toast(e.message); b.disabled = false; }
+  });
+}
 
 /* ---------------- gallery ---------------- */
 async function share(kind, title, content){ const r = await rpc('kz_gallery_share', { p_kind:kind, p_title:title, p_content:content }); set(H+'shared', get(H+'shared', 0) + 1); pushCard(true); return r; }
@@ -639,6 +705,7 @@ const css = `
 .kz-pet{font-size:18px;padding:3px 10px;animation:kzPetIdle 2.4s ease-in-out infinite}.kz-pet.hop{animation:kzPetHop .6s ease}
 @keyframes kzPetIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes kzPetHop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14px) rotate(-12deg)}70%{transform:translateY(0) rotate(8deg)}}
 @media (prefers-reduced-motion: reduce){.kz-pet,.kz-pet.hop{animation:none}}
+button.kz-chip{font:700 14px system-ui,sans-serif}
 .kz-chip:hover{border-color:#3ef0ff}.kz-chip b{color:#ffd23f}
 .kz-chal{flex:1 1 320px;min-width:0}.kz-chal .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kz-chal.done{border-color:#5cf2b4}
 .kz-dot{background:#ff3d9a;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;min-width:20px;text-align:center}
@@ -675,18 +742,22 @@ function strip(){
     <a class="kz-chip" href="profile/" title="Daily streak">🔥 <b>${streak()}</b></a>
     <a class="kz-chip kz-chal ${done ? 'done' : ''}" ${ch.href && !done ? `href="${ch.href}"` : 'href="profile/"'}><span>${done ? '✅' : '🎯'}</span><span class="t">${done ? 'Daily challenge done! Come back tomorrow' : 'Today: ' + esc(ch.text)}${prog}</span></a>
     ${petOf(equip().pet) ? `<span class="kz-chip kz-pet" id="kzPet" title="Your pet">${petOf(equip().pet)}</span>` : ''}<span class="kz-chip" id="kzBell" title="Notifications">🔔 <span class="kz-dot" id="kzDot" ${notes.unread ? '' : 'hidden'}>${notes.unread}</span></span>
-    <a class="kz-chip kz-wide" href="profile/">👤 Profile</a><a class="kz-chip kz-wide" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip kz-wide" href="gallery/">🎨 Gallery</a>${isAdmin ? '<a class="kz-chip" href="stats/" style="border-color:#ffd23f">📊 Admin</a>' : ''}`;
+    <button class="kz-chip" id="kzRep" type="button" title="Report a bug or send an idea to Kuzey">🐞 <span class="kz-wide">Report</span></button><a class="kz-chip kz-wide" href="profile/">👤 Profile</a><a class="kz-chip kz-wide" href="leaderboards/">🏆 Leaderboards</a><a class="kz-chip kz-wide" href="gallery/">🎨 Gallery</a>${isAdmin ? '<a class="kz-chip" href="stats/" style="border-color:#ffd23f">📊 Admin</a>' : ''}`;
   s.querySelector('#kzBell').onclick = openBell;
+  s.querySelector('#kzRep').onclick = () => openReport('bug');
   const pt = s.querySelector('#kzPet'); if (pt) pt.onclick = () => { pt.classList.remove('hop'); void pt.offsetWidth; pt.classList.add('hop'); };
 }
 function bell(){ const d = document.getElementById('kzDot'); if (d) { d.textContent = notes.unread; d.hidden = !notes.unread; } }
 async function openBell(){
   const p = document.createElement('div'); p.className = 'kz-panel';
   p.innerHTML = `<div class="kz-box"><div class="kz-row" style="justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button class="kz-btn" data-x>Close</button></div><div id="kzN">Loading…</div>
+    ${isKuzey() ? '<h3>📨 Bug reports &amp; ideas</h3><div id="kzR"></div>' : ''}
     <h3>⚔️ Challenge a friend</h3><div id="kzC">Loading…</div>
     <h3>💬 Send a friend a message</h3><div id="kzF">Loading…</div></div>`;
   document.body.appendChild(p); p.onclick = e => { if (e.target === p || e.target.dataset.x !== undefined) p.remove(); };
-  const N = p.querySelector('#kzN'), F = p.querySelector('#kzF'), C = p.querySelector('#kzC');
+  const N = p.querySelector('#kzN'), F = p.querySelector('#kzF'), C = p.querySelector('#kzC'), R = p.querySelector('#kzR');
+  if (R) reportInbox(R, false);
+  N.addEventListener('click', e => { if (e.target.closest('[data-reports]') && R) R.scrollIntoView({ behavior:'smooth', block:'start' }); });
   if (!online()) { N.innerHTML = '<p>Log in to your online account (☁️) to get notifications and messages from friends.</p>'; F.innerHTML = ''; C.innerHTML = ''; return; }
   try { notes = await rpc('kz_notes_get'); } catch(e){ N.textContent = e.message; }
   N.innerHTML = notes.notes.length ? notes.notes.map(n => `<div class="kz-n ${n.read ? '' : 'new'}">${noteText(n)}${n.kind === 'msg' ? `<div class="kz-row kz-msgs" style="margin-top:6px">${[1,6,2,4].map(i => `<button data-to="${esc(n.data.by.username)}" data-c="${i}">${esc(MSGS[i])}</button>`).join('')}</div>` : ''}<time>${new Date(n.at).toLocaleString()}</time></div>`).join('') : '<p>Nothing new yet.</p>';
@@ -733,7 +804,7 @@ function refresh(){ strip(); }
 /* ---------------- start ---------------- */
 window.KZ = { BASE, GAMES, SHOP, MSGS, petOf, rarity, tierLocked, TIER_RANK, PERKS, has, member, tier:myTier, tierBadge, nameClass, freeForNow, fetchMember, rpc, online, acct, counts, coins, buy, wear, equip, owned, frameCss, titleOf, badges, streak, challenge, dailyLog,
   days, bank, time, season, badgesEvents, share, sendMsg, friends, parent, pinHash, usedToday, limitToday, toast, esc, today, pushCard, noteText, notes:() => notes,
-  seasonState, seasonNow, claimTier, rewards, boss, friendsNow, sendChallenge, challenges, challengeable, confetti, coinFly, openBell,
+  report:openReport, sendReport, REPLIES, seasonState, seasonNow, claimTier, rewards, boss, friendsNow, sendChallenge, challenges, challengeable, confetti, coinFly, openBell,
   levels:{ attach:levelsAttach, browse:levelBrowser } };
 function tick(){ if (!document.hidden) { touch(15); checkDaily(); checkLimit(); checkBadges(); if (IS_HOME) refresh(); } }
 function startHub(){
@@ -751,6 +822,7 @@ function startHub(){
   if (IS_HOME) setInterval(announce, 120000);
   if (IS_HOME) setInterval(pollNotes, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDaily(); checkLimit(); if (IS_HOME) { refresh(); pollNotes(); } } });
+  if (/[?&]report=1/.test(location.search)) { const f = new URLSearchParams(location.search).get('from'); setTimeout(() => openReport('bug', f), 300); }
   dispatchEvent(new Event('kz-ready'));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startHub); else startHub();
