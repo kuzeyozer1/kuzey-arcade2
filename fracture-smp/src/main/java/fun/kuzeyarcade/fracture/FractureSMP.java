@@ -71,11 +71,12 @@ public class FractureSMP implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(Data::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.smp.Kits::load);
         ServerLifecycleEvents.SERVER_STARTED.register(fun.kuzeyarcade.fracture.world.UnstableBuilds::load);
-        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { fun.kuzeyarcade.fracture.tools.GriefLog.flush(); fun.kuzeyarcade.fracture.bot.Battles.stop(s); fun.kuzeyarcade.fracture.world.UnstableBuilds.stop(); Data.save(); Events.stop(null); });
+        ServerLifecycleEvents.SERVER_STOPPING.register(s -> { fun.kuzeyarcade.fracture.tools.GriefLog.flush(); fun.kuzeyarcade.fracture.bot.Battles.stop(s); fun.kuzeyarcade.fracture.bot.BotTactics.TempBlocks.clearAll(s); fun.kuzeyarcade.fracture.world.UnstableBuilds.stop(); Data.save(); Events.stop(null); });
         ServerLifecycleEvents.AFTER_SAVE.register((s, flush, force) -> Data.save());
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             fun.kuzeyarcade.fracture.bot.LagStopper.tick(server);
+            fun.kuzeyarcade.fracture.bot.BotTactics.TempBlocks.tick(server);
             fun.kuzeyarcade.fracture.world.UnstableBuilds.tick(server);
             fun.kuzeyarcade.fracture.world.Worlds.tick(server);
             OrbitalManager.tick(server);

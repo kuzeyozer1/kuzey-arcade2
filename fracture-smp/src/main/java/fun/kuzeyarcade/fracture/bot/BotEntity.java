@@ -83,6 +83,11 @@ public class BotEntity extends PathAwareEntity {
     private int lungeTicks, lungeCooldown;
     @Nullable private ItemStack heldBeforeEating;
     private Vec3d lastPos = Vec3d.ZERO;
+    /** How this bot likes to fight (see {@link BotStyle}); AUTO uses what its kit gives it. */
+    public BotStyle style = BotStyle.AUTO;
+    @Nullable private BotBag bag;
+    @Nullable private BotTactics tactics;
+    private boolean regear;
 
     public BotEntity(EntityType<? extends PathAwareEntity> type, World world) {
         super(type, world);
@@ -169,6 +174,53 @@ public class BotEntity extends PathAwareEntity {
         this.equipStack(EquipmentSlot.FEET, stackOf(parts[3]));
         this.equipStack(EquipmentSlot.OFFHAND, difficulty.totem && !totemUsed ? new ItemStack(Items.TOTEM_OF_UNDYING) : ItemStack.EMPTY);
         if (!kit.isEmpty() && !fun.kuzeyarcade.fracture.smp.Kits.dressBot(this, kit)) kit = "";
+        bag = null; // the kit or style may have changed: count the items again
+        BotBag g = bag();
+        boolean wantShield = style == BotStyle.SHIELD || style == BotStyle.EVERYTHING;
+        if (!g.shield.isEmpty() && (this.getOffHandStack().isEmpty() || wantShield)) this.equipStack(EquipmentSlot.OFFHAND, g.shield.copy());
+    }
+
+    /** The items this bot fights with besides its armour and weapon (rockets, pearls, potions...). */
+    public BotBag bag() {
+        if (bag == null) {
+            BotBag g = new BotBag();
+            if (!kit.isEmpty()) fun.kuzeyarcade.fracture.smp.Kits.fillBag(kit, g);
+            g.giveFor(style);
+            bag = g;
+        }
+        return bag;
+    }
+
+    public BotTactics tactics() {
+        if (tactics == null) tactics = new BotTactics(this);
+        return tactics;
+    }
+
+    boolean attackReady() { return attackCooldown <= 0; }
+    int attackCooldownLeft() { return attackCooldown; }
+
+    void startGlide() { this.setFlag(GLIDING_FLAG_INDEX, true); }
+    void stopGlide() { if (this.isGliding()) this.stopGliding(); }
+
+    void lookDown() { this.setPitch(90f); }
+
+    /** A riptide trident launch: spin forward and hurt whoever we fly into. */
+    void startRiptide(ItemStack trident, Vec3d velocity) {
+        this.setVelocity(velocity);
+        this.velocityDirty = true;
+        this.riptideTicks = 20;
+        this.riptideAttackDamage = 8f;
+        this.riptideStack = trident.copy();
+        this.setLivingFlag(USING_RIPTIDE_FLAG, true);
+    }
+
+    @Override
+    public void travel(Vec3d input) {
+        // while flying an elytra, the bot steers by where it looks (like a player)
+        if (tactics != null && tactics.steering()) {
+            this.setYaw(tactics.yaw); this.setBodyYaw(tactics.yaw); this.setHeadYaw(tactics.yaw); this.setPitch(tactics.pitch);
+        }
+        super.travel(input);
     }
 
     static ItemStack stackOf(String id) {
@@ -216,6 +268,7 @@ public class BotEntity extends PathAwareEntity {
             return;
         }
         if (mode == BotMode.BUILD) return; // BuildTask drives us
+        if (regear) { regear = false; if (this.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA) && !kit.isEmpty()) equipGear(); }
         if (!battle.isEmpty() && !Battles.active(battle)) { this.discard(); return; }
         if (!LagStopper.think(this, world)) {
             if (asleep || overCap) { this.getNavigation().stop(); this.setTarget(null); }
@@ -225,13 +278,16 @@ public class BotEntity extends PathAwareEntity {
         if (pearlCooldown > 0) pearlCooldown--;
         if (lungeCooldown > 0) lungeCooldown--;
 
-        if (eatTicks > 0) { tickEating(world); return; }
+        BotTactics tac = tactics();
+        tac.always(world);
+        if (eatTicks > 0 && !tac.flying()) { tickEating(world); return; }
 
-        if (--retargetIn <= 0) { retargetIn = 10; pickTarget(world); }
+        if (--retargetIn <= 0) { retargetIn = 10; if (!tac.flying()) pickTarget(world); }
         LivingEntity t = this.getTarget();
         if (t != null && !validTarget(t)) { this.setTarget(null); t = null; }
 
-        if (t == null) { idleMove(world); return; }
+        if (t == null) { if (!tac.flying()) idleMove(world); return; }
+        if (tac.fight(world, t)) return; // a playstyle (elytra, shield, potions...) used this tick
 
         if (this.getHealth() < this.getMaxHealth() * 0.4f && gapples > 0 && this.distanceTo(t) > 3.5f && !this.isUsingItem()) {
             startEating(world);
@@ -360,11 +416,15 @@ public class BotEntity extends PathAwareEntity {
         if (difficulty.strafe) {
             if (--strafeTicks <= 0) { strafeTicks = 20 + this.random.nextInt(30); strafeLeft = this.random.nextBoolean(); }
             float forward = dist > 2.6 ? 0.5f : dist < 1.6 ? -0.4f : 0.1f;
-            this.getMoveControl().strafeTo(forward, strafeLeft ? 0.55f : -0.55f);
+            float cf = tactics().comboForward(dist);
+            this.getMoveControl().strafeTo(Float.isNaN(cf) ? forward : cf, strafeLeft ? 0.55f : -0.55f);
         } else {
-            this.getMoveControl().strafeTo(dist > 2.4 ? 0.5f : 0f, 0f);
+            float cf = tactics().comboForward(dist);
+            this.getMoveControl().strafeTo(Float.isNaN(cf) ? (dist > 2.4 ? 0.5f : 0f) : cf, 0f);
         }
 
+        // combo bots hit again while you are still flying from the last hit
+        if (attackCooldown <= 3 && dist <= reach && !mace && tactics().airCombo(t)) { wantCrit = false; hit(world, t, false, false); return; }
         if (attackCooldown > 0) return;
         // crit (or mace smash): jump first, hit on the way down
         if (!wantCrit && this.isOnGround() && (mace || this.random.nextFloat() < difficulty.critChance)) {
@@ -394,16 +454,20 @@ public class BotEntity extends PathAwareEntity {
 
     void hit(ServerWorld world, LivingEntity t, boolean crit, boolean mace) {
         if (this.distanceTo(t) > (isSpear() ? 5.0 : 3.6)) return;
+        if (this.isUsingItem() && this.getActiveHand() == Hand.OFF_HAND) this.clearActiveItem(); // lower the shield to hit
+        tactics().beforeHit(world, t);
         this.swingHand(Hand.MAIN_HAND);
         float dmg = (float) this.getAttributeValue(EntityAttributes.ATTACK_DAMAGE) * difficulty.damageMult;
         if (crit) dmg *= 1.5f;
         float fall = (float) this.fallDistance;
-        if (mace && fall > 1.5f) dmg += Math.min(24f, fall * 3.5f);
+        // the real mace rule: +4 per block for the first 3 blocks, +2 for the next 5, then +1 (capped so it stays fair)
+        if (mace && fall > 1.5f) dmg += Math.min(32f, Math.min(fall, 3f) * 4f + MathHelper.clamp(fall - 3f, 0f, 5f) * 2f + Math.max(0f, fall - 8f));
         boolean ok = t.damage(world, this.getDamageSources().mobAttack(this), dmg);
+        if (BotTactics.debug) tactics().log("hits " + t.getName().getString() + " for " + String.format("%.1f", dmg) + (ok ? "" : " (blocked)") + (mace && fall > 1.5f ? " mace fall " + (int) fall : crit ? " crit" : ""));
         attackCooldown = weaponCooldown();
         if (!ok) return;
         double yaw = Math.toRadians(this.getYaw());
-        t.takeKnockback(mace && fall > 1.5f ? 1.0 : 0.4, Math.sin(yaw), -Math.cos(yaw));
+        t.takeKnockback(mace && fall > 1.5f ? 1.0 : tactics().knockbackFor(crit), Math.sin(yaw), -Math.cos(yaw));
         this.onAttacking(t);
         if (mace && fall > 1.5f) {
             world.playSound(null, t.getX(), t.getY(), t.getZ(), fall > 5 ? SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY : SoundEvents.ITEM_MACE_SMASH_GROUND, SoundCategory.HOSTILE, 1f, 1f);
@@ -497,7 +561,9 @@ public class BotEntity extends PathAwareEntity {
     @Override
     public boolean damage(ServerWorld world, DamageSource source, float amount) {
         if (eatTicks > 0 && source.getAttacker() != null) { /* keep eating, like players do */ }
+        boolean axeOnShield = this.isBlocking() && source.getWeaponStack() != null && source.getWeaponStack().getItem().toString().contains("_axe");
         boolean hurt = super.damage(world, source, amount);
+        if (axeOnShield) tactics().shieldBroken(world);
         if (hurt && source.getAttacker() instanceof LivingEntity a && a != this && mode != BotMode.FREEZE && mode != BotMode.BUILD) {
             if (!isAlly(a) && (mode != BotMode.ATTACK || a.getUuid().equals(attackTarget))) this.setTarget(a);
         }
@@ -532,6 +598,7 @@ public class BotEntity extends PathAwareEntity {
         view.putString("Weapon", weapon);
         view.putString("Armor", armor);
         view.putString("Kit", kit);
+        view.putString("Style", style.id);
         view.putString("Mode", mode.name());
         view.putString("BotTeam", team());
         view.putString("Skin", skin());
@@ -552,6 +619,10 @@ public class BotEntity extends PathAwareEntity {
         weapon = view.getString("Weapon", difficulty.weapon);
         battle = view.getString("Battle", "");
         kit = view.getString("Kit", "");
+        BotStyle st = BotStyle.parse(view.getString("Style", "auto"));
+        style = st == null ? BotStyle.AUTO : st;
+        bag = null;
+        regear = true;
         armor = view.getString("Armor", difficulty.armor);
         try { mode = BotMode.valueOf(view.getString("Mode", "FIGHT")); } catch (Exception e) { mode = BotMode.FIGHT; }
         if (mode == BotMode.BUILD) mode = BotMode.IDLE;

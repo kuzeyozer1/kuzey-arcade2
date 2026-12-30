@@ -70,7 +70,14 @@ public final class BotCommands {
                 .then(setter("skin", () -> BotManager.SKINS))
                 .then(setter("team", BotCommands::teams))
                 .then(setter("mode", BotCommands::modes))
-                .then(setter("kit", BotCommands::kitIds))))
+                .then(setter("kit", BotCommands::kitIds))
+                .then(setter("style", fun.kuzeyarcade.fracture.bot.BotStyle::ids))))
+            .then(literal("styles").executes(BotCommands::styles))
+            .then(literal("debug").requires(Msg::isOp).then(argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+                fun.kuzeyarcade.fracture.bot.BotTactics.debug = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "on");
+                Msg.good(c.getSource(), "Bot playstyle log " + (fun.kuzeyarcade.fracture.bot.BotTactics.debug ? "on (see the server log)" : "off"));
+                return 1;
+            })))
             .then(literal("follow").then(argument("name", StringArgumentType.word()).suggests(Cmd.suggest(BotCommands::botNames))
                 .executes(c -> follow(c, null))
                 .then(argument("player", EntityArgumentType.player()).executes(c -> follow(c, EntityArgumentType.getPlayer(c, "player"))))))
@@ -215,7 +222,15 @@ public final class BotCommands {
         BotEntity b = BotManager.get(Cmd.str(c, "name"));
         if (b == null) { Msg.bad(c.getSource(), "No bot called " + Cmd.str(c, "name")); return 0; }
         Msg.ok(c.getSource(), b.botName + ": " + b.difficulty.name().toLowerCase() + ", " + b.mode.name().toLowerCase() + ", " + b.weapon + ", " + b.armor + " armor, skin " + b.skin()
-            + ", " + (int) b.getHealth() + "/" + (int) b.getMaxHealth() + "❤, gapples " + b.gapples + ", at " + b.getBlockPos().toShortString());
+            + ", " + (int) b.getHealth() + "/" + (int) b.getMaxHealth() + "❤, gapples " + b.gapples + ", at " + b.getBlockPos().toShortString()
+            + ", style " + b.style.id + " (" + b.bag().describe() + ")");
+        return 1;
+    }
+
+    static int styles(CommandContext<ServerCommandSource> c) {
+        Msg.ok(c.getSource(), "Bot playstyles (/bot set <bot> style <style>):");
+        for (fun.kuzeyarcade.fracture.bot.BotStyle st : fun.kuzeyarcade.fracture.bot.BotStyle.values())
+            Msg.ok(c.getSource(), " • " + st.id + ": " + st.about);
         return 1;
     }
 
@@ -228,6 +243,12 @@ public final class BotCommands {
             case "weapon" -> { if (!BotManager.WEAPONS.contains(v)) { Msg.bad(c.getSource(), "Weapons: " + String.join(", ", BotManager.WEAPONS)); return 0; } b.kit = ""; b.weapon = v; b.equipGear(); }
             case "armor" -> { if (!BotManager.ARMORS.contains(v)) { Msg.bad(c.getSource(), "Armor: " + String.join(", ", BotManager.ARMORS)); return 0; } b.kit = ""; b.armor = v; b.equipGear(); }
             case "kit" -> { if (!kitOk(c.getSource(), v)) return 0; putKit(b, v); }
+            case "style" -> {
+                fun.kuzeyarcade.fracture.bot.BotStyle st = fun.kuzeyarcade.fracture.bot.BotStyle.parse(v);
+                if (st == null) { Msg.bad(c.getSource(), "Styles: " + String.join(", ", fun.kuzeyarcade.fracture.bot.BotStyle.ids())); return 0; }
+                b.style = st; b.equipGear();
+                Msg.ok(c.getSource(), b.botName + " fights with: " + b.bag().describe());
+            }
             case "skin" -> { if (!BotManager.SKINS.contains(v)) { Msg.bad(c.getSource(), "Skins: " + String.join(", ", BotManager.SKINS)); return 0; } b.setSkin(v); }
             case "team" -> { if (!v.equals("none") && !BotEntity.TEAM_COLORS.containsKey(v)) { Msg.bad(c.getSource(), "Teams: " + String.join(", ", teams())); return 0; } b.setTeam(v.equals("none") ? "" : v); }
             case "mode" -> {

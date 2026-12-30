@@ -182,6 +182,14 @@ public final class Kits {
         return true;
     }
 
+    /** Counts every item of a kit into a bot's bag (rockets, wind charges, potions, a spare elytra...). */
+    public static void fillBag(String id, fun.kuzeyarcade.fracture.bot.BotBag bag) {
+        Kit k = get(id);
+        if (k == null || k.random) return;
+        if (k.pack && k.slots != null) { for (JsonElement e : k.slots.values()) bag.add(dec(e)); }
+        else for (ItemStack st : items(k)) bag.add(st);
+    }
+
     public static boolean isWeapon(ItemStack s) {
         String id = Registries.ITEM.getId(s.getItem()).getPath();
         return id.endsWith("_sword") || id.endsWith("_axe") || id.equals("mace") || id.equals("trident") || id.endsWith("_spear")
