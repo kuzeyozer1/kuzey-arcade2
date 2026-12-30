@@ -1,5 +1,7 @@
 package fun.kuzeyarcade.fracture.tools;
 
+import fun.kuzeyarcade.fracture.FractureSMP;
+
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -75,7 +77,9 @@ public final class Staff {
         if (!hidden.isEmpty()) joined.networkHandler.sendPacket(new PlayerRemoveS2CPacket(hidden));
         if (vanished(joined)) {
             if (!Msg.isOp(joined)) { Data.I.vanished.remove(joined.getUuidAsString()); return; } // lost op: no more vanish
-            refresh(joined, server);
+            // Only fix the tab lists here. The player isn't in the world's tracking yet, and the
+            // canBeSpectated mixin already keeps them from being sent to players who aren't ops.
+            refresh(joined, server, false);
             joined.sendMessage(Msg.info("You are still vanished. /vanish to show yourself."), false);
         }
     }
@@ -83,13 +87,20 @@ public final class Staff {
     public static void onLeave(ServerPlayerEntity p) { FROZEN.remove(p.getUuid()); }
 
     /** After vanish changes: update the tab list and who is tracking this player. */
-    static void refresh(ServerPlayerEntity p, MinecraftServer server) {
+    static void refresh(ServerPlayerEntity p, MinecraftServer server) { refresh(p, server, true); }
+
+    static void refresh(ServerPlayerEntity p, MinecraftServer server, boolean retrack) {
         for (ServerPlayerEntity o : server.getPlayerManager().getPlayerList()) {
             if (o == p) continue;
             if (canSee(p, o)) o.networkHandler.sendPacket(PlayerListS2CPacket.entryFromPlayer(List.of(p)));
             else o.networkHandler.sendPacket(new PlayerRemoveS2CPacket(List.of(p.getUuid())));
         }
-        ((ServerWorld) p.getEntityWorld()).getChunkManager().chunkLoadingManager.updatePosition(p);
+        if (!retrack || p.isRemoved() || p.networkHandler == null) return;
+        try {
+            ((ServerWorld) p.getEntityWorld()).getChunkManager().chunkLoadingManager.updatePosition(p);
+        } catch (RuntimeException e) {
+            FractureSMP.LOG.warn("Couldn't update who can see {} after vanish: {}", p.getName().getString(), e.toString());
+        }
     }
 
     // ------------------------------------------------------------------ commands
