@@ -318,10 +318,17 @@ open spots out in the Overworld.
 
 ### Fight Simulator
 
-Replay 23 big Unstable SMP fights: `/simulate` (or the **Fight Simulator** switch in the Story tab). There are 1v1
-duels (Wemmbu vs FlameFrags, the Tournament Final, Jaden_MAN, Eggchan, Lakerek, JamatoP vs Spoke...), boss fights
-(the Warden, the Chungies, NULL Wraiths, Clown Pierce, Mistrul, TheGodOfWar) and army battles with waves (2 vs 1000,
-the LAW HQ, Prison Breakout, Fort Feather, the Zam Invasion, the Mafia Raid, Purgatory).
+Replay 43 big Unstable SMP fights: `/simulate` (or the **Fight Simulator** switch in the Story tab). There are 1v1
+duels (Wemmbu vs FlameFrags, the Tournament Final, Jaden_MAN, Eggchan, Lakerek, JamatoP vs Spoke, Saparata vs ParrotX2
+at Spawn, Wemmbu vs Spoke in the End, TheobaldTheBird vs the_Oroboros, ParrotX2 vs Wifies...), boss fights (the Warden,
+the Chungies, NULL Wraiths, Clown Pierce, Mistrul, TheGodOfWar) and army battles with waves (2 vs 1000, the LAW HQ,
+Prison Breakout, Fort Feather, the Zam Invasion, the Mafia Raid, Purgatory).
+
+New in 2.9: 20 more fights from the wiki's list of battles. The LAW wars (the Battle for the Great Sea, the Six Day
+Battle at the Northern Council, Spoke at the Capital City gates), Capital City (Boosfer's bandit raid, the Royal
+Betrayal), the Civil War (Arachn1d's backstab), the Invisible Mafia war (the Siege of the End Civilization, the Fall of
+the Square and Far Lands Civilizations, the Mafia Spawn Prison, the Stasis Chambers), the Dimensional War (Nether vs
+Overworld, Highwater City I and II, Newtopia) and the Great Farm War.
 
 - `/simulate play <fight>` opens a lobby in chat. Click **[Pick]** to choose your side and fighter; other players get
   a **[Join]** button and can take the other fighters, even on the other side. Bots play everyone nobody picked.
