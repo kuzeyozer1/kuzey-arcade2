@@ -7,3 +7,9 @@ reports/
 *.litematic
 bundled_structures/
 _learn/
+
+# Fracture moved to the private repo kuzeyozer1/fracture-private: never commit these folders here again
+/fracture-smp/
+/fracture-paper/
+/fracture-bedrock/
+.gradle/
