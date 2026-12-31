@@ -44,6 +44,9 @@ new files (it's already bumped as part of each change here).
 
 ## Fracture SMP rules (from the owner)
 
+The Fracture code now lives in the PRIVATE repo `kuzeyozer1/fracture-private` (it was moved out of this public repo).
+Don't add Fracture code back here.
+
 - Claiming a kit **replaces the player's whole inventory** (armour and offhand too; the ender chest stays). Keep this
   behaviour in every kit change (`kitsReplaceInventory`, on by default).
 - Operators never get kit cooldowns.
