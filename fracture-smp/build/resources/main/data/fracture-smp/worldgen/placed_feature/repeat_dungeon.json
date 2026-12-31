@@ -1,8 +1,0 @@
-{
-  "feature": "fracture-smp:repeat_dungeon",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
-}
