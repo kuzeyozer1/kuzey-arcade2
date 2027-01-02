@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:7px}
 .chip .dot{width:10px;height:10px;border-radius:50%}
+.chips .label{width:100%;color:var(--mute);font-size:13px;font-weight:700;margin-top:6px}
 .chip.on{color:#07122a;background:var(--c,#fff);border-color:var(--c,#fff)}
 /* hero newest video */
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
@@ -85,7 +86,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 const FEED = 'https://ahdidgzraaisooduipkt.supabase.co/functions/v1/unstable-feed';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CH = { Spoke:'Spokeishere', Parrot:'ParrotX2', FlameFrags:'FlameFragsMC', Wemmbu:'wemmbumc' };
+const CH = { Spoke:'Spokeishere', Parrot:'ParrotX2', FlameFrags:'FlameFragsMC', Wemmbu:'wemmbumc', MrBeast:'MrBeast' };
+// Other YouTubers the page also follows. They are NOT in the Unstable SMP: their videos come in data.otherVideos
+// and only show when you tap their name, never in the Unstable episode list.
+const others = () => (data && data.others) || [];
 let data = null, filter = 'all';
 try { const c = localStorage.getItem('unstable:feed'); if (c) data = JSON.parse(c); } catch(e){}
 
@@ -102,13 +106,15 @@ function ago(iso){
 const isNew = iso => (Date.now() - new Date(iso)) < 3*86400*1000;      // within 3 days
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const watch = id => `https://www.youtube.com/watch?v=${id}`;
-const color = m => (data.members.find(x => x.name === m) || {}).color || '#fff';
+const color = m => (data.members.concat(others()).find(x => x.name === m) || {}).color || '#fff';
 
 function badge(m){ return `<span class="badge" style="background:${esc(color(m))}">▶ ${esc(m)}</span>`; }
 
 function render(){
   if (!data) return;
-  const vids = filter === 'all' ? data.videos : data.videos.filter(v => v.member === filter);
+  const other = filter.startsWith('o:');
+  const vids = other ? (data.otherVideos || []).filter(v => v.member === filter.slice(2))
+    : filter === 'all' ? data.videos : data.videos.filter(v => v.member === filter);
   // status: newest upload overall
   const newest = data.videos[0];
   const today = newest && (Date.now() - new Date(newest.published) < 86400*1000);
@@ -119,7 +125,9 @@ function render(){
 
   // member chips
   $('#chips').innerHTML = `<button class="chip ${filter==='all'?'on':''}" data-f="all" style="--c:#8f8fff">All</button>` +
-    data.members.map(m => `<button class="chip ${filter===m.name?'on':''}" data-f="${esc(m.name)}" style="--c:${esc(m.color)}"><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)}</button>`).join('');
+    data.members.map(m => `<button class="chip ${filter===m.name?'on':''}" data-f="${esc(m.name)}" style="--c:${esc(m.color)}"><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)}</button>`).join('') +
+    (others().length ? `<span class="label">Other YouTubers (not in the Unstable SMP)</span>` +
+      others().map(m => `<button class="chip ${filter==='o:'+m.name?'on':''}" data-f="o:${esc(m.name)}" style="--c:${esc(m.color)}"><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)}</button>`).join('') : '');
   $('#chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
 
   // hero = newest of the current filter
@@ -137,8 +145,8 @@ function render(){
   </div>`).join('') : (first ? '' : '<div class="center" style="grid-column:1/-1">No episodes found.</div>');
 
   // member links + note
-  $('#memberLinks').innerHTML = data.members.map(m => `<a class="member" href="https://www.youtube.com/@${esc(CH[m.name]||'')}" target="_blank" rel="noopener"><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)} ↗</a>`).join('');
-  $('#note').innerHTML = `This is a fan page made on Kuzey Arcade. It is <b>not</b> affiliated with, endorsed by, or made by the Unstable SMP creators or YouTube. All videos belong to them — tap a channel above to subscribe. Episodes update automatically. ${data.updated ? 'Last checked ' + ago(data.updated) + '.' : ''}`;
+  $('#memberLinks').innerHTML = data.members.concat(others()).map(m => `<a class="member" href="https://www.youtube.com/@${esc(CH[m.name]||m.handle||'')}" target="_blank" rel="noopener"><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)} ↗</a>`).join('');
+  $('#note').innerHTML = `This is a fan page made on Kuzey Arcade. It is <b>not</b> affiliated with, endorsed by, or made by the Unstable SMP creators or YouTube. All videos belong to their creators — tap a channel above to subscribe. Episodes update automatically. ${others().length ? others().map(m => esc(m.name)).join(', ') + ' is not part of the Unstable SMP; those videos only show when you tap the name. ' : ''}${data.updated ? 'Last checked ' + ago(data.updated) + '.' : ''}`;
 }
 
 async function load(force){

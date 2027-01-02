@@ -169,7 +169,7 @@ const TR={
 "ADMIN":"YÖNETİCİ","📢 Announcement":"📢 Duyuru","🔑 Password resets":"🔑 Şifre sıfırlama","🛡️ Moderation":"🛡️ Denetim","📊 Stats & players":"📊 İstatistikler ve oyuncular","🎨 Gallery":"🎨 Galeri","💬 Messages":"💬 Mesajlar","🏆 Scores":"🏆 Skorlar","↻ Refresh":"↻ Yenile",
 "Make code":"Kod oluştur","Reset anyone":"Herhangi birini sıfırla","✏️ Edit progress":"✏️ İlerlemeyi düzenle","🔑 Reset password":"🔑 Şifreyi sıfırla","⏸️ Pause account":"⏸️ Hesabı dondur","⭐ Make owner":"⭐ Sahip yap","🗑️ Delete":"🗑️ Sil","Close":"Kapat","← Back":"← Geri",
 // ---------- unstable smp ----------
-"Every new episode from the crew, newest first 🎬":"Ekipten her yeni bölüm, en yeniden eskiye 🎬","🟢 New episode today!":"🟢 Bugün yeni bölüm!","Loading episodes…":"Bölümler yükleniyor…",
+"Every new episode from the crew, newest first 🎬":"Ekipten her yeni bölüm, en yeniden eskiye 🎬","🟢 New episode today!":"🟢 Bugün yeni bölüm!","Loading episodes…":"Bölümler yükleniyor…","Other YouTubers (not in the Unstable SMP)":"Diğer YouTuber'lar (Unstable SMP'de değil)",
 // ---------- learn to code ----------
 "Learn to Code":"Kodlamayı Öğren","← Arcade":"← Oyun Salonu","Lessons":"Dersler","Check my code":"Kodumu kontrol et","Hint":"İpucu","Next lesson →":"Sonraki ders →","Start over":"Baştan başla","🎨 Share":"🎨 Paylaş",
 // ---------- FLL Pit Crew ----------
